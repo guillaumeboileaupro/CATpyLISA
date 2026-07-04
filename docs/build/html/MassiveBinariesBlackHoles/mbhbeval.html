@@ -1,0 +1,1184 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MBHB Evaluation &mdash; CATpyLISA 0.1.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=19f00094" />
+
+  
+  <!--[if lt IE 9]>
+    <script src="../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script src="../_static/jquery.js?v=5d32c60e"></script>
+        <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+        <script src="../_static/documentation_options.js?v=01f34227"></script>
+        <script src="../_static/doctools.js?v=9bcbadda"></script>
+        <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+        <script async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="MBHBCatalogHandler" href="mbhb_catalog_handler.html" />
+    <link rel="prev" title="CheckVBFusion Class Documentation" href="../GalacticBinaries/Check_VGB.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            CATpyLISA
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../GalacticBinaries/gbeval.html">gbeval Module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../GalacticBinaries/Prior.html">Prior Module Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../GalacticBinaries/Check_VGB.html">CheckVBFusion Class Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../GalacticBinaries/Check_VGB.html#main-script-workflow">Main Script Workflow</a></li>
+</ul>
+<ul class="current">
+<li class="toctree-l1 current"><a class="current reference internal" href="#">MBHB Evaluation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#overview">Overview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#functions">Functions</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#download">download</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#mbhb-data">mbhb_data</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#mbhb-free-data">mbhb_free_data</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#classes-and-methods">Classes and Methods</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#mbhbeval">MBHBEval</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#methods">Methods</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#class-mbhbeval">Class : MBHBEval</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#initialization">Initialization</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#dname">Dname</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#get-pdf">get_pdf</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#load-submission">load_submission</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#load-noise">load_noise</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#main-script">Main Script</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#workspace-and-injection-management">Workspace and Injection Management</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#load-injection">load_injection</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#save-workspace">save_workspace</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#load-from-workspace">load_from_workspace</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#matching-and-analysis">Matching and Analysis</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#make-match">make_match</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#compute-overlap">compute_overlap</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#detection-analysis">Detection Analysis</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#get-spurious-detection">get_spurious_detection</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#get-true-detection">get_true_detection</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#get-partial-detection">get_partial_detection</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#get-max-overlap">get_max_overlap</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#get-lowmatch">get_lowmatch</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id1">get_spurious_detection</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#get-single-detection">get_single_detection</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#get-best-match">_get_best_match</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#add-submission-snr">add_submission_snr</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#compute-scaled-error">compute_scaled_error</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id6">compute_scaled_error</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id7">make_match</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#ake-match">ake_match</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id8">ake_match</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#get-ae">get_AE</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id9">add_submission_snr</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id10">get_lowmatch</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id11">get_spurious_detection</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id12">get_partial_detection</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id13">get_max_overlap</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id14">get_true_detection</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id15">_get_best_match</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id16">Main Script</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="mbhb_catalog_handler.html">MBHBCatalogHandler</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mbhbCatalogFusion.html">MBHB Catalog Processor</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Run_fusion_MBHB.html">RunFusion Module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="visualization_mbhb.html">VisualizationMBHB Module</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">CATpyLISA</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">MBHB Evaluation</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/MassiveBinariesBlackHoles/mbhbeval.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="mbhb-evaluation">
+<h1>MBHB Evaluation<a class="headerlink" href="#mbhb-evaluation" title="Link to this heading"></a></h1>
+<section id="overview">
+<h2>Overview<a class="headerlink" href="#overview" title="Link to this heading"></a></h2>
+<p>The <cite>mbhbeval</cite> module provides tools for evaluating Massive Black Hole Binary (MBHB) catalogs.
+It is designed to:
+- Compute overlaps between sources from injection and submission catalogs.
+- Analyze detection quality (e.g., spurious detections, true detections).
+- Manage and process catalogs with a standardized format.
+- Downloading and processing data from specific datasets.
+- Managing submission and injection catalogs with consistent formats.
+- Computing signal-to-noise ratios (SNR), and other metrics to assess detection quality.</p>
+</section>
+<section id="functions">
+<h2>Functions<a class="headerlink" href="#functions" title="Link to this heading"></a></h2>
+<section id="download">
+<h3>download<a class="headerlink" href="#download" title="Link to this heading"></a></h3>
+<p><strong>Description</strong>:
+Downloads a file from a predefined URL and extracts it if necessary.
+The function uses a mapping of filenames to URLs and handles compressed files (<cite>.gz</cite>, <cite>.tar.gz</cite>).</p>
+<p><strong>Parameters</strong>:
+- <strong>`fn`</strong> <em>(str)</em>:</p>
+<blockquote>
+<div><p>The filename or directory where the file will be downloaded.</p>
+</div></blockquote>
+<p><strong>Returns</strong>:
+- None</p>
+<p><strong>Details</strong>:
+- Supports downloading predefined datasets like Sangria training files and noise models.
+- Automatically determines if the file needs to be extracted based on its extension.</p>
+<p><strong>Example</strong></p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">download</span><span class="p">(</span><span class="s2">&quot;output/file/path&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;File downloaded and extracted successfully!&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>—</p>
+</section>
+<section id="mbhb-data">
+<h3>mbhb_data<a class="headerlink" href="#mbhb-data" title="Link to this heading"></a></h3>
+<p><strong>Description</strong>:
+Loads TDI (Time Delay Interferometry) data and computes MBHB (Massive Black Hole Binary) signals for a specific team.</p>
+<p><strong>Parameters</strong>:
+- <strong>`sangria_fn`</strong> <em>(str)</em>:</p>
+<blockquote>
+<div><p>Path to the Sangria dataset file.</p>
+</div></blockquote>
+<ul class="simple">
+<li><p><strong>`team`</strong> <em>(str)</em>:
+Name of the team (e.g., “apc-l2it”).</p></li>
+<li><p><strong>`workdir`</strong> <em>(str)</em>:
+Working directory for storing results.</p></li>
+</ul>
+<p><strong>Returns</strong>:
+- <strong>`tuple`</strong>:</p>
+<blockquote>
+<div><p>Arrays containing TDI observables ( A ), ( E ), and ( T ) as frequency-domain data.</p>
+</div></blockquote>
+<p><strong>Details</strong>:
+- Processes the team’s specific dataset and applies the IMRPhenomD waveform model.
+- Handles noise subtraction and resampling of TDI observables.
+- Computes signals using FastBHB for frequency-domain representation.</p>
+<p><strong>Example</strong></p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">A_data</span><span class="p">,</span> <span class="n">E_data</span><span class="p">,</span> <span class="n">T_data</span> <span class="o">=</span> <span class="n">mbhb_data</span><span class="p">(</span><span class="s2">&quot;path/to/sangria.h5&quot;</span><span class="p">,</span> <span class="s2">&quot;apc-l2it&quot;</span><span class="p">,</span> <span class="s2">&quot;workdir&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;TDI data loaded for team APC-L2IT.&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>—</p>
+</section>
+<section id="mbhb-free-data">
+<h3>mbhb_free_data<a class="headerlink" href="#mbhb-free-data" title="Link to this heading"></a></h3>
+<p><strong>Description</strong>:
+Removes MBHB signals from TDI data, leaving only the instrumental noise for analysis.</p>
+<p><strong>Parameters</strong>:
+- <strong>`sangria_fn`</strong> <em>(str)</em>:</p>
+<blockquote>
+<div><p>Path to the Sangria dataset file.</p>
+</div></blockquote>
+<p><strong>Returns</strong>:
+- <strong>`TDI`</strong>:</p>
+<blockquote>
+<div><p>A modified TDI object with MBHB signals subtracted.</p>
+</div></blockquote>
+<p><strong>Details</strong>:
+- Subtracts MBHB signals from TDI observables by processing source parameters from the Sangria catalog.
+- Applies windowing to suppress edge effects and optimizes for low-frequency analysis.</p>
+<p><strong>Example</strong></p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">tdi_data</span> <span class="o">=</span> <span class="n">mbhb_free_data</span><span class="p">(</span><span class="s2">&quot;path/to/sangria.h5&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Noise-only TDI data prepared.&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>—</p>
+</section>
+</section>
+<section id="classes-and-methods">
+<h2>Classes and Methods<a class="headerlink" href="#classes-and-methods" title="Link to this heading"></a></h2>
+<section id="mbhbeval">
+<h3>MBHBEval<a class="headerlink" href="#mbhbeval" title="Link to this heading"></a></h3>
+</section>
+</section>
+<section id="methods">
+<h2>Methods<a class="headerlink" href="#methods" title="Link to this heading"></a></h2>
+<p>This section lists the key methods of the <cite>MBHBEval</cite> class, categorized into functional groups.</p>
+</section>
+<section id="class-mbhbeval">
+<h2>Class : MBHBEval<a class="headerlink" href="#class-mbhbeval" title="Link to this heading"></a></h2>
+<p>The main class of the module, <cite>MBHBEval</cite>, handles the evaluation of MBHB submissions and injections.</p>
+<section id="initialization">
+<h3>Initialization<a class="headerlink" href="#initialization" title="Link to this heading"></a></h3>
+<p><strong>Description</strong>:
+Initializes the evaluator for a specific team and dataset. Loads the injection catalog, sets up the working directory, and prepares the noise model for analysis.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">mbhbeval</span><span class="w"> </span><span class="kn">import</span> <span class="n">MBHBEval</span>
+
+<span class="nb">eval</span> <span class="o">=</span> <span class="n">MBHBEval</span><span class="p">(</span>
+    <span class="n">team</span><span class="o">=</span><span class="s2">&quot;team_name&quot;</span><span class="p">,</span>
+    <span class="n">workdir</span><span class="o">=</span><span class="s2">&quot;/path/to/workdir&quot;</span><span class="p">,</span>
+    <span class="n">sangria_fn</span><span class="o">=</span><span class="s2">&quot;LDC2_sangria_training_v2.h5&quot;</span><span class="p">,</span>
+    <span class="n">submitted_noise</span><span class="o">=</span><span class="kc">False</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p><strong>Parameters</strong>:
+- <strong>`team`</strong> <em>(str)</em>:</p>
+<blockquote>
+<div><p>Team name (e.g., “apc-l2it”, “Gee-moo”, “erebor”).</p>
+</div></blockquote>
+<ul class="simple">
+<li><p><strong>`workdir`</strong> <em>(str)</em>:
+Directory where results and temporary files are stored.</p></li>
+<li><p><strong>`sangria_fn`</strong> <em>(str)</em>:
+Path to the Sangria dataset.</p></li>
+<li><p><strong>`submitted_noise`</strong> <em>(bool)</em>:
+Whether to use the noise model provided by the team (default: <cite>False</cite>).</p></li>
+</ul>
+<p><strong>Attributes</strong>:
+- <strong>`inj_cat`</strong> <em>(DataFrame)</em>:</p>
+<blockquote>
+<div><p>Injection catalog with true source parameters from the Sangria dataset.</p>
+</div></blockquote>
+<ul class="simple">
+<li><p><strong>`sub_cat`</strong> <em>(DataFrame)</em>:
+Submission catalog provided by the team.</p></li>
+<li><p><strong>`noise`</strong> <em>(callable)</em>:
+Noise model loaded or computed for the evaluation.</p></li>
+<li><p><strong>`match`</strong> <em>(dict)</em>:
+Matches between injection and submission catalogs after processing.</p></li>
+</ul>
+<p><strong>Example</strong></p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nb">eval</span> <span class="o">=</span> <span class="n">MBHBEval</span><span class="p">(</span>
+    <span class="n">team</span><span class="o">=</span><span class="s2">&quot;Gee-moo&quot;</span><span class="p">,</span>
+    <span class="n">workdir</span><span class="o">=</span><span class="s2">&quot;/home/user/workdir&quot;</span><span class="p">,</span>
+    <span class="n">sangria_fn</span><span class="o">=</span><span class="s2">&quot;LDC2_sangria_training_v2.h5&quot;</span><span class="p">,</span>
+    <span class="n">submitted_noise</span><span class="o">=</span><span class="kc">True</span>
+<span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Initialized MBHBEval for team:&quot;</span><span class="p">,</span> <span class="nb">eval</span><span class="o">.</span><span class="n">team</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>—</p>
+</section>
+<section id="dname">
+<h3>Dname<a class="headerlink" href="#dname" title="Link to this heading"></a></h3>
+<p><strong>Description</strong>:
+Returns the column mappings (dname) for the team-specific data format. This mapping standardizes column names for consistent processing.</p>
+<p><strong>Returns</strong>:
+- <strong>`dict`</strong>:</p>
+<blockquote>
+<div><p>A dictionary mapping original column names to standardized names.</p>
+</div></blockquote>
+<p><strong>Details</strong>:
+- Each team uses a slightly different naming convention for source parameters.</p>
+<blockquote>
+<div><p>For example:
+- Team “Gee-moo” uses <cite>mass_1</cite>, <cite>mass_2</cite>.
+- Team “apc-l2it” uses <cite>Mass 1</cite>, <cite>Mass 2</cite>.</p>
+</div></blockquote>
+<p><strong>Example</strong></p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">column_mapping</span> <span class="o">=</span> <span class="nb">eval</span><span class="o">.</span><span class="n">Dname</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Column mappings for team data:&quot;</span><span class="p">,</span> <span class="n">column_mapping</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>—</p>
+</section>
+<section id="get-pdf">
+<h3>get_pdf<a class="headerlink" href="#get-pdf" title="Link to this heading"></a></h3>
+<p><strong>Description</strong>:
+Returns the probability density function (PDF) for a source.</p>
+<p><strong>Parameters</strong>:
+- <strong>`i_sub`</strong> <em>(int)</em>:</p>
+<blockquote>
+<div><p>Index of the source in the submission catalog.</p>
+</div></blockquote>
+<ul class="simple">
+<li><p><strong>`full_chain`</strong> <em>(bool)</em>:
+Whether to return the full PDF chain (default: <cite>False</cite>).</p></li>
+</ul>
+<p><strong>Returns</strong>:
+- <strong>`DataFrame`</strong>:</p>
+<blockquote>
+<div><p>PDF of the selected source.</p>
+</div></blockquote>
+<p><strong>Details</strong>:
+- Retrieves either a subset or the entire chain of parameter samples based on the <cite>full_chain</cite> flag.
+- Requires submission catalogs to be loaded.</p>
+<p><strong>Example</strong></p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">pdf</span> <span class="o">=</span> <span class="nb">eval</span><span class="o">.</span><span class="n">get_pdf</span><span class="p">(</span><span class="n">i_sub</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">full_chain</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;PDF for source 0 retrieved.&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>—</p>
+</section>
+<section id="load-submission">
+<h3>load_submission<a class="headerlink" href="#load-submission" title="Link to this heading"></a></h3>
+<p><strong>Description</strong>:
+Loads a submission catalog or other associated data, such as noise models or metadata.</p>
+<p><strong>Parameters</strong>:
+- <strong>`what`</strong> <em>(str)</em>:</p>
+<blockquote>
+<div><p>Type of data to load (e.g., “catalog”).</p>
+</div></blockquote>
+<p><strong>Returns</strong>:
+- <strong>`DataFrame`</strong>:</p>
+<blockquote>
+<div><p>Submission catalog or associated data.</p>
+</div></blockquote>
+<p><strong>Details</strong>:
+- If <cite>what=”catalog”</cite>, the function reads and processes the team’s submission catalog.
+- Supports additional data types, such as noise or metadata, if available.</p>
+<p><strong>Example</strong></p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">submission_catalog</span> <span class="o">=</span> <span class="nb">eval</span><span class="o">.</span><span class="n">load_submission</span><span class="p">(</span><span class="s2">&quot;catalog&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Submission catalog loaded:&quot;</span><span class="p">,</span> <span class="n">submission_catalog</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>—</p>
+</section>
+<section id="load-noise">
+<h3>load_noise<a class="headerlink" href="#load-noise" title="Link to this heading"></a></h3>
+<p><strong>Description</strong>:
+Loads the noise model from the submitted data or default settings.</p>
+<p><strong>Parameters</strong>:
+- <strong>`submitted_noise`</strong> <em>(bool)</em>:</p>
+<blockquote>
+<div><p>Whether to use the submitted noise data (default: <cite>False</cite>).</p>
+</div></blockquote>
+<p><strong>Returns</strong>:
+- <strong>`callable`</strong>:</p>
+<blockquote>
+<div><p>Noise model function.</p>
+</div></blockquote>
+<ul class="simple">
+<li><p><strong>`str`</strong>:
+Noise model name.</p></li>
+</ul>
+<p><strong>Details</strong>:
+- When <cite>submitted_noise=True</cite>, the function reads noise parameters provided by the team.
+- Otherwise, a default noise model is computed.</p>
+<p><strong>Example</strong></p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">noise_model</span><span class="p">,</span> <span class="n">noise_name</span> <span class="o">=</span> <span class="nb">eval</span><span class="o">.</span><span class="n">load_noise</span><span class="p">(</span><span class="n">submitted_noise</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Loaded noise model: </span><span class="si">{</span><span class="n">noise_name</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="main-script">
+<h3>Main Script<a class="headerlink" href="#main-script" title="Link to this heading"></a></h3>
+<p><strong>Description</strong>:
+An example script for initializing <cite>MBHBEval</cite> and running basic operations.</p>
+<p><strong>Example</strong></p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">&quot;__main__&quot;</span><span class="p">:</span>
+    <span class="nb">eval</span> <span class="o">=</span> <span class="n">MBHBEval</span><span class="p">(</span>
+        <span class="n">team</span><span class="o">=</span><span class="s2">&quot;Gee-moo&quot;</span><span class="p">,</span>
+        <span class="n">workdir</span><span class="o">=</span><span class="s2">&quot;/home/user/workdir&quot;</span><span class="p">,</span>
+        <span class="n">sangria_fn</span><span class="o">=</span><span class="s2">&quot;LDC2_sangria_training_v2.h5&quot;</span>
+    <span class="p">)</span>
+    <span class="nb">eval</span><span class="o">.</span><span class="n">load_from_workspace</span><span class="p">()</span>
+    <span class="nb">eval</span><span class="o">.</span><span class="n">add_submission_snr</span><span class="p">()</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Max overlaps:&quot;</span><span class="p">,</span> <span class="nb">eval</span><span class="o">.</span><span class="n">get_max_overlap</span><span class="p">())</span>
+</pre></div>
+</div>
+</section>
+<section id="workspace-and-injection-management">
+<h3>Workspace and Injection Management<a class="headerlink" href="#workspace-and-injection-management" title="Link to this heading"></a></h3>
+</section>
+<section id="load-injection">
+<h3>load_injection<a class="headerlink" href="#load-injection" title="Link to this heading"></a></h3>
+<p><strong>Description</strong>:
+Loads the injection catalog from the Sangria dataset. The injection catalog contains the “true” source parameters used to generate the dataset.</p>
+<p><strong>Parameters</strong>:
+- <strong>`sangria_fn`</strong> <em>(str)</em>:</p>
+<blockquote>
+<div><p>Path to the Sangria dataset file.</p>
+</div></blockquote>
+<p><strong>Returns</strong>:
+- <strong>`DataFrame`</strong>:</p>
+<blockquote>
+<div><p>The injection catalog, where each row corresponds to a true source in the dataset.</p>
+</div></blockquote>
+<p><strong>Details</strong>:
+- Reads the MBHB catalog from the dataset using the <cite>h5py</cite> library or equivalent.
+- Handles large datasets efficiently, ensuring all required attributes (e.g., time of merger, masses, spins) are included.</p>
+<p><strong>Example</strong></p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">injection_catalog</span> <span class="o">=</span> <span class="nb">eval</span><span class="o">.</span><span class="n">load_injection</span><span class="p">(</span><span class="s2">&quot;path/to/sangria.h5&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Injection catalog loaded successfully:&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">injection_catalog</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>—</p>
+</section>
+<section id="save-workspace">
+<h3>save_workspace<a class="headerlink" href="#save-workspace" title="Link to this heading"></a></h3>
+<p><strong>Description</strong>:
+Saves all relevant data and matched quantities into a pickle file for future use. This includes the noise model, injection catalog, submission catalog, and any computed matches.</p>
+<p><strong>Details</strong>:
+- The workspace is saved as a dictionary with the following keys:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p><strong>`noise`</strong>: The noise model function.</p></li>
+<li><p><strong>`inj_cat`</strong>: Injection catalog in structured array format.</p></li>
+<li><p><strong>`sub_cat`</strong>: Submission catalog in structured array format.</p></li>
+<li><p><strong>`match`</strong>: Matches between injection and submission catalogs (if available).</p></li>
+</ul>
+</div></blockquote>
+<p><strong>Saves</strong>:
+- A pickle file containing the workspace, saved to the working directory.</p>
+<p><strong>Example</strong></p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nb">eval</span><span class="o">.</span><span class="n">save_workspace</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Workspace saved for future use.&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>—</p>
+</section>
+<section id="load-from-workspace">
+<h3>load_from_workspace<a class="headerlink" href="#load-from-workspace" title="Link to this heading"></a></h3>
+<p><strong>Description</strong>:
+Loads previously saved workspace data, including matches, catalogs, and noise models. If no saved workspace is found, it computes matches and saves the workspace.</p>
+<p><strong>Modifies</strong>:
+- <strong>`self.match`</strong> <em>(dict)</em>: Matches between injection and submission catalogs.
+- <strong>`self.sub_cat_df`, `self.inj_cat_df`</strong> <em>(DataFrame)</em>: Submission and injection catalogs.</p>
+<p><strong>Details</strong>:
+- The workspace is loaded from a pickle file.
+- If no file exists, <cite>make_match</cite> is called to compute matches, and the workspace is saved.</p>
+<p><strong>Example</strong></p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nb">eval</span><span class="o">.</span><span class="n">load_from_workspace</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Workspace loaded successfully.&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>—</p>
+</section>
+<section id="matching-and-analysis">
+<h3>Matching and Analysis<a class="headerlink" href="#matching-and-analysis" title="Link to this heading"></a></h3>
+</section>
+<section id="make-match">
+<h3>make_match<a class="headerlink" href="#make-match" title="Link to this heading"></a></h3>
+<p><strong>Description</strong>:
+Matches the submission catalog with the injection catalog based on overlap thresholds. For each source in the injection catalog, it identifies one or more matches in the submission catalog above a specified overlap threshold.</p>
+<p><strong>Parameters</strong>:
+- <strong>`thresh`</strong> <em>(float)</em>:</p>
+<blockquote>
+<div><p>Minimum overlap value to consider a match (default: 0.1).</p>
+</div></blockquote>
+<ul class="simple">
+<li><p><strong>`oversample`</strong> <em>(int)</em>:
+Oversampling factor for frequency-domain calculations (default: 2).</p></li>
+</ul>
+<p><strong>Returns</strong>:
+- <strong>`dict`</strong>:</p>
+<blockquote>
+<div><p>A dictionary where each key corresponds to an injection source index, and the values are lists of tuples <cite>(submission index, overlap value)</cite>.</p>
+</div></blockquote>
+<p><strong>Details</strong>:
+- Supports multiple matches for a single injection source.
+- Matches are stored in the <cite>self.match</cite> attribute for future analysis.</p>
+<p><strong>Example</strong></p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">matches</span> <span class="o">=</span> <span class="nb">eval</span><span class="o">.</span><span class="n">make_match</span><span class="p">(</span><span class="n">thresh</span><span class="o">=</span><span class="mf">0.2</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Matches between injection and submission catalogs:&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">matches</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>—</p>
+</section>
+<section id="compute-overlap">
+<h3>compute_overlap<a class="headerlink" href="#compute-overlap" title="Link to this heading"></a></h3>
+<p><strong>Description</strong>:
+Computes the overlap between two sources, weighted by the noise model. The overlap measures the similarity of two signals based on their frequency-domain representation.</p>
+<p><strong>Parameters</strong>:
+- <strong>`s1`, `s2`</strong> <em>(dict)</em>:</p>
+<blockquote>
+<div><p>Source parameters for the two sources to compare.</p>
+</div></blockquote>
+<ul class="simple">
+<li><p><strong>`oversample`</strong> <em>(int)</em>:
+Oversampling factor for frequency-domain calculations (default: 2).</p></li>
+<li><p><strong>`A1`, `E1`</strong> <em>(optional)</em>:
+Precomputed TDI A and E data for the first source.</p></li>
+<li><p><strong>`returnAE`</strong> <em>(bool)</em>:
+Whether to return TDI A and E data (default: False).</p></li>
+</ul>
+<p><strong>Returns</strong>:
+- <strong>`float`</strong>:</p>
+<blockquote>
+<div><p>Overlap value between the two sources.</p>
+</div></blockquote>
+<p><strong>Optional</strong>:
+- If <cite>returnAE=True</cite>, also returns the TDI A and E data for both sources.</p>
+<p><strong>Details</strong>:
+- The overlap is computed as:</p>
+<blockquote>
+<div><div class="math notranslate nohighlight">
+\[\mathcal{O} = \frac{|(s_1 | s_2)|}{\sqrt{(s_1 | s_1)(s_2 | s_2)}}\]</div>
+<p>where ( (s_1 | s_2) ) is the noise-weighted inner product.</p>
+</div></blockquote>
+<p><strong>Example</strong></p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">overlap</span> <span class="o">=</span> <span class="nb">eval</span><span class="o">.</span><span class="n">compute_overlap</span><span class="p">(</span><span class="n">source1_params</span><span class="p">,</span> <span class="n">source2_params</span><span class="p">,</span> <span class="n">oversample</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Overlap between the two sources:&quot;</span><span class="p">,</span> <span class="n">overlap</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>—</p>
+</section>
+<section id="detection-analysis">
+<h3>Detection Analysis<a class="headerlink" href="#detection-analysis" title="Link to this heading"></a></h3>
+</section>
+<section id="get-spurious-detection">
+<h3>get_spurious_detection<a class="headerlink" href="#get-spurious-detection" title="Link to this heading"></a></h3>
+<p><strong>Description</strong>:
+Identifies spurious detections in the submission catalog. Spurious detections are sources in the submission catalog that do not match any source in the injection catalog.</p>
+<p><strong>Returns</strong>:
+- <strong>`DataFrame`</strong>:</p>
+<blockquote>
+<div><p>Subset of the submission catalog containing spurious detections.</p>
+</div></blockquote>
+<p><strong>Details</strong>:
+- A source is classified as spurious if it has no valid matches in the injection catalog above a specified overlap threshold.</p>
+<p><strong>Example</strong></p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">spurious_detections</span> <span class="o">=</span> <span class="nb">eval</span><span class="o">.</span><span class="n">get_spurious_detection</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Spurious detections identified:&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">spurious_detections</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>—</p>
+</section>
+<section id="get-true-detection">
+<h3>get_true_detection<a class="headerlink" href="#get-true-detection" title="Link to this heading"></a></h3>
+<p><strong>Description</strong>:
+Identifies true detections based on overlap thresholds. A true detection is a source in the submission catalog that matches an injection source above a specified overlap threshold.</p>
+<p><strong>Parameters</strong>:
+- <strong>`thresh`</strong> <em>(float)</em>:</p>
+<blockquote>
+<div><p>Overlap threshold to classify true detections (default: 0.9).</p>
+</div></blockquote>
+<ul class="simple">
+<li><p><strong>`injection`</strong> <em>(bool)</em>:
+If <cite>True</cite>, identifies true detections from the injection catalog; otherwise, from the submission catalog.</p></li>
+</ul>
+<p><strong>Returns</strong>:
+- <strong>`DataFrame`</strong>:</p>
+<blockquote>
+<div><p>Subset of the catalog containing true detections.</p>
+</div></blockquote>
+<p><strong>Details</strong>:
+- True detections must satisfy the overlap threshold.
+- Supports analysis from either the injection or submission perspective.</p>
+<p><strong>Example</strong></p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span>   <span class="n">true_detections</span> <span class="o">=</span> <span class="nb">eval</span><span class="o">.</span><span class="n">get_true_detection</span><span class="p">(</span><span class="n">thresh</span><span class="o">=</span><span class="mf">0.95</span><span class="p">,</span> <span class="n">injection</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+   <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;True detections identified:&quot;</span><span class="p">)</span>
+   <span class="nb">print</span><span class="p">(</span><span class="n">true_detections</span><span class="p">)</span>
+
+<span class="o">---</span>
+</pre></div>
+</div>
+</section>
+<section id="get-partial-detection">
+<h3>get_partial_detection<a class="headerlink" href="#get-partial-detection" title="Link to this heading"></a></h3>
+<p><strong>Description</strong>:
+Identifies partially detected sources with overlaps below a specified threshold. A partial detection is a source that has matches but does not meet the overlap threshold for a true detection.</p>
+<p><strong>Parameters</strong>:
+- <strong>`thresh`</strong> <em>(float)</em>:</p>
+<blockquote>
+<div><p>Overlap threshold to classify partial detections (default: 0.9).</p>
+</div></blockquote>
+<ul class="simple">
+<li><p><strong>`injection`</strong> <em>(bool)</em>:
+If <cite>True</cite>, identifies partial detections from the injection catalog; otherwise, from the submission catalog.</p></li>
+</ul>
+<p><strong>Returns</strong>:
+- <strong>`DataFrame`</strong>:</p>
+<blockquote>
+<div><p>Subset of the catalog containing partial detections.</p>
+</div></blockquote>
+<p><strong>Details</strong>:
+- Partial detections have matches with overlaps below the threshold but are not spurious.
+- Useful for evaluating marginally detected sources or catalog inconsistencies.</p>
+<p><strong>Example</strong></p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">partial_detections</span> <span class="o">=</span> <span class="nb">eval</span><span class="o">.</span><span class="n">get_partial_detection</span><span class="p">(</span><span class="n">thresh</span><span class="o">=</span><span class="mf">0.8</span><span class="p">,</span> <span class="n">injection</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Partial detections identified:&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">partial_detections</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>—</p>
+</section>
+<section id="get-max-overlap">
+<h3>get_max_overlap<a class="headerlink" href="#get-max-overlap" title="Link to this heading"></a></h3>
+<p><strong>Description</strong>:
+Retrieves the maximum overlap value for each source in the injection catalog.</p>
+<p><strong>Returns</strong>:
+- <strong>`list`</strong>:</p>
+<blockquote>
+<div><p>A list of maximum overlap values for all sources in the injection catalog.</p>
+</div></blockquote>
+<p><strong>Details</strong>:
+- Uses the matches stored in <cite>self.match</cite> to determine the maximum overlap for each source.
+- If a source has no matches, its overlap is recorded as 0.</p>
+<p><strong>Example</strong></p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">max_overlaps</span> <span class="o">=</span> <span class="nb">eval</span><span class="o">.</span><span class="n">get_max_overlap</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Maximum overlap values for each injection source:&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">max_overlaps</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>—</p>
+</section>
+<section id="get-lowmatch">
+<h3>get_lowmatch<a class="headerlink" href="#get-lowmatch" title="Link to this heading"></a></h3>
+<p><strong>Description</strong>:
+Identifies sources in the submission catalog with multiple matches below a specified overlap threshold. Low matches indicate ambiguity or insufficient detection quality.</p>
+<p><strong>Parameters</strong>:
+- <strong>`thresh`</strong> <em>(float)</em>:</p>
+<blockquote>
+<div><p>Overlap threshold to identify low matches (default: 0.9).</p>
+</div></blockquote>
+<p><strong>Returns</strong>:
+- <strong>`dict`</strong>:</p>
+<blockquote>
+<div><p>A dictionary where each key is a submission source index, and the value is a list of corresponding injection matches.</p>
+</div></blockquote>
+<p><strong>Details</strong>:
+- Low matches occur when multiple matches exist for a source, but none exceed the overlap threshold.
+- Helps diagnose ambiguous matches and evaluate catalog quality.</p>
+<p><strong>Example</strong></p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">low_matches</span> <span class="o">=</span> <span class="nb">eval</span><span class="o">.</span><span class="n">get_lowmatch</span><span class="p">(</span><span class="n">thresh</span><span class="o">=</span><span class="mf">0.85</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Low matches identified:&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">low_matches</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>—</p>
+</section>
+<section id="id1">
+<h3>get_spurious_detection<a class="headerlink" href="#id1" title="Link to this heading"></a></h3>
+<p><strong>Description</strong>:
+Identifies spurious detections in the submission catalog. Spurious detections are sources that do not match any injection source.</p>
+<p><strong>Returns</strong>:
+- <strong>`DataFrame`</strong>:</p>
+<blockquote>
+<div><p>Subset of the submission catalog containing spurious detections.</p>
+</div></blockquote>
+<p><strong>Details</strong>:
+- A spurious detection is defined as a source with no valid matches in the injection catalog.
+- Useful for identifying false positives or artifacts in the submission catalog.</p>
+<p><strong>Example</strong></p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">spurious_detections</span> <span class="o">=</span> <span class="nb">eval</span><span class="o">.</span><span class="n">get_spurious_detection</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Spurious detections identified:&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">spurious_detections</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>—</p>
+</section>
+<section id="get-single-detection">
+<h3>get_single_detection<a class="headerlink" href="#get-single-detection" title="Link to this heading"></a></h3>
+<p><strong>Description</strong>:
+Identifies unique matches for each source in the injection catalog. Ensures that only one submission source is matched to each injection source.</p>
+<p><strong>Parameters</strong>:
+- <strong>`thresh`</strong> <em>(float)</em>:</p>
+<blockquote>
+<div><p>Overlap threshold to classify a match (default: 0.9).</p>
+</div></blockquote>
+<p><strong>Returns</strong>:
+- <strong>`tuple`</strong>:</p>
+<blockquote>
+<div><p>Two <cite>DataFrames</cite>:
+- The first contains the injection sources with unique matches.
+- The second contains the corresponding submission sources.</p>
+</div></blockquote>
+<p><strong>Details</strong>:
+- Filters out multiple matches to enforce a one-to-one correspondence.
+- Helps in scenarios requiring strict mapping between injection and submission catalogs.</p>
+<p><strong>Example</strong></p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">single_injections</span><span class="p">,</span> <span class="n">single_submissions</span> <span class="o">=</span> <span class="nb">eval</span><span class="o">.</span><span class="n">get_single_detection</span><span class="p">(</span><span class="n">thresh</span><span class="o">=</span><span class="mf">0.9</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Single detections identified:&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">single_injections</span><span class="p">,</span> <span class="n">single_submissions</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>—</p>
+</section>
+<section id="get-best-match">
+<h3>_get_best_match<a class="headerlink" href="#get-best-match" title="Link to this heading"></a></h3>
+<p><strong>Description</strong>:
+Retrieves the best match for each source in the injection catalog. The best match is the one with the highest overlap value above the specified threshold.</p>
+<p><strong>Parameters</strong>:
+- <strong>`thresh`</strong> <em>(float)</em>:</p>
+<blockquote>
+<div><p>Overlap threshold to consider a match valid (default: 0.9).</p>
+</div></blockquote>
+<ul class="simple">
+<li><p><strong>`return_index`</strong> <em>(bool)</em>:
+If <cite>True</cite>, also returns the indices of the matched injection sources (default: <cite>False</cite>).</p></li>
+</ul>
+<p><strong>Returns</strong>:
+- <strong>`tuple`</strong>:</p>
+<blockquote>
+<div><p>Two <cite>DataFrames</cite>:
+- The first contains the matched submission sources.
+- The second contains the matched injection sources.
+- Optionally, a list of indices if <cite>return_index=True</cite>.</p>
+</div></blockquote>
+<p><strong>Details</strong>:
+- Uses <cite>self.match</cite> to identify the best match for each injection source.
+- Filters out matches with overlap values below the threshold.</p>
+<p><strong>Example</strong></p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">sub_matches</span><span class="p">,</span> <span class="n">inj_matches</span><span class="p">,</span> <span class="n">indices</span> <span class="o">=</span> <span class="nb">eval</span><span class="o">.</span><span class="n">_get_best_match</span><span class="p">(</span><span class="n">thresh</span><span class="o">=</span><span class="mf">0.9</span><span class="p">,</span> <span class="n">return_index</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Best matches identified:&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">sub_matches</span><span class="p">,</span> <span class="n">inj_matches</span><span class="p">,</span> <span class="n">indices</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>—</p>
+</section>
+<section id="add-submission-snr">
+<h3>add_submission_snr<a class="headerlink" href="#add-submission-snr" title="Link to this heading"></a></h3>
+<p><strong>Description</strong>:
+Calculates and adds the signal-to-noise ratio (SNR) for each source in the submission catalog.</p>
+<p><strong>Modifies</strong>:
+- Adds an <cite>snr</cite> column to <cite>self.sub_cat</cite>, containing the computed SNR values.</p>
+<p><strong>Details</strong>:
+- Computes the SNR using the <cite>compute_snr</cite> method for each source.
+- Requires a noise model to be loaded for accurate calculations.</p>
+<p><strong>Example</strong></p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nb">eval</span><span class="o">.</span><span class="n">add_submission_snr</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;SNR column added to submission catalog:&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">eval</span><span class="o">.</span><span class="n">sub_cat</span><span class="p">[[</span><span class="s2">&quot;snr&quot;</span><span class="p">]])</span>
+</pre></div>
+</div>
+<p>—</p>
+</section>
+<section id="compute-scaled-error">
+<h3>compute_scaled_error<a class="headerlink" href="#compute-scaled-error" title="Link to this heading"></a></h3>
+<p><strong>Description</strong>:
+Calculates the scaled error between two sources, weighted by the noise model. This metric assesses the dissimilarity between two signals.</p>
+<p><strong>Parameters</strong>:
+- <strong>`s1`, `s2`</strong> <em>(dict)</em>:</p>
+<blockquote>
+<div><p>Source parameters for the two sources to compare.</p>
+</div></blockquote>
+<ul class="simple">
+<li><p><strong>`oversample`</strong> <em>(int)</em>:
+Oversampling factor for frequency-domain calculations (default: 2).</p></li>
+<li><p><strong>`A1`, `E1`</strong> <em>(optional)</em>:
+Precomputed TDI A and E data for the first source.</p></li>
+<li><p><strong>`returnAE`</strong> <em>(bool)</em>:
+Whether to return TDI A and E data (default: <cite>False</cite>).</p></li>
+</ul>
+<p><strong>Returns</strong>:
+- <strong>`float`</strong>:</p>
+<blockquote>
+<div><p>Scaled error value between the two sources.</p>
+</div></blockquote>
+<p><strong>Details</strong>:
+- The scaled error is calculated using:</p>
+<blockquote>
+<div><div class="math notranslate nohighlight">
+\[\text{Error} = (s_1 | s_1) + (s_2 | s_2) - 2 \cdot (s_1 | s_2)\]</div>
+<p>where ( (s_1 | s_2) ) is the noise-weighted inner product.</p>
+</div></blockquote>
+<p><strong>Example</strong></p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">scaled_error</span> <span class="o">=</span> <span class="nb">eval</span><span class="o">.</span><span class="n">compute_scaled_error</span><span class="p">(</span><span class="n">source1_params</span><span class="p">,</span> <span class="n">source2_params</span><span class="p">,</span> <span class="n">oversample</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Scaled error between the two sources:&quot;</span><span class="p">,</span> <span class="n">scaled_error</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><a href="#id2"><span class="problematic" id="id3">``</span></a><a href="#id4"><span class="problematic" id="id5">`</span></a></p>
+<p>—</p>
+</section>
+<section id="id6">
+<h3>compute_scaled_error<a class="headerlink" href="#id6" title="Link to this heading"></a></h3>
+<p><strong>Description</strong>:
+Calculates the scaled error between two sources, weighted by the noise model. This metric assesses the dissimilarity between two signals.</p>
+<p><strong>Parameters</strong>:
+- <strong>`s1`, `s2`</strong> <em>(dict)</em>:</p>
+<blockquote>
+<div><p>Source parameters for the two sources to compare.</p>
+</div></blockquote>
+<ul class="simple">
+<li><p><strong>`oversample`</strong> <em>(int)</em>:
+Oversampling factor for frequency-domain calculations (default: <cite>2</cite>).</p></li>
+<li><p><strong>`A1`, `E1`</strong> <em>(optional)</em>:
+Precomputed TDI A and E data for the first source.</p></li>
+<li><p><strong>`returnAE`</strong> <em>(bool)</em>:
+Whether to return TDI A and E data (default: <cite>False</cite>).</p></li>
+</ul>
+<p><strong>Returns</strong>:
+- <strong>`float`</strong>:</p>
+<blockquote>
+<div><p>Scaled error value between the two sources.</p>
+</div></blockquote>
+<p><strong>Details</strong>:
+- The scaled error is calculated as:</p>
+<blockquote>
+<div><div class="math notranslate nohighlight">
+\[\text{Error} = (s_1 | s_1) + (s_2 | s_2) - 2 \cdot (s_1 | s_2)\]</div>
+<p>where ( (s_1 | s_2) ) is the noise-weighted inner product.</p>
+</div></blockquote>
+<p><strong>Example</strong></p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">scaled_error</span> <span class="o">=</span> <span class="nb">eval</span><span class="o">.</span><span class="n">compute_scaled_error</span><span class="p">(</span><span class="n">source1_params</span><span class="p">,</span> <span class="n">source2_params</span><span class="p">,</span> <span class="n">oversample</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Scaled error between the two sources:&quot;</span><span class="p">,</span> <span class="n">scaled_error</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="id7">
+<h3>make_match<a class="headerlink" href="#id7" title="Link to this heading"></a></h3>
+<p><strong>Description</strong>:
+Matches the submission catalog with the injection catalog based on overlap thresholds.</p>
+<p><strong>Parameters</strong>:
+- <strong>`thresh`</strong> <em>(float)</em>:</p>
+<blockquote>
+<div><p>Minimum overlap value to consider a match (default: <cite>0.1</cite>).</p>
+</div></blockquote>
+<ul class="simple">
+<li><p><strong>`oversample`</strong> <em>(int)</em>:
+Oversampling factor for frequency-domain calculations (default: <cite>2</cite>).</p></li>
+</ul>
+<p><strong>Returns</strong>:
+- <strong>`dict`</strong>:</p>
+<blockquote>
+<div><p>A dictionary where each key corresponds to an injection source index, and the values are lists of tuples <cite>(submission index, overlap value)</cite>.</p>
+</div></blockquote>
+<p><strong>Details</strong>:
+- Matches are stored in <cite>self.match</cite>.
+- Handles multiple matches for a single injection source if they exceed the threshold.</p>
+<p><strong>Example</strong></p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">matches</span> <span class="o">=</span> <span class="nb">eval</span><span class="o">.</span><span class="n">make_match</span><span class="p">(</span><span class="n">thresh</span><span class="o">=</span><span class="mf">0.2</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Matches identified:&quot;</span><span class="p">,</span> <span class="n">matches</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="ake-match">
+<h3>ake_match<a class="headerlink" href="#ake-match" title="Link to this heading"></a></h3>
+<p><strong>Description</strong>:
+Matches the submission catalog with the injection catalog based on overlap thresholds.</p>
+<p><strong>Parameters</strong>:
+- <strong>`thresh`</strong> <em>(float)</em>:</p>
+<blockquote>
+<div><p>Minimum overlap value to consider a match (default: <cite>0.1</cite>).</p>
+</div></blockquote>
+<ul class="simple">
+<li><p><strong>`oversample`</strong> <em>(int)</em>:
+Oversampling factor for frequency-domain calculations (default: <cite>2</cite>).</p></li>
+</ul>
+<p><strong>Returns</strong>:
+- <strong>`dict`</strong>:</p>
+<blockquote>
+<div><p>A dictionary where each key corresponds to an injection source index, and the values are lists of tuples <cite>(submission index, overlap value)</cite>.</p>
+</div></blockquote>
+<p><strong>Details</strong>:
+- Matches are stored in <cite>self.match</cite>.
+- Handles multiple matches for a single injection source if they exceed the threshold.</p>
+<p><strong>Example</strong></p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">matches</span> <span class="o">=</span> <span class="nb">eval</span><span class="o">.</span><span class="n">make_match</span><span class="p">(</span><span class="n">thresh</span><span class="o">=</span><span class="mf">0.2</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Matches identified:&quot;</span><span class="p">,</span> <span class="n">matches</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="id8">
+<h3>ake_match<a class="headerlink" href="#id8" title="Link to this heading"></a></h3>
+<p><strong>Description</strong>:
+Matches the submission catalog with the injection catalog based on overlap thresholds.</p>
+<p><strong>Parameters</strong>:
+- <strong>`thresh`</strong> <em>(float)</em>:</p>
+<blockquote>
+<div><p>Minimum overlap value to consider a match (default: <cite>0.1</cite>).</p>
+</div></blockquote>
+<ul class="simple">
+<li><p><strong>`oversample`</strong> <em>(int)</em>:
+Oversampling factor for frequency-domain calculations (default: <cite>2</cite>).</p></li>
+</ul>
+<p><strong>Returns</strong>:
+- <strong>`dict`</strong>:</p>
+<blockquote>
+<div><p>A dictionary where each key corresponds to an injection source index, and the values are lists of tuples <cite>(submission index, overlap value)</cite>.</p>
+</div></blockquote>
+<p><strong>Details</strong>:
+- Matches are stored in <cite>self.match</cite>.
+- Handles multiple matches for a single injection source if they exceed the threshold.</p>
+<p><strong>Example</strong></p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">matches</span> <span class="o">=</span> <span class="nb">eval</span><span class="o">.</span><span class="n">make_match</span><span class="p">(</span><span class="n">thresh</span><span class="o">=</span><span class="mf">0.2</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Matches identified:&quot;</span><span class="p">,</span> <span class="n">matches</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="get-ae">
+<h3>get_AE<a class="headerlink" href="#get-ae" title="Link to this heading"></a></h3>
+<p><strong>Description</strong>:
+Retrieves the TDI A and E data for a given source. These observables are used in overlap and error calculations.</p>
+<p><strong>Parameters</strong>:
+- <strong>`i_s`</strong> <em>(int)</em>:</p>
+<blockquote>
+<div><p>Index of the source in the catalog.</p>
+</div></blockquote>
+<ul class="simple">
+<li><p><strong>`oversample`</strong> <em>(int)</em>:
+Oversampling factor for frequency-domain calculations (default: <cite>2</cite>).</p></li>
+</ul>
+<p><strong>Returns</strong>:
+- <strong>`tuple`</strong>:</p>
+<blockquote>
+<div><p>Two arrays representing the TDI A and E data for the source.</p>
+</div></blockquote>
+<p><strong>Details</strong>:
+- Computes TDI A and E data from source parameters using frequency-domain transformations.
+- Utilizes the FastBHB library for waveform generation.</p>
+<p><strong>Example</strong></p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">A</span><span class="p">,</span> <span class="n">E</span> <span class="o">=</span> <span class="nb">eval</span><span class="o">.</span><span class="n">get_AE</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">oversample</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;TDI A and E data retrieved for source 0.&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="id9">
+<h3>add_submission_snr<a class="headerlink" href="#id9" title="Link to this heading"></a></h3>
+<p><strong>Description</strong>:
+Calculates and adds the signal-to-noise ratio (SNR) for each source in the submission catalog.</p>
+<p><strong>Modifies</strong>:
+- Adds an <cite>snr</cite> column to <cite>self.sub_cat</cite>, containing the computed SNR values.</p>
+<p><strong>Details</strong>:
+- Computes the SNR for each source using the <cite>compute_snr</cite> method.
+- Requires a noise model to be loaded for accurate calculations.</p>
+<p><strong>Example</strong></p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nb">eval</span><span class="o">.</span><span class="n">add_submission_snr</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;SNR column added to submission catalog:&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">eval</span><span class="o">.</span><span class="n">sub_cat</span><span class="p">[[</span><span class="s2">&quot;snr&quot;</span><span class="p">]])</span>
+</pre></div>
+</div>
+</section>
+<section id="id10">
+<h3>get_lowmatch<a class="headerlink" href="#id10" title="Link to this heading"></a></h3>
+<p><strong>Description</strong>:
+Identifies sources in the submission catalog with multiple matches below a specified overlap threshold.</p>
+<p><strong>Parameters</strong>:
+- <strong>`thresh`</strong> <em>(float)</em>:</p>
+<blockquote>
+<div><p>Overlap threshold to identify low matches (default: <cite>0.9</cite>).</p>
+</div></blockquote>
+<p><strong>Returns</strong>:
+- <strong>`dict`</strong>:</p>
+<blockquote>
+<div><p>A dictionary where each key is a submission source index, and the value is a list of corresponding injection matches.</p>
+</div></blockquote>
+<p><strong>Details</strong>:
+- Low matches occur when multiple matches exist for a source, but none exceed the overlap threshold.
+- Useful for identifying ambiguous detections.</p>
+<p><strong>Example</strong></p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">low_matches</span> <span class="o">=</span> <span class="nb">eval</span><span class="o">.</span><span class="n">get_lowmatch</span><span class="p">(</span><span class="n">thresh</span><span class="o">=</span><span class="mf">0.85</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Low matches identified:&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">low_matches</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="id11">
+<h3>get_spurious_detection<a class="headerlink" href="#id11" title="Link to this heading"></a></h3>
+<p><strong>Description</strong>:
+Identifies spurious detections in the submission catalog. Spurious detections are sources that do not match any injection source.</p>
+<p><strong>Returns</strong>:
+- <strong>`DataFrame`</strong>:</p>
+<blockquote>
+<div><p>Subset of the submission catalog containing spurious detections.</p>
+</div></blockquote>
+<p><strong>Details</strong>:
+- A spurious detection is defined as a source with no valid matches in the injection catalog.
+- Useful for identifying false positives or artifacts in the submission catalog.</p>
+<p><strong>Example</strong></p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">spurious_detections</span> <span class="o">=</span> <span class="nb">eval</span><span class="o">.</span><span class="n">get_spurious_detection</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Spurious detections identified:&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">spurious_detections</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="id12">
+<h3>get_partial_detection<a class="headerlink" href="#id12" title="Link to this heading"></a></h3>
+<p><strong>Description</strong>:
+Identifies partially detected sources with overlaps below a specified threshold.</p>
+<p><strong>Parameters</strong>:
+- <strong>`thresh`</strong> <em>(float)</em>:</p>
+<blockquote>
+<div><p>Overlap threshold to classify partial detections (default: <cite>0.9</cite>).</p>
+</div></blockquote>
+<ul class="simple">
+<li><p><strong>`injection`</strong> <em>(bool)</em>:
+If <cite>True</cite>, identifies partial detections from the injection catalog; otherwise, from the submission catalog.</p></li>
+</ul>
+<p><strong>Returns</strong>:
+- <strong>`DataFrame`</strong>:</p>
+<blockquote>
+<div><p>Subset of the catalog containing partial detections.</p>
+</div></blockquote>
+<p><strong>Details</strong>:
+- Partial detections are defined as sources with valid matches below the threshold.
+- Useful for evaluating borderline cases and catalog inconsistencies.</p>
+<p><strong>Example</strong></p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">partial_detections</span> <span class="o">=</span> <span class="nb">eval</span><span class="o">.</span><span class="n">get_partial_detection</span><span class="p">(</span><span class="n">thresh</span><span class="o">=</span><span class="mf">0.8</span><span class="p">,</span> <span class="n">injection</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Partial detections identified:&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">partial_detections</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="id13">
+<h3>get_max_overlap<a class="headerlink" href="#id13" title="Link to this heading"></a></h3>
+<p><strong>Description</strong>:
+Retrieves the maximum overlap value for each source in the injection catalog.</p>
+<p><strong>Returns</strong>:
+- <strong>`list`</strong>:</p>
+<blockquote>
+<div><p>A list of maximum overlap values for all sources in the injection catalog.</p>
+</div></blockquote>
+<p><strong>Details</strong>:
+- Uses the matches stored in <cite>self.match</cite> to determine the maximum overlap for each source.
+- If a source has no matches, its overlap is recorded as <cite>0</cite>.</p>
+<p><strong>Example</strong></p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">max_overlaps</span> <span class="o">=</span> <span class="nb">eval</span><span class="o">.</span><span class="n">get_max_overlap</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Maximum overlap values for each injection source:&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">max_overlaps</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="id14">
+<h3>get_true_detection<a class="headerlink" href="#id14" title="Link to this heading"></a></h3>
+<p><strong>Description</strong>:
+Identifies true detections based on overlap thresholds. A true detection is a source in the submission catalog that matches an injection source above a specified overlap threshold.</p>
+<p><strong>Parameters</strong>:
+- <strong>`thresh`</strong> <em>(float)</em>:</p>
+<blockquote>
+<div><p>Overlap threshold to classify true detections (default: 0.9).</p>
+</div></blockquote>
+<ul class="simple">
+<li><p><strong>`injection`</strong> <em>(bool)</em>:
+If <cite>True</cite>, identifies true detections from the injection catalog; otherwise, from the submission catalog.</p></li>
+</ul>
+<p><strong>Returns</strong>:
+- <strong>`DataFrame`</strong>:</p>
+<blockquote>
+<div><p>Subset of the catalog containing true detections.</p>
+</div></blockquote>
+<p><strong>Details</strong>:
+- True detections must satisfy the overlap threshold.
+- Supports analysis from either the injection or submission perspective.</p>
+<p><strong>Example</strong></p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Identify true detections with a threshold of 0.95</span>
+<span class="n">true_detections</span> <span class="o">=</span> <span class="nb">eval</span><span class="o">.</span><span class="n">get_true_detection</span><span class="p">(</span><span class="n">thresh</span><span class="o">=</span><span class="mf">0.95</span><span class="p">,</span> <span class="n">injection</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Number of true detections: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">true_detections</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="id15">
+<h3>_get_best_match<a class="headerlink" href="#id15" title="Link to this heading"></a></h3>
+<p><strong>Description</strong>:
+Retrieves the best match for each source in the injection catalog. The best match is the one with the highest overlap value above the specified threshold.</p>
+<p><strong>Parameters</strong>:
+- <strong>`thresh`</strong> <em>(float)</em>:</p>
+<blockquote>
+<div><p>Overlap threshold to consider a match valid (default: 0.9).</p>
+</div></blockquote>
+<ul class="simple">
+<li><p><strong>`return_index`</strong> <em>(bool)</em>:
+If <cite>True</cite>, also returns the indices of the matched injection sources (default: <cite>False</cite>).</p></li>
+</ul>
+<p><strong>Returns</strong>:
+- <strong>`tuple`</strong>:</p>
+<blockquote>
+<div><p>Two <cite>DataFrames</cite>:
+- The first contains the matched submission sources.
+- The second contains the matched injection sources.
+- Optionally, a list of indices if <cite>return_index=True</cite>.</p>
+</div></blockquote>
+<p><strong>Details</strong>:
+- Uses <cite>self.match</cite> to identify the best match for each injection source.
+- Filters out matches with overlap values below the threshold.</p>
+<p><strong>Example</strong></p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Retrieve best matches with overlap threshold of 0.9</span>
+<span class="n">sub_matches</span><span class="p">,</span> <span class="n">inj_matches</span><span class="p">,</span> <span class="n">indices</span> <span class="o">=</span> <span class="nb">eval</span><span class="o">.</span><span class="n">_get_best_match</span><span class="p">(</span><span class="n">thresh</span><span class="o">=</span><span class="mf">0.9</span><span class="p">,</span> <span class="n">return_index</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Number of best matches: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">sub_matches</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="id16">
+<h3>Main Script<a class="headerlink" href="#id16" title="Link to this heading"></a></h3>
+<p><strong>Description</strong>:
+Demonstrates the usage of <cite>MBHBEval</cite> to evaluate submission catalogs, compute matches, and analyze detection quality.</p>
+<p><strong>Example</strong></p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">mbhbeval</span><span class="w"> </span><span class="kn">import</span> <span class="n">MBHBEval</span>
+
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">&quot;__main__&quot;</span><span class="p">:</span>
+    <span class="c1"># Initialize the evaluator</span>
+    <span class="nb">eval</span> <span class="o">=</span> <span class="n">MBHBEval</span><span class="p">(</span>
+        <span class="n">team</span><span class="o">=</span><span class="s2">&quot;Gee-moo&quot;</span><span class="p">,</span>
+        <span class="n">workdir</span><span class="o">=</span><span class="s2">&quot;/path/to/workdir&quot;</span><span class="p">,</span>
+        <span class="n">sangria_fn</span><span class="o">=</span><span class="s2">&quot;LDC2_sangria_training_v2.h5&quot;</span>
+    <span class="p">)</span>
+
+    <span class="c1"># Load workspace or compute matches</span>
+    <span class="nb">eval</span><span class="o">.</span><span class="n">load_from_workspace</span><span class="p">()</span>
+
+    <span class="c1"># Compute and analyze true detections</span>
+    <span class="n">true_detections</span> <span class="o">=</span> <span class="nb">eval</span><span class="o">.</span><span class="n">get_true_detection</span><span class="p">(</span><span class="n">thresh</span><span class="o">=</span><span class="mf">0.9</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Number of true detections: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">true_detections</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+
+    <span class="c1"># Analyze spurious detections</span>
+    <span class="n">spurious_detections</span> <span class="o">=</span> <span class="nb">eval</span><span class="o">.</span><span class="n">get_spurious_detection</span><span class="p">()</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Number of spurious detections: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">spurious_detections</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="../GalacticBinaries/Check_VGB.html" class="btn btn-neutral float-left" title="CheckVBFusion Class Documentation" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="mbhb_catalog_handler.html" class="btn btn-neutral float-right" title="MBHBCatalogHandler" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2024, Guillaume Boileau.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GMM Documentation &mdash; CATpyLISA 0.1.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=19f00094" />
+
+  
+  <!--[if lt IE 9]>
+    <script src="../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script src="../_static/jquery.js?v=5d32c60e"></script>
+        <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+        <script src="../_static/documentation_options.js?v=01f34227"></script>
+        <script src="../_static/doctools.js?v=9bcbadda"></script>
+        <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            CATpyLISA
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="gbeval.html">gbeval Module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Prior.html">Prior Module Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Check_VGB.html">CheckVBFusion Class Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Check_VGB.html#main-script-workflow">Main Script Workflow</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../MassiveBinariesBlackHoles/mbhbeval.html">MBHB Evaluation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../MassiveBinariesBlackHoles/mbhb_catalog_handler.html">MBHBCatalogHandler</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../MassiveBinariesBlackHoles/mbhbCatalogFusion.html">MBHB Catalog Processor</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../MassiveBinariesBlackHoles/Run_fusion_MBHB.html">RunFusion Module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../MassiveBinariesBlackHoles/visualization_mbhb.html">VisualizationMBHB Module</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">CATpyLISA</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">GMM Documentation</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/GalacticBinaries/GMM.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="gmm-documentation">
+<h1>GMM Documentation<a class="headerlink" href="#gmm-documentation" title="Link to this heading"></a></h1>
+<section id="introduction-and-context">
+<h2>Introduction and Context<a class="headerlink" href="#introduction-and-context" title="Link to this heading"></a></h2>
+<p>The <strong>GMM</strong> framework is a tool designed to analyze Gaussian Mixture Models (GMMs) applied to posterior astrophysical data. It supports the processing, visualization, and statistical analysis of parameter distributions across multiple datasets.</p>
+<section id="purpose-and-scope">
+<h3>Purpose and Scope<a class="headerlink" href="#purpose-and-scope" title="Link to this heading"></a></h3>
+<p>The framework provides functionalities to:
+- Fit Gaussian Mixture Models to posterior data samples.
+- Analyze distributions of astrophysical parameters.
+- Generate visualizations to compare parameter distributions and GMM results.
+- Process data submissions from multiple teams and evaluate their contributions.</p>
+</section>
+<section id="key-concepts">
+<h3>Key Concepts<a class="headerlink" href="#key-concepts" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p><strong>Gaussian Mixture Model (GMM)</strong>: A probabilistic model representing data as a combination of Gaussian distributions, each characterized by mean, variance, and weight.</p></li>
+<li><p><strong>Posterior Analysis</strong>: A statistical examination of parameter distributions derived from Bayesian models.</p></li>
+<li><p><strong>Parameter Processing</strong>: Extraction and interpretation of key statistics such as means, variances, and mixing weights for astrophysical parameters.</p></li>
+</ul>
+</section>
+<section id="workflow-overview">
+<h3>Workflow Overview<a class="headerlink" href="#workflow-overview" title="Link to this heading"></a></h3>
+<p>The workflow is structured as follows:</p>
+<ul>
+<li><p><strong>Input Data</strong></p>
+<blockquote>
+<div><ul class="simple">
+<li><p>Posterior samples from astrophysical models, provided in CSV or other structured formats</p></li>
+<li><p>Metadata and configuration parameters specific to each team’s data submission.</p></li>
+</ul>
+</div></blockquote>
+</li>
+<li><p><strong>Processing</strong></p>
+<blockquote>
+<div><ul class="simple">
+<li><p>Fit GMMs to the posterior data.</p></li>
+<li><p>Analyze and compare distributions across parameters.</p></li>
+<li><p>Evaluate and store results for statistical and visual interpretation.</p></li>
+</ul>
+</div></blockquote>
+</li>
+<li><p><strong>Output Data</strong></p>
+<blockquote>
+<div><ul class="simple">
+<li><p>Statistical summaries of GMM parameters.</p></li>
+<li><p>Visualizations showing GMM fits and posterior distributions.</p></li>
+<li><p>Tabular distributions and histograms for parameter comparisons.</p></li>
+</ul>
+</div></blockquote>
+</li>
+</ul>
+</section>
+<section id="input-data-structure">
+<h3>Input Data Structure<a class="headerlink" href="#input-data-structure" title="Link to this heading"></a></h3>
+<p>The input includes posterior samples and metadata associated with astrophysical parameters.</p>
+<section id="structure">
+<h4>Structure<a class="headerlink" href="#structure" title="Link to this heading"></a></h4>
+<ul class="simple">
+<li><p><strong>Posterior Samples</strong>: Numerical values representing parameter distributions (e.g., frequency, amplitude, etc.).</p></li>
+<li><p><strong>Metadata</strong>: Information on data submissions, such as team identifiers and submission-specific configurations.</p></li>
+</ul>
+</section>
+<section id="example-data">
+<h4>Example Data<a class="headerlink" href="#example-data" title="Link to this heading"></a></h4>
+<p>Input data files are structured as tabular CSV files. A typical file may include:</p>
+<ul class="simple">
+<li><p>Columns: <cite>Frequency</cite>, <cite>Amplitude</cite>, <cite>Inclination</cite>, etc.</p></li>
+<li><p>Rows: Samples representing the distribution of each parameter.</p></li>
+</ul>
+</section>
+</section>
+<section id="output-data-structure">
+<h3>Output Data Structure<a class="headerlink" href="#output-data-structure" title="Link to this heading"></a></h3>
+<p>The framework generates output data structured in organized directories.</p>
+<section id="id1">
+<h4>Structure<a class="headerlink" href="#id1" title="Link to this heading"></a></h4>
+<ul class="simple">
+<li><p><strong>Processed Data</strong>: CSV files summarizing fitted GMM parameters, such as means, variances, and weights.</p></li>
+<li><p><strong>Visualizations</strong>: PNG files visualizing posterior distributions and GMM results.</p></li>
+<li><p><strong>Statistical Summaries</strong>: Tabular data summarizing distributions and histograms.</p></li>
+</ul>
+</section>
+<section id="example-directory-structure">
+<h4>Example Directory Structure<a class="headerlink" href="#example-directory-structure" title="Link to this heading"></a></h4>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>GMM_Results/
+├── Data/
+│   ├── GMM_Parameters.csv
+│   └── Statistical_Summaries.csv
+├── Figures/
+│   ├── Posterior_Distribution_Frequency.png
+│   └── GMM_Fit_Amplitude.png
+</pre></div>
+</div>
+</section>
+</section>
+<section id="functions">
+<h3>Functions<a class="headerlink" href="#functions" title="Link to this heading"></a></h3>
+<p>The <cite>GMManalyse</cite> class provides several methods to process posterior data, fit Gaussian Mixture Models (GMMs), analyze statistical properties, and generate visualizations. Below are the detailed descriptions of the key functions.</p>
+<section id="init">
+<h4>__init__<a class="headerlink" href="#init" title="Link to this heading"></a></h4>
+<p>Initializes the <cite>GMManalyse</cite> class with working directories and configuration parameters.</p>
+<ul>
+<li><p><strong>Parameters</strong>:</p>
+<ul class="simple">
+<li><p><cite>workdir</cite> (str): Path to the working directory.</p></li>
+<li><p><cite>src_folder</cite> (str): Path to the source folder for saving figures.</p></li>
+<li><p><cite>load_data_folder</cite> (str): Path to the folder containing data to load.</p></li>
+<li><p><cite>df</cite> (pd.DataFrame): DataFrame containing posterior data (optional for AEI team).</p></li>
+</ul>
+</li>
+<li><p><strong>Purpose</strong>:
+Sets up the environment for GMM fitting and posterior data analysis.</p></li>
+<li><p><strong>Example</strong>:
+.. code-block:: python</p>
+<blockquote>
+<div><p>gmm = GMManalyse(“/workdir”, “/src_folder”, “/data_folder”, None)</p>
+</div></blockquote>
+</li>
+</ul>
+</section>
+<section id="stack-hist">
+<h4>stack_hist<a class="headerlink" href="#stack-hist" title="Link to this heading"></a></h4>
+<p>Generates histograms of the number of Gaussian components for each parameter.</p>
+<ul>
+<li><p><strong>Parameters</strong>:
+- <cite>N_GMM</cite> (np.ndarray): 2D array where rows represent subsets and columns represent parameters.</p></li>
+<li><p><strong>Returns</strong>:
+- <cite>np.ndarray</cite>: Histogram data for each parameter.</p></li>
+<li><p><strong>Example</strong>:
+.. code-block:: python</p>
+<blockquote>
+<div><p>histogram = gmm.stack_hist(N_GMM)</p>
+</div></blockquote>
+</li>
+</ul>
+</section>
+<section id="posterior-aei">
+<h4>posterior_aei<a class="headerlink" href="#posterior-aei" title="Link to this heading"></a></h4>
+<p>Processes posterior data for a specific subset index.</p>
+<ul>
+<li><p><strong>Parameters</strong>:
+- <cite>i_sub</cite> (int): Subset index to filter the data.</p></li>
+<li><p><strong>Returns</strong>:
+- <cite>np.ndarray</cite>: Structured array containing the filtered and processed posterior data.</p></li>
+<li><p><strong>Example</strong>:
+.. code-block:: python</p>
+<blockquote>
+<div><p>posterior_data = gmm.posterior_aei(3)</p>
+</div></blockquote>
+</li>
+</ul>
+</section>
+<section id="colorsub">
+<h4>colorsub<a class="headerlink" href="#colorsub" title="Link to this heading"></a></h4>
+<p>Determines the color associated with a specific team.</p>
+<ul>
+<li><p><strong>Parameters</strong>:
+- <cite>namesub</cite> (str): Team identifier.</p></li>
+<li><p><strong>Returns</strong>:
+- <cite>str</cite>: Color corresponding to the team.</p></li>
+<li><p><strong>Example</strong>:
+.. code-block:: python</p>
+<blockquote>
+<div><p>color = gmm.colorsub(“apc-l2it”)</p>
+</div></blockquote>
+</li>
+</ul>
+</section>
+<section id="gmm-data">
+<h4>gmm_data<a class="headerlink" href="#gmm-data" title="Link to this heading"></a></h4>
+<p>Fits a Gaussian Mixture Model to the given data and computes statistical properties.</p>
+<ul>
+<li><p><strong>Parameters</strong>:
+- <cite>data</cite> (np.ndarray): The posterior data to model.
+- <cite>n_gauss</cite> (int): Maximum number of Gaussian components to fit.</p></li>
+<li><p><strong>Returns</strong>:
+- <cite>tuple</cite>: Contains:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p><cite>m_best</cite> (GaussianMixture): Best-fit GMM model.</p></li>
+<li><p><cite>indo</cite> (np.ndarray): Sorted indices of components.</p></li>
+<li><p><cite>pdf</cite> (np.ndarray): Probability density function of the GMM.</p></li>
+<li><p><cite>pdf_individual</cite> (np.ndarray): PDFs of individual components.</p></li>
+<li><p><cite>q1</cite>, <cite>q2</cite>, <cite>q3</cite> (float): Quartiles of the data.</p></li>
+</ul>
+</div></blockquote>
+</li>
+<li><p><strong>Example</strong>:
+.. code-block:: python</p>
+<blockquote>
+<div><p>m_best, indo, pdf, pdf_individual, q1, q2, q3 = gmm.gmm_data(data)</p>
+</div></blockquote>
+</li>
+</ul>
+</section>
+<section id="plot-gmm">
+<h4>plot_gmm<a class="headerlink" href="#plot-gmm" title="Link to this heading"></a></h4>
+<p>Plots the Gaussian Mixture Model results.</p>
+<ul>
+<li><p><strong>Parameters</strong>:
+- <cite>m_best</cite> (GaussianMixture): Best-fit GMM model.
+- <cite>indo</cite> (np.ndarray): Indices of sorted components.
+- <cite>pdf</cite> (np.ndarray): Probability density function.
+- <cite>pdf_individual</cite> (np.ndarray): PDFs of individual components.
+- <cite>q1</cite>, <cite>q2</cite>, <cite>q3</cite> (float): Quartiles of the data.
+- <cite>data</cite> (np.ndarray): The data used for modeling.
+- <cite>param</cite> (str): Parameter name.</p></li>
+<li><p><strong>Purpose</strong>:
+Visualizes the GMM fit along with the posterior data distribution.</p></li>
+<li><p><strong>Example</strong>:
+.. code-block:: python</p>
+<blockquote>
+<div><p>gmm.plot_gmm(m_best, indo, pdf, pdf_individual, q1, q2, q3, data, “Frequency”)</p>
+</div></blockquote>
+</li>
+</ul>
+</section>
+<section id="transform-data">
+<h4>transform_data<a class="headerlink" href="#transform-data" title="Link to this heading"></a></h4>
+<p>Transforms posterior data based on parameter type.</p>
+<ul>
+<li><p><strong>Parameters</strong>:
+- <cite>post</cite> (np.ndarray): The posterior data.
+- <cite>param</cite> (str): Parameter name.</p></li>
+<li><p><strong>Returns</strong>:
+- <cite>np.ndarray</cite>: Transformed data.</p></li>
+<li><p><strong>Example</strong>:
+.. code-block:: python</p>
+<blockquote>
+<div><p>transformed_data = gmm.transform_data(posterior, “Frequency”)</p>
+</div></blockquote>
+</li>
+</ul>
+</section>
+<section id="save-results">
+<h4>save_results<a class="headerlink" href="#save-results" title="Link to this heading"></a></h4>
+<p>Saves the results of the GMM analysis to files.</p>
+<ul>
+<li><p><strong>Parameters</strong>:
+- <cite>m_best</cite> (GaussianMixture): Best-fit GMM model.
+- <cite>indo</cite> (np.ndarray): Sorted indices of GMM components.
+- <cite>pdf</cite> (np.ndarray): Probability density function of the GMM.
+- <cite>pdf_individual</cite> (np.ndarray): Individual PDFs for each GMM component.
+- <cite>q1</cite>, <cite>q2</cite>, <cite>q3</cite> (float): Quartiles of the data.
+- <cite>strGMM_team</cite> (str): Path to save results for a specific team.
+- <cite>param</cite> (str): Parameter name.
+- <cite>team</cite> (str): Team name.
+- <cite>i</cite> (int): Subset index.</p></li>
+<li><p><strong>Example</strong>:
+.. code-block:: python</p>
+<blockquote>
+<div><p>gmm.save_results(m_best, indo, pdf, pdf_individual, q1, q2, q3, “/path/to/team”, “Frequency”, “APC”, 1)</p>
+</div></blockquote>
+</li>
+</ul>
+</section>
+<section id="index-m">
+<h4>index_m<a class="headerlink" href="#index-m" title="Link to this heading"></a></h4>
+<p>Finds indices in a list where the value matches a specified number.</p>
+<ul>
+<li><p><strong>Parameters</strong>:
+- <cite>lst</cite> (list or np.ndarray): The list to search.
+- <cite>m</cite> (int): The value to find.</p></li>
+<li><p><strong>Returns</strong>:
+- <cite>list</cite>: Indices where the value matches <cite>m</cite>.</p></li>
+<li><p><strong>Example</strong>:
+.. code-block:: python</p>
+<blockquote>
+<div><p>indices = gmm.index_m([1, 2, 2, 3, 2], 2)</p>
+</div></blockquote>
+</li>
+</ul>
+</section>
+<section id="get-posterior">
+<h4>get_posterior<a class="headerlink" href="#get-posterior" title="Link to this heading"></a></h4>
+<p>Retrieves posterior data for a specific team and subset.</p>
+<ul>
+<li><p><strong>Parameters</strong>:
+- <cite>team</cite> (str): Team name.
+- <cite>gb_eval</cite> (GBEval): GBEval object for the team’s data.
+- <cite>i</cite> (int): Subset index.</p></li>
+<li><p><strong>Returns</strong>:
+- <cite>dict</cite>: Posterior data for the specified subset.</p></li>
+<li><p><strong>Example</strong>:
+.. code-block:: python</p>
+<blockquote>
+<div><p>posterior_data = gmm.get_posterior(“APC”, gb_eval_apc, 2)</p>
+</div></blockquote>
+</li>
+</ul>
+</section>
+<section id="process-selected-parameters">
+<h4>process_selected_parameters<a class="headerlink" href="#process-selected-parameters" title="Link to this heading"></a></h4>
+<p>Processes selected parameters based on user-defined configurations.</p>
+<ul>
+<li><p><strong>Parameters</strong>:
+- <cite>N_GMM</cite> (np.ndarray): Matrix containing the number of GMM components for each subset and parameter.
+- <cite>data_folder</cite> (str): Directory to save results.
+- <cite>team_name</cite> (str): Name of the team.
+- <cite>Name_keys</cite> (list): List of parameter names.
+- <cite>Name_OnOFF</cite> (list): Indicators for whether a parameter should be processed (1 = process, 0 = skip).
+- <cite>N_bin</cite> (int): Number of Gaussian components to process.</p></li>
+<li><p><strong>Example</strong>:
+.. code-block:: python</p>
+<blockquote>
+<div><p>gmm.process_selected_parameters(N_GMM, “/path/to/data”, “APC”, [“Frequency”], [1], 2)</p>
+</div></blockquote>
+</li>
+</ul>
+</section>
+<section id="process-all-submissions">
+<h4>process_all_submissions<a class="headerlink" href="#process-all-submissions" title="Link to this heading"></a></h4>
+<p>Processes GMM data for all team submissions.</p>
+<ul>
+<li><p><strong>Parameters</strong>:
+- <cite>data</cite> (dict): Dictionary containing team names as keys and tuples of (<cite>GBEval</cite>, <cite>DataFrame</cite>) as values.
+- <cite>strGMM_base</cite> (str): Base directory for saving GMM results.
+- <cite>max_n_gmm</cite> (int): Maximum number of Gaussian components to compute.</p></li>
+<li><p><strong>Example</strong>:
+.. code-block:: python</p>
+<blockquote>
+<div><p>gmm.process_all_submissions(team_data, “/path/to/GMM/”, 20)</p>
+</div></blockquote>
+</li>
+</ul>
+</section>
+<section id="compute-n-gmm-and-hist">
+<h4>compute_n_gmm_and_hist<a class="headerlink" href="#compute-n-gmm-and-hist" title="Link to this heading"></a></h4>
+<p>Computes <cite>N_GMM</cite> matrices and histograms for each team based on saved GMM results.</p>
+<ul>
+<li><p><strong>Parameters</strong>:
+- <cite>data</cite> (dict): Dictionary with team names and their respective <cite>GBEval</cite> objects.
+- <cite>strGMM_base</cite> (str): Base directory for saving GMM results.</p></li>
+<li><p><strong>Returns</strong>:
+- <cite>dict</cite>: Matrices (<cite>N_GMM</cite>) indicating the number of Gaussian components for each subset and parameter.
+- <cite>dict</cite>: Histograms of Gaussian components for each team.</p></li>
+<li><p><strong>Example</strong>:
+.. code-block:: python</p>
+<blockquote>
+<div><p>N_GMM, histograms = gmm.compute_n_gmm_and_hist(team_data, “/path/to/GMM/”)</p>
+</div></blockquote>
+</li>
+</ul>
+</section>
+<section id="compute-tabular-distribution">
+<h4>compute_tabular_distribution<a class="headerlink" href="#compute-tabular-distribution" title="Link to this heading"></a></h4>
+<p>Computes the tabular distribution of Gaussian components for each parameter.</p>
+<ul>
+<li><p><strong>Parameters</strong>:
+- <cite>N_GMM</cite> (np.ndarray): Matrix representing the number of Gaussian components per subset and parameter.
+- <cite>max_n_gmm</cite> (int): Maximum number of Gaussian components to consider.</p></li>
+<li><p><strong>Returns</strong>:
+- <cite>np.ndarray</cite>: Tabular distribution of Gaussian components.</p></li>
+<li><p><strong>Example</strong>:
+.. code-block:: python</p>
+<blockquote>
+<div><p>table = gmm.compute_tabular_distribution(N_GMM, 20)</p>
+</div></blockquote>
+</li>
+</ul>
+</section>
+<section id="plot-gmm-histogram">
+<h4>plot_gmm_histogram<a class="headerlink" href="#plot-gmm-histogram" title="Link to this heading"></a></h4>
+<p>Generates histograms for Gaussian Mixture Models for each parameter.</p>
+<ul>
+<li><p><strong>Parameters</strong>:
+- <cite>Hist_N_GMM</cite> (dict): Dictionary of histograms for each team.
+- <cite>ShortStringParams</cite> (list): List of short parameter names.
+- <cite>teams</cite> (dict): Dictionary of team names and their associated colors.
+- <cite>save_path</cite> (str): Path to save the generated plots.
+- <cite>bar_width</cite> (float): Width of the bars.
+- <cite>alpha</cite> (float): Transparency of the bars.
+- <cite>max_n_gmm</cite> (int): Maximum number of Gaussian components to plot.
+- <cite>log_scale</cite> (bool): Whether to use logarithmic scale on the y-axis.</p></li>
+<li><p><strong>Example</strong>:
+.. code-block:: python</p>
+<blockquote>
+<div><p>gmm.plot_gmm_histogram(histograms, params, teams, “/path/to/save/plot.png”, max_n_gmm=20)</p>
+</div></blockquote>
+</li>
+</ul>
+</section>
+<section id="plot-density-histogram">
+<h4>plot_density_histogram<a class="headerlink" href="#plot-density-histogram" title="Link to this heading"></a></h4>
+<p>Plots density histograms for Gaussian Mixture Models for each parameter.</p>
+<ul>
+<li><p><strong>Parameters</strong>:
+- <cite>Hist_N_GMM</cite> (dict): Dictionary of histograms for each team.
+- <cite>N_GMM</cite> (dict): Matrices of GMM counts for each team.
+- <cite>ShortStringParams</cite> (list): List of short parameter names.
+- <cite>teams</cite> (dict): Dictionary of team names and their associated colors.
+- <cite>save_path</cite> (str): Path to save the generated plots.
+- <cite>bar_width</cite> (float): Width of the bars.
+- <cite>alpha</cite> (float): Transparency of the bars.
+- <cite>max_n_gmm</cite> (int): Maximum number of Gaussian components to plot.
+- <cite>log_scale</cite> (bool): Whether to use logarithmic scale on the y-axis.</p></li>
+<li><p><strong>Example</strong>:
+.. code-block:: python</p>
+<blockquote>
+<div><p>gmm.plot_density_histogram(histograms, N_GMM, params, teams, “/path/to/save/plot_density.png”, max_n_gmm=20)</p>
+</div></blockquote>
+</li>
+</ul>
+</section>
+<section id="plot-single-team-histogram">
+<h4>plot_single_team_histogram<a class="headerlink" href="#plot-single-team-histogram" title="Link to this heading"></a></h4>
+<p>Generates histograms for Gaussian Mixture Models for a single team.</p>
+<ul>
+<li><p><strong>Parameters</strong>:
+- <cite>Hist_N_GMM</cite> (np.ndarray): Histogram data for the team.
+- <cite>ShortStringParams</cite> (list): List of short parameter names.
+- <cite>team</cite> (str): Name of the team.
+- <cite>color</cite> (str): Color used for plotting.
+- <cite>save_path</cite> (str): Path to save the generated plot.
+- <cite>max_n_gmm</cite> (int): Maximum number of Gaussian components to plot.
+- <cite>log_scale</cite> (bool): Whether to use logarithmic scale on the y-axis.</p></li>
+<li><p><strong>Example</strong>:
+.. code-block:: python</p>
+<blockquote>
+<div><p>gmm.plot_single_team_histogram(Hist_N_GMM[“APC”], params, “APC”, “blue”, “/path/to/save/plot.png”, max_n_gmm=20)</p>
+</div></blockquote>
+</li>
+</ul>
+</section>
+<section id="plot-density-single-team-histogram">
+<h4>plot_density_single_team_histogram<a class="headerlink" href="#plot-density-single-team-histogram" title="Link to this heading"></a></h4>
+<p>Plots density histograms for Gaussian Mixture Models for a single team.</p>
+<ul>
+<li><p><strong>Parameters</strong>:
+- <cite>Hist_N_GMM</cite> (np.ndarray): Histogram data for the team.
+- <cite>N_GMM</cite> (np.ndarray): Matrix of GMM counts for the team.
+- <cite>ShortStringParams</cite> (list): List of short parameter names.
+- <cite>team</cite> (str): Name of the team.
+- <cite>color</cite> (str): Color used for plotting.
+- <cite>save_path</cite> (str): Path to save the generated plot.
+- <cite>max_n_gmm</cite> (int): Maximum number of Gaussian components to plot.
+- <cite>log_scale</cite> (bool): Whether to use logarithmic scale on the y-axis.</p></li>
+<li><p><strong>Example</strong>:
+.. code-block:: python</p>
+<blockquote>
+<div><p>gmm.plot_density_single_team_histogram(Hist_N_GMM[“APC”], N_GMM[“APC”], params, “APC”, “blue”, “/path/to/save/plot_density.png”, max_n_gmm=20)</p>
+</div></blockquote>
+</li>
+</ul>
+</section>
+<section id="plot-team-histogram">
+<h4>plot_team_histogram<a class="headerlink" href="#plot-team-histogram" title="Link to this heading"></a></h4>
+<p>Generates histograms for a team with customized plotting styles.</p>
+<ul>
+<li><p><strong>Parameters</strong>:
+- <cite>Hist_N_GMM</cite> (np.ndarray): Histogram data for the team.
+- <cite>ShortStringParams</cite> (list): List of short parameter names.
+- <cite>team</cite> (str): Name of the team.
+- <cite>color</cite> (str): Color used for plotting.
+- <cite>save_path</cite> (str): Path to save the generated plot.
+- <cite>max_n_gmm</cite> (int): Maximum number of Gaussian components to plot.
+- <cite>log_scale</cite> (bool): Whether to use logarithmic scale on the y-axis.</p></li>
+<li><p><strong>Example</strong>:
+.. code-block:: python</p>
+<blockquote>
+<div><p>gmm.plot_team_histogram(Hist_N_GMM[“USA”], params, “USA”, “red”, “/path/to/save/team_plot.png”, max_n_gmm=20)</p>
+</div></blockquote>
+</li>
+</ul>
+</section>
+<section id="plot-team-histogram-density">
+<h4>plot_team_histogram_density<a class="headerlink" href="#plot-team-histogram-density" title="Link to this heading"></a></h4>
+<p>Plots density histograms for Gaussian Mixture Models for a team with customized plotting styles.</p>
+<ul>
+<li><p><strong>Parameters</strong>:
+- <cite>Hist_N_GMM</cite> (np.ndarray): Histogram data for the team.
+- <cite>ShortStringParams</cite> (list): List of short parameter names.
+- <cite>team</cite> (str): Name of the team.
+- <cite>color</cite> (str): Color used for plotting.
+- <cite>save_path</cite> (str): Path to save the generated plot.
+- <cite>max_n_gmm</cite> (int): Maximum number of Gaussian components to plot.
+- <cite>log_scale</cite> (bool): Whether to use logarithmic scale on the y-axis.</p></li>
+<li><p><strong>Example</strong>:
+.. code-block:: python</p>
+<blockquote>
+<div><p>gmm.plot_team_histogram_density(Hist_N_GMM[“ETH”], params, “ETH”, “green”, “/path/to/save/team_density.png”, max_n_gmm=20)</p>
+</div></blockquote>
+</li>
+</ul>
+</section>
+<section id="generate-final-statistics">
+<h4>generate_final_statistics<a class="headerlink" href="#generate-final-statistics" title="Link to this heading"></a></h4>
+<p>Generates final statistics for Gaussian Mixture Model analysis.</p>
+<ul>
+<li><p><strong>Parameters</strong>:
+- <cite>N_GMM</cite> (dict): Matrices of GMM counts for each team.
+- <cite>Hist_N_GMM</cite> (dict): Histograms of GMM counts for each team.
+- <cite>ShortStringParams</cite> (list): List of short parameter names.
+- <cite>teams</cite> (dict): Dictionary mapping team names to their respective colors.
+- <cite>save_path</cite> (str): Path to save the final statistics.</p></li>
+<li><p><strong>Example</strong>:
+.. code-block:: python</p>
+<blockquote>
+<div><p>gmm.generate_final_statistics(N_GMM, histograms, params, teams, “/path/to/save/final_stats.csv”)</p>
+</div></blockquote>
+</li>
+</ul>
+</section>
+<section id="cleanup-directories">
+<h4>cleanup_directories<a class="headerlink" href="#cleanup-directories" title="Link to this heading"></a></h4>
+<p>Cleans up temporary directories used during the GMM analysis process.</p>
+<ul>
+<li><p><strong>Parameters</strong>:
+- <cite>paths</cite> (list): List of paths to directories that need to be cleaned.</p></li>
+<li><p><strong>Example</strong>:
+.. code-block:: python</p>
+<blockquote>
+<div><p>gmm.cleanup_directories([“/temp/path1”, “/temp/path2”])</p>
+</div></blockquote>
+</li>
+</ul>
+</section>
+</section>
+</section>
+<section id="philosophy-and-methodology">
+<h2>Philosophy and Methodology<a class="headerlink" href="#philosophy-and-methodology" title="Link to this heading"></a></h2>
+<p>The <strong>GMM</strong> framework is built to perform robust posterior analysis of astrophysical data using Gaussian Mixture Models (GMMs). Its design adheres to the following principles:</p>
+<ul class="simple">
+<li><p>The framework is structured to handle data submissions from multiple teams in a consistent and reproducible way. Each team’s data is processed uniformly to ensure comparability.</p></li>
+<li><p>It provides flexibility to target specific astrophysical parameters for detailed analysis while maintaining the ability to process all available parameters.</p></li>
+<li><p>Generating clear and meaningful visualizations is a core philosophy of the framework. These visualizations help users interpret posterior distributions, evaluate recovery rates, and compare results between teams.</p></li>
+<li><p>The modular design of the <cite>GMManalyse</cite> class and its associated methods allows the framework to accommodate additional data sources, parameters, and analysis requirements without major structural changes.</p></li>
+</ul>
+</section>
+<section id="workflow-and-functionality">
+<h2>Workflow and Functionality<a class="headerlink" href="#workflow-and-functionality" title="Link to this heading"></a></h2>
+<p>The framework’s workflow is split into two main levels of analysis:</p>
+<ul class="simple">
+<li><p><strong>Team-Wide Analysis</strong> (<cite>process_all_submissions</cite>):
+- This method is used to process all data submissions from multiple teams, providing a global overview of their contributions.
+- Its purpose is to process all parameters across all datasets submitted by various teams and to generate results uniformly, including fitted GMM parameters, histograms, and visualizations.
+- It iterates through all team datasets, loads posterior samples for each team, fits GMMs to posterior data, and saves fitted parameters, distributions, and visualizations in a structured directory for each team.</p></li>
+<li><p><strong>Parameter-Specific Analysis</strong> (<cite>process_selected_parameters</cite>):
+- This method focuses on specific parameters selected by the user for targeted analysis.
+- Its purpose is to provide detailed analysis of selected parameters, based on user-defined configurations (e.g., parameter subsets or activation flags).
+- It reads the <cite>N_GMM</cite> matrix, which indicates the number of Gaussian components for each parameter and subset, activates specific parameters based on the <cite>Name_OnOFF</cite> list, fits GMMs to the selected parameters, and saves results for the selected parameters in a specified directory.</p></li>
+</ul>
+</section>
+<section id="differences-between-process-all-submissions-and-process-selected-parameters">
+<h2>Differences Between <cite>process_all_submissions</cite> and <cite>process_selected_parameters</cite><a class="headerlink" href="#differences-between-process-all-submissions-and-process-selected-parameters" title="Link to this heading"></a></h2>
+<p>The two methods serve distinct purposes and operate at different levels of granularity:</p>
+<ul class="simple">
+<li><p><strong>Scope</strong>: <cite>process_all_submissions</cite> processes all parameters for all teams in a comprehensive manner, while <cite>process_selected_parameters</cite> focuses on specific parameters, based on user-defined criteria.</p></li>
+<li><p><strong>Flexibility</strong>: <cite>process_all_submissions</cite> follows a predefined workflow to handle entire datasets uniformly, while <cite>process_selected_parameters</cite> allows users to define which parameters to process and how many Gaussian components to fit.</p></li>
+<li><p><strong>Output</strong>: <cite>process_all_submissions</cite> generates a full set of results for each team, including all parameters. <cite>process_selected_parameters</cite> produces results for only the parameters specified in the user configuration.</p></li>
+</ul>
+</section>
+<section id="integration-of-functions">
+<h2>Integration of Functions<a class="headerlink" href="#integration-of-functions" title="Link to this heading"></a></h2>
+<p>The <cite>GMManalyse</cite> class uses these methods as part of a larger workflow:</p>
+<ul class="simple">
+<li><p><cite>process_all_submissions</cite> provides a broad overview, ensuring all data is processed and compared systematically.</p></li>
+<li><p><cite>process_selected_parameters</cite> enables fine-tuned analysis for cases where specific parameters require additional focus or custom configurations.</p></li>
+</ul>
+<p>Both methods work together to offer a flexible and comprehensive analysis toolkit for astrophysical posterior data.</p>
+</section>
+<section id="main-gmm-documentation">
+<h2>main_gmm Documentation<a class="headerlink" href="#main-gmm-documentation" title="Link to this heading"></a></h2>
+<p>The <strong>main_gmm.py</strong> script orchestrates the analysis of Gaussian Mixture Models (GMMs) applied to posterior astrophysical data. It integrates with the <cite>GMManalyse</cite> class to process team submissions, analyze parameter distributions, and generate visualizations.</p>
+<section id="overview">
+<h3>Overview<a class="headerlink" href="#overview" title="Link to this heading"></a></h3>
+<p>The script performs the following tasks:
+- Initializes working directories, data paths, and team-specific configurations.
+- Loads posterior data submissions from multiple teams.
+- Processes all submissions using the <cite>GMManalyse</cite> class.
+- Computes and visualizes results, including fitted GMM parameters, histograms, and density plots.</p>
+</section>
+<section id="workflow">
+<h3>Workflow<a class="headerlink" href="#workflow" title="Link to this heading"></a></h3>
+<p>The workflow is structured as follows:</p>
+<ul class="simple">
+<li><p><strong>Initialization</strong>:
+- Sets up working directories and paths for data input and output.
+- Creates instances of <cite>GBEval</cite> for each team to handle their data submissions.
+- Loads additional metadata, such as team-specific parameters and configurations.</p></li>
+<li><p><strong>Data Loading</strong>:
+- Reads posterior samples from CSV files for each team.
+- Extracts additional posterior samples from HDF5 files where applicable.</p></li>
+<li><p><strong>Submission Processing</strong>:
+- Uses the <cite>GMManalyse</cite> class to fit GMMs to all team submissions.
+- Computes tabular distributions and histograms of GMM components for each team.</p></li>
+<li><p><strong>Visualization</strong>:
+- Generates combined visualizations, including histograms and density plots for all teams.
+- Creates team-specific visualizations, highlighting individual parameter distributions.</p></li>
+<li><p><strong>Parameter Processing</strong>:
+- Processes selected parameters for each team, based on user-defined configurations.
+- Applies GMM fitting and analysis to these parameters, saving detailed results.</p></li>
+</ul>
+</section>
+<section id="id2">
+<h3>Input Data Structure<a class="headerlink" href="#id2" title="Link to this heading"></a></h3>
+<p>The input data consists of posterior samples and metadata for each team, formatted as CSV or HDF5 files.</p>
+<ul class="simple">
+<li><p><strong>Posterior Samples</strong>: Numerical values representing the distribution of astrophysical parameters.</p></li>
+<li><p><strong>Metadata</strong>: Information on team-specific submissions, including configurations and parameter lists.</p></li>
+</ul>
+<p>Example of input files:
+- <cite>APC_full.csv</cite>
+- <cite>team_erebor_LDC_submission_Sangria.h5</cite></p>
+</section>
+<section id="id3">
+<h3>Output Data Structure<a class="headerlink" href="#id3" title="Link to this heading"></a></h3>
+<p>The results are stored in structured directories containing processed data, statistical summaries, and visualizations.</p>
+<section id="id4">
+<h4>Structure<a class="headerlink" href="#id4" title="Link to this heading"></a></h4>
+<ul class="simple">
+<li><p><strong>Processed Data</strong>: CSV files with GMM parameters and distributions.</p></li>
+<li><p><strong>Visualizations</strong>: PNG files showing combined and team-specific histograms and density plots.</p></li>
+<li><p><strong>Tabular Summaries</strong>: Detailed tabular distributions for each team and parameter.</p></li>
+</ul>
+<p>Example directory structure:
+.. code-block:: text</p>
+<blockquote>
+<div><p>GMM_Results/
+├── Data/
+│   ├── APC_GMM_Parameters.csv
+│   ├── USA_GMM_Distributions.csv
+│   ├── ETH_GMM_Parameters.csv
+│   ├── AEI_GMM_Distributions.csv
+│   └── GEE_GMM_Distributions.csv
+├── Figures/
+│   ├── Combined_Histograms.png
+│   ├── Combined_Density_Plots.png
+│   ├── APC_Density_Plots.png
+│   ├── USA_Histograms.png
+│   ├── ETH_Histograms.png
+│   ├── AEI_Density_Plots.png
+│   └── GEE_Histograms.png
+├── Summaries/
+│   ├── Tabular_Distribution_APC.csv
+│   ├── Tabular_Distribution_USA.csv
+│   ├── Tabular_Distribution_ETH.csv
+│   ├── Tabular_Distribution_AEI.csv
+│   └── Tabular_Distribution_GEE.csv</p>
+</div></blockquote>
+</section>
+<section id="description-of-files">
+<h4>Description of Files<a class="headerlink" href="#description-of-files" title="Link to this heading"></a></h4>
+<ul>
+<li><p><strong>Data</strong>:
+- Contains GMM parameters and distributions for each team.
+- Example:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p><cite>APC_GMM_Parameters.csv</cite>: Includes the mean, variance, and weight of each Gaussian component for the APC team.</p></li>
+</ul>
+</div></blockquote>
+</li>
+<li><p><strong>Figures</strong>:
+- Visualizations summarizing the GMM analysis for all teams and specific parameters.
+- Examples:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p><cite>Combined_Histograms.png</cite>: Shows a combined histogram for all teams.</p></li>
+<li><p><cite>APC_Density_Plots.png</cite>: Visualizes the density plots for parameters of the APC team.</p></li>
+</ul>
+</div></blockquote>
+</li>
+<li><p><strong>Summaries</strong>:
+- Tabular representations of GMM results, including the number of Gaussian components and distributions for each parameter.
+- Example:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p><cite>Tabular_Distribution_USA.csv</cite>: Contains a summary of GMM distributions for the USA team.</p></li>
+</ul>
+</div></blockquote>
+</li>
+</ul>
+</section>
+<section id="purpose-of-the-directory-structure">
+<h4>Purpose of the Directory Structure<a class="headerlink" href="#purpose-of-the-directory-structure" title="Link to this heading"></a></h4>
+<ul class="simple">
+<li><p><strong>Organized Results</strong>:
+- Each team’s data and results are clearly separated to avoid confusion.
+- Combined visualizations provide an overview of all teams’ contributions.</p></li>
+<li><p><strong>Ease of Access</strong>:
+- The structure ensures that users can quickly locate and analyze results for specific teams or parameters.</p></li>
+<li><p><strong>Flexibility</strong>:
+- The modular design allows for easy addition of new teams, parameters, or visualizations without disrupting the existing organization.</p></li>
+</ul>
+</section>
+</section>
+</section>
+<section id="main-gmm-workflow">
+<h2>main_gmm Workflow<a class="headerlink" href="#main-gmm-workflow" title="Link to this heading"></a></h2>
+<section id="initialization">
+<h3>Initialization<a class="headerlink" href="#initialization" title="Link to this heading"></a></h3>
+<p>The script begins by setting up the working environment:</p>
+<ul class="simple">
+<li><p><strong>Working Directories</strong>:
+- <cite>workdir</cite>: Path to the main working directory containing all data and results.
+- <cite>load_data_folder</cite>: Directory containing posterior samples in CSV format.
+- <cite>strGMM_base</cite>: Base directory for saving GMM analysis results.</p></li>
+<li><p><strong>Team Data Configuration</strong>:
+- Instances of <cite>GBEval</cite> are created for each team to manage their specific submissions.
+- CSV files for posterior samples are loaded into Pandas DataFrames (<cite>dfAPC</cite>, <cite>dfUSA</cite>, etc.).
+- Metadata and additional posterior samples are extracted from HDF5 files for teams like <cite>AEI</cite>.</p></li>
+</ul>
+<p>Example code:
+.. code-block:: python</p>
+<blockquote>
+<div><p>workdir = “/home/gboileau/Documents/Postdoc/Data”
+load_data_folder = workdir + “/DATA_error_from_posterior/”
+strGMM_base = workdir + “/GMM/”
+gb_apc = GBEval(‘apc-l2it’, workdir, submitted_noise=True)
+dfAPC = pd.read_csv(load_data_folder + ‘APC_full.csv’)</p>
+</div></blockquote>
+</section>
+<section id="data-loading">
+<h3>Data Loading<a class="headerlink" href="#data-loading" title="Link to this heading"></a></h3>
+<p>The script loads data for all teams, combining posterior samples from CSV files and additional metadata from HDF5 files. The loaded data is organized into dictionaries:</p>
+<ul class="simple">
+<li><p><strong>Data Dictionary</strong>:
+- Keys: Team names (<cite>“APC”</cite>, <cite>“USA”</cite>, etc.).
+- Values: Tuples containing the <cite>GBEval</cite> instance and the corresponding DataFrame.</p></li>
+</ul>
+<p>Example code:
+.. code-block:: python</p>
+<blockquote>
+<div><dl class="simple">
+<dt>data = {</dt><dd><p>“APC”: (gb_apc, dfAPC),
+“USA”: (gb_usa, dfUSA),
+“ETH”: (gb_eth, dfETH),
+“AEI”: (gb_aei, dfAEI, df),
+“GEE”: (gb_gee, dfGEE)</p>
+</dd>
+</dl>
+<p>}</p>
+</div></blockquote>
+</section>
+<section id="submission-processing">
+<h3>Submission Processing<a class="headerlink" href="#submission-processing" title="Link to this heading"></a></h3>
+<p>The <cite>process_all_submissions</cite> method of the <cite>GMManalyse</cite> class is invoked to process all team submissions:</p>
+<ul class="simple">
+<li><p><strong>Steps</strong>:
+- Iterates through all teams and their respective data.
+- Fits Gaussian Mixture Models (GMMs) to the posterior samples.
+- Saves fitted parameters, histograms, and density plots in team-specific directories.</p></li>
+<li><p><strong>Parameters</strong>:
+- <cite>data</cite>: Dictionary of team data.
+- <cite>strGMM_base</cite>: Base directory for saving GMM results.
+- <cite>max_n_gmm</cite>: Maximum number of Gaussian components to fit.</p></li>
+</ul>
+<p>Example code:
+.. code-block:: python</p>
+<blockquote>
+<div><p>gmm_analyser.process_all_submissions(data, strGMM_base, max_n_gmm)</p>
+</div></blockquote>
+</section>
+<section id="visualization">
+<h3>Visualization<a class="headerlink" href="#visualization" title="Link to this heading"></a></h3>
+<p>The script generates visualizations to summarize GMM analysis results:</p>
+<ul>
+<li><p><strong>Combined Visualizations</strong>:
+- Histograms and density plots for all teams, saved as PNG files.
+- Examples:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p><cite>GMM_stats_combined.png</cite>: Combined histogram.</p></li>
+<li><p><cite>GMM_density_combined.png</cite>: Combined density plot.</p></li>
+</ul>
+</div></blockquote>
+</li>
+<li><p><strong>Team-Specific Visualizations</strong>:
+- Individual histograms and density plots for each team.
+- Saved as <cite>GMM_stats_&lt;team&gt;.png</cite> and <cite>GMM_density_&lt;team&gt;.png</cite>.</p></li>
+</ul>
+<p>Example code:
+.. code-block:: python</p>
+<blockquote>
+<div><dl class="simple">
+<dt>gmm_analyser.plot_gmm_histogram(</dt><dd><p>Hist_N_GMM, ShortStringParams, teams,
+os.path.join(save_path_base, “GMM_stats_combined.png”), max_n_gmm=max_n_gmm</p>
+</dd>
+</dl>
+<p>)</p>
+</div></blockquote>
+</section>
+<section id="parameter-processing">
+<h3>Parameter Processing<a class="headerlink" href="#parameter-processing" title="Link to this heading"></a></h3>
+<p>The script uses the <cite>process_selected_parameters</cite> method to analyze specific parameters for each team:</p>
+<ul class="simple">
+<li><p><strong>Steps</strong>:
+- Activates specific parameters based on the <cite>Name_keys</cite> and <cite>Name_OnOFF</cite> configuration.
+- Fits GMMs to the selected parameters.
+- Saves results, including fitted GMM parameters and visualizations.</p></li>
+<li><p><strong>Parameters</strong>:
+- <cite>N_GMM</cite>: Matrix indicating the number of GMM components for each subset and parameter.
+- <cite>data_folder</cite>: Directory for saving results.
+- <cite>team_name</cite>: Name of the team being processed.
+- <cite>Name_keys</cite>: List of parameter names to analyze.
+- <cite>Name_OnOFF</cite>: List of binary flags indicating whether a parameter is active (1 = active, 0 = inactive).
+- <cite>N_bin</cite>: Number of Gaussian components to fit.</p></li>
+</ul>
+<p>Example code:
+.. code-block:: python</p>
+<blockquote>
+<div><dl class="simple">
+<dt>gmm_analyser.process_selected_parameters(</dt><dd><p>N_GMM[team_name], strGMM_base + f”{team_name}/”, team_name,
+Name_keys, Name_OnOFF, N_bin</p>
+</dd>
+</dl>
+<p>)</p>
+</div></blockquote>
+</section>
+<section id="usage">
+<h3>Usage<a class="headerlink" href="#usage" title="Link to this heading"></a></h3>
+<p>To execute the <strong>main_gmm.py</strong> script:
+- Verify that all input data files (e.g., posterior samples) are correctly placed in the directories specified in the script.
+- Adjust the <cite>workdir</cite> and other paths in the script to match your system setup.</p>
+<p>Run the script in a terminal:
+.. code-block:: bash</p>
+<blockquote>
+<div><p>python main_gmm.py</p>
+</div></blockquote>
+</section>
+<section id="expected-outputs">
+<h3>Expected Outputs<a class="headerlink" href="#expected-outputs" title="Link to this heading"></a></h3>
+<p>The script generates:
+- Fitted GMM parameters as CSV files for each team.
+- Visualizations such as histograms and density plots.
+- Summaries of tabular distributions for posterior analysis.</p>
+</section>
+<section id="dependencies">
+<h3>Dependencies<a class="headerlink" href="#dependencies" title="Link to this heading"></a></h3>
+<p>Ensure the following Python packages are installed before running the script:
+- <cite>numpy</cite>
+- <cite>pandas</cite>
+- <cite>matplotlib</cite>
+- <cite>scikit-learn</cite></p>
+</section>
+<section id="error-handling">
+<h3>Error Handling<a class="headerlink" href="#error-handling" title="Link to this heading"></a></h3>
+<p>If any input file is missing or paths are incorrect, the script will raise a <cite>FileNotFoundError</cite>. Double-check the <cite>workdir</cite> and input file paths in the script configuration.</p>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2024, Guillaume Boileau.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

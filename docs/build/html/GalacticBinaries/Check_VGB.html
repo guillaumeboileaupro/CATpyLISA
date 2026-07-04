@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CheckVBFusion Class Documentation &mdash; CATpyLISA 0.1.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=19f00094" />
+
+  
+  <!--[if lt IE 9]>
+    <script src="../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script src="../_static/jquery.js?v=5d32c60e"></script>
+        <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+        <script src="../_static/documentation_options.js?v=01f34227"></script>
+        <script src="../_static/doctools.js?v=9bcbadda"></script>
+        <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="GMM Documentation" href="GMM.html" />
+    <link rel="prev" title="Fusion_VGB" href="Fusion_VGB.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            CATpyLISA
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="gbeval.html">gbeval Module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Prior.html">Prior Module Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="PosteriorFusion.html">PosteriorFusion Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Posterior.html">Posterior Analysis Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Normal_Test.html">Normal_Test Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="compute_overlap_statistics.html">Compute Overlap Statistics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Convergence.html">Convergence Analysis Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Map_Sky.html">MapSky Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Fusion.html">Fusion.py and main_fusion.py</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Fusion_VGB.html">Fusion_VGB</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">CheckVBFusion Class Documentation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#overview">Overview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#methods">Methods</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#paramsposteriorvgb-method">ParamsposteriorVGB Method</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#get-name-cat">get_Name_Cat</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#get-criteria-cat">get_Criteria_Cat</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#add-error-ellipse">add_error_ellipse</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#load-team-data">load_team_data</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#plot-vgb-for-submission">plot_vgb_for_submission</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#plot-sky-positions">plot_sky_positions</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#process-submission-data">process_submission_data</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#plot-posteriors-vgb">plot_posteriors_VGB</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#plot-chains-vgb">plot_chains_VGB</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#load-or-generate-vgb">load_or_generate_vgb</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#nametogb">nametogb</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#nametocat">nametocat</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#nametoteamname">nametoTeamname</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id1">add_error_ellipse</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id2">plot_vgb_for_submission</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id3">plot_sky_positions</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#data-set-stat">data_set_stat</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#save-submission-results">save_submission_results</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#handle-aei-specific-cases">handle_aei_specific_cases</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#validate-file-paths">validate_file_paths</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id4">plot_posteriors_VGB</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id5">plot_chains_VGB</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#paramsposteriorvgb">ParamsposteriorVGB</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id6">load_or_generate_vgb</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id7">load_team_data</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#main-script-workflow">Main Script Workflow</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#initialization">Initialization</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#data-processing">Data Processing</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#visualization">Visualization</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#error-and-performance-analysis">Error and Performance Analysis</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#reports-and-summaries">Reports and Summaries</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#team-comparisons-and-overlap-analysis">Team Comparisons and Overlap Analysis</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#report-generation">Report Generation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#vgb-catalog-and-sky-position-errors">VGB Catalog and Sky Position Errors</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#analyzing-overlap-distribution">Analyzing Overlap Distribution</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#sky-positions-analysis">Sky Positions Analysis</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#detecting-missing-submissions">Detecting Missing Submissions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#analyzing-partial-detections">Analyzing Partial Detections</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#detailed-reports-generation">Detailed Reports Generation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#posterior-distributions-and-mcmc-chains">Posterior Distributions and MCMC Chains</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="GMM.html">GMM Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Sangria_Analysis.html">Sangria Analysis Module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Visualization.html">Visualization Documentation</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../MassiveBinariesBlackHoles/mbhbeval.html">MBHB Evaluation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../MassiveBinariesBlackHoles/mbhb_catalog_handler.html">MBHBCatalogHandler</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../MassiveBinariesBlackHoles/mbhbCatalogFusion.html">MBHB Catalog Processor</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../MassiveBinariesBlackHoles/Run_fusion_MBHB.html">RunFusion Module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../MassiveBinariesBlackHoles/visualization_mbhb.html">VisualizationMBHB Module</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">CATpyLISA</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">CheckVBFusion Class Documentation</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/GalacticBinaries/Check_VGB.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="checkvbfusion-class-documentation">
+<h1>CheckVBFusion Class Documentation<a class="headerlink" href="#checkvbfusion-class-documentation" title="Link to this heading"></a></h1>
+<section id="overview">
+<h2>Overview<a class="headerlink" href="#overview" title="Link to this heading"></a></h2>
+<p>The <cite>CheckVBFusion</cite> class facilitates the analysis, visualization, and comparison of Verification Binaries (VB) across multiple submissions.</p>
+</section>
+<section id="methods">
+<h2>Methods<a class="headerlink" href="#methods" title="Link to this heading"></a></h2>
+<section id="paramsposteriorvgb-method">
+<h3>ParamsposteriorVGB Method<a class="headerlink" href="#paramsposteriorvgb-method" title="Link to this heading"></a></h3>
+<p>Generates and saves posterior distribution plots for specified parameters.</p>
+<p><strong>Usage</strong>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">fusion_checker</span><span class="o">.</span><span class="n">ParamsposteriorVGB</span><span class="p">(</span>
+    <span class="n">nstd</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span>
+    <span class="n">name1</span><span class="o">=</span><span class="s2">&quot;APC&quot;</span><span class="p">,</span>
+    <span class="n">name2</span><span class="o">=</span><span class="s2">&quot;VGB&quot;</span><span class="p">,</span>
+    <span class="n">Params_set_index</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
+    <span class="n">index_cat_1_2</span><span class="o">=</span><span class="mi">5</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p><strong>Parameters</strong>:
+- <cite>nstd</cite> <em>(int)</em>: Number of standard deviations for thresholding.
+- <cite>name1</cite> <em>(str)</em>: First submission name.
+- <cite>name2</cite> <em>(str)</em>: Second submission name.
+- <cite>Params_set_index</cite> <em>(int)</em>: Index of parameter set.
+- <cite>index_cat_1_2</cite> <em>(int)</em>: Matched category index.</p>
+<p><strong>Returns</strong>:
+None</p>
+<p><strong>Side Effects</strong>:
+- Saves plots to the specified folder.</p>
+<p>—</p>
+<section id="get-name-cat">
+<h4>get_Name_Cat<a class="headerlink" href="#get-name-cat" title="Link to this heading"></a></h4>
+<p>Matches categories from the provided dataset with corresponding VB names.</p>
+<p><strong>Usage</strong>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">name_cat</span> <span class="o">=</span> <span class="n">fusion_checker</span><span class="o">.</span><span class="n">get_Name_Cat</span><span class="p">(</span><span class="n">cat</span><span class="p">,</span> <span class="n">Fre_vgb</span><span class="p">,</span> <span class="n">Name_vgb</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><strong>Parameters</strong>:
+- <cite>cat</cite> <em>(pd.DataFrame)</em>: Category data containing frequencies.
+- <cite>Fre_vgb</cite> <em>(np.ndarray)</em>: Array of VB frequencies.
+- <cite>Name_vgb</cite> <em>(np.ndarray)</em>: Array of VB names.</p>
+<p><strong>Returns</strong>:
+- <cite>np.ndarray</cite>: VB names for each category frequency.</p>
+<p>—</p>
+</section>
+<section id="get-criteria-cat">
+<h4>get_Criteria_Cat<a class="headerlink" href="#get-criteria-cat" title="Link to this heading"></a></h4>
+<p>Determines indices of the nearest VB frequencies for each category.</p>
+<p><strong>Usage</strong>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">criteria_cat</span> <span class="o">=</span> <span class="n">fusion_checker</span><span class="o">.</span><span class="n">get_Criteria_Cat</span><span class="p">(</span><span class="n">cat</span><span class="p">,</span> <span class="n">Fre_vgb</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><strong>Parameters</strong>:
+- <cite>cat</cite> <em>(pd.DataFrame)</em>: Category data.
+- <cite>Fre_vgb</cite> <em>(np.ndarray)</em>: VB frequencies.</p>
+<p><strong>Returns</strong>:
+- <cite>np.ndarray</cite>: Indices of nearest VB frequencies.</p>
+<p>—</p>
+</section>
+<section id="add-error-ellipse">
+<h4>add_error_ellipse<a class="headerlink" href="#add-error-ellipse" title="Link to this heading"></a></h4>
+<p>Adds error ellipses to a plot for visualizing uncertainties.</p>
+<p><strong>Usage</strong>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">fusion_checker</span><span class="o">.</span><span class="n">add_error_ellipse</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">xerr</span><span class="p">,</span> <span class="n">yerr</span><span class="p">,</span> <span class="n">color</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><strong>Parameters</strong>:
+- <cite>ax</cite> <em>(matplotlib.axes.Axes)</em>: Plot axes.
+- <cite>x</cite> <em>(np.ndarray)</em>: X-coordinates of ellipse centers.
+- <cite>y</cite> <em>(np.ndarray)</em>: Y-coordinates of ellipse centers.
+- <cite>xerr</cite> <em>(np.ndarray)</em>: X-direction errors.
+- <cite>yerr</cite> <em>(np.ndarray)</em>: Y-direction errors.
+- <cite>color</cite> <em>(str)</em>: Ellipse edge color.</p>
+<p><strong>Returns</strong>:
+None</p>
+<p>—</p>
+</section>
+<section id="load-team-data">
+<h4>load_team_data<a class="headerlink" href="#load-team-data" title="Link to this heading"></a></h4>
+<p>Loads team data for comparison.</p>
+<p><strong>Usage</strong>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">fusion_checker</span><span class="o">.</span><span class="n">load_team_data</span><span class="p">()</span>
+</pre></div>
+</div>
+<p><strong>Parameters</strong>:
+None</p>
+<p><strong>Returns</strong>:
+None</p>
+<p>—</p>
+</section>
+<section id="plot-vgb-for-submission">
+<h4>plot_vgb_for_submission<a class="headerlink" href="#plot-vgb-for-submission" title="Link to this heading"></a></h4>
+<p>Plots VB amplitude versus frequency for a given submission.</p>
+<p><strong>Usage</strong>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">fusion_checker</span><span class="o">.</span><span class="n">plot_vgb_for_submission</span><span class="p">(</span><span class="n">team_name</span><span class="p">,</span> <span class="n">dfVGB</span><span class="p">,</span> <span class="n">output_file</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><strong>Parameters</strong>:
+- <cite>team_name</cite> <em>(str)</em>: Name of the team.
+- <cite>dfVGB</cite> <em>(pd.DataFrame)</em>: DataFrame containing VB data.
+- <cite>output_file</cite> <em>(str)</em>: File path to save the plot.</p>
+<p><strong>Returns</strong>:
+None</p>
+<p>—</p>
+</section>
+<section id="plot-sky-positions">
+<h4>plot_sky_positions<a class="headerlink" href="#plot-sky-positions" title="Link to this heading"></a></h4>
+<p>Plots sky positions of VBs for a given team.</p>
+<p><strong>Usage</strong>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">fusion_checker</span><span class="o">.</span><span class="n">plot_sky_positions</span><span class="p">(</span><span class="n">team_name</span><span class="p">,</span> <span class="n">dfVGB</span><span class="p">,</span> <span class="n">output_file</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><strong>Parameters</strong>:
+- <cite>team_name</cite> <em>(str)</em>: Team name.
+- <cite>dfVGB</cite> <em>(pd.DataFrame)</em>: VB data.
+- <cite>output_file</cite> <em>(str)</em>: File path to save the plot.</p>
+<p><strong>Returns</strong>:
+None</p>
+</section>
+<section id="process-submission-data">
+<h4>process_submission_data<a class="headerlink" href="#process-submission-data" title="Link to this heading"></a></h4>
+<p>Processes data for a given submission and a specific analysis case.</p>
+<p><strong>Usage</strong>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">result</span> <span class="o">=</span> <span class="n">fusion_checker</span><span class="o">.</span><span class="n">process_submission_data</span><span class="p">(</span>
+    <span class="n">submission</span><span class="o">=</span><span class="s2">&quot;APC&quot;</span><span class="p">,</span>
+    <span class="n">case</span><span class="o">=</span><span class="s2">&quot;f_A&quot;</span><span class="p">,</span>
+    <span class="n">file_mapping</span><span class="o">=</span><span class="p">{</span>
+        <span class="s2">&quot;f_A&quot;</span><span class="p">:</span> <span class="s2">&quot;/path/to/APC/Fre_Amp_apc-l2it_Verification.csv&quot;</span>
+    <span class="p">}</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p><strong>Parameters</strong>:
+- <cite>submission</cite> <em>(str)</em>: Name of the submission (e.g., ‘APC’, ‘USA’).
+- <cite>case</cite> <em>(str)</em>: The specific analysis case (e.g., ‘f_A’, ‘SNR’).
+- <cite>file_mapping</cite> <em>(dict)</em>: Dictionary mapping cases to file paths.
+- <cite>custom_error_data</cite> <em>(list, optional)</em>: Custom error data to modify the ‘Error_Amplitude’ column.</p>
+<p><strong>Returns</strong>:
+- <cite>dict</cite>: Contains processed data (<cite>cat</cite> and <cite>name</cite>).
+- <cite>None</cite>: If file path is not found.</p>
+<p>—</p>
+</section>
+<section id="plot-posteriors-vgb">
+<h4>plot_posteriors_VGB<a class="headerlink" href="#plot-posteriors-vgb" title="Link to this heading"></a></h4>
+<p>Generates posterior plots for Verification Binaries (VB) comparison.</p>
+<p><strong>Usage</strong>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">fusion_checker</span><span class="o">.</span><span class="n">plot_posteriors_VGB</span><span class="p">(</span>
+    <span class="n">index_cat_1</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
+    <span class="n">gb1</span><span class="o">=</span><span class="n">gb1_data</span><span class="p">,</span>
+    <span class="n">cat1</span><span class="o">=</span><span class="n">cat1_data</span><span class="p">,</span>
+    <span class="n">team1</span><span class="o">=</span><span class="s2">&quot;APC&quot;</span><span class="p">,</span>
+    <span class="n">index_cat_2</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span>
+    <span class="n">gb2</span><span class="o">=</span><span class="n">gb2_data</span><span class="p">,</span>
+    <span class="n">cat2</span><span class="o">=</span><span class="n">cat2_data</span><span class="p">,</span>
+    <span class="n">team2</span><span class="o">=</span><span class="s2">&quot;VGB&quot;</span><span class="p">,</span>
+    <span class="n">namevgb</span><span class="o">=</span><span class="s2">&quot;APC_vs_VGB&quot;</span><span class="p">,</span>
+    <span class="n">savefolders</span><span class="o">=</span><span class="s2">&quot;/path/to/save/posterior_plot.png&quot;</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p><strong>Parameters</strong>:
+- <cite>index_cat_1</cite> <em>(int)</em>: Index in the first category.
+- <cite>gb1</cite> <em>(pd.DataFrame)</em>: First team’s VB data.
+- <cite>cat1</cite> <em>(pd.DataFrame)</em>: First team’s category data.
+- <cite>team1</cite> <em>(str)</em>: Name of the first team.
+- <cite>index_cat_2</cite> <em>(int)</em>: Index in the second category.
+- <cite>gb2</cite> <em>(pd.DataFrame)</em>: Second team’s VB data.
+- <cite>cat2</cite> <em>(pd.DataFrame)</em>: Second team’s category data.
+- <cite>team2</cite> <em>(str)</em>: Name of the second team.
+- <cite>namevgb</cite> <em>(str)</em>: Name of the VB comparison.
+- <cite>savefolders</cite> <em>(str)</em>: Path to save the output plot.</p>
+<p><strong>Returns</strong>:
+None</p>
+<p>—</p>
+</section>
+<section id="plot-chains-vgb">
+<h4>plot_chains_VGB<a class="headerlink" href="#plot-chains-vgb" title="Link to this heading"></a></h4>
+<p>Visualizes MCMC chains for VB analysis.</p>
+<p><strong>Usage</strong>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">fusion_checker</span><span class="o">.</span><span class="n">plot_chains_VGB</span><span class="p">(</span>
+    <span class="n">index_cat_1</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
+    <span class="n">gb1</span><span class="o">=</span><span class="n">gb1_data</span><span class="p">,</span>
+    <span class="n">cat1</span><span class="o">=</span><span class="n">cat1_data</span><span class="p">,</span>
+    <span class="n">team1</span><span class="o">=</span><span class="s2">&quot;APC&quot;</span><span class="p">,</span>
+    <span class="n">index_cat_2</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span>
+    <span class="n">gb2</span><span class="o">=</span><span class="n">gb2_data</span><span class="p">,</span>
+    <span class="n">cat2</span><span class="o">=</span><span class="n">cat2_data</span><span class="p">,</span>
+    <span class="n">team2</span><span class="o">=</span><span class="s2">&quot;VGB&quot;</span><span class="p">,</span>
+    <span class="n">namevgb</span><span class="o">=</span><span class="s2">&quot;APC_vs_VGB&quot;</span><span class="p">,</span>
+    <span class="n">savefolders</span><span class="o">=</span><span class="s2">&quot;/path/to/save/chains_plot.png&quot;</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p><strong>Parameters</strong>:
+- <cite>index_cat_1</cite> <em>(int)</em>: Index in the first category.
+- <cite>gb1</cite> <em>(pd.DataFrame)</em>: First team’s VB data.
+- <cite>cat1</cite> <em>(pd.DataFrame)</em>: First team’s category data.
+- <cite>team1</cite> <em>(str)</em>: Name of the first team.
+- <cite>index_cat_2</cite> <em>(int)</em>: Index in the second category.
+- <cite>gb2</cite> <em>(pd.DataFrame)</em>: Second team’s VB data.
+- <cite>cat2</cite> <em>(pd.DataFrame)</em>: Second team’s category data.
+- <cite>team2</cite> <em>(str)</em>: Name of the second team.
+- <cite>namevgb</cite> <em>(str)</em>: Name of the VB comparison.
+- <cite>savefolders</cite> <em>(str)</em>: Path to save the output plot.</p>
+<p><strong>Returns</strong>:
+None</p>
+<p>—</p>
+</section>
+<section id="load-or-generate-vgb">
+<h4>load_or_generate_vgb<a class="headerlink" href="#load-or-generate-vgb" title="Link to this heading"></a></h4>
+<p>Loads VB data or generates it if not available.</p>
+<p><strong>Usage</strong>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">dfVGB</span> <span class="o">=</span> <span class="n">fusion_checker</span><span class="o">.</span><span class="n">load_or_generate_vgb</span><span class="p">()</span>
+</pre></div>
+</div>
+<p><strong>Parameters</strong>:
+None</p>
+<p><strong>Returns</strong>:
+- <cite>pd.DataFrame</cite>: VB data.</p>
+<p>—</p>
+</section>
+<section id="nametogb">
+<h4>nametogb<a class="headerlink" href="#nametogb" title="Link to this heading"></a></h4>
+<p>Fetches VB data for a given team name.</p>
+<p><strong>Usage</strong>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">gb_data</span> <span class="o">=</span> <span class="n">fusion_checker</span><span class="o">.</span><span class="n">nametogb</span><span class="p">(</span><span class="s2">&quot;APC&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><strong>Parameters</strong>:
+- <cite>name</cite> <em>(str)</em>: Team name.</p>
+<p><strong>Returns</strong>:
+- <cite>pd.DataFrame</cite>: VB data for the specified team.</p>
+<p>—</p>
+</section>
+<section id="nametocat">
+<h4>nametocat<a class="headerlink" href="#nametocat" title="Link to this heading"></a></h4>
+<p>Fetches category data for a given team name.</p>
+<p><strong>Usage</strong>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">cat_data</span> <span class="o">=</span> <span class="n">fusion_checker</span><span class="o">.</span><span class="n">nametocat</span><span class="p">(</span><span class="s2">&quot;USA&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><strong>Parameters</strong>:
+- <cite>name</cite> <em>(str)</em>: Team name.</p>
+<p><strong>Returns</strong>:
+- <cite>pd.DataFrame</cite>: Category data for the specified team.</p>
+<p>—</p>
+</section>
+<section id="nametoteamname">
+<h4>nametoTeamname<a class="headerlink" href="#nametoteamname" title="Link to this heading"></a></h4>
+<p>Converts a short team identifier to its full name.</p>
+<p><strong>Usage</strong>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">full_team_name</span> <span class="o">=</span> <span class="n">fusion_checker</span><span class="o">.</span><span class="n">nametoTeamname</span><span class="p">(</span><span class="s2">&quot;AEI&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><strong>Parameters</strong>:
+- <cite>name</cite> <em>(str)</em>: Short team identifier.</p>
+<p><strong>Returns</strong>:
+- <cite>str</cite>: Full team name.</p>
+</section>
+<section id="id1">
+<h4>add_error_ellipse<a class="headerlink" href="#id1" title="Link to this heading"></a></h4>
+<p>Adds error ellipses to a plot for visualizing uncertainties in VB data.</p>
+<p><strong>Usage</strong>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">gca</span><span class="p">()</span>
+<span class="n">fusion_checker</span><span class="o">.</span><span class="n">add_error_ellipse</span><span class="p">(</span>
+    <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">,</span>
+    <span class="n">x</span><span class="o">=</span><span class="n">Freq_data</span><span class="p">,</span>
+    <span class="n">y</span><span class="o">=</span><span class="n">Amplitude_data</span><span class="p">,</span>
+    <span class="n">xerr</span><span class="o">=</span><span class="n">Freq_error</span><span class="p">,</span>
+    <span class="n">yerr</span><span class="o">=</span><span class="n">Amplitude_error</span><span class="p">,</span>
+    <span class="n">color</span><span class="o">=</span><span class="s2">&quot;blue&quot;</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p><strong>Parameters</strong>:
+- <cite>ax</cite> <em>(matplotlib.axes.Axes)</em>: The axes object where ellipses will be added.
+- <cite>x</cite> <em>(np.ndarray)</em>: X-coordinates of the ellipse centers.
+- <cite>y</cite> <em>(np.ndarray)</em>: Y-coordinates of the ellipse centers.
+- <cite>xerr</cite> <em>(np.ndarray)</em>: Errors in the x-direction (ellipse width).
+- <cite>yerr</cite> <em>(np.ndarray)</em>: Errors in the y-direction (ellipse height).
+- <cite>color</cite> <em>(str)</em>: Color of the ellipse edges.</p>
+<p><strong>Returns</strong>:
+None</p>
+<p>—</p>
+</section>
+<section id="id2">
+<h4>plot_vgb_for_submission<a class="headerlink" href="#id2" title="Link to this heading"></a></h4>
+<p>Plots the comparison of VB amplitudes and frequencies for a given submission.</p>
+<p><strong>Usage</strong>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">fusion_checker</span><span class="o">.</span><span class="n">plot_vgb_for_submission</span><span class="p">(</span>
+    <span class="n">submission</span><span class="o">=</span><span class="s2">&quot;APC&quot;</span><span class="p">,</span>
+    <span class="n">dfVGB</span><span class="o">=</span><span class="n">vb_data</span><span class="p">,</span>
+    <span class="n">output_file</span><span class="o">=</span><span class="s2">&quot;/path/to/save/plot.png&quot;</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p><strong>Parameters</strong>:
+- <cite>submission</cite> <em>(str)</em>: Name of the submission (e.g., ‘APC’, ‘USA’).
+- <cite>dfVGB</cite> <em>(pd.DataFrame)</em>: VB data for comparison.
+- <cite>output_file</cite> <em>(str)</em>: Path to save the output plot.</p>
+<p><strong>Returns</strong>:
+None</p>
+<p>—</p>
+</section>
+<section id="id3">
+<h4>plot_sky_positions<a class="headerlink" href="#id3" title="Link to this heading"></a></h4>
+<p>Plots the sky positions of VB data for a given submission.</p>
+<p><strong>Usage</strong>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">fusion_checker</span><span class="o">.</span><span class="n">plot_sky_positions</span><span class="p">(</span>
+    <span class="n">submission</span><span class="o">=</span><span class="s2">&quot;USA&quot;</span><span class="p">,</span>
+    <span class="n">dfVGB</span><span class="o">=</span><span class="n">vb_data</span><span class="p">,</span>
+    <span class="n">output_file</span><span class="o">=</span><span class="s2">&quot;/path/to/save/sky_position.png&quot;</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p><strong>Parameters</strong>:
+- <cite>submission</cite> <em>(str)</em>: Name of the submission.
+- <cite>dfVGB</cite> <em>(pd.DataFrame)</em>: VB data containing sky position information.
+- <cite>output_file</cite> <em>(str)</em>: Path to save the output sky position plot.</p>
+<p><strong>Returns</strong>:
+None</p>
+<p>—</p>
+</section>
+<section id="data-set-stat">
+<h4>data_set_stat<a class="headerlink" href="#data-set-stat" title="Link to this heading"></a></h4>
+<p>Extracts statistical summaries for a given submission’s dataset.</p>
+<p><strong>Usage</strong>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">df_stats</span> <span class="o">=</span> <span class="n">fusion_checker</span><span class="o">.</span><span class="n">data_set_stat</span><span class="p">(</span>
+    <span class="n">submission</span><span class="o">=</span><span class="s2">&quot;ETH&quot;</span><span class="p">,</span>
+    <span class="n">data_set_name</span><span class="o">=</span><span class="s2">&quot;ETH_Statistics&quot;</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p><strong>Parameters</strong>:
+- <cite>submission</cite> <em>(str)</em>: Name of the submission.
+- <cite>data_set_name</cite> <em>(str)</em>: Name of the dataset for statistical analysis.</p>
+<p><strong>Returns</strong>:
+- <cite>pd.DataFrame</cite>: A DataFrame containing statistical summaries.</p>
+<p>—</p>
+</section>
+<section id="save-submission-results">
+<h4>save_submission_results<a class="headerlink" href="#save-submission-results" title="Link to this heading"></a></h4>
+<p>Saves processed results for a given submission to the specified folder.</p>
+<p><strong>Usage</strong>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">fusion_checker</span><span class="o">.</span><span class="n">save_submission_results</span><span class="p">(</span>
+    <span class="n">submission</span><span class="o">=</span><span class="s2">&quot;GEE&quot;</span><span class="p">,</span>
+    <span class="n">data</span><span class="o">=</span><span class="n">processed_data</span><span class="p">,</span>
+    <span class="n">save_folder</span><span class="o">=</span><span class="s2">&quot;/path/to/results/&quot;</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p><strong>Parameters</strong>:
+- <cite>submission</cite> <em>(str)</em>: Name of the submission.
+- <cite>data</cite> <em>(dict)</em>: Processed data containing categories and VB names.
+- <cite>save_folder</cite> <em>(str)</em>: Folder path to save the results.</p>
+<p><strong>Returns</strong>:
+None</p>
+<p>—</p>
+</section>
+<section id="handle-aei-specific-cases">
+<h4>handle_aei_specific_cases<a class="headerlink" href="#handle-aei-specific-cases" title="Link to this heading"></a></h4>
+<p>Handles specific error amplitudes for AEI submissions.</p>
+<p><strong>Usage</strong>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">updated_data</span> <span class="o">=</span> <span class="n">fusion_checker</span><span class="o">.</span><span class="n">handle_aei_specific_cases</span><span class="p">(</span>
+    <span class="n">data</span><span class="o">=</span><span class="n">aei_data</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p><strong>Parameters</strong>:
+- <cite>data</cite> <em>(dict)</em>: Data containing categories and VB names for AEI.</p>
+<p><strong>Returns</strong>:
+- <cite>dict</cite>: Updated data with custom error amplitudes applied to the ‘Error_Amplitude’ column.</p>
+<p>—</p>
+</section>
+<section id="validate-file-paths">
+<h4>validate_file_paths<a class="headerlink" href="#validate-file-paths" title="Link to this heading"></a></h4>
+<p>Validates file paths for a submission’s data.</p>
+<p><strong>Usage</strong>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">is_valid</span> <span class="o">=</span> <span class="n">fusion_checker</span><span class="o">.</span><span class="n">validate_file_paths</span><span class="p">(</span>
+    <span class="n">submission</span><span class="o">=</span><span class="s2">&quot;APC&quot;</span><span class="p">,</span>
+    <span class="n">file_mapping</span><span class="o">=</span><span class="p">{</span>
+        <span class="s2">&quot;SNR&quot;</span><span class="p">:</span> <span class="s2">&quot;/path/to/SNR_file.csv&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;f_A&quot;</span><span class="p">:</span> <span class="s2">&quot;/path/to/f_A_file.csv&quot;</span>
+    <span class="p">}</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p><strong>Parameters</strong>:
+- <cite>submission</cite> <em>(str)</em>: Name of the submission.
+- <cite>file_mapping</cite> <em>(dict)</em>: Dictionary mapping cases to file paths.</p>
+<p><strong>Returns</strong>:
+- <cite>bool</cite>: True if all file paths exist, False otherwise.</p>
+<p>—</p>
+<p><strong>Additional Notes</strong>:
+Ensure that all function calls adhere to the defined parameter types and expected data formats. For any exceptions or custom cases, refer to the class documentation and adapt accordingly.</p>
+</section>
+<section id="id4">
+<h4>plot_posteriors_VGB<a class="headerlink" href="#id4" title="Link to this heading"></a></h4>
+<p>Plots posterior distributions for VB data comparisons between two submissions.</p>
+<p><strong>Usage</strong>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">fusion_checker</span><span class="o">.</span><span class="n">plot_posteriors_VGB</span><span class="p">(</span>
+    <span class="n">index_cat_1</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
+    <span class="n">gb1</span><span class="o">=</span><span class="n">gb_apc</span><span class="p">,</span>
+    <span class="n">cat1</span><span class="o">=</span><span class="n">cat_apc</span><span class="p">,</span>
+    <span class="n">Name1</span><span class="o">=</span><span class="s2">&quot;APC&quot;</span><span class="p">,</span>
+    <span class="n">index_cat_2</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
+    <span class="n">gb2</span><span class="o">=</span><span class="n">gb_usa</span><span class="p">,</span>
+    <span class="n">cat2</span><span class="o">=</span><span class="n">cat_usa</span><span class="p">,</span>
+    <span class="n">Name2</span><span class="o">=</span><span class="s2">&quot;USA&quot;</span><span class="p">,</span>
+    <span class="n">Namevgb</span><span class="o">=</span><span class="s2">&quot;VGB_APC_vs_USA&quot;</span><span class="p">,</span>
+    <span class="n">savefolders</span><span class="o">=</span><span class="s2">&quot;/path/to/save/posteriors.png&quot;</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p><strong>Parameters</strong>:
+- <cite>index_cat_1</cite> <em>(int)</em>: Index of the first category.
+- <cite>gb1</cite> <em>(object)</em>: GB object for the first submission.
+- <cite>cat1</cite> <em>(pd.DataFrame)</em>: Category data for the first submission.
+- <cite>Name1</cite> <em>(str)</em>: Name of the first submission.
+- <cite>index_cat_2</cite> <em>(int)</em>: Index of the second category.
+- <cite>gb2</cite> <em>(object)</em>: GB object for the second submission.
+- <cite>cat2</cite> <em>(pd.DataFrame)</em>: Category data for the second submission.
+- <cite>Name2</cite> <em>(str)</em>: Name of the second submission.
+- <cite>Namevgb</cite> <em>(str)</em>: Name of the comparison VB dataset.
+- <cite>savefolders</cite> <em>(str)</em>: Path to save the posterior plot.</p>
+<p><strong>Returns</strong>:
+None</p>
+<p>—</p>
+</section>
+<section id="id5">
+<h4>plot_chains_VGB<a class="headerlink" href="#id5" title="Link to this heading"></a></h4>
+<p>Plots MCMC chains for VB data comparisons between two submissions.</p>
+<p><strong>Usage</strong>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">fusion_checker</span><span class="o">.</span><span class="n">plot_chains_VGB</span><span class="p">(</span>
+    <span class="n">index_cat_1</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
+    <span class="n">gb1</span><span class="o">=</span><span class="n">gb_apc</span><span class="p">,</span>
+    <span class="n">cat1</span><span class="o">=</span><span class="n">cat_apc</span><span class="p">,</span>
+    <span class="n">Name1</span><span class="o">=</span><span class="s2">&quot;APC&quot;</span><span class="p">,</span>
+    <span class="n">index_cat_2</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
+    <span class="n">gb2</span><span class="o">=</span><span class="n">gb_usa</span><span class="p">,</span>
+    <span class="n">cat2</span><span class="o">=</span><span class="n">cat_usa</span><span class="p">,</span>
+    <span class="n">Name2</span><span class="o">=</span><span class="s2">&quot;USA&quot;</span><span class="p">,</span>
+    <span class="n">Namevgb</span><span class="o">=</span><span class="s2">&quot;VGB_APC_vs_USA&quot;</span><span class="p">,</span>
+    <span class="n">savefolders</span><span class="o">=</span><span class="s2">&quot;/path/to/save/chains.png&quot;</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p><strong>Parameters</strong>:
+- <cite>index_cat_1</cite> <em>(int)</em>: Index of the first category.
+- <cite>gb1</cite> <em>(object)</em>: GB object for the first submission.
+- <cite>cat1</cite> <em>(pd.DataFrame)</em>: Category data for the first submission.
+- <cite>Name1</cite> <em>(str)</em>: Name of the first submission.
+- <cite>index_cat_2</cite> <em>(int)</em>: Index of the second category.
+- <cite>gb2</cite> <em>(object)</em>: GB object for the second submission.
+- <cite>cat2</cite> <em>(pd.DataFrame)</em>: Category data for the second submission.
+- <cite>Name2</cite> <em>(str)</em>: Name of the second submission.
+- <cite>Namevgb</cite> <em>(str)</em>: Name of the comparison VB dataset.
+- <cite>savefolders</cite> <em>(str)</em>: Path to save the chains plot.</p>
+<p><strong>Returns</strong>:
+None</p>
+<p>—</p>
+</section>
+<section id="paramsposteriorvgb">
+<h4>ParamsposteriorVGB<a class="headerlink" href="#paramsposteriorvgb" title="Link to this heading"></a></h4>
+<p>Visualizes the posterior distributions for a specific set of parameters in a VB comparison.</p>
+<p><strong>Usage</strong>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">fusion_checker</span><span class="o">.</span><span class="n">ParamsposteriorVGB</span><span class="p">(</span>
+    <span class="n">nstd</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span>
+    <span class="n">name1</span><span class="o">=</span><span class="s2">&quot;APC&quot;</span><span class="p">,</span>
+    <span class="n">name2</span><span class="o">=</span><span class="s2">&quot;VGB&quot;</span><span class="p">,</span>
+    <span class="n">Params_set_index</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
+    <span class="n">index_cat_1_2</span><span class="o">=</span><span class="mi">0</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p><strong>Parameters</strong>:
+- <cite>nstd</cite> <em>(int)</em>: Number of standard deviations for the analysis.
+- <cite>name1</cite> <em>(str)</em>: Name of the first submission (e.g., ‘APC’).
+- <cite>name2</cite> <em>(str)</em>: Name of the second submission (e.g., ‘VGB’).
+- <cite>Params_set_index</cite> <em>(int)</em>: Index of the parameter set for visualization.
+- <cite>index_cat_1_2</cite> <em>(int)</em>: Index for the comparison data.</p>
+<p><strong>Returns</strong>:
+None</p>
+<p><strong>Notes</strong>:
+The method saves the posterior plots in a predefined folder structure.</p>
+<p>—</p>
+</section>
+<section id="id6">
+<h4>load_or_generate_vgb<a class="headerlink" href="#id6" title="Link to this heading"></a></h4>
+<p>Loads or generates the VB dataset for comparisons.</p>
+<p><strong>Usage</strong>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">dfVGB</span> <span class="o">=</span> <span class="n">fusion_checker</span><span class="o">.</span><span class="n">load_or_generate_vgb</span><span class="p">()</span>
+</pre></div>
+</div>
+<p><strong>Parameters</strong>:
+None</p>
+<p><strong>Returns</strong>:
+- <cite>pd.DataFrame</cite>: The VB dataset for comparisons.</p>
+<p>—</p>
+</section>
+<section id="id7">
+<h4>load_team_data<a class="headerlink" href="#id7" title="Link to this heading"></a></h4>
+<p>Loads team-specific data for all defined submissions.</p>
+<p><strong>Usage</strong>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">fusion_checker</span><span class="o">.</span><span class="n">load_team_data</span><span class="p">()</span>
+</pre></div>
+</div>
+<p><strong>Parameters</strong>:
+None</p>
+<p><strong>Returns</strong>:
+None</p>
+</section>
+</section>
+<section id="main-script-workflow">
+<h3>Main Script Workflow<a class="headerlink" href="#main-script-workflow" title="Link to this heading"></a></h3>
+<p>This script is responsible for processing data, generating visualizations, and comparing the performance of different teams in the context of Verification Binaries (VB). The workflow is structured to ensure clarity and modularity.</p>
+<section id="initialization">
+<h4>Initialization<a class="headerlink" href="#initialization" title="Link to this heading"></a></h4>
+<p>The script begins by defining the working directory and ensuring that the necessary folders for saving outputs exist. Team names are loaded, and their full names are resolved using the <cite>get_full_name</cite> function.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">workdir</span> <span class="o">=</span> <span class="s2">&quot;/home/gboileau/Documents/Postdoc/Data&quot;</span>
+<span class="n">SrcFolder</span> <span class="o">=</span> <span class="n">workdir</span> <span class="o">+</span> <span class="s1">&#39;/Figures/CheckVBFusion/&#39;</span>
+<span class="n">teams</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;APC&quot;</span><span class="p">,</span> <span class="s2">&quot;USA&quot;</span><span class="p">,</span> <span class="s2">&quot;ETH&quot;</span><span class="p">,</span> <span class="s2">&quot;AEI&quot;</span><span class="p">,</span> <span class="s2">&quot;GEE&quot;</span><span class="p">]</span>
+<span class="n">full_team_names</span> <span class="o">=</span> <span class="p">[</span><span class="n">get_full_name</span><span class="p">(</span><span class="n">team</span><span class="p">)</span> <span class="k">for</span> <span class="n">team</span> <span class="ow">in</span> <span class="n">teams</span><span class="p">]</span>
+</pre></div>
+</div>
+<p>The <cite>CheckVBFusion</cite> class is then instantiated to manage the analysis process.</p>
+</section>
+<section id="data-processing">
+<h4>Data Processing<a class="headerlink" href="#data-processing" title="Link to this heading"></a></h4>
+<p>Each team’s data is processed for specific cases. File paths for the data files are dynamically constructed, and if necessary, custom error data is added.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">cases</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;SNR&quot;</span><span class="p">,</span> <span class="s2">&quot;f_A&quot;</span><span class="p">,</span> <span class="s2">&quot;f&quot;</span><span class="p">]</span>
+<span class="n">maude_cases</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;maude_SNR&quot;</span><span class="p">,</span> <span class="s2">&quot;maude&quot;</span><span class="p">]</span>
+
+<span class="k">for</span> <span class="n">team</span> <span class="ow">in</span> <span class="n">full_team_names</span><span class="p">:</span>
+    <span class="n">file_mapping</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="s2">&quot;SNR&quot;</span><span class="p">:</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">workdir</span><span class="p">,</span> <span class="s2">&quot;Compared_plots&quot;</span><span class="p">,</span> <span class="s2">&quot;FusionL3&quot;</span><span class="p">,</span> <span class="n">team</span><span class="p">,</span> <span class="s2">&quot;Data&quot;</span><span class="p">,</span> <span class="sa">f</span><span class="s2">&quot;SNR_Fre_</span><span class="si">{</span><span class="n">team</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span><span class="si">}</span><span class="s2">_Verification.csv&quot;</span><span class="p">),</span>
+        <span class="s2">&quot;f_A&quot;</span><span class="p">:</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">workdir</span><span class="p">,</span> <span class="s2">&quot;Compared_plots&quot;</span><span class="p">,</span> <span class="s2">&quot;FusionL3&quot;</span><span class="p">,</span> <span class="n">team</span><span class="p">,</span> <span class="s2">&quot;Data&quot;</span><span class="p">,</span> <span class="sa">f</span><span class="s2">&quot;Fre_Amp_</span><span class="si">{</span><span class="n">team</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span><span class="si">}</span><span class="s2">_Verification.csv&quot;</span><span class="p">),</span>
+        <span class="s2">&quot;f&quot;</span><span class="p">:</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">workdir</span><span class="p">,</span> <span class="s2">&quot;Compared_plots&quot;</span><span class="p">,</span> <span class="s2">&quot;FusionL3&quot;</span><span class="p">,</span> <span class="n">team</span><span class="p">,</span> <span class="s2">&quot;Data&quot;</span><span class="p">,</span> <span class="sa">f</span><span class="s2">&quot;Fre_</span><span class="si">{</span><span class="n">team</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span><span class="si">}</span><span class="s2">_Verification.csv&quot;</span><span class="p">)</span>
+    <span class="p">}</span>
+
+    <span class="k">for</span> <span class="n">case</span> <span class="ow">in</span> <span class="n">cases</span><span class="p">:</span>
+        <span class="n">custom_error_data</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="k">if</span> <span class="n">team</span> <span class="o">==</span> <span class="s2">&quot;AEI&quot;</span> <span class="ow">and</span> <span class="n">case</span> <span class="o">==</span> <span class="s2">&quot;SNR&quot;</span><span class="p">:</span>
+            <span class="n">custom_error_data</span> <span class="o">=</span> <span class="p">[</span>
+                <span class="mf">5.245322425425597e-23</span><span class="p">,</span> <span class="mf">3.160691124108175e-23</span><span class="p">,</span> <span class="mf">1.842267292830303e-23</span><span class="p">,</span>
+                <span class="c1"># ... (rest of the error values)</span>
+            <span class="p">]</span>
+        <span class="n">data</span> <span class="o">=</span> <span class="n">fusion_checker</span><span class="o">.</span><span class="n">process_submission_data</span><span class="p">(</span><span class="n">team</span><span class="p">,</span> <span class="n">case</span><span class="p">,</span> <span class="n">file_mapping</span><span class="p">,</span> <span class="n">custom_error_data</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="visualization">
+<h3>Visualization<a class="headerlink" href="#visualization" title="Link to this heading"></a></h3>
+<p>Several types of plots are generated to visualize the data. These include amplitude vs. frequency plots, sky position maps, and posterior distribution visualizations.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">for</span> <span class="n">team</span> <span class="ow">in</span> <span class="n">full_team_names</span><span class="p">:</span>
+    <span class="n">fusion_checker</span><span class="o">.</span><span class="n">plot_amplitude_vs_frequency</span><span class="p">(</span><span class="n">team</span><span class="p">,</span> <span class="n">dfVGB</span><span class="p">,</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">SrcFolder</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="n">team</span><span class="si">}</span><span class="s2">_Amplitude_vs_Frequency.png&quot;</span><span class="p">)</span>
+    <span class="n">fusion_checker</span><span class="o">.</span><span class="n">plot_sky_positions</span><span class="p">(</span><span class="n">team</span><span class="p">,</span> <span class="n">dfVGB</span><span class="p">,</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">SrcFolder</span><span class="si">}</span><span class="s2">/sky_position_</span><span class="si">{</span><span class="n">team</span><span class="si">}</span><span class="s2">.png&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="error-and-performance-analysis">
+<h3>Error and Performance Analysis<a class="headerlink" href="#error-and-performance-analysis" title="Link to this heading"></a></h3>
+<p>The script performs detailed error analysis, generating visualizations of scalar errors and sky position errors. It also compares team performances using posterior distributions and MCMC chains.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">nstd</span> <span class="o">=</span> <span class="mi">2</span>
+<span class="k">for</span> <span class="n">name1</span> <span class="ow">in</span> <span class="p">[</span><span class="s1">&#39;APC&#39;</span><span class="p">,</span> <span class="s1">&#39;USA&#39;</span><span class="p">,</span> <span class="s1">&#39;ETH&#39;</span><span class="p">,</span> <span class="s1">&#39;AEI&#39;</span><span class="p">,</span> <span class="s1">&#39;GEE&#39;</span><span class="p">]:</span>
+    <span class="k">for</span> <span class="n">name2</span> <span class="ow">in</span> <span class="p">[</span><span class="s1">&#39;VGB&#39;</span><span class="p">,</span> <span class="s1">&#39;INJ&#39;</span><span class="p">]:</span>
+        <span class="n">fusion_checker</span><span class="o">.</span><span class="n">ParamsposteriorVGB</span><span class="p">(</span><span class="n">nstd</span><span class="p">,</span> <span class="n">name1</span><span class="p">,</span> <span class="n">name2</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">5</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="reports-and-summaries">
+<h3>Reports and Summaries<a class="headerlink" href="#reports-and-summaries" title="Link to this heading"></a></h3>
+<p>Reports summarizing key metrics for each team are generated, along with statistical summaries saved in CSV format.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">for</span> <span class="n">team</span><span class="p">,</span> <span class="n">full_team_name</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">teams</span><span class="p">,</span> <span class="n">full_team_names</span><span class="p">):</span>
+    <span class="n">fusion_checker</span><span class="o">.</span><span class="n">generate_report</span><span class="p">(</span><span class="n">full_team_name</span><span class="p">,</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">SrcFolder</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="n">team</span><span class="si">}</span><span class="s2">_report.txt&quot;</span><span class="p">)</span>
+    <span class="n">df_stats</span> <span class="o">=</span> <span class="n">fusion_checker</span><span class="o">.</span><span class="n">data_set_stat</span><span class="p">(</span><span class="n">team</span><span class="p">,</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">team</span><span class="si">}</span><span class="s2">_Statistics&quot;</span><span class="p">)</span>
+    <span class="n">df_stats</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">SrcFolder</span><span class="si">}</span><span class="s2">/stats_</span><span class="si">{</span><span class="n">team</span><span class="si">}</span><span class="s2">.csv&quot;</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="team-comparisons-and-overlap-analysis">
+<h3>Team Comparisons and Overlap Analysis<a class="headerlink" href="#team-comparisons-and-overlap-analysis" title="Link to this heading"></a></h3>
+<p>The script performs comparisons between team submissions, generating overlap distributions, posterior plots, and MCMC chains for validation and analysis.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">for</span> <span class="n">team1</span> <span class="ow">in</span> <span class="p">[</span><span class="s1">&#39;APC&#39;</span><span class="p">,</span> <span class="s1">&#39;USA&#39;</span><span class="p">,</span> <span class="s1">&#39;ETH&#39;</span><span class="p">]:</span>
+    <span class="k">for</span> <span class="n">team2</span> <span class="ow">in</span> <span class="p">[</span><span class="s1">&#39;VGB&#39;</span><span class="p">,</span> <span class="s1">&#39;INJ&#39;</span><span class="p">]:</span>
+        <span class="n">Name1</span> <span class="o">=</span> <span class="n">fusion_checker</span><span class="o">.</span><span class="n">nametoTeamname</span><span class="p">(</span><span class="n">team1</span><span class="p">)</span>
+        <span class="n">Name2</span> <span class="o">=</span> <span class="n">fusion_checker</span><span class="o">.</span><span class="n">nametoTeamname</span><span class="p">(</span><span class="n">team2</span><span class="p">)</span>
+        <span class="n">gb1</span> <span class="o">=</span> <span class="n">fusion_checker</span><span class="o">.</span><span class="n">nametogb</span><span class="p">(</span><span class="n">team1</span><span class="p">)</span>
+        <span class="n">gb2</span> <span class="o">=</span> <span class="n">fusion_checker</span><span class="o">.</span><span class="n">nametogb</span><span class="p">(</span><span class="n">team2</span><span class="p">)</span>
+        <span class="n">cat1</span> <span class="o">=</span> <span class="n">fusion_checker</span><span class="o">.</span><span class="n">nametocat</span><span class="p">(</span><span class="n">team1</span><span class="p">)</span>
+        <span class="n">cat2</span> <span class="o">=</span> <span class="n">fusion_checker</span><span class="o">.</span><span class="n">nametocat</span><span class="p">(</span><span class="n">team2</span><span class="p">)</span>
+        <span class="n">Namevgb</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;VGB_</span><span class="si">{</span><span class="n">team1</span><span class="si">}</span><span class="s2">_Comparison&quot;</span>
+
+        <span class="n">save_path_posterior</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">SrcFolder</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="n">team1</span><span class="si">}</span><span class="s2">_vs_</span><span class="si">{</span><span class="n">team2</span><span class="si">}</span><span class="s2">_</span><span class="si">{</span><span class="n">Namevgb</span><span class="si">}</span><span class="s2">_posterior.png&quot;</span>
+        <span class="n">fusion_checker</span><span class="o">.</span><span class="n">plot_posteriors_VGB</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">gb1</span><span class="p">,</span> <span class="n">cat1</span><span class="p">,</span> <span class="n">team1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">gb2</span><span class="p">,</span> <span class="n">cat2</span><span class="p">,</span> <span class="n">team2</span><span class="p">,</span> <span class="n">Namevgb</span><span class="p">,</span> <span class="n">savefolders</span><span class="o">=</span><span class="n">save_path_posterior</span><span class="p">)</span>
+
+<span class="k">for</span> <span class="n">team1</span> <span class="ow">in</span> <span class="p">[</span><span class="s1">&#39;APC&#39;</span><span class="p">,</span> <span class="s1">&#39;USA&#39;</span><span class="p">,</span> <span class="s1">&#39;ETH&#39;</span><span class="p">]:</span>
+    <span class="k">for</span> <span class="n">team2</span> <span class="ow">in</span> <span class="p">[</span><span class="s1">&#39;VGB&#39;</span><span class="p">,</span> <span class="s1">&#39;INJ&#39;</span><span class="p">]:</span>
+        <span class="n">Name1</span> <span class="o">=</span> <span class="n">fusion_checker</span><span class="o">.</span><span class="n">nametoTeamname</span><span class="p">(</span><span class="n">team1</span><span class="p">)</span>
+        <span class="n">Name2</span> <span class="o">=</span> <span class="n">fusion_checker</span><span class="o">.</span><span class="n">nametoTeamname</span><span class="p">(</span><span class="n">team2</span><span class="p">)</span>
+        <span class="n">gb1</span> <span class="o">=</span> <span class="n">fusion_checker</span><span class="o">.</span><span class="n">nametogb</span><span class="p">(</span><span class="n">team1</span><span class="p">)</span>
+        <span class="n">gb2</span> <span class="o">=</span> <span class="n">fusion_checker</span><span class="o">.</span><span class="n">nametogb</span><span class="p">(</span><span class="n">team2</span><span class="p">)</span>
+        <span class="n">cat1</span> <span class="o">=</span> <span class="n">fusion_checker</span><span class="o">.</span><span class="n">nametocat</span><span class="p">(</span><span class="n">team1</span><span class="p">)</span>
+        <span class="n">cat2</span> <span class="o">=</span> <span class="n">fusion_checker</span><span class="o">.</span><span class="n">nametocat</span><span class="p">(</span><span class="n">team2</span><span class="p">)</span>
+        <span class="n">Namevgb</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;VGB_</span><span class="si">{</span><span class="n">team1</span><span class="si">}</span><span class="s2">_Comparison&quot;</span>
+
+        <span class="n">save_path_chains</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">SrcFolder</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="n">team1</span><span class="si">}</span><span class="s2">_vs_</span><span class="si">{</span><span class="n">team2</span><span class="si">}</span><span class="s2">_</span><span class="si">{</span><span class="n">Namevgb</span><span class="si">}</span><span class="s2">_chains.png&quot;</span>
+        <span class="n">fusion_checker</span><span class="o">.</span><span class="n">plot_chains_VGB</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">gb1</span><span class="p">,</span> <span class="n">cat1</span><span class="p">,</span> <span class="n">team1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">gb2</span><span class="p">,</span> <span class="n">cat2</span><span class="p">,</span> <span class="n">team2</span><span class="p">,</span> <span class="n">Namevgb</span><span class="p">,</span> <span class="n">savefolders</span><span class="o">=</span><span class="n">save_path_chains</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="report-generation">
+<h3>Report Generation<a class="headerlink" href="#report-generation" title="Link to this heading"></a></h3>
+<p>The script generates various reports summarizing the results and performance metrics of each team.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Generating reports for each team...&quot;</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">team</span><span class="p">,</span> <span class="n">full_team_name</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">teams</span><span class="p">,</span> <span class="n">full_team_names</span><span class="p">):</span>
+    <span class="n">output_file</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">SrcFolder</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="n">team</span><span class="si">}</span><span class="s2">_report.txt&quot;</span>
+    <span class="n">fusion_checker</span><span class="o">.</span><span class="n">generate_report</span><span class="p">(</span><span class="n">full_team_name</span><span class="p">,</span> <span class="n">output_file</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Comparing performances between APC and ETH...&quot;</span><span class="p">)</span>
+<span class="n">comparison_output</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">SrcFolder</span><span class="si">}</span><span class="s2">/comparison_apc_eth.png&quot;</span>
+<span class="n">fusion_checker</span><span class="o">.</span><span class="n">plot_team_comparison</span><span class="p">(</span><span class="n">get_full_name</span><span class="p">(</span><span class="s2">&quot;APC&quot;</span><span class="p">),</span> <span class="n">get_full_name</span><span class="p">(</span><span class="s2">&quot;ETH&quot;</span><span class="p">),</span> <span class="n">comparison_output</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="vgb-catalog-and-sky-position-errors">
+<h3>VGB Catalog and Sky Position Errors<a class="headerlink" href="#vgb-catalog-and-sky-position-errors" title="Link to this heading"></a></h3>
+<p>The script processes the VGB catalog and generates visualizations for sky position errors and scalar distributions.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">sangria_fn</span> <span class="o">=</span> <span class="s1">&#39;/home/gboileau/Documents/Postdoc/Data/LDC2_sangria_training_v2.h5&#39;</span>
+<span class="n">sangria_f5</span> <span class="o">=</span> <span class="n">h5py</span><span class="o">.</span><span class="n">File</span><span class="p">(</span><span class="n">sangria_fn</span><span class="p">,</span> <span class="s1">&#39;r&#39;</span><span class="p">)</span>
+<span class="n">group_hdf5</span> <span class="o">=</span> <span class="n">sangria_f5</span><span class="p">[</span><span class="s1">&#39;sky/vgb/cat/&#39;</span><span class="p">]</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Generating VGB catalog...&quot;</span><span class="p">)</span>
+<span class="n">output_csv</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">SrcFolder</span><span class="si">}</span><span class="s2">/vgb_catalog.csv&quot;</span>
+<span class="n">fusion_checker</span><span class="o">.</span><span class="n">sangria</span><span class="o">.</span><span class="n">generate_vgb_catalog</span><span class="p">(</span><span class="n">output_csv</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;VGB catalog successfully saved to </span><span class="si">{</span><span class="n">output_csv</span><span class="si">}</span><span class="s2">.&quot;</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Plotting sky position errors...&quot;</span><span class="p">)</span>
+<span class="n">sky_error_output</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">SrcFolder</span><span class="si">}</span><span class="s2">/sky_position_errors.png&quot;</span>
+<span class="n">fusion_checker</span><span class="o">.</span><span class="n">plot_sky_position_errors</span><span class="p">(</span><span class="n">sky_error_output</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Sky position errors plot saved to </span><span class="si">{</span><span class="n">sky_error_output</span><span class="si">}</span><span class="s2">.&quot;</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Plotting SNR distribution...&quot;</span><span class="p">)</span>
+<span class="n">snr_distribution_output</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">SrcFolder</span><span class="si">}</span><span class="s2">/snr_distribution.png&quot;</span>
+<span class="n">fusion_checker</span><span class="o">.</span><span class="n">plot_snr_distribution</span><span class="p">(</span><span class="n">snr_distribution_output</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;SNR distribution plot saved to </span><span class="si">{</span><span class="n">snr_distribution_output</span><span class="si">}</span><span class="s2">.&quot;</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Plotting scalar errors...&quot;</span><span class="p">)</span>
+<span class="n">scalar_error_output</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">SrcFolder</span><span class="si">}</span><span class="s2">/scalar_errors.png&quot;</span>
+<span class="n">fusion_checker</span><span class="o">.</span><span class="n">plot_scalar_errors</span><span class="p">(</span><span class="n">scalar_error_output</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Scalar errors plot saved to </span><span class="si">{</span><span class="n">scalar_error_output</span><span class="si">}</span><span class="s2">.&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="analyzing-overlap-distribution">
+<h3>Analyzing Overlap Distribution<a class="headerlink" href="#analyzing-overlap-distribution" title="Link to this heading"></a></h3>
+<p>The script evaluates the overlap distribution for the APC team and generates the corresponding plot:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Plotting overlap distribution for APC...&quot;</span><span class="p">)</span>
+<span class="n">overlap_output</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">SrcFolder</span><span class="si">}</span><span class="s2">/overlap_distribution_apc.png&quot;</span>
+<span class="n">fusion_checker</span><span class="o">.</span><span class="n">plot_overlap_distribution</span><span class="p">(</span><span class="s2">&quot;APC&quot;</span><span class="p">,</span> <span class="n">overlap_output</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Overlap distribution plot saved to </span><span class="si">{</span><span class="n">overlap_output</span><span class="si">}</span><span class="s2">.&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="sky-positions-analysis">
+<h3>Sky Positions Analysis<a class="headerlink" href="#sky-positions-analysis" title="Link to this heading"></a></h3>
+<p>The script includes commands to plot sky positions for specific teams, such as ETH:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Plotting sky positions for ETH...&quot;</span><span class="p">)</span>
+<span class="n">sky_positions_output</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">SrcFolder</span><span class="si">}</span><span class="s2">/sky_positions_eth.png&quot;</span>
+<span class="n">fusion_checker</span><span class="o">.</span><span class="n">plot_sky_positions</span><span class="p">(</span><span class="s2">&quot;ETH&quot;</span><span class="p">,</span> <span class="n">sky_positions_output</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Sky positions plot saved to </span><span class="si">{</span><span class="n">sky_positions_output</span><span class="si">}</span><span class="s2">.&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="detecting-missing-submissions">
+<h3>Detecting Missing Submissions<a class="headerlink" href="#detecting-missing-submissions" title="Link to this heading"></a></h3>
+<p>The script identifies any missing detections across all teams:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Checking missing detections for all teams...&quot;</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">team</span> <span class="ow">in</span> <span class="n">teams</span><span class="p">:</span>
+    <span class="n">missing_detections</span> <span class="o">=</span> <span class="n">fusion_checker</span><span class="o">.</span><span class="n">list_missing_detections</span><span class="p">(</span><span class="n">team</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Missing detections for </span><span class="si">{</span><span class="n">team</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">missing_detections</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="analyzing-partial-detections">
+<h3>Analyzing Partial Detections<a class="headerlink" href="#analyzing-partial-detections" title="Link to this heading"></a></h3>
+<p>Partial detections for the APC team are listed and analyzed:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Listing partial detections for APC...&quot;</span><span class="p">)</span>
+<span class="n">partial_detections_apc</span> <span class="o">=</span> <span class="n">fusion_checker</span><span class="o">.</span><span class="n">list_partial_detections</span><span class="p">(</span><span class="s2">&quot;APC&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Partial detections for APC: </span><span class="si">{</span><span class="n">partial_detections_apc</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="detailed-reports-generation">
+<h3>Detailed Reports Generation<a class="headerlink" href="#detailed-reports-generation" title="Link to this heading"></a></h3>
+<p>The script generates detailed reports for the USA team:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Generating detailed report for USA...&quot;</span><span class="p">)</span>
+<span class="n">detailed_report_output</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">SrcFolder</span><span class="si">}</span><span class="s2">/detailed_report_usa.txt&quot;</span>
+<span class="n">fusion_checker</span><span class="o">.</span><span class="n">generate_detailed_report</span><span class="p">(</span><span class="s2">&quot;USA&quot;</span><span class="p">,</span> <span class="n">detailed_report_output</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Detailed report for USA saved to </span><span class="si">{</span><span class="n">detailed_report_output</span><span class="si">}</span><span class="s2">.&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="posterior-distributions-and-mcmc-chains">
+<h3>Posterior Distributions and MCMC Chains<a class="headerlink" href="#posterior-distributions-and-mcmc-chains" title="Link to this heading"></a></h3>
+<p>The script generates plots for posterior distributions and MCMC chains:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Plotting posterior distributions for APC...&quot;</span><span class="p">)</span>
+<span class="n">posterior_plot_output</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">SrcFolder</span><span class="si">}</span><span class="s2">/posteriors_vgb_apc&quot;</span>
+<span class="n">fusion_checker</span><span class="o">.</span><span class="n">plot_posteriors_VGB</span><span class="p">(</span><span class="s2">&quot;APC&quot;</span><span class="p">,</span> <span class="n">posterior_plot_output</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Posterior distributions plot saved to </span><span class="si">{</span><span class="n">posterior_plot_output</span><span class="si">}</span><span class="s2">.&quot;</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Plotting MCMC chains for ETH...&quot;</span><span class="p">)</span>
+<span class="n">mcmc_chains_output</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">SrcFolder</span><span class="si">}</span><span class="s2">/mcmc_chains_eth.png&quot;</span>
+<span class="n">fusion_checker</span><span class="o">.</span><span class="n">plot_chains_VGB</span><span class="p">(</span><span class="s2">&quot;ETH&quot;</span><span class="p">,</span> <span class="n">mcmc_chains_output</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;MCMC chains plot saved to </span><span class="si">{</span><span class="n">mcmc_chains_output</span><span class="si">}</span><span class="s2">.&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="Fusion_VGB.html" class="btn btn-neutral float-left" title="Fusion_VGB" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="GMM.html" class="btn btn-neutral float-right" title="GMM Documentation" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2024, Guillaume Boileau.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

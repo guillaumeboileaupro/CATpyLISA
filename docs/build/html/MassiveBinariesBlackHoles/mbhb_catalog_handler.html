@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MBHBCatalogHandler &mdash; CATpyLISA 0.1.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=19f00094" />
+
+  
+  <!--[if lt IE 9]>
+    <script src="../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script src="../_static/jquery.js?v=5d32c60e"></script>
+        <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+        <script src="../_static/documentation_options.js?v=01f34227"></script>
+        <script src="../_static/doctools.js?v=9bcbadda"></script>
+        <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="MBHB Catalog Processor" href="mbhbCatalogFusion.html" />
+    <link rel="prev" title="MBHB Evaluation" href="mbhbeval.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            CATpyLISA
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../GalacticBinaries/gbeval.html">gbeval Module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../GalacticBinaries/Prior.html">Prior Module Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../GalacticBinaries/Check_VGB.html">CheckVBFusion Class Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../GalacticBinaries/Check_VGB.html#main-script-workflow">Main Script Workflow</a></li>
+</ul>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="mbhbeval.html">MBHB Evaluation</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">MBHBCatalogHandler</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#class-overview">Class Overview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#class-methods">Class Methods</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#load-injection-catalog">load_injection_catalog</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#save-injection-catalog">save_injection_catalog</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#add-to-injection-catalog">add_to_injection_catalog</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#s2forinj">S2forINJ</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#s2forcat">S2forCat</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#latexfromparmetersnames">Latexfromparmetersnames</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#nametodf">Nametodf</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#teamtoname">TeamtoName</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#main-block">Main Block</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="mbhbCatalogFusion.html">MBHB Catalog Processor</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Run_fusion_MBHB.html">RunFusion Module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="visualization_mbhb.html">VisualizationMBHB Module</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">CATpyLISA</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">MBHBCatalogHandler</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/MassiveBinariesBlackHoles/mbhb_catalog_handler.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="mbhbcataloghandler">
+<h1>MBHBCatalogHandler<a class="headerlink" href="#mbhbcataloghandler" title="Link to this heading"></a></h1>
+<p>The <cite>MBHBCatalogHandler</cite> class provides tools for handling Massive Black Hole Binary (MBHB) catalogs. This includes loading, saving, and injecting data for evaluation purposes.</p>
+<section id="class-overview">
+<span id="module-mbhb_catalog_handler"></span><h2>Class Overview<a class="headerlink" href="#class-overview" title="Link to this heading"></a></h2>
+<p><strong>MBHBCatalogHandler</strong></p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">MBHBCatalogHandler</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Handles the loading, processing, and management of MBHB (Massive Black Hole Binary) catalogs.</span>
+
+<span class="sd">    Responsibilities:</span>
+<span class="sd">    - Load catalogs from specified paths or process them if not pre-saved.</span>
+<span class="sd">    - Store catalog data for later retrieval.</span>
+<span class="sd">    - Provide methods to access specific catalogs and their parameters.</span>
+<span class="sd">    - Manage parameter injections for testing and evaluation purposes.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">workdir</span><span class="p">,</span> <span class="n">savedata_path</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Initializes the MBHBCatalogHandler.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        workdir : str</span>
+<span class="sd">            Path to the working directory.</span>
+<span class="sd">        savedata_path : str</span>
+<span class="sd">            Path to the directory where catalog data will be saved.</span>
+
+<span class="sd">        Attributes</span>
+<span class="sd">        ----------</span>
+<span class="sd">        catalog_data : dict</span>
+<span class="sd">            Stores loaded catalogs.</span>
+<span class="sd">        injection_catalog : pandas.DataFrame</span>
+<span class="sd">            DataFrame for injection catalog data.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">pass</span>
+</pre></div>
+</div>
+</section>
+<section id="class-methods">
+<h2>Class Methods<a class="headerlink" href="#class-methods" title="Link to this heading"></a></h2>
+<section id="load-injection-catalog">
+<h3>load_injection_catalog<a class="headerlink" href="#load-injection-catalog" title="Link to this heading"></a></h3>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">load_injection_catalog</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Loads the injection catalog from a file, or initializes an empty catalog if the file does not exist.</span>
+
+<span class="sd">    Behavior:</span>
+<span class="sd">    ---------</span>
+<span class="sd">    - If the file exists, it reads the injection catalog from a CSV file into a pandas DataFrame.</span>
+<span class="sd">    - If the file does not exist, it initializes an empty DataFrame with predefined columns.</span>
+
+<span class="sd">    Parameters:</span>
+<span class="sd">    ----------</span>
+<span class="sd">    None</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">    -------</span>
+<span class="sd">    None</span>
+<span class="sd">        Updates `self.injection_catalog` with the loaded or initialized catalog.</span>
+
+<span class="sd">    Notes:</span>
+<span class="sd">    ------</span>
+<span class="sd">    The predefined columns include parameters, their errors, and the SNR (Signal-to-Noise Ratio).</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">pass</span>
+</pre></div>
+</div>
+</section>
+<section id="save-injection-catalog">
+<h3>save_injection_catalog<a class="headerlink" href="#save-injection-catalog" title="Link to this heading"></a></h3>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">save_injection_catalog</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Saves the current injection catalog to a file.</span>
+
+<span class="sd">    Behavior:</span>
+<span class="sd">    ---------</span>
+<span class="sd">    - Writes the DataFrame stored in `self.injection_catalog` to a CSV file.</span>
+
+<span class="sd">    Parameters:</span>
+<span class="sd">    ----------</span>
+<span class="sd">    None</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">    -------</span>
+<span class="sd">    None</span>
+<span class="sd">        Saves the catalog to a CSV file named `INJ_MBHB.csv`.</span>
+
+<span class="sd">    Notes:</span>
+<span class="sd">    ------</span>
+<span class="sd">    The CSV file is saved in the `Data` subdirectory under the `savedata_path`.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">pass</span>
+</pre></div>
+</div>
+</section>
+<section id="add-to-injection-catalog">
+<h3>add_to_injection_catalog<a class="headerlink" href="#add-to-injection-catalog" title="Link to this heading"></a></h3>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">add_to_injection_catalog</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">new_binaries</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Adds new binaries to the injection catalog.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    new_binaries : list of dict</span>
+<span class="sd">        List of dictionaries where each dictionary represents a new binary.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">pass</span>
+</pre></div>
+</div>
+</section>
+<section id="s2forinj">
+<h3>S2forINJ<a class="headerlink" href="#s2forinj" title="Link to this heading"></a></h3>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">S2forINJ</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">index</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Retrieves injection parameters for a specific binary by index.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    index : int</span>
+<span class="sd">        Index of the binary in the injection catalog.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    dict</span>
+<span class="sd">        Dictionary of injection parameters for the specified binary.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">pass</span>
+</pre></div>
+</div>
+</section>
+<section id="s2forcat">
+<h3>S2forCat<a class="headerlink" href="#s2forcat" title="Link to this heading"></a></h3>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">S2forCat</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">Cat</span><span class="p">,</span> <span class="n">index</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Retrieves parameters for a specific binary in a catalog by index.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    Cat : pandas.DataFrame</span>
+<span class="sd">        The catalog containing the binary data.</span>
+<span class="sd">    index : int</span>
+<span class="sd">        Index of the binary in the catalog.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    dict</span>
+<span class="sd">        Dictionary of parameters for the specified binary.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">pass</span>
+</pre></div>
+</div>
+</section>
+<section id="latexfromparmetersnames">
+<h3>Latexfromparmetersnames<a class="headerlink" href="#latexfromparmetersnames" title="Link to this heading"></a></h3>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">Latexfromparmetersnames</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">Params_string</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Converts parameter names into LaTeX-formatted strings.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    Params_string : str</span>
+<span class="sd">        Parameter name.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    str</span>
+<span class="sd">        LaTeX-formatted string for the parameter name.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">pass</span>
+</pre></div>
+</div>
+</section>
+<section id="nametodf">
+<h3>Nametodf<a class="headerlink" href="#nametodf" title="Link to this heading"></a></h3>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">Nametodf</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">Name</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Retrieves the catalog associated with a team name.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    Name : str</span>
+<span class="sd">        Name of the team (e.g., &#39;APC&#39;, &#39;USA&#39;).</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    pandas.DataFrame</span>
+<span class="sd">        The catalog associated with the team.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">pass</span>
+</pre></div>
+</div>
+</section>
+<section id="teamtoname">
+<h3>TeamtoName<a class="headerlink" href="#teamtoname" title="Link to this heading"></a></h3>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">TeamtoName</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">Team</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Maps a team code to its full name.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    Team : str</span>
+<span class="sd">        Team code.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    str</span>
+<span class="sd">        Full name of the team.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">pass</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="main-block">
+<h2>Main Block<a class="headerlink" href="#main-block" title="Link to this heading"></a></h2>
+<p>The <cite>__main__</cite> block demonstrates how to use the <cite>MBHBCatalogHandler</cite> class to manage and manipulate MBHB catalogs.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">&quot;__main__&quot;</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Main block for executing example use cases of the MBHBCatalogHandler.</span>
+
+<span class="sd">    This block demonstrates how to:</span>
+<span class="sd">    - Initialize an MBHBCatalogHandler object.</span>
+<span class="sd">    - Load catalogs for specific teams (e.g., APC, USA, AEI).</span>
+<span class="sd">    - Inject parameters into a catalog.</span>
+<span class="sd">    - Save the modified catalog.</span>
+<span class="sd">    - Add new binaries to the injection catalog.</span>
+
+<span class="sd">    Variables</span>
+<span class="sd">    ---------</span>
+<span class="sd">    workdir : str</span>
+<span class="sd">        Path to the working directory where raw data is stored.</span>
+<span class="sd">    savedata_path : str</span>
+<span class="sd">        Path to the directory where processed catalogs are stored.</span>
+<span class="sd">    injection_params : dict</span>
+<span class="sd">        Example parameters to inject into a catalog.</span>
+<span class="sd">    new_binaries : list of dict</span>
+<span class="sd">        Example new binaries to add to the injection catalog.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">workdir</span> <span class="o">=</span> <span class="s2">&quot;/home/gboileau/Documents/Postdoc/Data&quot;</span>
+    <span class="n">savedata_path</span> <span class="o">=</span> <span class="s2">&quot;/home/gboileau/Documents/Postdoc/MBHB_sangria/&quot;</span>
+
+    <span class="n">handler</span> <span class="o">=</span> <span class="n">MBHBCatalogHandler</span><span class="p">(</span><span class="n">workdir</span><span class="p">,</span> <span class="n">savedata_path</span><span class="p">)</span>
+
+    <span class="c1"># Load APC catalog</span>
+    <span class="n">handler</span><span class="o">.</span><span class="n">load_catalog</span><span class="p">(</span><span class="s2">&quot;APC&quot;</span><span class="p">,</span> <span class="p">[</span><span class="s1">&#39;apc-l2it&#39;</span><span class="p">])</span>
+    <span class="n">apc_catalog</span> <span class="o">=</span> <span class="n">handler</span><span class="o">.</span><span class="n">get_catalog</span><span class="p">(</span><span class="s2">&quot;APC&quot;</span><span class="p">)</span>
+
+    <span class="c1"># Inject parameters into the APC catalog</span>
+    <span class="n">injection_params</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="s2">&quot;injected_param1&quot;</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">rand</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">apc_catalog</span><span class="p">)),</span>
+        <span class="s2">&quot;injected_param2&quot;</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">rand</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">apc_catalog</span><span class="p">))</span> <span class="o">*</span> <span class="mi">10</span>
+    <span class="p">}</span>
+    <span class="n">handler</span><span class="o">.</span><span class="n">inject_parameters</span><span class="p">(</span><span class="s2">&quot;APC&quot;</span><span class="p">,</span> <span class="n">injection_params</span><span class="p">)</span>
+
+    <span class="c1"># Save the modified catalog</span>
+    <span class="n">handler</span><span class="o">.</span><span class="n">save_catalog</span><span class="p">(</span><span class="s2">&quot;APC&quot;</span><span class="p">)</span>
+
+    <span class="c1"># Load USA catalog</span>
+    <span class="n">handler</span><span class="o">.</span><span class="n">load_catalog</span><span class="p">(</span><span class="s2">&quot;USA&quot;</span><span class="p">,</span> <span class="p">[</span><span class="s1">&#39;msfc-montana&#39;</span><span class="p">])</span>
+    <span class="n">usa_catalog</span> <span class="o">=</span> <span class="n">handler</span><span class="o">.</span><span class="n">get_catalog</span><span class="p">(</span><span class="s2">&quot;USA&quot;</span><span class="p">)</span>
+
+    <span class="c1"># Load AEI catalog</span>
+    <span class="n">handler</span><span class="o">.</span><span class="n">load_catalog</span><span class="p">(</span><span class="s2">&quot;AEI&quot;</span><span class="p">,</span> <span class="p">[</span><span class="s1">&#39;erebor&#39;</span><span class="p">])</span>
+    <span class="n">aei_catalog</span> <span class="o">=</span> <span class="n">handler</span><span class="o">.</span><span class="n">get_catalog</span><span class="p">(</span><span class="s2">&quot;AEI&quot;</span><span class="p">)</span>
+
+    <span class="c1"># Load or initialize the injection catalog</span>
+    <span class="n">handler</span><span class="o">.</span><span class="n">load_injection_catalog</span><span class="p">()</span>
+
+    <span class="c1"># Add new binaries to the injection catalog</span>
+    <span class="n">new_binaries</span> <span class="o">=</span> <span class="p">[</span>
+        <span class="p">{</span>
+            <span class="s1">&#39;Deltat&#39;</span><span class="p">:</span> <span class="mf">0.5</span><span class="p">,</span> <span class="s1">&#39;dist&#39;</span><span class="p">:</span> <span class="mi">1000</span><span class="p">,</span> <span class="s1">&#39;beta&#39;</span><span class="p">:</span> <span class="mi">45</span><span class="p">,</span> <span class="s1">&#39;lambda&#39;</span><span class="p">:</span> <span class="mi">180</span><span class="p">,</span> <span class="s1">&#39;inc&#39;</span><span class="p">:</span> <span class="mi">90</span><span class="p">,</span> <span class="s1">&#39;m1&#39;</span><span class="p">:</span> <span class="mi">20</span><span class="p">,</span> <span class="s1">&#39;m2&#39;</span><span class="p">:</span> <span class="mi">15</span><span class="p">,</span>
+            <span class="s1">&#39;phi&#39;</span><span class="p">:</span> <span class="mf">1.57</span><span class="p">,</span> <span class="s1">&#39;psi&#39;</span><span class="p">:</span> <span class="mf">0.78</span><span class="p">,</span> <span class="s1">&#39;chi1&#39;</span><span class="p">:</span> <span class="mf">0.9</span><span class="p">,</span> <span class="s1">&#39;chi2&#39;</span><span class="p">:</span> <span class="mf">0.8</span><span class="p">,</span>
+            <span class="s1">&#39;Error_Deltat&#39;</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="s1">&#39;Error_dist&#39;</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="s1">&#39;Error_beta&#39;</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="s1">&#39;Error_lambda&#39;</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>
+            <span class="s1">&#39;Error_inc&#39;</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="s1">&#39;Error_m1&#39;</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="s1">&#39;Error_m2&#39;</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="s1">&#39;Error_phi&#39;</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="s1">&#39;Error_psi&#39;</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>
+            <span class="s1">&#39;Error_chi1&#39;</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="s1">&#39;Error_chi2&#39;</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="s1">&#39;SNR&#39;</span><span class="p">:</span> <span class="mi">10000</span>
+        <span class="p">}</span>
+    <span class="p">]</span>
+    <span class="n">handler</span><span class="o">.</span><span class="n">add_to_injection_catalog</span><span class="p">(</span><span class="n">new_binaries</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="mbhbeval.html" class="btn btn-neutral float-left" title="MBHB Evaluation" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="mbhbCatalogFusion.html" class="btn btn-neutral float-right" title="MBHB Catalog Processor" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2024, Guillaume Boileau.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

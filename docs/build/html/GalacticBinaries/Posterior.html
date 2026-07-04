@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Posterior Analysis Documentation &mdash; CATpyLISA 0.1.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=19f00094" />
+
+  
+  <!--[if lt IE 9]>
+    <script src="../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script src="../_static/jquery.js?v=5d32c60e"></script>
+        <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+        <script src="../_static/documentation_options.js?v=01f34227"></script>
+        <script src="../_static/doctools.js?v=9bcbadda"></script>
+        <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            CATpyLISA
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="gbeval.html">gbeval Module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Prior.html">Prior Module Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Check_VGB.html">CheckVBFusion Class Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Check_VGB.html#main-script-workflow">Main Script Workflow</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../MassiveBinariesBlackHoles/mbhbeval.html">MBHB Evaluation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../MassiveBinariesBlackHoles/mbhb_catalog_handler.html">MBHBCatalogHandler</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../MassiveBinariesBlackHoles/mbhbCatalogFusion.html">MBHB Catalog Processor</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../MassiveBinariesBlackHoles/Run_fusion_MBHB.html">RunFusion Module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../MassiveBinariesBlackHoles/visualization_mbhb.html">VisualizationMBHB Module</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">CATpyLISA</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Posterior Analysis Documentation</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/GalacticBinaries/Posterior.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="posterior-analysis-documentation">
+<h1>Posterior Analysis Documentation<a class="headerlink" href="#posterior-analysis-documentation" title="Link to this heading"></a></h1>
+<section id="introduction">
+<h2>Introduction<a class="headerlink" href="#introduction" title="Link to this heading"></a></h2>
+<p>This document provides a detailed guide to the <cite>Posterior.py</cite> module and its corresponding usage in <cite>main_posterior.py</cite>. These scripts are part of a broader framework for analyzing gravitational wave posterior distributions and generating comparative visualizations.</p>
+</section>
+<section id="posterior-py">
+<h2>Posterior.py<a class="headerlink" href="#posterior-py" title="Link to this heading"></a></h2>
+<p>This module contains the main logic for posterior analysis, including:
+- Conversion of input data into structured formats.
+- Application of frequency-based filters.
+- Generation of visualizations for comparing posterior distributions across datasets.</p>
+<section id="key-components">
+<h3>Key Components<a class="headerlink" href="#key-components" title="Link to this heading"></a></h3>
+<blockquote>
+<div><p><strong>Classes</strong>:</p>
+</div></blockquote>
+<ul class="simple">
+<li><dl class="simple">
+<dt><strong>PosteriorAnalyzer</strong>:</dt><dd><p>Provides the core functionality for preparing data, applying filters, and visualizing posterior distributions.</p>
+</dd>
+</dl>
+</li>
+</ul>
+<blockquote>
+<div><p><strong>Functions</strong>:</p>
+</div></blockquote>
+<ul class="simple">
+<li><p><cite>convert_to_array</cite>: Converts input data to a NumPy array.</p></li>
+<li><p><cite>build_dataset</cite>: Constructs datasets by extracting specified keys and applying optional filters.</p></li>
+<li><p><cite>apply_mask_after_removal</cite>: Applies masks to data arrays after removing specific elements.</p></li>
+<li><p><cite>frequency_near</cite>: Identifies frequencies near a given target.</p></li>
+<li><p><cite>observe_true</cite>: Evaluates observability of frequencies based on criteria like SNR and amplitude.</p></li>
+<li><p><cite>plot_corner_combine</cite>: Generates corner plots for visualizing multiple datasets.</p></li>
+<li><p><cite>plot_with_variations</cite>: Handles datasets with varying configurations for comparative analysis.</p></li>
+</ul>
+<blockquote>
+<div><p><strong>Example Usage</strong>:</p>
+</div></blockquote>
+<p>The following block demonstrates how to use the key components of <cite>PosteriorAnalyzer</cite>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">Posterior</span><span class="w"> </span><span class="kn">import</span> <span class="n">PosteriorAnalyzer</span>
+<span class="n">workdir</span> <span class="o">=</span> <span class="s2">&quot;/path/to/workdir&quot;</span>
+<span class="n">src_folder</span> <span class="o">=</span> <span class="s2">&quot;/path/to/output&quot;</span>
+<span class="n">analyzer</span> <span class="o">=</span> <span class="n">PosteriorAnalyzer</span><span class="p">(</span><span class="n">workdir</span><span class="p">,</span> <span class="n">src_folder</span><span class="p">,</span> <span class="n">close</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">data</span> <span class="o">=</span> <span class="n">analyzer</span><span class="o">.</span><span class="n">build_dataset</span><span class="p">(</span><span class="n">my_data</span><span class="p">,</span> <span class="n">keys</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;key1&#39;</span><span class="p">,</span> <span class="s1">&#39;key2&#39;</span><span class="p">])</span>
+</pre></div>
+</div>
+<section id="main-posterior-py">
+<h4>main_posterior.py<a class="headerlink" href="#main-posterior-py" title="Link to this heading"></a></h4>
+<p>This script serves as a practical demonstration of how to use the <cite>PosteriorAnalyzer</cite> class.</p>
+<blockquote>
+<div><p><strong>Workflow</strong>:</p>
+</div></blockquote>
+<ul class="simple">
+<li><p>Initializes the <cite>PosteriorAnalyzer</cite> object with specific configurations.</p></li>
+<li><p>Loads team datasets from <cite>ETH</cite>, <cite>APC</cite>, <cite>USA</cite>, <cite>AEI</cite>, and <cite>GEE</cite>.</p></li>
+<li><p>Defines parameter labels for analysis.</p></li>
+<li><p>Uses <cite>plot_corner_combine</cite> for generating comparative visualizations of posterior distributions.</p></li>
+<li><p>Evaluates observability criteria and refines results with additional visualizations.</p></li>
+</ul>
+<blockquote>
+<div><p><strong>Example Execution</strong>:</p>
+</div></blockquote>
+<p>The following demonstrates a typical run of <cite>main_posterior.py</cite>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">python</span> <span class="n">main_posterior</span><span class="o">.</span><span class="n">py</span>
+</pre></div>
+</div>
+</section>
+</section>
+</section>
+<section id="structure">
+<h2>Structure<a class="headerlink" href="#structure" title="Link to this heading"></a></h2>
+<p>The files are organized as follows:</p>
+<ul class="simple">
+<li><p><cite>Posterior.py</cite>: Contains the main logic for posterior analysis.</p></li>
+<li><p><cite>main_posterior.py</cite>: Demonstrates usage of the <cite>PosteriorAnalyzer</cite> class and its methods.</p></li>
+</ul>
+<p>The <cite>PosteriorAnalyzer</cite> class is the primary class for analyzing posterior distributions. It includes methods for data preparation, applying filters, and generating comparative visualizations.</p>
+<section id="attributes">
+<h3>Attributes<a class="headerlink" href="#attributes" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><dl class="simple">
+<dt><cite>workdir</cite>:</dt><dd><p>Path to the working directory for data and results.</p>
+</dd>
+</dl>
+</li>
+<li><dl class="simple">
+<dt><cite>src_folder</cite>:</dt><dd><p>Directory for saving output plots.</p>
+</dd>
+</dl>
+</li>
+<li><dl class="simple">
+<dt><cite>close</cite>:</dt><dd><p>Whether to automatically close plots after saving.</p>
+</dd>
+</dl>
+</li>
+<li><dl class="simple">
+<dt><cite>f_bin_1year</cite>:</dt><dd><p>Frequency bin corresponding to a one-year period.</p>
+</dd>
+</dl>
+</li>
+</ul>
+</section>
+<section id="id1">
+<h3>Key Components<a class="headerlink" href="#id1" title="Link to this heading"></a></h3>
+<blockquote>
+<div><p><strong>Classes</strong>:</p>
+</div></blockquote>
+<ul class="simple">
+<li><dl class="simple">
+<dt><strong>PosteriorAnalyzer</strong>:</dt><dd><p>Provides methods for constructing datasets, applying filters, and generating visualizations.</p>
+</dd>
+</dl>
+</li>
+</ul>
+<blockquote>
+<div><p><strong>Functions</strong>:</p>
+</div></blockquote>
+<ul class="simple">
+<li><p><cite>convert_to_array</cite>: Converts input data to a NumPy array.</p></li>
+<li><p><cite>build_dataset</cite>: Constructs datasets by extracting specified keys and applying optional filters.</p></li>
+<li><p><cite>apply_mask_after_removal</cite>: Applies masks after removing specific elements from arrays.</p></li>
+<li><p><cite>frequency_near</cite>: Identifies frequencies near a target value.</p></li>
+<li><p><cite>observe_true</cite>: Evaluates observability based on criteria like SNR and amplitude.</p></li>
+<li><p><cite>plot_corner_combine</cite>: Generates corner plots for comparative analysis.</p></li>
+<li><p><cite>plot_with_variations</cite>: Handles datasets with varying configurations.</p></li>
+</ul>
+<blockquote>
+<div><p><strong>Example Usage</strong>:</p>
+</div></blockquote>
+<p>The following demonstrates how to use <cite>PosteriorAnalyzer</cite>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">Posterior</span><span class="w"> </span><span class="kn">import</span> <span class="n">PosteriorAnalyzer</span>
+<span class="n">workdir</span> <span class="o">=</span> <span class="s2">&quot;/path/to/workdir&quot;</span>
+<span class="n">src_folder</span> <span class="o">=</span> <span class="s2">&quot;/path/to/output&quot;</span>
+<span class="n">analyzer</span> <span class="o">=</span> <span class="n">PosteriorAnalyzer</span><span class="p">(</span><span class="n">workdir</span><span class="p">,</span> <span class="n">src_folder</span><span class="p">,</span> <span class="n">close</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">datasets</span> <span class="o">=</span> <span class="n">analyzer</span><span class="o">.</span><span class="n">build_dataset</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">keys</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;key1&#39;</span><span class="p">,</span> <span class="s1">&#39;key2&#39;</span><span class="p">])</span>
+</pre></div>
+</div>
+<section id="function-documentation">
+<h4>Function Documentation<a class="headerlink" href="#function-documentation" title="Link to this heading"></a></h4>
+</section>
+</section>
+<section id="convert-to-array">
+<h3>convert_to_array<a class="headerlink" href="#convert-to-array" title="Link to this heading"></a></h3>
+<p>Converts input data into a NumPy array format.</p>
+<blockquote>
+<div><p>** Detailed Description:</p>
+</div></blockquote>
+<p>This function ensures that the input is in a compatible format for further numerical operations. It can handle both lists and existing NumPy arrays, returning a standardized format for consistency.</p>
+<blockquote>
+<div><p>** Parameters:
+- <cite>quantity</cite> : list or np.ndarray</p>
+<blockquote>
+<div><p>Input data to be converted.</p>
+</div></blockquote>
+</div></blockquote>
+<p>** Returns:
+- <cite>ndarray</cite></p>
+<blockquote>
+<div><p>A NumPy array containing the same data as the input.</p>
+</div></blockquote>
+<section id="example">
+<h4>Example<a class="headerlink" href="#example" title="Link to this heading"></a></h4>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">array</span> <span class="o">=</span> <span class="n">analyzer</span><span class="o">.</span><span class="n">convert_to_array</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">array</span><span class="p">)</span>  <span class="c1"># Output: array([1, 2, 3])</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="build-dataset">
+<h3>build_dataset<a class="headerlink" href="#build-dataset" title="Link to this heading"></a></h3>
+<p>Constructs a dataset by extracting specified keys and applying optional filters.</p>
+<p><a href="#id2"><span class="problematic" id="id3">**</span></a>Detailed Description</p>
+<p>This function extracts data corresponding to specific keys from a dictionary or DataFrame. Optionally, a filter can be applied to include only rows that satisfy certain conditions.</p>
+<blockquote>
+<div><p>** Parameters</p>
+<ul class="simple">
+<li><dl class="simple">
+<dt><cite>data</cite><span class="classifier">dict or pd.DataFrame</span></dt><dd><p>Source data from which to extract subsets.</p>
+</dd>
+</dl>
+</li>
+<li><dl class="simple">
+<dt><cite>keys</cite><span class="classifier">list of str</span></dt><dd><p>List of keys or column names to extract.</p>
+</dd>
+</dl>
+</li>
+<li><dl class="simple">
+<dt><cite>conditions</cite><span class="classifier">array-like, optional</span></dt><dd><p>Boolean mask to filter the data.</p>
+</dd>
+</dl>
+</li>
+</ul>
+<p>** Returns</p>
+</div></blockquote>
+<ul class="simple">
+<li><dl class="simple">
+<dt><cite>ndarray</cite></dt><dd><p>A NumPy array containing the filtered data for the specified keys.</p>
+</dd>
+</dl>
+</li>
+</ul>
+<p>** Example</p>
+<blockquote>
+<div><div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">dataset</span> <span class="o">=</span> <span class="n">analyzer</span><span class="o">.</span><span class="n">build_dataset</span><span class="p">(</span><span class="n">data</span><span class="o">=</span><span class="n">my_data</span><span class="p">,</span> <span class="n">keys</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;key1&#39;</span><span class="p">,</span> <span class="s1">&#39;key2&#39;</span><span class="p">],</span> <span class="n">conditions</span><span class="o">=</span><span class="n">my_conditions</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">dataset</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>  <span class="c1"># Output: (N, len(keys))</span>
+</pre></div>
+</div>
+</div></blockquote>
+</section>
+<section id="apply-mask-after-removal">
+<h3>apply_mask_after_removal<a class="headerlink" href="#apply-mask-after-removal" title="Link to this heading"></a></h3>
+<p>Applies a mask after removing specific indices from data arrays.</p>
+<section id="detailed-description">
+<h4>Detailed Description<a class="headerlink" href="#detailed-description" title="Link to this heading"></a></h4>
+<p>This function removes an element at a given index from two arrays and then applies a boolean mask to filter the remaining elements.</p>
+</section>
+<section id="parameters">
+<h4>Parameters<a class="headerlink" href="#parameters" title="Link to this heading"></a></h4>
+<ul class="simple">
+<li><dl class="simple">
+<dt><cite>input_array1</cite><span class="classifier">np.ndarray</span></dt><dd><p>First input array.</p>
+</dd>
+</dl>
+</li>
+<li><dl class="simple">
+<dt><cite>input_array2</cite><span class="classifier">np.ndarray</span></dt><dd><p>Second input array.</p>
+</dd>
+</dl>
+</li>
+<li><dl class="simple">
+<dt><cite>i</cite><span class="classifier">int</span></dt><dd><p>Index to remove from both arrays.</p>
+</dd>
+</dl>
+</li>
+<li><dl class="simple">
+<dt><cite>mask</cite><span class="classifier">array-like</span></dt><dd><p>Boolean mask to apply after removal.</p>
+</dd>
+</dl>
+</li>
+</ul>
+</section>
+<section id="returns">
+<h4>Returns<a class="headerlink" href="#returns" title="Link to this heading"></a></h4>
+<ul class="simple">
+<li><dl class="simple">
+<dt><cite>tuple</cite></dt><dd><p>Filtered arrays, each reduced to the elements satisfying the mask.</p>
+</dd>
+</dl>
+</li>
+</ul>
+</section>
+<section id="id4">
+<h4>Example<a class="headerlink" href="#id4" title="Link to this heading"></a></h4>
+<blockquote>
+<div><div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">analyzer</span><span class="o">.</span><span class="n">plot_corner_combine</span><span class="p">([</span><span class="n">data1</span><span class="p">,</span> <span class="n">data2</span><span class="p">],</span> <span class="p">[</span><span class="s1">&#39;Dataset 1&#39;</span><span class="p">,</span> <span class="s1">&#39;Dataset 2&#39;</span><span class="p">],</span> <span class="p">[</span><span class="s1">&#39;red&#39;</span><span class="p">,</span> <span class="s1">&#39;blue&#39;</span><span class="p">],</span> <span class="s1">&#39;Parameter&#39;</span><span class="p">,</span> <span class="p">[</span><span class="s1">&#39;Label 1&#39;</span><span class="p">,</span> <span class="s1">&#39;Label 2&#39;</span><span class="p">])</span>
+</pre></div>
+</div>
+</div></blockquote>
+</section>
+</section>
+<section id="plot-with-variations">
+<h3>plot_with_variations<a class="headerlink" href="#plot-with-variations" title="Link to this heading"></a></h3>
+<p>Generates plots for datasets with varying configurations.</p>
+<section id="id5">
+<h4>Detailed Description<a class="headerlink" href="#id5" title="Link to this heading"></a></h4>
+<p>This function allows the user to handle multiple datasets with different configurations such as colors, names, and sizes. It provides a flexible approach for visualizing variations in posterior data.</p>
+</section>
+<section id="id6">
+<h4>Parameters<a class="headerlink" href="#id6" title="Link to this heading"></a></h4>
+<ul class="simple">
+<li><dl class="simple">
+<dt><cite>datasets_info</cite><span class="classifier">list of dict</span></dt><dd><p>Each dictionary in the list contains keys such as <cite>datasets</cite>, <cite>names</cite>, and <cite>colors</cite>, representing individual datasets and their associated properties.</p>
+</dd>
+</dl>
+</li>
+<li><dl class="simple">
+<dt><cite>param_name</cite><span class="classifier">str</span></dt><dd><p>Name of the parameter used for saving the plot.</p>
+</dd>
+</dl>
+</li>
+<li><dl class="simple">
+<dt><cite>labels</cite><span class="classifier">list of str</span></dt><dd><p>Axis labels for the plot.</p>
+</dd>
+</dl>
+</li>
+<li><dl class="simple">
+<dt><cite>loc_legend</cite><span class="classifier">tuple, optional</span></dt><dd><p>Location of the legend in the plot.</p>
+</dd>
+</dl>
+</li>
+</ul>
+</section>
+<section id="id7">
+<h4>Returns<a class="headerlink" href="#id7" title="Link to this heading"></a></h4>
+<ul class="simple">
+<li><p>None</p></li>
+</ul>
+</section>
+<section id="id8">
+<h4>Example<a class="headerlink" href="#id8" title="Link to this heading"></a></h4>
+<blockquote>
+<div><div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">datasets_info</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="p">{</span><span class="s1">&#39;datasets&#39;</span><span class="p">:</span> <span class="n">data1</span><span class="p">,</span> <span class="s1">&#39;names&#39;</span><span class="p">:</span> <span class="s1">&#39;Dataset1&#39;</span><span class="p">,</span> <span class="s1">&#39;colors&#39;</span><span class="p">:</span> <span class="s1">&#39;red&#39;</span><span class="p">},</span>
+    <span class="p">{</span><span class="s1">&#39;datasets&#39;</span><span class="p">:</span> <span class="n">data2</span><span class="p">,</span> <span class="s1">&#39;names&#39;</span><span class="p">:</span> <span class="s1">&#39;Dataset2&#39;</span><span class="p">,</span> <span class="s1">&#39;colors&#39;</span><span class="p">:</span> <span class="s1">&#39;blue&#39;</span><span class="p">}</span>
+<span class="p">]</span>
+<span class="n">analyzer</span><span class="o">.</span><span class="n">plot_with_variations</span><span class="p">(</span><span class="n">datasets_info</span><span class="p">,</span> <span class="s1">&#39;ParameterName&#39;</span><span class="p">,</span> <span class="p">[</span><span class="s1">&#39;X-axis Label&#39;</span><span class="p">,</span> <span class="s1">&#39;Y-axis Label&#39;</span><span class="p">],</span> <span class="n">loc_legend</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">))</span>
+</pre></div>
+</div>
+</div></blockquote>
+</section>
+<section id="main-posterior-py-workflow">
+<h4>main_posterior.py Workflow<a class="headerlink" href="#main-posterior-py-workflow" title="Link to this heading"></a></h4>
+<p>The <cite>main_posterior.py</cite> script demonstrates the application of the <cite>PosteriorAnalyzer</cite> class for real-world posterior data analysis.</p>
+</section>
+</section>
+<section id="steps-in-the-script">
+<h3>Steps in the script:<a class="headerlink" href="#steps-in-the-script" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p><strong>Setup</strong>: Initializes the <cite>PosteriorAnalyzer</cite> object with the specified working directory and output folder.</p></li>
+<li><p><strong>Data Loading</strong>: Loads datasets from multiple teams such as <cite>ETH</cite>, <cite>APC</cite>, <cite>USA</cite>, <cite>AEI</cite>, and <cite>GEE</cite>.</p></li>
+<li><p><strong>Parameter Definition</strong>: Defines key parameters like <cite>Amplitude</cite> and <cite>Frequency</cite> for analysis.</p></li>
+<li><p><strong>Corner Plot Generation</strong>: Uses <cite>plot_corner_combine</cite> to create comparative visualizations of posterior distributions.</p></li>
+<li><p><strong>Observability Analysis</strong>: Applies the <cite>observe_true</cite> method to filter data based on observability criteria.</p></li>
+</ul>
+</section>
+<section id="execution-example">
+<h3>Execution Example<a class="headerlink" href="#execution-example" title="Link to this heading"></a></h3>
+<p>Run the script using the following command:</p>
+<blockquote>
+<div><div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>main_posterior.py
+</pre></div>
+</div>
+</div></blockquote>
+</section>
+<section id="file-outputs">
+<h3>File Outputs<a class="headerlink" href="#file-outputs" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p>Figures are saved in the designated <cite>src_folder</cite>.</p></li>
+<li><p>Processed datasets are visualized for each team.</p></li>
+</ul>
+<section id="additional-notes">
+<h4>Additional Notes<a class="headerlink" href="#additional-notes" title="Link to this heading"></a></h4>
+<p>Ensure that the working directory (<cite>workdir</cite>) is correctly set to avoid file path errors. All plots and results will be automatically saved in the specified <cite>src_folder</cite>.</p>
+</section>
+</section>
+<section id="id9">
+<h3>Steps in the script:<a class="headerlink" href="#id9" title="Link to this heading"></a></h3>
+<blockquote>
+<div><ul class="simple">
+<li><p><strong>Setup</strong>: Initializes the <cite>PosteriorAnalyzer</cite> object.</p></li>
+<li><p><strong>Data Loading</strong>: Loads datasets for multiple teams.</p></li>
+<li><p><strong>Analysis</strong>: Generates comparative corner plots and evaluates observability criteria.</p></li>
+<li><p><strong>Visualization</strong>: Creates refined visualizations for posterior distributions.</p></li>
+</ul>
+</div></blockquote>
+</section>
+<section id="id10">
+<h3>Execution Example<a class="headerlink" href="#id10" title="Link to this heading"></a></h3>
+<p>Run the script using:</p>
+<blockquote>
+<div><div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>main_posterior.py
+</pre></div>
+</div>
+</div></blockquote>
+</section>
+<section id="id11">
+<h3>File Outputs<a class="headerlink" href="#id11" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p>Figures are saved in the specified <cite>src_folder</cite>.</p></li>
+<li><p>Analysis results are visualized for each team.</p></li>
+</ul>
+<section id="conclusion">
+<h4>Conclusion<a class="headerlink" href="#conclusion" title="Link to this heading"></a></h4>
+<p>The <cite>Posterior.py</cite> and <cite>main_posterior.py</cite> modules form a cohesive framework for posterior analysis. By leveraging the <cite>PosteriorAnalyzer</cite> class, users can efficiently process and visualize posterior distributions, ensuring robust insights into gravitational wave data.</p>
+</section>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2024, Guillaume Boileau.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

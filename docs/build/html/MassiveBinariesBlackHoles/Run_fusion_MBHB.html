@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RunFusion Module &mdash; CATpyLISA 0.1.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=19f00094" />
+
+  
+  <!--[if lt IE 9]>
+    <script src="../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script src="../_static/jquery.js?v=5d32c60e"></script>
+        <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+        <script src="../_static/documentation_options.js?v=01f34227"></script>
+        <script src="../_static/doctools.js?v=9bcbadda"></script>
+        <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="VisualizationMBHB Module" href="visualization_mbhb.html" />
+    <link rel="prev" title="MBHB Catalog Processor" href="mbhbCatalogFusion.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            CATpyLISA
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../GalacticBinaries/gbeval.html">gbeval Module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../GalacticBinaries/Prior.html">Prior Module Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../GalacticBinaries/Check_VGB.html">CheckVBFusion Class Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../GalacticBinaries/Check_VGB.html#main-script-workflow">Main Script Workflow</a></li>
+</ul>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="mbhbeval.html">MBHB Evaluation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mbhb_catalog_handler.html">MBHBCatalogHandler</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mbhbCatalogFusion.html">MBHB Catalog Processor</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">RunFusion Module</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#classes">Classes</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#runfusion">RunFusion</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#methods">Methods</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#main-script">Main Script</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="visualization_mbhb.html">VisualizationMBHB Module</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">CATpyLISA</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">RunFusion Module</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/MassiveBinariesBlackHoles/Run_fusion_MBHB.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="runfusion-module">
+<h1>RunFusion Module<a class="headerlink" href="#runfusion-module" title="Link to this heading"></a></h1>
+<p>This module handles the fusion process for MBHB catalogs by managing
+directories, checking process completion, and running fusion algorithms.</p>
+<section id="classes">
+<h2>Classes<a class="headerlink" href="#classes" title="Link to this heading"></a></h2>
+<section id="runfusion">
+<h3>RunFusion<a class="headerlink" href="#runfusion" title="Link to this heading"></a></h3>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">RunFusion</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Handles the fusion process for MBHB catalogs by initializing directories,</span>
+<span class="sd">    checking completeness of processing steps, and performing fusion.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="methods">
+<h2>Methods<a class="headerlink" href="#methods" title="Link to this heading"></a></h2>
+<p><strong>__init__</strong></p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="n">src_folder</span><span class="p">,</span> <span class="n">fusion_folder</span><span class="p">,</span> <span class="n">nb_std</span><span class="p">,</span> <span class="n">submission_names</span><span class="p">,</span> <span class="n">params_sets</span><span class="p">,</span> <span class="n">folders</span><span class="p">,</span> <span class="n">load_names</span><span class="p">,</span> <span class="n">mbhb</span><span class="p">,</span> <span class="n">names</span><span class="p">,</span> <span class="n">catalogue</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Initializes the RunFusion class with the required parameters.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+</pre></div>
+</div>
+<p><strong>initialize_directories</strong></p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">initialize_directories</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Creates necessary directories for storing fusion results.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+</pre></div>
+</div>
+<p><strong>check_2sub_completed</strong></p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">check_2sub_completed</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Checks if the 2SUB fusion process is completed.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+</pre></div>
+</div>
+<p><strong>process_3sub_inj</strong></p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">process_3sub_inj</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Processes the 3SUB_INJ fusion, generating and saving intermediate results.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+</pre></div>
+</div>
+<p><strong>run</strong></p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">run</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Executes the fusion process for both 2SUB and 3SUB stages.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+</pre></div>
+</div>
+</section>
+<section id="main-script">
+<h2>Main Script<a class="headerlink" href="#main-script" title="Link to this heading"></a></h2>
+<p>The following script demonstrates how to use the <cite>RunFusion</cite> class for processing
+and fusion of MBHB catalogs. It initializes necessary parameters, directories,
+and executes the fusion pipeline.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">&quot;__main__&quot;</span><span class="p">:</span>
+    <span class="c1"># Define parameters for 2SUB and 3SUB processing</span>
+    <span class="n">Folders_2SUB</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;APC_USA&#39;</span><span class="p">,</span> <span class="s1">&#39;APC_AEI&#39;</span><span class="p">,</span> <span class="s1">&#39;USA_AEI&#39;</span><span class="p">]</span>
+    <span class="n">LoadName_2SUB</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;APC_USA&#39;</span><span class="p">,</span> <span class="s1">&#39;APC_AEI&#39;</span><span class="p">,</span> <span class="s1">&#39;USA_AEI&#39;</span><span class="p">]</span>
+    <span class="n">MBHB_2SUB</span> <span class="o">=</span> <span class="p">[</span>
+        <span class="p">[</span><span class="n">mbhb_apc</span><span class="p">,</span> <span class="n">mbhb_usa</span><span class="p">],</span>
+        <span class="p">[</span><span class="n">mbhb_apc</span><span class="p">,</span> <span class="n">mbhb_aei</span><span class="p">],</span>
+        <span class="p">[</span><span class="n">mbhb_usa</span><span class="p">,</span> <span class="n">mbhb_aei</span><span class="p">]</span>
+    <span class="p">]</span>
+    <span class="n">Names_2SUB</span> <span class="o">=</span> <span class="p">[</span>
+        <span class="p">[</span><span class="n">mbhb_apc</span><span class="o">.</span><span class="n">team</span><span class="p">,</span> <span class="n">mbhb_usa</span><span class="o">.</span><span class="n">team</span><span class="p">],</span>
+        <span class="p">[</span><span class="n">mbhb_apc</span><span class="o">.</span><span class="n">team</span><span class="p">,</span> <span class="n">mbhb_aei</span><span class="o">.</span><span class="n">team</span><span class="p">],</span>
+        <span class="p">[</span><span class="n">mbhb_usa</span><span class="o">.</span><span class="n">team</span><span class="p">,</span> <span class="n">mbhb_aei</span><span class="o">.</span><span class="n">team</span><span class="p">]</span>
+    <span class="p">]</span>
+    <span class="n">Catalogue_2SUB</span> <span class="o">=</span> <span class="p">[</span>
+        <span class="p">[</span><span class="n">catalogue_APC</span><span class="p">,</span> <span class="n">catalogue_USA</span><span class="p">],</span>
+        <span class="p">[</span><span class="n">catalogue_APC</span><span class="p">,</span> <span class="n">catalogue_AEI</span><span class="p">],</span>
+        <span class="p">[</span><span class="n">catalogue_USA</span><span class="p">,</span> <span class="n">catalogue_AEI</span><span class="p">]</span>
+    <span class="p">]</span>
+
+    <span class="n">Folders_3SUB</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;APC_USA_AEI_INJ&#39;</span><span class="p">,</span> <span class="s1">&#39;APC_AEI_USA_INJ&#39;</span><span class="p">,</span> <span class="s1">&#39;USA_AEI_APC_INJ&#39;</span><span class="p">]</span>
+    <span class="n">LoadName_3SUB</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;APC_USA_AEI&#39;</span><span class="p">,</span> <span class="s1">&#39;APC_AEI_USA&#39;</span><span class="p">,</span> <span class="s1">&#39;USA_AEI_APC&#39;</span><span class="p">]</span>
+    <span class="n">MBHB_3SUB</span> <span class="o">=</span> <span class="p">[</span>
+        <span class="p">[</span><span class="n">mbhb_apc</span><span class="p">,</span> <span class="n">mbhb_usa</span><span class="p">,</span> <span class="n">mbhb_aei</span><span class="p">,</span> <span class="n">mbhb_apc</span><span class="p">],</span>
+        <span class="p">[</span><span class="n">mbhb_apc</span><span class="p">,</span> <span class="n">mbhb_aei</span><span class="p">,</span> <span class="n">mbhb_usa</span><span class="p">,</span> <span class="n">mbhb_apc</span><span class="p">],</span>
+        <span class="p">[</span><span class="n">mbhb_usa</span><span class="p">,</span> <span class="n">mbhb_aei</span><span class="p">,</span> <span class="n">mbhb_apc</span><span class="p">,</span> <span class="n">mbhb_aei</span><span class="p">]</span>
+    <span class="p">]</span>
+    <span class="n">Names_3SUB</span> <span class="o">=</span> <span class="p">[</span>
+        <span class="p">[</span><span class="n">mbhb_apc</span><span class="o">.</span><span class="n">team</span><span class="p">,</span> <span class="n">mbhb_usa</span><span class="o">.</span><span class="n">team</span><span class="p">,</span> <span class="n">mbhb_aei</span><span class="o">.</span><span class="n">team</span><span class="p">,</span> <span class="s1">&#39;Injection&#39;</span><span class="p">],</span>
+        <span class="p">[</span><span class="n">mbhb_apc</span><span class="o">.</span><span class="n">team</span><span class="p">,</span> <span class="n">mbhb_aei</span><span class="o">.</span><span class="n">team</span><span class="p">,</span> <span class="n">mbhb_usa</span><span class="o">.</span><span class="n">team</span><span class="p">,</span> <span class="s1">&#39;Injection&#39;</span><span class="p">],</span>
+        <span class="p">[</span><span class="n">mbhb_usa</span><span class="o">.</span><span class="n">team</span><span class="p">,</span> <span class="n">mbhb_aei</span><span class="o">.</span><span class="n">team</span><span class="p">,</span> <span class="n">mbhb_apc</span><span class="o">.</span><span class="n">team</span><span class="p">,</span> <span class="s1">&#39;Injection&#39;</span><span class="p">]</span>
+    <span class="p">]</span>
+    <span class="n">Catalogue_3SUB</span> <span class="o">=</span> <span class="p">[</span>
+        <span class="p">[</span><span class="n">catalogue_APC</span><span class="p">,</span> <span class="n">catalogue_USA</span><span class="p">,</span> <span class="n">catalogue_AEI</span><span class="p">,</span> <span class="n">catalogue_INJ</span><span class="p">],</span>
+        <span class="p">[</span><span class="n">catalogue_APC</span><span class="p">,</span> <span class="n">catalogue_AEI</span><span class="p">,</span> <span class="n">catalogue_USA</span><span class="p">,</span> <span class="n">catalogue_INJ</span><span class="p">],</span>
+        <span class="p">[</span><span class="n">catalogue_USA</span><span class="p">,</span> <span class="n">catalogue_AEI</span><span class="p">,</span> <span class="n">catalogue_APC</span><span class="p">,</span> <span class="n">catalogue_INJ</span><span class="p">]</span>
+    <span class="p">]</span>
+
+    <span class="c1"># Initialize and run the 2SUB fusion process</span>
+    <span class="n">fusion_runner_2SUB</span> <span class="o">=</span> <span class="n">RunFusion</span><span class="p">(</span>
+        <span class="n">src_folder</span><span class="o">=</span><span class="s2">&quot;/path/to/src_folder/&quot;</span><span class="p">,</span>
+        <span class="n">fusion_folder</span><span class="o">=</span><span class="s2">&quot;/path/to/fusion_folder/&quot;</span><span class="p">,</span>
+        <span class="n">nb_std</span><span class="o">=</span><span class="p">[</span><span class="mi">5</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span>
+        <span class="n">submission_names</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;APC&#39;</span><span class="p">,</span> <span class="s1">&#39;USA&#39;</span><span class="p">],</span>
+        <span class="n">params_sets</span><span class="o">=</span><span class="p">[[</span><span class="s1">&#39;Deltat&#39;</span><span class="p">],</span> <span class="p">[</span><span class="s1">&#39;Deltat&#39;</span><span class="p">,</span> <span class="s1">&#39;m1&#39;</span><span class="p">]],</span>
+        <span class="n">folders</span><span class="o">=</span><span class="n">Folders_2SUB</span><span class="p">,</span>
+        <span class="n">load_names</span><span class="o">=</span><span class="n">LoadName_2SUB</span><span class="p">,</span>
+        <span class="n">mbhb</span><span class="o">=</span><span class="n">MBHB_2SUB</span><span class="p">,</span>
+        <span class="n">names</span><span class="o">=</span><span class="n">Names_2SUB</span><span class="p">,</span>
+        <span class="n">catalogue</span><span class="o">=</span><span class="n">Catalogue_2SUB</span>
+    <span class="p">)</span>
+    <span class="n">fusion_runner_2SUB</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
+
+    <span class="c1"># Initialize and run the 3SUB fusion process</span>
+    <span class="n">fusion_runner_3SUB</span> <span class="o">=</span> <span class="n">RunFusion</span><span class="p">(</span>
+        <span class="n">src_folder</span><span class="o">=</span><span class="s2">&quot;/path/to/src_folder/&quot;</span><span class="p">,</span>
+        <span class="n">fusion_folder</span><span class="o">=</span><span class="s2">&quot;/path/to/fusion_folder/&quot;</span><span class="p">,</span>
+        <span class="n">nb_std</span><span class="o">=</span><span class="p">[</span><span class="mi">5</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span>
+        <span class="n">submission_names</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;APC&#39;</span><span class="p">,</span> <span class="s1">&#39;USA&#39;</span><span class="p">,</span> <span class="s1">&#39;AEI&#39;</span><span class="p">],</span>
+        <span class="n">params_sets</span><span class="o">=</span><span class="p">[[</span><span class="s1">&#39;Deltat&#39;</span><span class="p">],</span> <span class="p">[</span><span class="s1">&#39;Deltat&#39;</span><span class="p">,</span> <span class="s1">&#39;m1&#39;</span><span class="p">,</span> <span class="s1">&#39;m2&#39;</span><span class="p">]],</span>
+        <span class="n">folders</span><span class="o">=</span><span class="n">Folders_3SUB</span><span class="p">,</span>
+        <span class="n">load_names</span><span class="o">=</span><span class="n">LoadName_3SUB</span><span class="p">,</span>
+        <span class="n">mbhb</span><span class="o">=</span><span class="n">MBHB_3SUB</span><span class="p">,</span>
+        <span class="n">names</span><span class="o">=</span><span class="n">Names_3SUB</span><span class="p">,</span>
+        <span class="n">catalogue</span><span class="o">=</span><span class="n">Catalogue_3SUB</span>
+    <span class="p">)</span>
+    <span class="n">fusion_runner_3SUB</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
+</pre></div>
+</div>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="mbhbCatalogFusion.html" class="btn btn-neutral float-left" title="MBHB Catalog Processor" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="visualization_mbhb.html" class="btn btn-neutral float-right" title="VisualizationMBHB Module" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2024, Guillaume Boileau.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

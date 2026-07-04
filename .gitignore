@@ -1,0 +1,7 @@
+# Ignore the Data directory
+Data/
+/linked_data/*
+config.yaml
+__pycache__/
+config.yaml
+*.pyc

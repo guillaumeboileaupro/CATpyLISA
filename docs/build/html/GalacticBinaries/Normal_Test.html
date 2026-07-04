@@ -1,0 +1,1597 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Normal_Test Documentation &mdash; CATpyLISA 0.1.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=19f00094" />
+
+  
+  <!--[if lt IE 9]>
+    <script src="../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script src="../_static/jquery.js?v=5d32c60e"></script>
+        <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+        <script src="../_static/documentation_options.js?v=01f34227"></script>
+        <script src="../_static/doctools.js?v=9bcbadda"></script>
+        <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            CATpyLISA
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="gbeval.html">gbeval Module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Prior.html">Prior Module Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Check_VGB.html">CheckVBFusion Class Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Check_VGB.html#main-script-workflow">Main Script Workflow</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../MassiveBinariesBlackHoles/mbhbeval.html">MBHB Evaluation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../MassiveBinariesBlackHoles/mbhb_catalog_handler.html">MBHBCatalogHandler</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../MassiveBinariesBlackHoles/mbhbCatalogFusion.html">MBHB Catalog Processor</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../MassiveBinariesBlackHoles/Run_fusion_MBHB.html">RunFusion Module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../MassiveBinariesBlackHoles/visualization_mbhb.html">VisualizationMBHB Module</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">CATpyLISA</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Normal_Test Documentation</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/GalacticBinaries/Normal_Test.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="normal-test-documentation">
+<h1>Normal_Test Documentation<a class="headerlink" href="#normal-test-documentation" title="Link to this heading"></a></h1>
+<section id="introduction">
+<h2>Introduction<a class="headerlink" href="#introduction" title="Link to this heading"></a></h2>
+<p>The <cite>Normal_Test</cite> module is a powerful tool for assessing the normality of data through statistical analysis.
+It implements three widely used statistical tests: the Shapiro-Wilk test, the Kolmogorov-Smirnov test,
+and the Agostino-Pearson test. These tests help determine whether a dataset follows a normal distribution,
+a critical assumption for many statistical methods and models.</p>
+</section>
+<section id="statistical-tests">
+<h2>Statistical Tests<a class="headerlink" href="#statistical-tests" title="Link to this heading"></a></h2>
+<p>The <cite>Normal_Test</cite> module incorporates three main statistical tests to evaluate the normality of data distributions. Each test is tailored for specific scenarios and provides unique insights.</p>
+<section id="shapiro-wilk-test">
+<h3>Shapiro-Wilk Test<a class="headerlink" href="#shapiro-wilk-test" title="Link to this heading"></a></h3>
+<p>The Shapiro-Wilk test is one of the most commonly used tests for assessing normality in a dataset.</p>
+<ul class="simple">
+<li><p><strong>Statistic (W)</strong>: The test generates a statistic, W, where values closer to 1 indicate stronger similarity to a normal distribution.</p></li>
+<li><p><strong>p-value</strong>: A p-value less than 0.05 suggests that the null hypothesis of normality is rejected.</p></li>
+<li><p><strong>Use Case</strong>: Particularly effective for small to medium-sized datasets.</p></li>
+</ul>
+<p>The Shapiro-Wilk test evaluates how well the data matches the properties of a normal distribution by comparing observed data quantiles against expected normal quantiles.</p>
+</section>
+<section id="kolmogorov-smirnov-test">
+<h3>Kolmogorov-Smirnov Test<a class="headerlink" href="#kolmogorov-smirnov-test" title="Link to this heading"></a></h3>
+<p>The Kolmogorov-Smirnov (K-S) test compares a sample’s empirical distribution with a theoretical reference distribution.</p>
+<ul class="simple">
+<li><p><strong>Statistic (D)</strong>: The statistic, D, represents the maximum distance between the empirical and theoretical cumulative distribution functions.</p></li>
+<li><p><strong>p-value</strong>: A p-value below 0.05 indicates a significant difference from the reference distribution.</p></li>
+<li><p><strong>Use Case</strong>: Effective for large datasets but can lack sensitivity for smaller datasets.</p></li>
+</ul>
+<p>The K-S test can detect deviations such as shifts or spreads in the dataset relative to the theoretical distribution.</p>
+</section>
+<section id="agostino-pearson-test">
+<h3>Agostino-Pearson Test<a class="headerlink" href="#agostino-pearson-test" title="Link to this heading"></a></h3>
+<p>The Agostino-Pearson test assesses normality by analyzing the skewness and kurtosis of a dataset.</p>
+<ul class="simple">
+<li><p><strong>Statistic (K²)</strong>: Combines measures of skewness (asymmetry) and kurtosis (tailedness) into a single value.</p></li>
+<li><p><strong>p-value</strong>: If the p-value is below 0.05, the data significantly deviates from a normal distribution.</p></li>
+<li><p><strong>Use Case</strong>: Best suited for moderate to large datasets.</p></li>
+</ul>
+<p>This test evaluates whether the asymmetry and peak characteristics of the data deviate significantly from those of a normal distribution.</p>
+</section>
+</section>
+<section id="tests-explained">
+<h2>Tests Explained<a class="headerlink" href="#tests-explained" title="Link to this heading"></a></h2>
+<section id="id1">
+<h3>Shapiro-Wilk Test<a class="headerlink" href="#id1" title="Link to this heading"></a></h3>
+<p>The Shapiro-Wilk test evaluates whether a dataset is drawn from a normal distribution. It is particularly
+useful for small to medium-sized datasets and is one of the most powerful normality tests available.</p>
+<ul class="simple">
+<li><p><strong>Null Hypothesis</strong> (<em>H_0</em>): The dataset follows a normal distribution.</p></li>
+<li><p><strong>Alternative Hypothesis</strong> (<em>H_1</em>): The dataset does not follow a normal distribution.</p></li>
+</ul>
+<p>The test computes a statistic <em>W</em>, which measures how well the data matches a normal distribution. The closer <em>W</em> is to 1, the more likely the data is normally distributed. A <em>p</em> value is also calculated:
+- If <em>p &lt; 0.05</em>, reject <em>H_0</em>: the data is not normally distributed.
+- If <em>p &gt;= 0.05</em>, fail to reject <em>H_0</em>: the data may be normally distributed.</p>
+<p>The Shapiro-Wilk test is particularly sensitive to departures from normality in small datasets. However, its sensitivity may decrease for very large datasets, where even small deviations from normality can lead to a rejection of <em>H_0</em>.</p>
+</section>
+<section id="id2">
+<h3>Kolmogorov-Smirnov Test<a class="headerlink" href="#id2" title="Link to this heading"></a></h3>
+<p>The Kolmogorov-Smirnov (K-S) test compares the empirical cumulative distribution function (ECDF) of a dataset
+to a reference distribution (e.g., a normal distribution). It is versatile and works with datasets of various sizes.</p>
+<ul class="simple">
+<li><p><strong>Null Hypothesis</strong> (<em>H_0</em>): The dataset follows the reference distribution.</p></li>
+<li><p><strong>Alternative Hypothesis</strong> (<em>H_1</em>): The dataset does not follow the reference distribution.</p></li>
+</ul>
+<p>The test calculates a statistic <em>D</em>, which represents the maximum difference between the ECDF of the data
+and the CDF of the reference distribution. A <em>p</em> value is also calculated:
+- If <em>p &lt; 0.05</em>, reject <em>H_0</em>: the dataset significantly differs from the reference distribution.
+- If <em>p &gt;= 0.05</em>, fail to reject <em>H_0</em>: the dataset may follow the reference distribution.</p>
+<p>The K-S test is less sensitive to deviations in the tails of the distribution and works best for larger datasets. However, it is less powerful than the Shapiro-Wilk test for small datasets.</p>
+</section>
+<section id="id3">
+<h3>Agostino-Pearson Test<a class="headerlink" href="#id3" title="Link to this heading"></a></h3>
+<p>The Agostino-Pearson test evaluates normality by combining skewness (asymmetry of the distribution)
+and kurtosis (tailedness of the distribution) into a single test statistic. It is ideal for medium to large datasets.</p>
+<ul class="simple">
+<li><p><strong>Null Hypothesis</strong> (<em>H_0</em>): The dataset follows a normal distribution.</p></li>
+<li><p><strong>Alternative Hypothesis</strong> (<em>H_1</em>): The dataset does not follow a normal distribution.</p></li>
+</ul>
+<p>The test computes the skewness (<em>g_1</em>) and kurtosis (<em>g_2</em>) of the dataset. These are used to calculate
+a statistic <em>K^2</em>, which combines both metrics. The <em>p</em> value associated with <em>K^2</em> determines the result:
+- If <em>p &lt; 0.05</em>, reject <em>H_0</em>: the data is not normally distributed.
+- If <em>p &gt;= 0.05</em>, fail to reject <em>H_0</em>: the data may be normally distributed.</p>
+<p>The Agostino-Pearson test is particularly powerful for detecting deviations from normality in both skewness and kurtosis. However, it requires a minimum sample size to provide reliable results.</p>
+<p>Together, these three tests offer complementary insights into normality. The Shapiro-Wilk test excels for smaller datasets, the Kolmogorov-Smirnov test is flexible for larger datasets, and the Agostino-Pearson test provides additional granularity by analyzing skewness and kurtosis.</p>
+</section>
+</section>
+<section id="purpose-and-scope">
+<h2>Purpose and Scope<a class="headerlink" href="#purpose-and-scope" title="Link to this heading"></a></h2>
+<p>The <cite>Normal_Test</cite> module is designed to assess the normality of datasets submitted by various teams. It applies rigorous statistical testing and visualization techniques to evaluate deviations from normality. By automating the analysis process, the module provides clarity on the statistical properties of datasets, ensuring the reliability of downstream analyses.</p>
+<p>This tool is particularly suited for datasets from astrophysics experiments or other scientific domains where statistical integrity is essential.</p>
+</section>
+<section id="key-concepts">
+<h2>Key Concepts<a class="headerlink" href="#key-concepts" title="Link to this heading"></a></h2>
+<section id="statistical-normality">
+<h3>Statistical Normality<a class="headerlink" href="#statistical-normality" title="Link to this heading"></a></h3>
+<p>Statistical normality is a fundamental property in data analysis. A dataset is considered normal if its distribution aligns with the Gaussian (or normal) distribution, characterized by its symmetrical bell shape. Assessing normality is a prerequisite for many statistical methods and tests.</p>
+</section>
+<section id="statistical-tests-implemented">
+<h3>Statistical Tests Implemented<a class="headerlink" href="#statistical-tests-implemented" title="Link to this heading"></a></h3>
+<p>The module employs three key tests:</p>
+<ul class="simple">
+<li><p><strong>Shapiro-Wilk Test</strong>:
+The Shapiro-Wilk test assesses whether a dataset follows a normal distribution. The statistic (W) measures alignment with normality, with values closer to 1 indicating greater normality. The p-value determines significance; if it is less than 0.05, the null hypothesis of normality is rejected. This test is most effective for small-to-medium sample sizes.</p></li>
+<li><p><strong>Kolmogorov-Smirnov Test</strong>:
+The Kolmogorov-Smirnov test compares the dataset’s empirical distribution to a theoretical normal distribution. The statistic (D) represents the largest difference between the empirical and theoretical distributions. A p-value below 0.05 suggests significant deviation from normality. This test is applicable to datasets of all sizes but is less powerful for small samples.</p></li>
+<li><p><strong>Agostino-Pearson Test</strong>:
+The Agostino-Pearson test evaluates normality by analyzing skewness (asymmetry) and kurtosis (peakedness). The statistic (K^2) combines these measures to detect deviations from normality. A p-value below 0.05 indicates significant non-normality. This test is particularly suited for medium-to-large datasets.</p></li>
+</ul>
+</section>
+</section>
+<section id="workflow-overview">
+<h2>Workflow Overview<a class="headerlink" href="#workflow-overview" title="Link to this heading"></a></h2>
+<p>The <cite>Normal_Test</cite> module follows a streamlined workflow:</p>
+<ul class="simple">
+<li><p><strong>Dataset Loading</strong>:
+Submissions from different teams are loaded into a structured format to ensure compatibility with statistical tests.</p></li>
+<li><p><strong>Application of Statistical Tests</strong>:
+The Shapiro-Wilk, Kolmogorov-Smirnov, and Agostino-Pearson tests are applied to each dataset, computing statistics ((W), (D), (K^2)) and p-values for all parameters.</p></li>
+<li><p><strong>Visualization</strong>:
+Comparative plots are generated for each test and dataset, highlighting parameters that deviate significantly from normality.</p></li>
+<li><p><strong>Output Generation</strong>:
+Test results and visualizations are saved in predefined directories for easy access and further analysis.</p></li>
+</ul>
+</section>
+<section id="input-data-structure">
+<h2>Input Data Structure<a class="headerlink" href="#input-data-structure" title="Link to this heading"></a></h2>
+<p>The module accepts datasets structured as CSV files, with each file containing the following columns:</p>
+<ul class="simple">
+<li><p><cite>Frequency</cite>: Frequency values for the data.</p></li>
+<li><p><cite>Amplitude</cite>: Signal amplitude values.</p></li>
+<li><p><cite>fdot</cite>: Frequency derivative values.</p></li>
+<li><p><cite>EclipticLatitude</cite>: Latitude in radians.</p></li>
+<li><p><cite>EclipticLongitude</cite>: Longitude in radians.</p></li>
+<li><p><cite>Inclination</cite>: Inclination angle in radians.</p></li>
+<li><p><cite>InitialPhase</cite>: Initial phase of the signal.</p></li>
+<li><p><cite>Polarization</cite>: Polarization angle.</p></li>
+</ul>
+<p>Each CSV file corresponds to a submission from a team, and its name indicates the team (e.g., <cite>APC_full.csv</cite>).</p>
+</section>
+<section id="output-data-structure">
+<h2>Output Data Structure<a class="headerlink" href="#output-data-structure" title="Link to this heading"></a></h2>
+<p>The module produces the following outputs:</p>
+<p><strong>Visualizations</strong>:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>Plots for each statistical test (e.g., Shapiro-Wilk, Kolmogorov-Smirnov, Agostino-Pearson).</p></li>
+<li><p>Comparative visualizations highlighting significant deviations from normality.</p></li>
+</ul>
+</div></blockquote>
+<dl class="simple">
+<dt><strong>Processed CSV Files</strong>:</dt><dd><p>CSV files containing the computed statistics ((W), (D), (K^2)) and p-values for each parameter.</p>
+</dd>
+<dt><strong>Summary Reports</strong>:</dt><dd><p>Summary statistics and visualizations stored in dedicated directories for each test and team.</p>
+</dd>
+</dl>
+</section>
+<section id="classes-and-methods">
+<h2>Classes and Methods<a class="headerlink" href="#classes-and-methods" title="Link to this heading"></a></h2>
+<p>The main class in the module is <cite>NormalTestProcessor</cite>. It handles the following:</p>
+<dl class="simple">
+<dt><strong>Initialization</strong>:</dt><dd><p>Sets the working directory, source folder for plots, and folder for loading datasets.</p>
+</dd>
+<dt><strong>Data Loading</strong>:</dt><dd><p>Reads CSV files for each submission and prepares them for analysis.</p>
+</dd>
+<dt><strong>Statistical Testing</strong>:</dt><dd><p>Applies the Shapiro-Wilk, Kolmogorov-Smirnov, and Agostino-Pearson tests to the datasets.</p>
+</dd>
+<dt><strong>Visualization</strong>:</dt><dd><p>Generates plots for the test results, including mean-over-standard-deviation plots and comparative analyses.</p>
+</dd>
+<dt><strong>File Management</strong>:</dt><dd><p>Saves results and visualizations in organized directories.</p>
+</dd>
+</dl>
+<p>Each method in the class is designed for modularity, allowing users to execute specific tests or generate custom visualizations.</p>
+<section id="normaltestprocessor-class">
+<h3>NormalTestProcessor Class<a class="headerlink" href="#normaltestprocessor-class" title="Link to this heading"></a></h3>
+<section id="attributes">
+<h4>Attributes<a class="headerlink" href="#attributes" title="Link to this heading"></a></h4>
+<ul class="simple">
+<li><p><strong>`workdir`</strong> <em>(str)</em>:
+The working directory for all data processing and outputs.</p></li>
+<li><p><strong>`src_folder`</strong> <em>(str)</em>:
+Directory where output plots and visualizations are saved.</p></li>
+<li><p><strong>`load_data_folder`</strong> <em>(str)</em>:
+Path to the directory containing the input data files.</p></li>
+<li><p><strong>`params`</strong> <em>(list[str])</em>:
+List of parameter names analyzed (e.g., <cite>Frequency</cite>, <cite>Amplitude</cite>).</p></li>
+<li><p><strong>`string_params`</strong> <em>(list[str])</em>:
+Human-readable labels for parameters, used in visualizations.</p></li>
+<li><p><strong>`short_string_params`</strong> <em>(list[str])</em>:
+Abbreviated labels for parameters, useful in compact plots.</p></li>
+</ul>
+</section>
+<section id="methods">
+<h4>Methods<a class="headerlink" href="#methods" title="Link to this heading"></a></h4>
+</section>
+</section>
+</section>
+<section id="functions">
+<h2>Functions<a class="headerlink" href="#functions" title="Link to this heading"></a></h2>
+<section id="init">
+<h3>__init__<a class="headerlink" href="#init" title="Link to this heading"></a></h3>
+<p>Initializes the <cite>NormalTestProcessor</cite> class with required paths and constants.</p>
+<blockquote>
+<div><p><strong>Parameters</strong>:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p><cite>workdir</cite> (<em>str</em>): Working directory containing data files.</p></li>
+<li><p><cite>src_folder</cite> (<em>str</em>): Directory to save plots and results.</p></li>
+<li><p><cite>load_data_folder</cite> (<em>str</em>): Directory containing loaded posterior data.</p></li>
+</ul>
+</div></blockquote>
+<dl class="simple">
+<dt><strong>Purpose</strong>:</dt><dd><p>Sets up the processing environment for normality tests, including Shapiro-Wilk, Kolmogorov-Smirnov, and Agostino-Pearson tests. It also initializes visualization settings and stores team-specific configurations.</p>
+</dd>
+</dl>
+<p><strong>Returns</strong>: None.</p>
+<p><strong>Example</strong>:</p>
+</div></blockquote>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">processor</span> <span class="o">=</span> <span class="n">NormalTestProcessor</span><span class="p">(</span><span class="s2">&quot;/path/to/workdir&quot;</span><span class="p">,</span> <span class="s2">&quot;/path/to/src&quot;</span><span class="p">,</span> <span class="s2">&quot;/path/to/data&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Processor initialized successfully.&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="colorsub">
+<h3>colorsub<a class="headerlink" href="#colorsub" title="Link to this heading"></a></h3>
+<p>Returns a color based on the team name.</p>
+<blockquote>
+<div><p><strong>Parameters</strong>: <cite>namesub</cite> (<em>str</em>): Name of the team.</p>
+<p><strong>Returns</strong>:  (<em>str</em>): Color associated with the team.</p>
+<dl class="simple">
+<dt><strong>Purpose</strong>:</dt><dd><p>Assigns a specific color to each team for consistent visualization in plots.</p>
+</dd>
+</dl>
+<p><strong>Example</strong>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">color</span> <span class="o">=</span> <span class="n">processor</span><span class="o">.</span><span class="n">colorsub</span><span class="p">(</span><span class="s2">&quot;apc-l2it&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Color for APC: </span><span class="si">{</span><span class="n">color</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div></blockquote>
+</section>
+<section id="nametogb">
+<h3>nametogb<a class="headerlink" href="#nametogb" title="Link to this heading"></a></h3>
+<p>Retrieves the <cite>GBEval</cite> object or “injection” corresponding to the given name.</p>
+<blockquote>
+<div><p><strong>Parameters</strong>: <cite>name</cite> (<em>str</em>): Name of the dataset (e.g., <cite>“APC”</cite>, <cite>“USA”</cite>, <cite>“ETH”</cite>, <cite>“AEI”</cite>, <cite>“INJ”</cite>).</p>
+<p><strong>Returns</strong>:  Corresponding <cite>GBEval</cite> object or <cite>“injection”</cite>.</p>
+<dl class="simple">
+<dt><strong>Purpose</strong>:</dt><dd><p>Maps dataset names to their respective objects or identifiers for further processing.</p>
+</dd>
+</dl>
+<p><strong>Example</strong>:</p>
+<blockquote>
+<div><div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">gb_object</span> <span class="o">=</span> <span class="n">processor</span><span class="o">.</span><span class="n">nametogb</span><span class="p">(</span><span class="s2">&quot;APC&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;GBEval Object: </span><span class="si">{</span><span class="n">gb_object</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div></blockquote>
+</div></blockquote>
+<p>—</p>
+</section>
+<section id="nametocat">
+<h3>nametocat<a class="headerlink" href="#nametocat" title="Link to this heading"></a></h3>
+<p>Retrieves the DataFrame corresponding to the given dataset name.</p>
+<blockquote>
+<div><p><strong>Parameters</strong>: <cite>name</cite> (<em>str</em>): Name of the dataset (e.g., <cite>“APC”</cite>, <cite>“USA”</cite>, <cite>“ETH”</cite>, <cite>“AEI”</cite>, <cite>“INJ”</cite>).</p>
+<p><strong>Returns</strong>:  (<em>DataFrame</em>): Corresponding dataset.</p>
+<p><strong>Example</strong>:</p>
+<blockquote>
+<div><div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">df</span> <span class="o">=</span> <span class="n">processor</span><span class="o">.</span><span class="n">nametocat</span><span class="p">(</span><span class="s2">&quot;APC&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Dataset loaded with </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">df</span><span class="p">)</span><span class="si">}</span><span class="s2"> entries.&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div></blockquote>
+</div></blockquote>
+</section>
+<section id="load-submission-data">
+<h3>load_submission_data<a class="headerlink" href="#load-submission-data" title="Link to this heading"></a></h3>
+<p>Loads data for a specific team from a CSV file.</p>
+<blockquote>
+<div><p><strong>Parameters</strong>:  <cite>team_name</cite> (<em>str</em>): Name of the team (e.g., <cite>“apc-l2it”</cite>).</p>
+<p><strong>Returns</strong>: (<em>DataFrame</em>): Loaded data.</p>
+<p><strong>Raises</strong>: <cite>FileNotFoundError</cite>: If the data file for the specified team is not found.</p>
+<dl class="simple">
+<dt><strong>Purpose</strong>:</dt><dd><p>Fetches the precomputed catalog for the given team to facilitate further analysis.</p>
+</dd>
+</dl>
+<p><strong>Example</strong>:</p>
+<blockquote>
+<div><div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">data</span> <span class="o">=</span> <span class="n">processor</span><span class="o">.</span><span class="n">load_submission_data</span><span class="p">(</span><span class="s2">&quot;apc-l2it&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Loaded data with </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">data</span><span class="p">)</span><span class="si">}</span><span class="s2"> entries.&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div></blockquote>
+</div></blockquote>
+</section>
+<section id="process-injection-data">
+<h3>process_injection_data<a class="headerlink" href="#process-injection-data" title="Link to this heading"></a></h3>
+<p>Processes the injection data for the specified team.</p>
+<blockquote>
+<div><p><strong>Parameters</strong>:</p>
+<blockquote>
+<div><p><cite>gb_apc</cite> (<em>GBEval</em>): The evaluation object for APC.</p>
+</div></blockquote>
+<p><strong>Returns</strong>:</p>
+<blockquote>
+<div><p>(<em>DataFrame</em>): Processed DataFrame containing injection data.</p>
+</div></blockquote>
+<p><strong>Purpose</strong>:</p>
+<blockquote>
+<div><p>Generates and saves the injection dataset with all necessary parameters and their errors, including SNR.</p>
+</div></blockquote>
+<p><strong>Example</strong>:</p>
+<blockquote>
+<div><div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">df_injection</span> <span class="o">=</span> <span class="n">processor</span><span class="o">.</span><span class="n">process_injection_data</span><span class="p">(</span><span class="n">gb_apc</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Injection data contains </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">df_injection</span><span class="p">)</span><span class="si">}</span><span class="s2"> entries.&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div></blockquote>
+</div></blockquote>
+</section>
+<section id="create-aei-catalog">
+<h3>_create_aei_catalog<a class="headerlink" href="#create-aei-catalog" title="Link to this heading"></a></h3>
+<p>Creates a catalog for the AEI submission.</p>
+<blockquote>
+<div><p><strong>Parameters</strong>:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p><cite>gb</cite> (<em>GBEval</em>): Team-specific evaluation object.</p></li>
+</ul>
+</div></blockquote>
+<p><strong>Returns</strong>:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>(<em>DataFrame</em>): Constructed AEI catalog.</p></li>
+</ul>
+</div></blockquote>
+<p><strong>Purpose</strong>:</p>
+<blockquote>
+<div><p>Generates the catalog for AEI submissions, computes parameter errors, and saves the results as a CSV file.</p>
+</div></blockquote>
+<p><strong>Example</strong>:</p>
+<blockquote>
+<div><div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">aei_catalog</span> <span class="o">=</span> <span class="n">processor</span><span class="o">.</span><span class="n">_create_aei_catalog</span><span class="p">(</span><span class="n">gb</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;AEI catalog generated with </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">aei_catalog</span><span class="p">)</span><span class="si">}</span><span class="s2"> entries.&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div></blockquote>
+</div></blockquote>
+</section>
+<section id="create-submission-catalog">
+<h3>_create_submission_catalog<a class="headerlink" href="#create-submission-catalog" title="Link to this heading"></a></h3>
+<p>Creates a catalog for a submission from the <cite>GBEval</cite> object.</p>
+<blockquote>
+<div><p><strong>Parameters</strong>:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p><cite>gb</cite> (<em>GBEval</em>): Team-specific evaluation object.</p></li>
+</ul>
+</div></blockquote>
+<p><strong>Returns</strong>:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>(<em>DataFrame</em>): Constructed catalog.</p></li>
+</ul>
+</div></blockquote>
+<p><strong>Purpose</strong>:</p>
+<blockquote>
+<div><p>Extracts parameter data and associated errors from the submission and saves the catalog.</p>
+</div></blockquote>
+<p><strong>Example</strong>:</p>
+<blockquote>
+<div><div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">submission_catalog</span> <span class="o">=</span> <span class="n">processor</span><span class="o">.</span><span class="n">_create_submission_catalog</span><span class="p">(</span><span class="n">gb</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Submission catalog contains </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">submission_catalog</span><span class="p">)</span><span class="si">}</span><span class="s2"> entries.&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div></blockquote>
+</div></blockquote>
+</section>
+<section id="shapiro-wilk">
+<h3>shapiro_wilk<a class="headerlink" href="#shapiro-wilk" title="Link to this heading"></a></h3>
+<p>Performs the Shapiro-Wilk test for a set of parameters on a specific injection.</p>
+<blockquote>
+<div><p><strong>Parameters</strong>:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p><cite>gb</cite> (<em>GBEval</em>): Team-specific evaluator object.</p></li>
+<li><p><cite>params</cite> (<em>list</em>): List of parameter names to evaluate.</p></li>
+<li><p><cite>index</cite> (<em>int</em>): Index of the injection.</p></li>
+</ul>
+</div></blockquote>
+<p><strong>Returns</strong>:  (<em>tuple</em>): A tuple containing two lists:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>Shapiro-Wilk test statistics for each parameter.</p></li>
+<li><p>Corresponding p-values.</p></li>
+</ul>
+</div></blockquote>
+<p><strong>Purpose</strong>:</p>
+<blockquote>
+<div><p>Evaluates the normality of parameter distributions for a specific injection.</p>
+</div></blockquote>
+<p><strong>Example</strong>:</p>
+<blockquote>
+<div><div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">stats</span><span class="p">,</span> <span class="n">pvalues</span> <span class="o">=</span> <span class="n">processor</span><span class="o">.</span><span class="n">shapiro_wilk</span><span class="p">(</span><span class="n">gb</span><span class="p">,</span> <span class="p">[</span><span class="s2">&quot;Frequency&quot;</span><span class="p">,</span> <span class="s2">&quot;Amplitude&quot;</span><span class="p">],</span> <span class="mi">0</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Shapiro-Wilk stats: </span><span class="si">{</span><span class="n">stats</span><span class="si">}</span><span class="s2">, p-values: </span><span class="si">{</span><span class="n">pvalues</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div></blockquote>
+</div></blockquote>
+</section>
+<section id="shapiro-wilk-aei">
+<h3>shapiro_wilk_aei<a class="headerlink" href="#shapiro-wilk-aei" title="Link to this heading"></a></h3>
+<p>Performs the Shapiro-Wilk test for AEI-specific data.</p>
+<blockquote>
+<div><p><strong>Parameters</strong>:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p><cite>posteriors</cite> (<em>dict</em>): Posterior data for AEI.</p></li>
+</ul>
+</div></blockquote>
+<p><strong>Returns</strong>: (<em>tuple</em>): A tuple containing two lists:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>Shapiro-Wilk test statistics for each parameter.</p></li>
+<li><p>Corresponding p-values.</p></li>
+</ul>
+</div></blockquote>
+<p><strong>Purpose</strong>:</p>
+<blockquote>
+<div><p>Evaluates the normality of posterior data distributions specific to AEI.</p>
+</div></blockquote>
+<p><strong>Example</strong>:</p>
+<blockquote>
+<div><div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">stats</span><span class="p">,</span> <span class="n">pvalues</span> <span class="o">=</span> <span class="n">processor</span><span class="o">.</span><span class="n">shapiro_wilk_aei</span><span class="p">(</span><span class="n">aei_posteriors</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Shapiro-Wilk stats: </span><span class="si">{</span><span class="n">stats</span><span class="si">}</span><span class="s2">, p-values: </span><span class="si">{</span><span class="n">pvalues</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div></blockquote>
+</div></blockquote>
+</section>
+<section id="agostino-pearson">
+<h3>agostino_pearson<a class="headerlink" href="#agostino-pearson" title="Link to this heading"></a></h3>
+<p>Performs the Agostino-Pearson test for a set of parameters on a specific injection.</p>
+<blockquote>
+<div><dl class="simple">
+<dt><strong>Parameters</strong>:</dt><dd><ul class="simple">
+<li><p><cite>gb</cite> (<em>GBEval</em>): Team-specific evaluator object.</p></li>
+<li><p><cite>params</cite> (<em>list</em>): List of parameter names to evaluate.</p></li>
+<li><p><cite>index</cite> (<em>int</em>): Index of the injection.</p></li>
+</ul>
+</dd>
+<dt><strong>Returns</strong>: (<em>tuple</em>): A tuple containing two lists:</dt><dd><ul class="simple">
+<li><p>Agostino-Pearson test statistics for each parameter.</p></li>
+<li><p>Corresponding p-values.</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Purpose</strong>:</p>
+<blockquote>
+<div><p>Test the normality of parameter distributions for a specific injection.</p>
+</div></blockquote>
+<p><strong>Example</strong>:</p>
+<blockquote>
+<div><div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">stats</span><span class="p">,</span> <span class="n">pvalues</span> <span class="o">=</span> <span class="n">processor</span><span class="o">.</span><span class="n">agostino_pearson</span><span class="p">(</span><span class="n">gb</span><span class="p">,</span> <span class="p">[</span><span class="s2">&quot;Frequency&quot;</span><span class="p">,</span> <span class="s2">&quot;Amplitude&quot;</span><span class="p">],</span> <span class="mi">0</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Agostino-Pearson stats: </span><span class="si">{</span><span class="n">stats</span><span class="si">}</span><span class="s2">, p-values: </span><span class="si">{</span><span class="n">pvalues</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div></blockquote>
+</div></blockquote>
+</section>
+<section id="agostino-pearson-aei">
+<h3>agostino_pearson_aei<a class="headerlink" href="#agostino-pearson-aei" title="Link to this heading"></a></h3>
+<p>Performs the Agostino-Pearson test for AEI-specific data.</p>
+<blockquote>
+<div><p><strong>Parameters</strong>:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p><cite>posteriors</cite> (<em>dict</em>): Posterior data for AEI.</p></li>
+</ul>
+</div></blockquote>
+<p><strong>Returns</strong>: (<em>tuple</em>): A tuple containing two lists:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>Agostino-Pearson test statistics for each parameter.</p></li>
+<li><p>Corresponding p-values.</p></li>
+</ul>
+</div></blockquote>
+<p><strong>Purpose</strong>:</p>
+<blockquote>
+<div><p>Evaluate the normality of posterior data distributions specific to AEI.</p>
+</div></blockquote>
+<p><strong>Example</strong>:</p>
+</div></blockquote>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">stats</span><span class="p">,</span> <span class="n">pvalues</span> <span class="o">=</span> <span class="n">processor</span><span class="o">.</span><span class="n">agostino_pearson_aei</span><span class="p">(</span><span class="n">aei_posteriors</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Agostino-Pearson stats: </span><span class="si">{</span><span class="n">stats</span><span class="si">}</span><span class="s2">, p-values: </span><span class="si">{</span><span class="n">pvalues</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="kolmogorov-smirnov">
+<h3>kolmogorov_smirnov<a class="headerlink" href="#kolmogorov-smirnov" title="Link to this heading"></a></h3>
+<p>Performs the Kolmogorov-Smirnov test for a set of parameters on a specific injection.</p>
+<blockquote>
+<div><p><strong>Parameters</strong>:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p><cite>gb</cite> (<em>GBEval</em>): Team-specific evaluator object.</p></li>
+<li><p><cite>params</cite> (<em>list</em>): List of parameter names to evaluate.</p></li>
+<li><p><cite>index</cite> (<em>int</em>): Index of the injection.</p></li>
+</ul>
+</div></blockquote>
+<p><strong>Returns</strong>: (<em>tuple</em>): A tuple containing two lists:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>Kolmogorov-Smirnov test statistics for each parameter.</p></li>
+<li><p>Corresponding p-values.</p></li>
+</ul>
+</div></blockquote>
+<p><strong>Purpose</strong>:</p>
+<blockquote>
+<div><p>Tests the similarity of parameter distributions to a normal distribution for a specific injection.</p>
+</div></blockquote>
+<p><strong>Example</strong>:</p>
+</div></blockquote>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">stats</span><span class="p">,</span> <span class="n">pvalues</span> <span class="o">=</span> <span class="n">processor</span><span class="o">.</span><span class="n">kolmogorov_smirnov</span><span class="p">(</span><span class="n">gb</span><span class="p">,</span> <span class="p">[</span><span class="s2">&quot;Frequency&quot;</span><span class="p">,</span> <span class="s2">&quot;Amplitude&quot;</span><span class="p">],</span> <span class="mi">0</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Kolmogorov-Smirnov stats: </span><span class="si">{</span><span class="n">stats</span><span class="si">}</span><span class="s2">, p-values: </span><span class="si">{</span><span class="n">pvalues</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="kolmogorov-smirnov-aei">
+<h3>kolmogorov_smirnov_aei<a class="headerlink" href="#kolmogorov-smirnov-aei" title="Link to this heading"></a></h3>
+<p>Performs the Kolmogorov-Smirnov test for AEI-specific data.</p>
+<blockquote>
+<div><dl class="simple">
+<dt><strong>Parameters</strong>:</dt><dd><ul class="simple">
+<li><p><cite>posteriors</cite> (<em>dict</em>): Posterior data for AEI.</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Returns</strong>: (<em>tuple</em>): A tuple containing two lists:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>Kolmogorov-Smirnov test statistics for each parameter.</p></li>
+<li><p>Corresponding p-values.</p></li>
+</ul>
+</div></blockquote>
+<p><strong>Purpose</strong>:</p>
+<blockquote>
+<div><p>Tests the similarity of AEI posterior data distributions to a normal distribution.</p>
+</div></blockquote>
+<p><strong>Example</strong>:</p>
+</div></blockquote>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">stats</span><span class="p">,</span> <span class="n">pvalues</span> <span class="o">=</span> <span class="n">processor</span><span class="o">.</span><span class="n">kolmogorov_smirnov_aei</span><span class="p">(</span><span class="n">aei_posteriors</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Kolmogorov-Smirnov stats: </span><span class="si">{</span><span class="n">stats</span><span class="si">}</span><span class="s2">, p-values: </span><span class="si">{</span><span class="n">pvalues</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="process-submission">
+<h3>process_submission<a class="headerlink" href="#process-submission" title="Link to this heading"></a></h3>
+<p>Processes a single submission: loads data, computes statistics, and saves results.</p>
+<blockquote>
+<div><p><strong>Parameters</strong>:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p><cite>gb</cite> (<em>GBEval</em>): Team-specific evaluation object.</p></li>
+<li><p><cite>team_name</cite> (<em>str</em>): Name of the team.</p></li>
+</ul>
+</div></blockquote>
+<dl class="simple">
+<dt><strong>Returns</strong>:</dt><dd><ul class="simple">
+<li><p>(<em>DataFrame</em>): Processed results with computed statistics.</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Purpose</strong>: Handles the complete processing workflow for a submission, including:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>Loading the team’s data.</p></li>
+<li><p>Computing Shapiro-Wilk, Kolmogorov-Smirnov, and Agostino-Pearson statistics.</p></li>
+<li><p>Saving processed results to a CSV file.</p></li>
+</ul>
+</div></blockquote>
+<p><strong>Example</strong>:</p>
+<blockquote>
+<div><div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">processed_df</span> <span class="o">=</span> <span class="n">processor</span><span class="o">.</span><span class="n">process_submission</span><span class="p">(</span><span class="n">gb</span><span class="p">,</span> <span class="s2">&quot;apc-l2it&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Processed results saved with </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">processed_df</span><span class="p">)</span><span class="si">}</span><span class="s2"> entries.&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div></blockquote>
+</div></blockquote>
+</section>
+<section id="data-set-stat">
+<h3>data_set_stat<a class="headerlink" href="#data-set-stat" title="Link to this heading"></a></h3>
+<p>Extracts and organizes statistical test results into a structured DataFrame.</p>
+<blockquote>
+<div><p><strong>Parameters</strong>:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p><cite>cat</cite> (<em>DataFrame</em>): Dataset containing statistical test results.</p></li>
+<li><p><cite>index_cat</cite> (<em>int</em>): Index of the dataset to extract statistics for.</p></li>
+<li><p><cite>name</cite> (<em>str</em>): Name of the dataset or team.</p></li>
+</ul>
+</div></blockquote>
+<dl>
+<dt><strong>Returns</strong>:</dt><dd><ul class="simple">
+<li><p>(<em>DataFrame</em>): Structured DataFrame with statistical test results.</p></li>
+</ul>
+</dd>
+<dt><strong>Purpose</strong>:</dt><dd><p>Aggregates statistics and p-values for Shapiro-Wilk, Kolmogorov-Smirnov, and Agostino-Pearson tests into a tabular format for easy analysis.</p>
+</dd>
+<dt><strong>Example</strong>:</dt><dd><div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">stats_df</span> <span class="o">=</span> <span class="n">processor</span><span class="o">.</span><span class="n">data_set_stat</span><span class="p">(</span><span class="n">cat</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">&quot;apc-l2it&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Structured stats DataFrame:</span><span class="se">\n</span><span class="si">{</span><span class="n">stats_df</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</div></blockquote>
+</section>
+<section id="posteriors">
+<h3>posteriors<a class="headerlink" href="#posteriors" title="Link to this heading"></a></h3>
+<p>Generates and saves plots comparing posterior distributions for two datasets.</p>
+<blockquote>
+<div><dl>
+<dt><strong>Parameters</strong>:</dt><dd><ul class="simple">
+<li><p><cite>latex_params</cite> (<em>str</em>): Parameter set in LaTeX format for the title.</p></li>
+<li><p><cite>index1</cite> (<em>int</em>): Index of the first dataset.</p></li>
+<li><p><cite>gb1</cite> (<em>GBEval</em>): Evaluator for the first dataset.</p></li>
+<li><p><cite>cat1</cite> (<em>DataFrame</em>): Data for the first dataset.</p></li>
+<li><p><cite>name1</cite> (<em>str</em>): Name of the first dataset or team.</p></li>
+<li><p><cite>index2</cite> (<em>int</em>): Index of the second dataset.</p></li>
+<li><p><cite>gb2</cite> (<em>GBEval</em>): Evaluator for the second dataset.</p></li>
+<li><p><cite>cat2</cite> (<em>DataFrame</em>): Data for the second dataset.</p></li>
+<li><p><cite>name2</cite> (<em>str</em>): Name of the second dataset or team.</p></li>
+<li><p><cite>savefolders</cite> (<em>str</em>, optional): Path to save the plot.</p></li>
+</ul>
+</dd>
+<dt><strong>Returns</strong>:</dt><dd><ul class="simple">
+<li><p>None.</p></li>
+</ul>
+</dd>
+<dt><strong>Purpose</strong>:</dt><dd><p>Compares posterior distributions between two datasets, including injection data, by generating histograms, scatter plots, and summaries.</p>
+</dd>
+<dt><strong>Example</strong>:</dt><dd><div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">processor</span><span class="o">.</span><span class="n">posteriors</span><span class="p">(</span><span class="s2">&quot;Frequency&quot;</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">gb1</span><span class="p">,</span> <span class="n">cat1</span><span class="p">,</span> <span class="s2">&quot;apc-l2it&quot;</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">gb2</span><span class="p">,</span> <span class="n">cat2</span><span class="p">,</span> <span class="s2">&quot;Injection&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</div></blockquote>
+</section>
+<section id="traces">
+<h3>traces<a class="headerlink" href="#traces" title="Link to this heading"></a></h3>
+<p>Generates and saves line plots comparing posterior traces for two datasets.</p>
+<blockquote>
+<div><dl>
+<dt><strong>Parameters</strong>:</dt><dd><ul class="simple">
+<li><p><cite>latex_params</cite> (<em>str</em>): Parameter set in LaTeX format for the title.</p></li>
+<li><p><cite>index1</cite> (<em>int</em>): Index of the first dataset.</p></li>
+<li><p><cite>gb1</cite> (<em>GBEval</em>): Evaluator for the first dataset.</p></li>
+<li><p><cite>cat1</cite> (<em>DataFrame</em>): Data for the first dataset.</p></li>
+<li><p><cite>name1</cite> (<em>str</em>): Name of the first dataset or team.</p></li>
+<li><p><cite>index2</cite> (<em>int</em>): Index of the second dataset.</p></li>
+<li><p><cite>gb2</cite> (<em>GBEval</em>): Evaluator for the second dataset.</p></li>
+<li><p><cite>cat2</cite> (<em>DataFrame</em>): Data for the second dataset.</p></li>
+<li><p><cite>name2</cite> (<em>str</em>): Name of the second dataset or team.</p></li>
+<li><p><cite>savefolders</cite> (<em>str</em>, optional): Folder to save the plot.</p></li>
+</ul>
+</dd>
+<dt><strong>Returns</strong>:</dt><dd><ul class="simple">
+<li><p>None.</p></li>
+</ul>
+</dd>
+<dt><strong>Purpose</strong>:</dt><dd><p>Visualizes posterior traces between two datasets, allowing detailed comparison of parameter evolution.</p>
+</dd>
+<dt><strong>Example</strong>:</dt><dd><div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">processor</span><span class="o">.</span><span class="n">traces</span><span class="p">(</span><span class="s2">&quot;Frequency&quot;</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">gb1</span><span class="p">,</span> <span class="n">cat1</span><span class="p">,</span> <span class="s2">&quot;apc-l2it&quot;</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">gb2</span><span class="p">,</span> <span class="n">cat2</span><span class="p">,</span> <span class="s2">&quot;Injection&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</div></blockquote>
+</section>
+<section id="plot-posteriors">
+<h3>plot_posteriors<a class="headerlink" href="#plot-posteriors" title="Link to this heading"></a></h3>
+<p>Plots posterior distributions for multiple teams, including AEI.</p>
+<blockquote>
+<div><dl>
+<dt><strong>Parameters</strong>:</dt><dd><ul class="simple">
+<li><p><cite>gb_objects</cite> (<em>dict</em>): Mapping of team names to their <cite>GBEval</cite> objects.</p></li>
+<li><p><cite>i_inj</cite> (<em>int</em>): Index of the injection to plot.</p></li>
+<li><p><cite>save_path</cite> (<em>str</em>, optional): Path to save the plot.</p></li>
+</ul>
+</dd>
+<dt><strong>Returns</strong>:</dt><dd><ul class="simple">
+<li><p>None.</p></li>
+</ul>
+</dd>
+<dt><strong>Purpose</strong>:</dt><dd><p>Generates scatter plots comparing pairs of posterior parameters across multiple teams, handling specific cases like AEI data.</p>
+</dd>
+<dt><strong>Example</strong>:</dt><dd><div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">processor</span><span class="o">.</span><span class="n">plot_posteriors</span><span class="p">(</span><span class="n">gb_objects</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">save_path</span><span class="o">=</span><span class="s2">&quot;/path/to/output.png&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</div></blockquote>
+</section>
+<section id="paramsposterior">
+<h3>paramsposterior<a class="headerlink" href="#paramsposterior" title="Link to this heading"></a></h3>
+<p>Generates posterior parameters and saves the corresponding plots.</p>
+<blockquote>
+<div><dl>
+<dt><strong>Parameters</strong>:</dt><dd><ul class="simple">
+<li><p><cite>nstd</cite> (<em>int</em>): Standard deviation level (e.g., 1, 2, 3, or 5).</p></li>
+<li><p><cite>name1</cite> (<em>str</em>): Name of the first submission (e.g., <cite>“APC”</cite>, <cite>“USA”</cite>, <cite>“ETH”</cite>, or <cite>“INJ”</cite>).</p></li>
+<li><p><cite>name2</cite> (<em>str</em>): Name of the second submission.</p></li>
+<li><p><cite>params_set_index</cite> (<em>int</em>): Index of the parameter set.</p></li>
+<li><p><cite>index_cat_1_2</cite> (<em>int</em>): Index of the catalog to process.</p></li>
+</ul>
+</dd>
+<dt><strong>Returns</strong>:</dt><dd><ul class="simple">
+<li><p>None.</p></li>
+</ul>
+</dd>
+<dt><strong>Purpose</strong>:</dt><dd><p>Compares posterior parameters between two submissions and saves the results as visual plots.</p>
+</dd>
+<dt><strong>Example</strong>:</dt><dd><div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">processor</span><span class="o">.</span><span class="n">paramsposterior</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="s2">&quot;APC&quot;</span><span class="p">,</span> <span class="s2">&quot;USA&quot;</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1220</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</div></blockquote>
+</section>
+<section id="paramsposterior-withhtmlplot">
+<h3>paramsposterior_withhtmlplot<a class="headerlink" href="#paramsposterior-withhtmlplot" title="Link to this heading"></a></h3>
+<p>Generates posterior parameters and saves plots in an HTML-compatible format.</p>
+<blockquote>
+<div><dl>
+<dt><strong>Parameters</strong>:</dt><dd><ul class="simple">
+<li><p><cite>name1</cite> (<em>str</em>): Name of the first submission.</p></li>
+<li><p><cite>index1</cite> (<em>int</em>): Index of the first submission.</p></li>
+<li><p><cite>name2</cite> (<em>str</em>): Name of the second submission.</p></li>
+<li><p><cite>index2</cite> (<em>int</em>): Index of the second submission.</p></li>
+</ul>
+</dd>
+<dt><strong>Returns</strong>:</dt><dd><ul class="simple">
+<li><p>None.</p></li>
+</ul>
+</dd>
+<dt><strong>Purpose</strong>:</dt><dd><p>Creates detailed visual comparisons between two datasets and saves them in an accessible format for web-based analysis.</p>
+</dd>
+<dt><strong>Example</strong>:</dt><dd><div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">processor</span><span class="o">.</span><span class="n">paramsposterior_withhtmlplot</span><span class="p">(</span><span class="s2">&quot;APC&quot;</span><span class="p">,</span> <span class="mi">5279</span><span class="p">,</span> <span class="s2">&quot;USA&quot;</span><span class="p">,</span> <span class="mi">5564</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</div></blockquote>
+</section>
+<section id="params-trace">
+<h3>params_trace<a class="headerlink" href="#params-trace" title="Link to this heading"></a></h3>
+<p>Generates trace parameters and saves the corresponding plots.</p>
+<blockquote>
+<div><dl>
+<dt><strong>Parameters</strong>:</dt><dd><ul class="simple">
+<li><p><cite>nstd</cite> (<em>int</em>): Standard deviation level (e.g., 1, 2, 3, or 5).</p></li>
+<li><p><cite>name1</cite> (<em>str</em>): Name of the first submission.</p></li>
+<li><p><cite>name2</cite> (<em>str</em>): Name of the second submission.</p></li>
+<li><p><cite>params_set_index</cite> (<em>int</em>): Index of the parameter set.</p></li>
+<li><p><cite>index_cat_1_2</cite> (<em>int</em>): Index of the catalog to process.</p></li>
+</ul>
+</dd>
+<dt><strong>Returns</strong>:</dt><dd><ul class="simple">
+<li><p>None.</p></li>
+</ul>
+</dd>
+<dt><strong>Purpose</strong>:</dt><dd><p>Compares parameter traces between two submissions and saves the results as visual plots.</p>
+</dd>
+<dt><strong>Example</strong>:</dt><dd><div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">processor</span><span class="o">.</span><span class="n">params_trace</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="s2">&quot;APC&quot;</span><span class="p">,</span> <span class="s2">&quot;USA&quot;</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1220</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</div></blockquote>
+</section>
+<section id="params-trace-withhtmlplot">
+<h3>params_trace_withhtmlplot<a class="headerlink" href="#params-trace-withhtmlplot" title="Link to this heading"></a></h3>
+<p>Generates trace parameters and saves plots in an HTML-compatible format.</p>
+<blockquote>
+<div><dl class="simple">
+<dt><strong>Parameters</strong>:</dt><dd><ul class="simple">
+<li><p><cite>name1</cite> (<em>str</em>): Name of the first submission.</p></li>
+<li><p><cite>index1</cite> (<em>int</em>): Index of the first submission.</p></li>
+<li><p><cite>name2</cite> (<em>str</em>): Name of the second submission.</p></li>
+<li><p><cite>index2</cite> (<em>int</em>): Index of the second submission.</p></li>
+</ul>
+</dd>
+<dt><strong>Returns</strong>:</dt><dd><ul class="simple">
+<li><p>None.</p></li>
+</ul>
+</dd>
+<dt><strong>Purpose</strong>:</dt><dd><p>Create detailed visual comparisons of traces between two datasets and saves them in an accessible format for web-based analysis.</p>
+</dd>
+</dl>
+<p><strong>Example</strong>:</p>
+<blockquote>
+<div><div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">processor</span><span class="o">.</span><span class="n">params_trace_withhtmlplot</span><span class="p">(</span><span class="s2">&quot;APC&quot;</span><span class="p">,</span> <span class="mi">5279</span><span class="p">,</span> <span class="s2">&quot;USA&quot;</span><span class="p">,</span> <span class="mi">5564</span><span class="p">)</span>
+</pre></div>
+</div>
+</div></blockquote>
+</div></blockquote>
+</section>
+<section id="plot-mean-over-std">
+<h3>plot_mean_over_std<a class="headerlink" href="#plot-mean-over-std" title="Link to this heading"></a></h3>
+<p>Generates scatter plots for parameters and their mean over standard deviation for a single submission.</p>
+<blockquote>
+<div><p><strong>Parameters</strong>:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p><cite>gb</cite> (<em>GBEval</em>): The evaluator object for the submission.</p></li>
+<li><p><cite>dataframe</cite> (<em>DataFrame</em>): Data corresponding to the submission.</p></li>
+<li><p><cite>save_folder</cite> (<em>str</em>): Folder to save the plot.</p></li>
+</ul>
+</div></blockquote>
+<p><strong>Returns</strong>: None</p>
+<p><strong>Purpose</strong>:</p>
+<blockquote>
+<div><p>Visualize the ratio of the mean over the standard deviation for parameters in a submission.</p>
+</div></blockquote>
+<p><strong>Example</strong>:</p>
+</div></blockquote>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">processor</span><span class="o">.</span><span class="n">plot_mean_over_std</span><span class="p">(</span><span class="n">gb</span><span class="p">,</span> <span class="n">dataframe</span><span class="p">,</span> <span class="n">save_folder</span><span class="o">=</span><span class="s2">&quot;/path/to/save&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="plot-shapiro-test">
+<h3>plot_shapiro_test<a class="headerlink" href="#plot-shapiro-test" title="Link to this heading"></a></h3>
+<p>Generates Shapiro-Wilk test plots for a single submission.</p>
+<blockquote>
+<div><p><strong>Parameters</strong>:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p><cite>gb</cite> (<em>GBEval</em>): The evaluator object for the submission.</p></li>
+<li><p><cite>stats</cite> (<em>list</em>): Shapiro-Wilk statistics for the submission.</p></li>
+<li><p><cite>pvalues</cite> (<em>list</em>): P-values for the submission.</p></li>
+<li><p><cite>save_folder</cite> (<em>str</em>): Folder to save the plot.</p></li>
+</ul>
+</div></blockquote>
+<dl class="simple">
+<dt><strong>Returns</strong>:</dt><dd><ul class="simple">
+<li><p>None.</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Purpose</strong>:</p>
+<blockquote>
+<div><p>Visualizes Shapiro-Wilk test results for parameters, including test statistics and p-values.</p>
+</div></blockquote>
+<p><strong>Example</strong>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">processor</span><span class="o">.</span><span class="n">plot_shapiro_test</span><span class="p">(</span><span class="n">gb</span><span class="p">,</span> <span class="n">stats</span><span class="p">,</span> <span class="n">pvalues</span><span class="p">,</span> <span class="n">save_folder</span><span class="o">=</span><span class="s2">&quot;/path/to/save&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div></blockquote>
+</section>
+<section id="plot-shapiro-with-snr">
+<h3>plot_shapiro_with_snr<a class="headerlink" href="#plot-shapiro-with-snr" title="Link to this heading"></a></h3>
+<p>Generates Shapiro-Wilk test plots with SNR color coding for a single submission.</p>
+<blockquote>
+<div><dl>
+<dt><strong>Parameters</strong>:</dt><dd><ul class="simple">
+<li><p><cite>gb</cite> (<em>GBEval</em>): The evaluator object for the submission.</p></li>
+<li><p><cite>stats</cite> (<em>list</em>): Shapiro-Wilk statistics for the submission.</p></li>
+<li><p><cite>pvalues</cite> (<em>list</em>): P-values for the submission.</p></li>
+<li><p><cite>snr</cite> (<em>list</em>): Signal-to-Noise Ratio (SNR) for the submission.</p></li>
+<li><p><cite>save_folder</cite> (<em>str</em>): Folder to save the plot.</p></li>
+</ul>
+</dd>
+<dt><strong>Returns</strong>:</dt><dd><ul class="simple">
+<li><p>None.</p></li>
+</ul>
+</dd>
+<dt><strong>Purpose</strong>:</dt><dd><p>Visualizes Shapiro-Wilk test results for parameters, with color-coded SNR values.</p>
+</dd>
+<dt><strong>Example</strong>:</dt><dd><div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">processor</span><span class="o">.</span><span class="n">plot_shapiro_with_snr</span><span class="p">(</span><span class="n">gb</span><span class="p">,</span> <span class="n">stats</span><span class="p">,</span> <span class="n">pvalues</span><span class="p">,</span> <span class="n">snr</span><span class="p">,</span> <span class="n">save_folder</span><span class="o">=</span><span class="s2">&quot;/path/to/save&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</div></blockquote>
+</section>
+<section id="plot-shapiro-above-threshold">
+<h3>plot_shapiro_above_threshold<a class="headerlink" href="#plot-shapiro-above-threshold" title="Link to this heading"></a></h3>
+<p>Generates Shapiro-Wilk test plots for values above a p-value threshold.</p>
+<blockquote>
+<div><dl>
+<dt><strong>Parameters</strong>:</dt><dd><ul class="simple">
+<li><p><cite>gb</cite> (<em>GBEval</em>): The evaluator object for the submission.</p></li>
+<li><p><cite>dataframe</cite> (<em>DataFrame</em>): Data corresponding to the submission.</p></li>
+<li><p><cite>save_folder</cite> (<em>str</em>): Folder to save the plot.</p></li>
+</ul>
+</dd>
+<dt><strong>Returns</strong>:</dt><dd><ul class="simple">
+<li><p>(<em>np.ndarray</em>): The count of candidates with p-values above the threshold for each parameter.</p></li>
+</ul>
+</dd>
+<dt><strong>Purpose</strong>:</dt><dd><p>Highlights parameter distributions where Shapiro-Wilk test p-values exceed a defined threshold, providing insights into candidate reliability.</p>
+</dd>
+<dt><strong>Example</strong>:</dt><dd><div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">nb_candidates</span> <span class="o">=</span> <span class="n">processor</span><span class="o">.</span><span class="n">plot_shapiro_above_threshold</span><span class="p">(</span><span class="n">gb</span><span class="p">,</span> <span class="n">dataframe</span><span class="p">,</span> <span class="n">save_folder</span><span class="o">=</span><span class="s2">&quot;/path/to/save&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Number of candidates above threshold: </span><span class="si">{</span><span class="n">nb_candidates</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</div></blockquote>
+</section>
+<section id="plot-shapiro-above-threshold-with-snr">
+<h3>plot_shapiro_above_threshold_with_snr<a class="headerlink" href="#plot-shapiro-above-threshold-with-snr" title="Link to this heading"></a></h3>
+<p>Generates Shapiro-Wilk test plots with SNR color coding for values above a p-value threshold.</p>
+<blockquote>
+<div><dl>
+<dt><strong>Parameters</strong>:</dt><dd><ul class="simple">
+<li><p><cite>gb</cite> (<em>GBEval</em>): The evaluator object for the submission.</p></li>
+<li><p><cite>dataframe</cite> (<em>DataFrame</em>): Data corresponding to the submission.</p></li>
+<li><p><cite>save_folder</cite> (<em>str</em>): Folder to save the plot.</p></li>
+</ul>
+</dd>
+<dt><strong>Returns</strong>:</dt><dd><ul class="simple">
+<li><p>None.</p></li>
+</ul>
+</dd>
+<dt><strong>Purpose</strong>:</dt><dd><p>Visualizes Shapiro-Wilk test results for candidates above the threshold with SNR color coding, enhancing the interpretation of data quality.</p>
+</dd>
+<dt><strong>Example</strong>:</dt><dd><div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">processor</span><span class="o">.</span><span class="n">plot_shapiro_above_threshold_with_snr</span><span class="p">(</span><span class="n">gb</span><span class="p">,</span> <span class="n">dataframe</span><span class="p">,</span> <span class="n">save_folder</span><span class="o">=</span><span class="s2">&quot;/path/to/save&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</div></blockquote>
+</section>
+<section id="plot-shapiro-params-above-threshold">
+<h3>plot_shapiro_params_above_threshold<a class="headerlink" href="#plot-shapiro-params-above-threshold" title="Link to this heading"></a></h3>
+<p>Generates Shapiro-Wilk test plots for parameters above a p-value threshold.</p>
+<blockquote>
+<div><dl class="simple">
+<dt><strong>Parameters</strong>:</dt><dd><ul class="simple">
+<li><p><cite>gb</cite> (<em>GBEval</em>): The evaluator object for the submission.</p></li>
+<li><p><cite>dataframe</cite> (<em>DataFrame</em>): Data corresponding to the submission.</p></li>
+<li><p><cite>save_folder</cite> (<em>str</em>): Folder to save the plot.</p></li>
+</ul>
+</dd>
+<dt><strong>Returns</strong>:</dt><dd><ul class="simple">
+<li><p>None.</p></li>
+</ul>
+</dd>
+<dt><strong>Purpose</strong>:</dt><dd><p>Highlights parameter distributions where Shapiro-Wilk test p-values exceed a threshold, broken down by parameter for detailed insights.</p>
+</dd>
+</dl>
+<p><strong>Example</strong>:</p>
+<blockquote>
+<div><div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">processor</span><span class="o">.</span><span class="n">plot_shapiro_params_above_threshold</span><span class="p">(</span><span class="n">gb</span><span class="p">,</span> <span class="n">dataframe</span><span class="p">,</span> <span class="n">save_folder</span><span class="o">=</span><span class="s2">&quot;/path/to/save&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div></blockquote>
+</div></blockquote>
+</section>
+<section id="plot-mean-over-std-see-previous-with-same-name">
+<h3>plot_mean_over_std [see previous with same name ?]<a class="headerlink" href="#plot-mean-over-std-see-previous-with-same-name" title="Link to this heading"></a></h3>
+<p>Generates scatter plots of mean over standard deviation for parameters in a single submission.</p>
+<blockquote>
+<div><p><strong>Parameters</strong>:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p><cite>gb</cite> (<em>GBEval</em>): The evaluator object for the submission.</p></li>
+<li><p><cite>dataframe</cite> (<em>DataFrame</em>): Data corresponding to the submission.</p></li>
+<li><p><cite>save_folder</cite> (<em>str</em>): Folder to save the plot.</p></li>
+</ul>
+</div></blockquote>
+<p><strong>Returns</strong>:  None.</p>
+<p><strong>Purpose</strong>:</p>
+<blockquote>
+<div><p>Visualize the ratio of the mean to the standard deviation for parameters to analyze relative variability.</p>
+</div></blockquote>
+<p><strong>Example</strong>:</p>
+<blockquote>
+<div><div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">processor</span><span class="o">.</span><span class="n">plot_mean_over_std</span><span class="p">(</span><span class="n">gb</span><span class="p">,</span> <span class="n">dataframe</span><span class="p">,</span> <span class="n">save_folder</span><span class="o">=</span><span class="s2">&quot;/path/to/save&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div></blockquote>
+</div></blockquote>
+</section>
+<section id="plot-kolmogorov-smirnov">
+<h3>plot_kolmogorov_smirnov<a class="headerlink" href="#plot-kolmogorov-smirnov" title="Link to this heading"></a></h3>
+<p>Generates Kolmogorov-Smirnov test plots for a single submission.</p>
+<blockquote>
+<div><p><strong>Parameters</strong>:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p><cite>gb</cite> (<em>GBEval</em>): The evaluator object for the submission.</p></li>
+<li><p><cite>dataframe</cite> (<em>DataFrame</em>): Data corresponding to the submission.</p></li>
+<li><p><cite>save_folder</cite> (<em>str</em>): Folder to save the plot.</p></li>
+</ul>
+</div></blockquote>
+<p><strong>Returns</strong>: None.</p>
+<dl>
+<dt><strong>Purpose</strong>:</dt><dd><p>Visualize the Kolmogorov-Smirnov test results for parameters, highlighting discrepancies from a normal distribution.</p>
+</dd>
+<dt><strong>Example</strong>:</dt><dd><div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">processor</span><span class="o">.</span><span class="n">plot_kolmogorov_smirnov</span><span class="p">(</span><span class="n">gb</span><span class="p">,</span> <span class="n">dataframe</span><span class="p">,</span> <span class="n">save_folder</span><span class="o">=</span><span class="s2">&quot;/path/to/save&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</div></blockquote>
+</section>
+<section id="plot-agostino-pearson">
+<h3>plot_agostino_pearson<a class="headerlink" href="#plot-agostino-pearson" title="Link to this heading"></a></h3>
+<p>Generates Agostino-Pearson test plots for a single submission.</p>
+<blockquote>
+<div><dl>
+<dt><strong>Parameters</strong>:</dt><dd><ul class="simple">
+<li><p><cite>gb</cite> (<em>GBEval</em>): The evaluator object for the submission.</p></li>
+<li><p><cite>dataframe</cite> (<em>DataFrame</em>): Data corresponding to the submission.</p></li>
+<li><p><cite>save_folder</cite> (<em>str</em>): Folder to save the plot.</p></li>
+</ul>
+</dd>
+<dt><strong>Returns</strong>:</dt><dd><ul class="simple">
+<li><p>None.</p></li>
+</ul>
+</dd>
+<dt><strong>Purpose</strong>:</dt><dd><p>Visualizes Agostino-Pearson test results for parameters, showcasing deviations from normality.</p>
+</dd>
+<dt><strong>Example</strong>:</dt><dd><div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">processor</span><span class="o">.</span><span class="n">plot_agostino_pearson</span><span class="p">(</span><span class="n">gb</span><span class="p">,</span> <span class="n">dataframe</span><span class="p">,</span> <span class="n">save_folder</span><span class="o">=</span><span class="s2">&quot;/path/to/save&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</div></blockquote>
+</section>
+<section id="plot-kolmogorov-with-snr">
+<h3>plot_kolmogorov_with_snr<a class="headerlink" href="#plot-kolmogorov-with-snr" title="Link to this heading"></a></h3>
+<p>Generates Kolmogorov-Smirnov test plots with SNR color coding for a single submission.</p>
+<blockquote>
+<div><dl>
+<dt><strong>Parameters</strong>:</dt><dd><ul class="simple">
+<li><p><cite>gb</cite> (<em>GBEval</em>): The evaluator object for the submission.</p></li>
+<li><p><cite>dataframe</cite> (<em>DataFrame</em>): Data corresponding to the submission.</p></li>
+<li><p><cite>save_folder</cite> (<em>str</em>): Folder to save the plot.</p></li>
+</ul>
+</dd>
+<dt><strong>Returns</strong>:</dt><dd><ul class="simple">
+<li><p>None.</p></li>
+</ul>
+</dd>
+<dt><strong>Purpose</strong>:</dt><dd><p>Visualizes the Kolmogorov-Smirnov test results for parameters, with SNR values represented using a color-coded scale.</p>
+</dd>
+<dt><strong>Example</strong>:</dt><dd><div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">processor</span><span class="o">.</span><span class="n">plot_kolmogorov_with_snr</span><span class="p">(</span><span class="n">gb</span><span class="p">,</span> <span class="n">dataframe</span><span class="p">,</span> <span class="n">save_folder</span><span class="o">=</span><span class="s2">&quot;/path/to/save&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</div></blockquote>
+</section>
+<section id="plot-kolmogorov-above-threshold">
+<h3>plot_kolmogorov_above_threshold<a class="headerlink" href="#plot-kolmogorov-above-threshold" title="Link to this heading"></a></h3>
+<p>Generates Kolmogorov-Smirnov test plots for values above a p-value threshold.</p>
+<blockquote>
+<div><dl>
+<dt><strong>Parameters</strong>:</dt><dd><ul class="simple">
+<li><p><cite>gb</cite> (<em>GBEval</em>): The evaluator object for the submission.</p></li>
+<li><p><cite>dataframe</cite> (<em>DataFrame</em>): Data corresponding to the submission.</p></li>
+<li><p><cite>save_folder</cite> (<em>str</em>): Folder to save the plot.</p></li>
+</ul>
+</dd>
+<dt><strong>Returns</strong>:</dt><dd><ul class="simple">
+<li><p>(<em>np.ndarray</em>): The count of candidates with p-values above the threshold for each parameter.</p></li>
+</ul>
+</dd>
+<dt><strong>Purpose</strong>:</dt><dd><p>Highlights parameter distributions where Kolmogorov-Smirnov test p-values exceed a defined threshold, providing insights into candidate reliability.</p>
+</dd>
+<dt><strong>Example</strong>:</dt><dd><div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">nb_candidates</span> <span class="o">=</span> <span class="n">processor</span><span class="o">.</span><span class="n">plot_kolmogorov_above_threshold</span><span class="p">(</span><span class="n">gb</span><span class="p">,</span> <span class="n">dataframe</span><span class="p">,</span> <span class="n">save_folder</span><span class="o">=</span><span class="s2">&quot;/path/to/save&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Number of candidates above threshold: </span><span class="si">{</span><span class="n">nb_candidates</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</div></blockquote>
+</section>
+<section id="plot-kolmogorov-params-above-threshold">
+<h3>plot_kolmogorov_params_above_threshold<a class="headerlink" href="#plot-kolmogorov-params-above-threshold" title="Link to this heading"></a></h3>
+<p>Generates Kolmogorov-Smirnov test plots for parameters above a p-value threshold.</p>
+<blockquote>
+<div><dl>
+<dt><strong>Parameters</strong>:</dt><dd><ul class="simple">
+<li><p><cite>gb</cite> (<em>GBEval</em>): The evaluator object for the submission.</p></li>
+<li><p><cite>dataframe</cite> (<em>DataFrame</em>): Data corresponding to the submission.</p></li>
+<li><p><cite>save_folder</cite> (<em>str</em>): Folder to save the plot.</p></li>
+</ul>
+</dd>
+<dt><strong>Returns</strong>:</dt><dd><ul class="simple">
+<li><p>None.</p></li>
+</ul>
+</dd>
+<dt><strong>Purpose</strong>:</dt><dd><p>Highlights parameter distributions where Kolmogorov-Smirnov test p-values exceed a threshold, broken down by parameter for detailed insights.</p>
+</dd>
+<dt><strong>Example</strong>:</dt><dd><div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">processor</span><span class="o">.</span><span class="n">plot_kolmogorov_params_above_threshold</span><span class="p">(</span><span class="n">gb</span><span class="p">,</span> <span class="n">dataframe</span><span class="p">,</span> <span class="n">save_folder</span><span class="o">=</span><span class="s2">&quot;/path/to/save&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</div></blockquote>
+</section>
+<section id="plot-agostino-with-snr">
+<h3>plot_agostino_with_snr<a class="headerlink" href="#plot-agostino-with-snr" title="Link to this heading"></a></h3>
+<p>Generates Agostino-Pearson test plots with SNR color coding for a single submission.</p>
+<blockquote>
+<div><dl>
+<dt><strong>Parameters</strong>:</dt><dd><ul class="simple">
+<li><p><cite>gb</cite> (<em>GBEval</em>): The evaluator object for the submission.</p></li>
+<li><p><cite>dataframe</cite> (<em>DataFrame</em>): Data corresponding to the submission.</p></li>
+<li><p><cite>save_folder</cite> (<em>str</em>): Folder to save the plot.</p></li>
+</ul>
+</dd>
+<dt><strong>Returns</strong>:</dt><dd><ul class="simple">
+<li><p>None.</p></li>
+</ul>
+</dd>
+<dt><strong>Purpose</strong>:</dt><dd><p>Visualizes the Agostino-Pearson test results for parameters, with SNR values represented using a color-coded scale.</p>
+</dd>
+<dt><strong>Example</strong>:</dt><dd><div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">processor</span><span class="o">.</span><span class="n">plot_agostino_with_snr</span><span class="p">(</span><span class="n">gb</span><span class="p">,</span> <span class="n">dataframe</span><span class="p">,</span> <span class="n">save_folder</span><span class="o">=</span><span class="s2">&quot;/path/to/save&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</div></blockquote>
+</section>
+<section id="plot-agostino-pvalues">
+<h3>plot_agostino_pvalues<a class="headerlink" href="#plot-agostino-pvalues" title="Link to this heading"></a></h3>
+<p>Generates visualizations of Agostino-Pearson test p-values for a single submission.</p>
+<blockquote>
+<div><dl>
+<dt><strong>Parameters</strong>:</dt><dd><ul class="simple">
+<li><p><cite>gb</cite> (<em>GBEval</em>): The evaluator object for the submission.</p></li>
+<li><p><cite>dataframe</cite> (<em>DataFrame</em>): Data corresponding to the submission.</p></li>
+<li><p><cite>save_folder</cite> (<em>str</em>): Folder to save the plot.</p></li>
+</ul>
+</dd>
+<dt><strong>Returns</strong>:</dt><dd><ul class="simple">
+<li><p>None.</p></li>
+</ul>
+</dd>
+<dt><strong>Purpose</strong>:</dt><dd><p>Visualizes the p-values from Agostino-Pearson tests, aiding in identifying candidates with high statistical significance.</p>
+</dd>
+<dt><strong>Example</strong>:</dt><dd><div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">processor</span><span class="o">.</span><span class="n">plot_agostino_pvalues</span><span class="p">(</span><span class="n">gb</span><span class="p">,</span> <span class="n">dataframe</span><span class="p">,</span> <span class="n">save_folder</span><span class="o">=</span><span class="s2">&quot;/path/to/save&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</div></blockquote>
+</section>
+<section id="plot-agostino-with-params">
+<h3>plot_agostino_with_params<a class="headerlink" href="#plot-agostino-with-params" title="Link to this heading"></a></h3>
+<p>Generates Agostino-Pearson test plots for specific parameters.</p>
+<blockquote>
+<div><dl>
+<dt><strong>Parameters</strong>:</dt><dd><ul class="simple">
+<li><p><cite>gb</cite> (<em>GBEval</em>): The evaluator object for the submission.</p></li>
+<li><p><cite>dataframe</cite> (<em>DataFrame</em>): Data corresponding to the submission.</p></li>
+<li><p><cite>save_folder</cite> (<em>str</em>): Folder to save the plot.</p></li>
+</ul>
+</dd>
+<dt><strong>Returns</strong>:</dt><dd><ul class="simple">
+<li><p>None.</p></li>
+</ul>
+</dd>
+<dt><strong>Purpose</strong>:</dt><dd><p>Visualizes Agostino-Pearson test results for specific parameters to evaluate their deviations from normality.</p>
+</dd>
+<dt><strong>Example</strong>:</dt><dd><div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">processor</span><span class="o">.</span><span class="n">plot_agostino_with_params</span><span class="p">(</span><span class="n">gb</span><span class="p">,</span> <span class="n">dataframe</span><span class="p">,</span> <span class="n">save_folder</span><span class="o">=</span><span class="s2">&quot;/path/to/save&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</div></blockquote>
+</section>
+<section id="plot-agostino-snr">
+<h3>plot_agostino_snr<a class="headerlink" href="#plot-agostino-snr" title="Link to this heading"></a></h3>
+<p>Generates Agostino-Pearson test plots with SNR values.</p>
+<blockquote>
+<div><dl>
+<dt><strong>Parameters</strong>:</dt><dd><ul class="simple">
+<li><p><cite>gb</cite> (<em>GBEval</em>): The evaluator object for the submission.</p></li>
+<li><p><cite>dataframe</cite> (<em>DataFrame</em>): Data corresponding to the submission.</p></li>
+<li><p><cite>save_folder</cite> (<em>str</em>): Folder to save the plot.</p></li>
+</ul>
+</dd>
+<dt><strong>Returns</strong>:</dt><dd><ul class="simple">
+<li><p>None.</p></li>
+</ul>
+</dd>
+<dt><strong>Purpose</strong>:</dt><dd><p>Creates visualizations that include both Agostino-Pearson test results and SNR information, offering a multi-dimensional perspective on data quality.</p>
+</dd>
+<dt><strong>Example</strong>:</dt><dd><div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">processor</span><span class="o">.</span><span class="n">plot_agostino_snr</span><span class="p">(</span><span class="n">gb</span><span class="p">,</span> <span class="n">dataframe</span><span class="p">,</span> <span class="n">save_folder</span><span class="o">=</span><span class="s2">&quot;/path/to/save&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</div></blockquote>
+</section>
+<section id="id4">
+<h3>plot_agostino_with_snr<a class="headerlink" href="#id4" title="Link to this heading"></a></h3>
+<p>Generates Agostino-Pearson test plots with SNR color coding for a single submission.</p>
+<blockquote>
+<div><dl>
+<dt><strong>Parameters</strong>:</dt><dd><ul class="simple">
+<li><p><cite>gb</cite> (<em>GBEval</em>): The evaluator object for the submission.</p></li>
+<li><p><cite>dataframe</cite> (<em>DataFrame</em>): Data corresponding to the submission.</p></li>
+<li><p><cite>save_folder</cite> (<em>str</em>): Folder to save the plot.</p></li>
+</ul>
+</dd>
+<dt><strong>Returns</strong>:</dt><dd><ul class="simple">
+<li><p>None.</p></li>
+</ul>
+</dd>
+<dt><strong>Purpose</strong>:</dt><dd><p>Visualizes Agostino-Pearson test results for parameters with SNR values as a color-coded scale to enhance data interpretation.</p>
+</dd>
+<dt><strong>Example</strong>:</dt><dd><div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">processor</span><span class="o">.</span><span class="n">plot_agostino_with_snr</span><span class="p">(</span><span class="n">gb</span><span class="p">,</span> <span class="n">dataframe</span><span class="p">,</span> <span class="n">save_folder</span><span class="o">=</span><span class="s2">&quot;/path/to/save&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</div></blockquote>
+</section>
+<section id="id5">
+<h3>data_set_stat<a class="headerlink" href="#id5" title="Link to this heading"></a></h3>
+<p>Extracts and organizes statistical test results into a structured DataFrame.</p>
+<blockquote>
+<div><dl>
+<dt><strong>Parameters</strong>:</dt><dd><ul class="simple">
+<li><p><cite>cat</cite> (<em>DataFrame</em>): Dataset containing statistical test results.</p></li>
+<li><p><cite>index_cat</cite> (<em>int</em>): Index of the dataset to extract statistics for.</p></li>
+<li><p><cite>name</cite> (<em>str</em>): Name of the dataset or team.</p></li>
+</ul>
+</dd>
+<dt><strong>Returns</strong>:</dt><dd><ul class="simple">
+<li><p>(<em>DataFrame</em>): Structured DataFrame with statistical test results.</p></li>
+</ul>
+</dd>
+<dt><strong>Purpose</strong>:</dt><dd><p>Aggregates statistics and p-values for Shapiro-Wilk, Kolmogorov-Smirnov, and Agostino-Pearson tests into a tabular format for easy analysis.</p>
+</dd>
+<dt><strong>Example</strong>:</dt><dd><div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">stats_df</span> <span class="o">=</span> <span class="n">processor</span><span class="o">.</span><span class="n">data_set_stat</span><span class="p">(</span><span class="n">cat</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">&quot;apc-l2it&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Structured stats DataFrame:</span><span class="se">\n</span><span class="si">{</span><span class="n">stats_df</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</div></blockquote>
+</section>
+<section id="id6">
+<h3>paramsposterior<a class="headerlink" href="#id6" title="Link to this heading"></a></h3>
+<p>Generates posterior parameters and saves the corresponding plots.</p>
+<blockquote>
+<div><dl>
+<dt><strong>Parameters</strong>:</dt><dd><ul class="simple">
+<li><p><cite>nstd</cite> (<em>int</em>): Standard deviation level (e.g., 1, 2, 3, or 5).</p></li>
+<li><p><cite>name1</cite> (<em>str</em>): Name of the first submission (e.g., <cite>“APC”</cite>, <cite>“USA”</cite>, <cite>“ETH”</cite>, or <cite>“INJ”</cite>).</p></li>
+<li><p><cite>name2</cite> (<em>str</em>): Name of the second submission.</p></li>
+<li><p><cite>params_set_index</cite> (<em>int</em>): Index of the parameter set.</p></li>
+<li><p><cite>index_cat_1_2</cite> (<em>int</em>): Index of the catalog to process.</p></li>
+</ul>
+</dd>
+<dt><strong>Returns</strong>:</dt><dd><ul class="simple">
+<li><p>None.</p></li>
+</ul>
+</dd>
+<dt><strong>Purpose</strong>:</dt><dd><p>Compares posterior parameters between two submissions and saves the results as visual plots.</p>
+</dd>
+<dt><strong>Example</strong>:</dt><dd><div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">processor</span><span class="o">.</span><span class="n">paramsposterior</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="s2">&quot;APC&quot;</span><span class="p">,</span> <span class="s2">&quot;USA&quot;</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1220</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</div></blockquote>
+</section>
+<section id="id7">
+<h3>paramsposterior_withhtmlplot<a class="headerlink" href="#id7" title="Link to this heading"></a></h3>
+<p>Generates posterior parameters and saves plots in an HTML-compatible format.</p>
+<blockquote>
+<div><dl>
+<dt><strong>Parameters</strong>:</dt><dd><ul class="simple">
+<li><p><cite>name1</cite> (<em>str</em>): Name of the first submission.</p></li>
+<li><p><cite>index1</cite> (<em>int</em>): Index of the first submission.</p></li>
+<li><p><cite>name2</cite> (<em>str</em>): Name of the second submission.</p></li>
+<li><p><cite>index2</cite> (<em>int</em>): Index of the second submission.</p></li>
+</ul>
+</dd>
+<dt><strong>Returns</strong>:</dt><dd><ul class="simple">
+<li><p>None.</p></li>
+</ul>
+</dd>
+<dt><strong>Purpose</strong>:</dt><dd><p>Creates detailed visual comparisons between two datasets and saves them in an accessible format for web-based analysis.</p>
+</dd>
+<dt><strong>Example</strong>:</dt><dd><div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">processor</span><span class="o">.</span><span class="n">paramsposterior_withhtmlplot</span><span class="p">(</span><span class="s2">&quot;APC&quot;</span><span class="p">,</span> <span class="mi">5279</span><span class="p">,</span> <span class="s2">&quot;USA&quot;</span><span class="p">,</span> <span class="mi">5564</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</div></blockquote>
+</section>
+<section id="id8">
+<h3>params_trace<a class="headerlink" href="#id8" title="Link to this heading"></a></h3>
+<p>Generates trace parameters and saves the corresponding plots.</p>
+<blockquote>
+<div><dl>
+<dt><strong>Parameters</strong>:</dt><dd><ul class="simple">
+<li><p><cite>nstd</cite> (<em>int</em>): Standard deviation level (e.g., 1, 2, 3, or 5).</p></li>
+<li><p><cite>name1</cite> (<em>str</em>): Name of the first submission.</p></li>
+<li><p><cite>name2</cite> (<em>str</em>): Name of the second submission.</p></li>
+<li><p><cite>params_set_index</cite> (<em>int</em>): Index of the parameter set.</p></li>
+<li><p><cite>index_cat_1_2</cite> (<em>int</em>): Index of the catalog to process.</p></li>
+</ul>
+</dd>
+<dt><strong>Returns</strong>:</dt><dd><ul class="simple">
+<li><p>None.</p></li>
+</ul>
+</dd>
+<dt><strong>Purpose</strong>:</dt><dd><p>Compares parameter traces between two submissions and saves the results as visual plots.</p>
+</dd>
+<dt><strong>Example</strong>:</dt><dd><div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">processor</span><span class="o">.</span><span class="n">params_trace</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="s2">&quot;APC&quot;</span><span class="p">,</span> <span class="s2">&quot;USA&quot;</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1220</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</div></blockquote>
+</section>
+<section id="id9">
+<h3>params_trace_withhtmlplot<a class="headerlink" href="#id9" title="Link to this heading"></a></h3>
+<p>Generates trace parameters and saves plots in an HTML-compatible format.</p>
+<blockquote>
+<div><dl>
+<dt><strong>Parameters</strong>:</dt><dd><ul class="simple">
+<li><p><cite>name1</cite> (<em>str</em>): Name of the first submission.</p></li>
+<li><p><cite>index1</cite> (<em>int</em>): Index of the first submission.</p></li>
+<li><p><cite>name2</cite> (<em>str</em>): Name of the second submission.</p></li>
+<li><p><cite>index2</cite> (<em>int</em>): Index of the second submission.</p></li>
+</ul>
+</dd>
+<dt><strong>Returns</strong>:</dt><dd><ul class="simple">
+<li><p>None.</p></li>
+</ul>
+</dd>
+<dt><strong>Purpose</strong>:</dt><dd><p>Creates detailed visual comparisons of traces between two datasets and saves them in an accessible format for web-based analysis.</p>
+</dd>
+<dt><strong>Example</strong>:</dt><dd><div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">processor</span><span class="o">.</span><span class="n">params_trace_withhtmlplot</span><span class="p">(</span><span class="s2">&quot;APC&quot;</span><span class="p">,</span> <span class="mi">5279</span><span class="p">,</span> <span class="s2">&quot;USA&quot;</span><span class="p">,</span> <span class="mi">5564</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</div></blockquote>
+</section>
+<section id="plot-traces">
+<h3>plot_traces<a class="headerlink" href="#plot-traces" title="Link to this heading"></a></h3>
+<p>Generates and saves line plots comparing posterior traces for two datasets.</p>
+<blockquote>
+<div><dl>
+<dt><strong>Parameters</strong>:</dt><dd><ul class="simple">
+<li><p><cite>latex_params</cite> (<em>str</em>): Parameter set in LaTeX format for the title.</p></li>
+<li><p><cite>index1</cite> (<em>int</em>): Index of the first dataset.</p></li>
+<li><p><cite>gb1</cite> (<em>GBEval</em>): Evaluator for the first dataset.</p></li>
+<li><p><cite>cat1</cite> (<em>DataFrame</em>): Data for the first dataset.</p></li>
+<li><p><cite>name1</cite> (<em>str</em>): Name of the first dataset or team.</p></li>
+<li><p><cite>index2</cite> (<em>int</em>): Index of the second dataset.</p></li>
+<li><p><cite>gb2</cite> (<em>GBEval</em>): Evaluator for the second dataset.</p></li>
+<li><p><cite>cat2</cite> (<em>DataFrame</em>): Data for the second dataset.</p></li>
+<li><p><cite>name2</cite> (<em>str</em>): Name of the second dataset or team.</p></li>
+<li><p><cite>savefolders</cite> (<em>str</em>, optional): Folder to save the plot.</p></li>
+</ul>
+</dd>
+<dt><strong>Returns</strong>:</dt><dd><ul class="simple">
+<li><p>None.</p></li>
+</ul>
+</dd>
+<dt><strong>Purpose</strong>:</dt><dd><p>Visualizes posterior traces between two datasets, allowing detailed comparison of parameter evolution.</p>
+</dd>
+<dt><strong>Example</strong>:</dt><dd><div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">processor</span><span class="o">.</span><span class="n">plot_traces</span><span class="p">(</span><span class="s2">&quot;Frequency&quot;</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">gb1</span><span class="p">,</span> <span class="n">cat1</span><span class="p">,</span> <span class="s2">&quot;apc-l2it&quot;</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">gb2</span><span class="p">,</span> <span class="n">cat2</span><span class="p">,</span> <span class="s2">&quot;Injection&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</div></blockquote>
+</section>
+</section>
+<section id="main-script-description">
+<h2>Main Script Description<a class="headerlink" href="#main-script-description" title="Link to this heading"></a></h2>
+<p>The <cite>main_normal_test.py</cite> script orchestrates the processing and analysis of data from various teams using the <cite>NormalTestProcessor</cite> class. It integrates data processing, statistical testing, and visualization in a structured workflow.</p>
+<section id="initialization">
+<h3>Initialization<a class="headerlink" href="#initialization" title="Link to this heading"></a></h3>
+<p>The working directory, source folder for results and plots, and the folder for loading data are defined. If these directories do not exist, they are created. An instance of the <cite>NormalTestProcessor</cite> class is then initialized with these paths to manage the normality testing workflow.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">workdir</span> <span class="o">=</span> <span class="s2">&quot;/home/gboileau/Documents/Postdoc/Data&quot;</span>
+<span class="n">src_folder</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">workdir</span><span class="si">}</span><span class="s2">/Figures/Normal&quot;</span>
+<span class="n">load_data_folder</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">workdir</span><span class="si">}</span><span class="s2">/DATA_error_from_posterior/&quot;</span>
+<span class="k">if</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">src_folder</span><span class="p">):</span> <span class="n">os</span><span class="o">.</span><span class="n">makedirs</span><span class="p">(</span><span class="n">src_folder</span><span class="p">)</span>
+<span class="k">if</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">load_data_folder</span><span class="p">):</span> <span class="n">os</span><span class="o">.</span><span class="n">makedirs</span><span class="p">(</span><span class="n">load_data_folder</span><span class="p">)</span>
+
+<span class="n">processor</span> <span class="o">=</span> <span class="n">NormalTestProcessor</span><span class="p">(</span><span class="n">workdir</span><span class="p">,</span> <span class="n">src_folder</span><span class="p">,</span> <span class="n">load_data_folder</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="loading-and-processing-submissions">
+<h3>Loading and Processing Submissions<a class="headerlink" href="#loading-and-processing-submissions" title="Link to this heading"></a></h3>
+<p>A list of teams is defined, and a <cite>GBEval</cite> object is instantiated for each team. Each team’s data is processed using the <cite>process_submission</cite> method of <cite>NormalTestProcessor</cite>. If required, missing catalogs are created using methods like <cite>_create_submission_catalog</cite>.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">teams</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;apc-l2it&quot;</span><span class="p">,</span> <span class="s2">&quot;msfc-montana&quot;</span><span class="p">,</span> <span class="s2">&quot;eth&quot;</span><span class="p">,</span> <span class="s2">&quot;erebor&quot;</span><span class="p">,</span> <span class="s2">&quot;Gee-moo&quot;</span><span class="p">]</span>
+<span class="n">gb_objects</span> <span class="o">=</span> <span class="p">{</span><span class="n">team</span><span class="p">:</span> <span class="n">GBEval</span><span class="p">(</span><span class="n">team</span><span class="p">,</span> <span class="n">workdir</span><span class="p">,</span> <span class="n">submitted_noise</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span> <span class="k">for</span> <span class="n">team</span> <span class="ow">in</span> <span class="n">teams</span><span class="p">}</span>
+
+<span class="k">for</span> <span class="n">team</span><span class="p">,</span> <span class="n">gb</span> <span class="ow">in</span> <span class="n">gb_objects</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+    <span class="n">processor</span><span class="o">.</span><span class="n">process_submission</span><span class="p">(</span><span class="n">gb</span><span class="p">,</span> <span class="n">team</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="processing-injection-data">
+<h3>Processing Injection Data<a class="headerlink" href="#processing-injection-data" title="Link to this heading"></a></h3>
+<p>Injection data is processed separately to provide a baseline for comparison. Using the <cite>process_injection_data</cite> method, the injection catalog is generated, including parameters like frequency, amplitude, and their associated errors. The resulting catalog is saved for future analysis.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">gb_apc</span> <span class="o">=</span> <span class="n">gb_objects</span><span class="p">[</span><span class="s2">&quot;apc-l2it&quot;</span><span class="p">]</span>
+<span class="n">df_inj</span> <span class="o">=</span> <span class="n">processor</span><span class="o">.</span><span class="n">process_injection_data</span><span class="p">(</span><span class="n">gb_apc</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="generating-visualizations">
+<h3>Generating Visualizations<a class="headerlink" href="#generating-visualizations" title="Link to this heading"></a></h3>
+<p>Several visualizations are generated for both the team submissions and the injection data. These visualizations are created using methods like:
+- <cite>plot_posteriors</cite>: Generates scatter plots comparing posterior parameter distributions across teams.
+- <cite>params_trace</cite>: Compares parameter traces between submissions.
+- <cite>paramsposterior</cite>: Provides a detailed comparison of posterior parameter distributions.</p>
+<p>Visualizations are saved in the specified directories for future interpretation.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">i_inj</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="n">processor</span><span class="o">.</span><span class="n">posteriors</span><span class="p">(</span><span class="s2">&quot;Frequency&quot;</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">gb_apc</span><span class="p">,</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">load_data_folder</span><span class="si">}</span><span class="s2">/apc-l2it_full.csv&quot;</span><span class="p">),</span>
+                     <span class="s2">&quot;apc-l2it&quot;</span><span class="p">,</span> <span class="n">i_inj</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">load_data_folder</span><span class="si">}</span><span class="s2">/INJ_full.csv&quot;</span><span class="p">),</span> <span class="s2">&quot;Injection&quot;</span><span class="p">,</span> <span class="n">src_folder</span><span class="p">)</span>
+<span class="n">processor</span><span class="o">.</span><span class="n">params_trace</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="s2">&quot;APC&quot;</span><span class="p">,</span> <span class="s2">&quot;USA&quot;</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1220</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="analyzing-statistical-tests">
+<h3>Analyzing Statistical Tests<a class="headerlink" href="#analyzing-statistical-tests" title="Link to this heading"></a></h3>
+<p>For each team, statistical tests such as Shapiro-Wilk, Kolmogorov-Smirnov, and Agostino-Pearson are performed on the catalog data. Results are visualized and saved, including:
+- Candidates that pass defined p-value thresholds.
+- Trends and comparisons of test statistics (e.g., Shapiro-Wilk statistics plotted against SNR).</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">dataframes</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">load_data_folder</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="n">team</span><span class="si">}</span><span class="s2">_full.csv&quot;</span><span class="p">)</span> <span class="k">for</span> <span class="n">team</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">&quot;APC&quot;</span><span class="p">,</span> <span class="s2">&quot;USA&quot;</span><span class="p">,</span> <span class="s2">&quot;ETH&quot;</span><span class="p">,</span> <span class="s2">&quot;AEI&quot;</span><span class="p">]</span>
+<span class="p">]</span>
+
+<span class="k">for</span> <span class="n">gb</span><span class="p">,</span> <span class="n">dataframe</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">gb_objects</span><span class="o">.</span><span class="n">values</span><span class="p">(),</span> <span class="n">dataframes</span><span class="p">):</span>
+    <span class="n">nb_shap</span> <span class="o">=</span> <span class="n">processor</span><span class="o">.</span><span class="n">plot_shapiro_above_threshold</span><span class="p">(</span><span class="n">gb</span><span class="p">,</span> <span class="n">dataframe</span><span class="p">,</span> <span class="n">save_folder</span><span class="o">=</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">src_folder</span><span class="p">,</span> <span class="s2">&quot;Shapiro_Up005&quot;</span><span class="p">))</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Submission </span><span class="si">{</span><span class="n">gb</span><span class="o">.</span><span class="n">team</span><span class="si">}</span><span class="s2">: Candidates above threshold per parameter: </span><span class="si">{</span><span class="n">nb_shap</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="highlighting-candidate-reliability">
+<h3>Highlighting Candidate Reliability<a class="headerlink" href="#highlighting-candidate-reliability" title="Link to this heading"></a></h3>
+<p>Statistical results, including candidates that pass significance thresholds, are summarized for each team. For instance, the number of candidates with p-values above 0.05 is highlighted for Shapiro-Wilk, Kolmogorov-Smirnov, and Agostino-Pearson tests.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">for</span> <span class="n">gb</span><span class="p">,</span> <span class="n">dataframe</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">gb_objects</span><span class="o">.</span><span class="n">values</span><span class="p">(),</span> <span class="n">dataframes</span><span class="p">):</span>
+    <span class="n">nb_agostino</span> <span class="o">=</span> <span class="n">processor</span><span class="o">.</span><span class="n">plot_agostino_with_snr</span><span class="p">(</span><span class="n">gb</span><span class="p">,</span> <span class="n">dataframe</span><span class="p">,</span> <span class="n">save_folder</span><span class="o">=</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">src_folder</span><span class="p">,</span> <span class="s2">&quot;Agostino&quot;</span><span class="p">))</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Number of candidates passing Agostino-Pearson test for </span><span class="si">{</span><span class="n">gb</span><span class="o">.</span><span class="n">team</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">nb_agostino</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="classes-interactions-and-dependencies">
+<h2>Classes interactions and dependencies<a class="headerlink" href="#classes-interactions-and-dependencies" title="Link to this heading"></a></h2>
+<section id="main-classes-and-interactions">
+<h3>Main Classes and interactions<a class="headerlink" href="#main-classes-and-interactions" title="Link to this heading"></a></h3>
+<p><cite>NormalTestProcessor</cite> is the primary class responsible for processing data, performing normality tests, and generating visualizations.
+<cite>GBEval</cite> is an external class used to represent team submissions. It contains catalogs and methods for extracting raw or posterior data.</p>
+<p>The <cite>GBEval</cite> class provides data required by <cite>NormalTestProcessor</cite>, such as team catalogs and posteriors. Methods in <cite>NormalTestProcessor</cite>, like <cite>process_submission</cite> and <cite>plot_posteriors</cite>, rely on <cite>GBEval</cite> objects to access these datasets.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">gb</span> <span class="o">=</span> <span class="n">GBEval</span><span class="p">(</span><span class="s2">&quot;apc-l2it&quot;</span><span class="p">,</span> <span class="n">workdir</span><span class="p">,</span> <span class="n">submitted_noise</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">processor</span><span class="o">.</span><span class="n">process_submission</span><span class="p">(</span><span class="n">gb</span><span class="p">,</span> <span class="s2">&quot;apc-l2it&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="dependencies-between-functions">
+<h3>Dependencies Between Functions<a class="headerlink" href="#dependencies-between-functions" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p>Data loading functions (<cite>load_submission_data</cite>, <cite>_create_submission_catalog</cite>) depend on <cite>GBEval</cite> to fetch or generate team catalogs.</p></li>
+<li><p>Normality test functions (<cite>shapiro_wilk</cite>, <cite>kolmogorov_smirnov</cite>, <cite>agostino_pearson</cite>) require catalogs or posteriors extracted using <cite>GBEval</cite>.</p></li>
+<li><p>Visualization functions (<cite>plot_posteriors</cite>, <cite>params_trace</cite>) combine data from <cite>GBEval</cite> with results from statistical tests.</p></li>
+</ul>
+</section>
+<section id="logical-flow">
+<h3>Logical Flow<a class="headerlink" href="#logical-flow" title="Link to this heading"></a></h3>
+<p>The logical workflow begins with loading data through <cite>GBEval</cite>. This data is processed using methods in <cite>NormalTestProcessor</cite> for statistical testing and visualization. Results are then saved for further analysis or presentation.</p>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2024, Guillaume Boileau.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>
