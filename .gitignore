@@ -1,0 +1,14 @@
+# Ignore the Data directory
+Data/
+data/
+config.yaml
+__pycache__
+*.pyc
+.virtual_documents
+*.egg-info
+*~
+*.ipynb_checkpoints
+*#
+*.#
+build
+dist

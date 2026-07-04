@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=41.0.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "catpylisa"
+version = "0.1.0"
+description = "LISA L3C Pipeline"
+readme = "README.md"
+authors = [{ name = "ddpc-cul3c" }]
+license = { file = "LICENSE" }
+dependencies = [
+]
+requires-python = ">=3.7"
+
+[tool.flit.module]
+name = "catpylisa"
+
+[tool.setuptools.package-data]
+"*" = ["core/auxfiles/*.sh", "core/auxfiles/*.tpl"]
