@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Main Script for Sangria Analysis &mdash; CATpyLISA 0.1.0 documentation</title>
+      <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
+      <link rel="stylesheet" href="../_static/css/theme.css" type="text/css" />
+  
+        <script src="../_static/documentation_options.js?v=01f34227"></script>
+        <script src="../_static/doctools.js?v=9bcbadda"></script>
+        <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="gbeval Module" href="gbeval.html" />
+    <link rel="prev" title="Sangria Analysis Module" href="Sangria_Analysis.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+            <a href="../index.html" class="icon icon-home"> CATpyLISA
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="Check_VGB.html">CheckVBFusion Class Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Check_VGB.html#main-script-workflow">Main Script Workflow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="compute_overlap_statistics.html">Compute Overlap Statistics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Sangria_Analysis.html">Sangria Analysis Module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Sangria_Analysis.html#spectral-and-noise-analysis">Spectral and Noise Analysis</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Main Script for Sangria Analysis</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#overview">Overview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#workflow">Workflow</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#dependencies">Dependencies</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#usage">Usage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#script-breakdown">Script Breakdown</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#catalog-generation">Catalog Generation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#visualization">Visualization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#model-fitting">Model Fitting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#combined-analysis">Combined Analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#execution">Execution</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="gbeval.html">gbeval Module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Sky_map.html">Sky_map</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Generate_sky_map.html">Generate_sky_map</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Fusion.html">Fusion.py and main_fusion.py</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Fusion_VGB.html">Fusion_VGB</a></li>
+<li class="toctree-l1"><a class="reference internal" href="GMM.html">GMM Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Map_Sky.html">MapSky Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Prior.html">Prior Module Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Normal_Test.html">Normal_Test Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Visualization.html">Visualization Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Convergence.html">Convergence Analysis Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Posterior.html">Posterior Analysis Documentation</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../MassiveBinariesBlackHoles/visualization_mbhb.html">VisualizationMBHB Module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../MassiveBinariesBlackHoles/Run_fusion_MBHB.html">RunFusion Module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../MassiveBinariesBlackHoles/mbhb_catalog_handler.html">MBHBCatalogHandler</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../MassiveBinariesBlackHoles/mbhbCatalogFusion.html">MBHB Catalog Processor</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../MassiveBinariesBlackHoles/mbhbeval.html">MBHB Evaluation</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">CATpyLISA</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home"></a> &raquo;</li>
+      <li>Main Script for Sangria Analysis</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/GalacticBinaries/Main_Sangria_Analysis.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="main-script-for-sangria-analysis">
+<h1>Main Script for Sangria Analysis<a class="headerlink" href="#main-script-for-sangria-analysis" title="Link to this heading"></a></h1>
+<section id="overview">
+<h2>Overview<a class="headerlink" href="#overview" title="Link to this heading"></a></h2>
+<p>The <cite>Main_Sangria_Analysis.py</cite> script orchestrates the entire pipeline for analyzing Galactic Binary data using the <cite>SangriaAnalysis</cite> class. It processes data from multiple team submissions, generates catalogs for different source populations, applies spectral analysis, fits power-law models, and produces detailed visualizations.</p>
+</section>
+<section id="workflow">
+<h2>Workflow<a class="headerlink" href="#workflow" title="Link to this heading"></a></h2>
+<p>The main script follows these steps:</p>
+<ol class="arabic simple">
+<li><p><strong>Initialization</strong>:
+- Load team submissions.
+- Set up paths for saving results.</p></li>
+<li><p><strong>Catalog Generation</strong>:
+- Create catalogs for Verification Galactic Binaries (VGB), Isolated Galactic Binaries (IGB), and Detached Galactic Binaries (DGB).</p></li>
+<li><p><strong>Visualization</strong>:
+- Generate plots for frequency vs amplitude, SNR vs frequency, sky positions, and more.</p></li>
+<li><p><strong>Model Fitting</strong>:
+- Apply power-law fits to source data and visualize the results.</p></li>
+<li><p><strong>Combined Analysis</strong>:
+- Generate combined plots and catalogs for all sources.</p></li>
+</ol>
+</section>
+<section id="dependencies">
+<h2>Dependencies<a class="headerlink" href="#dependencies" title="Link to this heading"></a></h2>
+<p>This script depends on:
+- <cite>numpy</cite>
+- <cite>pandas</cite>
+- <cite>matplotlib</cite>
+- <cite>Sangria_Analysis</cite> (custom module)</p>
+</section>
+<section id="usage">
+<h2>Usage<a class="headerlink" href="#usage" title="Link to this heading"></a></h2>
+<p>Run the script from the command line:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>Main_Sangria_Analysis.py
+</pre></div>
+</div>
+<p><strong>Expected Outputs</strong>:
+- CSV files for VGB, IGB, and DGB catalogs.
+- Plots for frequency, amplitude, SNR, and sky positions.
+- Power-law fit results and summary files.</p>
+<p>—</p>
+</section>
+<section id="script-breakdown">
+<h2>Script Breakdown<a class="headerlink" href="#script-breakdown" title="Link to this heading"></a></h2>
+<p><strong>Initialization</strong></p>
+<p>The script begins by initializing the <cite>SangriaAnalysis</cite> class with the working directory, source folder, and team submissions.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">submissions</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;APC&quot;</span><span class="p">,</span> <span class="s2">&quot;USA&quot;</span><span class="p">,</span> <span class="s2">&quot;ETH&quot;</span><span class="p">,</span> <span class="s2">&quot;GEE&quot;</span><span class="p">,</span> <span class="s2">&quot;AEI&quot;</span><span class="p">]</span>
+<span class="n">analysis</span> <span class="o">=</span> <span class="n">SangriaAnalysis</span><span class="p">(</span>
+    <span class="n">workdir</span><span class="o">=</span><span class="s2">&quot;/home/gboileau/Documents/Postdoc/Data&quot;</span><span class="p">,</span>
+    <span class="n">src_folder</span><span class="o">=</span><span class="s2">&quot;Figure/&quot;</span><span class="p">,</span>
+    <span class="n">submissions</span><span class="o">=</span><span class="n">submissions</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p><strong>Description</strong>:
+- <cite>submissions</cite>: List of team submission names.
+- <cite>workdir</cite>: Path to the directory containing input data and results.
+- <cite>src_folder</cite>: Path for saving plots and outputs.</p>
+<p><strong>load_gb_teams</strong></p>
+<p>Loads the team submissions and initializes the <cite>teams</cite> attribute.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">analysis</span><span class="o">.</span><span class="n">load_gb_teams</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Teams loaded:&quot;</span><span class="p">,</span> <span class="p">[</span><span class="n">team</span><span class="p">[</span><span class="s1">&#39;name&#39;</span><span class="p">]</span> <span class="k">for</span> <span class="n">team</span> <span class="ow">in</span> <span class="n">analysis</span><span class="o">.</span><span class="n">teams</span><span class="p">])</span>
+</pre></div>
+</div>
+<p><strong>Outputs</strong>:
+- <cite>teams</cite>: A list containing data for each team submission.</p>
+<p>—</p>
+</section>
+<section id="catalog-generation">
+<h2>Catalog Generation<a class="headerlink" href="#catalog-generation" title="Link to this heading"></a></h2>
+<p><strong>generate_vgb_catalog</strong></p>
+<p>Creates a catalog for Verification Galactic Binaries (VGB).</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">vgb_catalog</span> <span class="o">=</span> <span class="n">analysis</span><span class="o">.</span><span class="n">generate_vgb_catalog</span><span class="p">(</span><span class="n">hdf5_file</span><span class="o">=</span><span class="s2">&quot;vgb_data.h5&quot;</span><span class="p">,</span> <span class="n">output_csv</span><span class="o">=</span><span class="s2">&quot;VGB_catalog.csv&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><strong>Outputs</strong>:
+- CSV file: <cite>VGB_catalog.csv</cite> containing frequencies, amplitudes, SNR, and more.</p>
+<p><strong>generate_igb_catalog</strong></p>
+<p>Creates a catalog for Isolated Galactic Binaries (IGB).</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">igb_catalog</span> <span class="o">=</span> <span class="n">analysis</span><span class="o">.</span><span class="n">generate_igb_catalog</span><span class="p">(</span><span class="n">hdf5_file</span><span class="o">=</span><span class="s2">&quot;igb_data.h5&quot;</span><span class="p">,</span> <span class="n">output_csv</span><span class="o">=</span><span class="s2">&quot;IGB_catalog.csv&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><strong>generate_dgb_catalog</strong></p>
+<p>Creates a catalog for Detached Galactic Binaries (DGB) with a minimum SNR threshold.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">dgb_catalog</span> <span class="o">=</span> <span class="n">analysis</span><span class="o">.</span><span class="n">generate_dgb_catalog</span><span class="p">(</span><span class="n">hdf5_file</span><span class="o">=</span><span class="s2">&quot;dgb_data.h5&quot;</span><span class="p">,</span> <span class="n">output_csv</span><span class="o">=</span><span class="s2">&quot;DGB_catalog.csv&quot;</span><span class="p">,</span> <span class="n">snr_threshold</span><span class="o">=</span><span class="mi">7</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><strong>Outputs</strong>:
+- CSV file: <cite>DGB_catalog.csv</cite> with filtered sources based on the SNR threshold.</p>
+<p>—</p>
+</section>
+<section id="visualization">
+<h2>Visualization<a class="headerlink" href="#visualization" title="Link to this heading"></a></h2>
+<p><strong>plot_team_submissions</strong></p>
+<p>Generates a plot of team submissions for frequency vs amplitude.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">team_plot_file</span> <span class="o">=</span> <span class="s2">&quot;Figure/team_submissions.png&quot;</span>
+<span class="n">analysis</span><span class="o">.</span><span class="n">plot_team_submissions</span><span class="p">(</span><span class="n">output_file</span><span class="o">=</span><span class="n">team_plot_file</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><strong>Outputs</strong>:
+- PNG file: <cite>team_submissions.png</cite> comparing team submissions.</p>
+<p><strong>plot_frequencies_amplitudes</strong></p>
+<p>Plots combined frequency vs amplitude data for all sources.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">freq_amp_plot_file</span> <span class="o">=</span> <span class="s2">&quot;Figure/frequencies_amplitudes.png&quot;</span>
+<span class="n">analysis</span><span class="o">.</span><span class="n">plot_frequencies_amplitudes</span><span class="p">(</span>
+    <span class="n">df</span><span class="o">=</span><span class="n">pd</span><span class="o">.</span><span class="n">concat</span><span class="p">([</span><span class="n">vgb_catalog</span><span class="p">,</span> <span class="n">igb_catalog</span><span class="p">,</span> <span class="n">dgb_catalog</span><span class="p">]),</span>
+    <span class="n">noise_curve</span><span class="o">=</span><span class="n">analysis</span><span class="o">.</span><span class="n">Sn</span><span class="p">,</span>
+    <span class="n">output_file</span><span class="o">=</span><span class="n">freq_amp_plot_file</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p><strong>Outputs</strong>:
+- PNG file: <cite>frequencies_amplitudes.png</cite>.</p>
+<p><strong>plot_characteristic_strain</strong></p>
+<p>Generates a characteristic strain plot for VGB sources.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">analysis</span><span class="o">.</span><span class="n">plot_characteristic_strain</span><span class="p">(</span>
+    <span class="n">GB</span><span class="o">=</span><span class="n">analysis</span><span class="o">.</span><span class="n">teams</span><span class="p">,</span>
+    <span class="n">Fre_vgb</span><span class="o">=</span><span class="n">vgb_catalog</span><span class="p">[</span><span class="s2">&quot;Frequency&quot;</span><span class="p">],</span>
+    <span class="n">Amp_vgb</span><span class="o">=</span><span class="n">vgb_catalog</span><span class="p">[</span><span class="s2">&quot;Amplitude&quot;</span><span class="p">],</span>
+    <span class="n">Name_vgb</span><span class="o">=</span><span class="n">vgb_catalog</span><span class="p">[</span><span class="s2">&quot;Name&quot;</span><span class="p">],</span>
+    <span class="n">SNR_vgb</span><span class="o">=</span><span class="n">vgb_catalog</span><span class="p">[</span><span class="s2">&quot;SNR&quot;</span><span class="p">],</span>
+    <span class="n">SrcFolder</span><span class="o">=</span><span class="s2">&quot;Figure/&quot;</span><span class="p">,</span>
+    <span class="n">Sn</span><span class="o">=</span><span class="n">analysis</span><span class="o">.</span><span class="n">Sn</span><span class="p">,</span>
+    <span class="n">output_file</span><span class="o">=</span><span class="s2">&quot;Strain_VGB.png&quot;</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p><strong>Outputs</strong>:
+- PNG file: <cite>Strain_VGB.png</cite>.</p>
+<p><strong>plot_sky_positions</strong></p>
+<p>Plots the sky positions for all sources.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">analysis</span><span class="o">.</span><span class="n">plot_sky_positions</span><span class="p">(</span>
+    <span class="n">GB</span><span class="o">=</span><span class="n">analysis</span><span class="o">.</span><span class="n">teams</span><span class="p">,</span>
+    <span class="n">Lon_vgb</span><span class="o">=</span><span class="n">vgb_catalog</span><span class="p">[</span><span class="s2">&quot;Longitude&quot;</span><span class="p">],</span>
+    <span class="n">Lat_vgb</span><span class="o">=</span><span class="n">vgb_catalog</span><span class="p">[</span><span class="s2">&quot;Latitude&quot;</span><span class="p">],</span>
+    <span class="n">Name_vgb</span><span class="o">=</span><span class="n">vgb_catalog</span><span class="p">[</span><span class="s2">&quot;Name&quot;</span><span class="p">],</span>
+    <span class="n">Type_vgb</span><span class="o">=</span><span class="n">vgb_catalog</span><span class="p">[</span><span class="s2">&quot;Type&quot;</span><span class="p">],</span>
+    <span class="n">Markers</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;AMCVn&quot;</span><span class="p">:</span> <span class="s2">&quot;x&quot;</span><span class="p">,</span> <span class="s2">&quot;DWD&quot;</span><span class="p">:</span> <span class="s2">&quot;o&quot;</span><span class="p">,</span> <span class="s2">&quot;sdB&quot;</span><span class="p">:</span> <span class="s2">&quot;s&quot;</span><span class="p">,</span> <span class="s2">&quot;UCXB&quot;</span><span class="p">:</span> <span class="s2">&quot;*&quot;</span><span class="p">},</span>
+    <span class="n">SrcFolder</span><span class="o">=</span><span class="s2">&quot;Figure/&quot;</span><span class="p">,</span>
+    <span class="n">output_file</span><span class="o">=</span><span class="s2">&quot;sky_positions.png&quot;</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p><strong>Outputs</strong>:
+- PNG file: <cite>sky_positions.png</cite>.</p>
+<p>—</p>
+</section>
+<section id="model-fitting">
+<h2>Model Fitting<a class="headerlink" href="#model-fitting" title="Link to this heading"></a></h2>
+<p><strong>fit_and_plot_power_law_vgb</strong></p>
+<p>Fits a power-law model to VGB data and visualizes the results.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">vgb_fit_file</span> <span class="o">=</span> <span class="s2">&quot;Figure/f_fdot_fit_vgb.png&quot;</span>
+<span class="n">analysis</span><span class="o">.</span><span class="n">fit_and_plot_power_law_vgb</span><span class="p">(</span>
+    <span class="n">fre_vgb</span><span class="o">=</span><span class="n">vgb_catalog</span><span class="p">[</span><span class="s2">&quot;Frequency&quot;</span><span class="p">],</span>
+    <span class="n">fdot_vgb</span><span class="o">=</span><span class="n">vgb_catalog</span><span class="p">[</span><span class="s2">&quot;fdot&quot;</span><span class="p">],</span>
+    <span class="n">names_vgb</span><span class="o">=</span><span class="n">vgb_catalog</span><span class="p">[</span><span class="s2">&quot;Name&quot;</span><span class="p">],</span>
+    <span class="n">exclusions</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;4U1820-30&quot;</span><span class="p">,</span> <span class="s2">&quot;ESCet&quot;</span><span class="p">,</span> <span class="s2">&quot;ZTFj2243&quot;</span><span class="p">],</span>
+    <span class="n">output_path</span><span class="o">=</span><span class="n">vgb_fit_file</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p><strong>Outputs</strong>:
+- PNG file: <cite>f_fdot_fit_vgb.png</cite>.</p>
+<p><strong>fit_and_plot_all_sources</strong></p>
+<p>Fits power-law models for all sources (VGB, IGB, DGB) and generates a combined plot.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">all_sources_fit_file</span> <span class="o">=</span> <span class="s2">&quot;Figure/FIT_symlog_f_fdot.png&quot;</span>
+<span class="n">analysis</span><span class="o">.</span><span class="n">fit_and_plot_all_sources</span><span class="p">(</span>
+    <span class="n">GB</span><span class="o">=</span><span class="n">analysis</span><span class="o">.</span><span class="n">teams</span><span class="p">,</span>
+    <span class="n">fre_dgb</span><span class="o">=</span><span class="n">dgb_catalog</span><span class="p">[</span><span class="s2">&quot;Frequency&quot;</span><span class="p">],</span>
+    <span class="n">fdot_dgb</span><span class="o">=</span><span class="n">dgb_catalog</span><span class="p">[</span><span class="s2">&quot;fdot&quot;</span><span class="p">],</span>
+    <span class="n">fre_igb</span><span class="o">=</span><span class="n">igb_catalog</span><span class="p">[</span><span class="s2">&quot;Frequency&quot;</span><span class="p">],</span>
+    <span class="n">fdot_igb</span><span class="o">=</span><span class="n">igb_catalog</span><span class="p">[</span><span class="s2">&quot;fdot&quot;</span><span class="p">],</span>
+    <span class="n">fre_vgb</span><span class="o">=</span><span class="n">vgb_catalog</span><span class="p">[</span><span class="s2">&quot;Frequency&quot;</span><span class="p">],</span>
+    <span class="n">fdot_vgb</span><span class="o">=</span><span class="n">vgb_catalog</span><span class="p">[</span><span class="s2">&quot;fdot&quot;</span><span class="p">],</span>
+    <span class="n">names_vgb</span><span class="o">=</span><span class="n">vgb_catalog</span><span class="p">[</span><span class="s2">&quot;Name&quot;</span><span class="p">],</span>
+    <span class="n">output_path</span><span class="o">=</span><span class="n">all_sources_fit_file</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p><strong>Outputs</strong>:
+- PNG file: <cite>FIT_symlog_f_fdot.png</cite>.</p>
+<p>—</p>
+</section>
+<section id="combined-analysis">
+<h2>Combined Analysis<a class="headerlink" href="#combined-analysis" title="Link to this heading"></a></h2>
+<p><strong>generate_combined_catalog</strong></p>
+<p>Combines the VGB, IGB, and DGB catalogs into a single catalog.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">combined_catalog</span> <span class="o">=</span> <span class="n">analysis</span><span class="o">.</span><span class="n">generate_combined_catalog</span><span class="p">(</span>
+    <span class="n">vgb_catalog</span><span class="o">=</span><span class="n">vgb_catalog</span><span class="p">,</span>
+    <span class="n">igb_catalog</span><span class="o">=</span><span class="n">igb_catalog</span><span class="p">,</span>
+    <span class="n">dgb_catalog</span><span class="o">=</span><span class="n">dgb_catalog</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p><strong>Outputs</strong>:
+- <cite>pd.DataFrame</cite>: Combined catalog for all sources.</p>
+<p><strong>generate_combined_snr_plot</strong></p>
+<p>Creates a combined plot of SNR vs Frequency for VGB, IGB, and DGB sources.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">analysis</span><span class="o">.</span><span class="n">generate_combined_snr_plot</span><span class="p">(</span>
+    <span class="n">Fre_vgb</span><span class="o">=</span><span class="n">vgb_catalog</span><span class="p">[</span><span class="s2">&quot;Frequency&quot;</span><span class="p">],</span>
+    <span class="n">SNR_vgb</span><span class="o">=</span><span class="n">vgb_catalog</span><span class="p">[</span><span class="s2">&quot;SNR&quot;</span><span class="p">],</span>
+    <span class="n">Fre_igb</span><span class="o">=</span><span class="n">igb_catalog</span><span class="p">[</span><span class="s2">&quot;Frequency&quot;</span><span class="p">],</span>
+    <span class="n">SNR_igb</span><span class="o">=</span><span class="n">igb_catalog</span><span class="p">[</span><span class="s2">&quot;SNR&quot;</span><span class="p">],</span>
+    <span class="n">Fre_dgb</span><span class="o">=</span><span class="n">dgb_catalog</span><span class="p">[</span><span class="s2">&quot;Frequency&quot;</span><span class="p">],</span>
+    <span class="n">SNR_dgb</span><span class="o">=</span><span class="n">dgb_catalog</span><span class="p">[</span><span class="s2">&quot;SNR&quot;</span><span class="p">],</span>
+    <span class="n">output_file</span><span class="o">=</span><span class="s2">&quot;combined_snr_plot.png&quot;</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p><strong>Outputs</strong>:
+- PNG file: <cite>combined_snr_plot.png</cite>.</p>
+<p>—</p>
+</section>
+<section id="execution">
+<h2>Execution<a class="headerlink" href="#execution" title="Link to this heading"></a></h2>
+<p>Run the script to process Galactic Binary data and generate all outputs.</p>
+<p><strong>Workflow Summary</strong>:
+1. Initialize <cite>SangriaAnalysis</cite> and load team submissions.
+2. Generate catalogs for VGB, IGB, and DGB sources.
+3. Create visualizations for frequency, amplitude, SNR, and sky positions.
+4. Fit power-law models and save the results.
+5. Generate combined plots and export data.</p>
+<p><strong>Expected Output Files</strong>:
+- CSV: <cite>VGB_catalog.csv</cite>, <cite>IGB_catalog.csv</cite>, <cite>DGB_catalog.csv</cite>.
+- PNG: Multiple plots for visualizations.
+- JSON: Combined results (if applicable).</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="Sangria_Analysis.html" class="btn btn-neutral float-left" title="Sangria Analysis Module" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="gbeval.html" class="btn btn-neutral float-right" title="gbeval Module" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2024, Guillaume Boileau.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>
