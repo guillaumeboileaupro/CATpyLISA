@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Compute Overlap Statistics &mdash; CATpyLISA 0.1.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=19f00094" />
+
+  
+  <!--[if lt IE 9]>
+    <script src="../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script src="../_static/jquery.js?v=5d32c60e"></script>
+        <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+        <script src="../_static/documentation_options.js?v=01f34227"></script>
+        <script src="../_static/doctools.js?v=9bcbadda"></script>
+        <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Sangria Analysis Module" href="Sangria_Analysis.html" />
+    <link rel="prev" title="CheckVBFusion Class Documentation" href="Check_VGB.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            CATpyLISA
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="Check_VGB.html">CheckVBFusion Class Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Check_VGB.html#main-script-workflow">Main Script Workflow</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Compute Overlap Statistics</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#overview">Overview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#classes">Classes</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#overlapevaluator">OverlapEvaluator</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#methods">Methods</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#compute-statistics">compute_statistics</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#plot-detailed-statistics-single-team">plot_detailed_statistics_single_team</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#plot-posteriors">plot_posteriors</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#plot-detailed-statistics-team-comparison">plot_detailed_statistics_team_comparison</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#convert-to-dict">_convert_to_dict</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#get-ess">get_ess</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#load-data">load_data</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#get-sorted-indices">get_sorted_indices</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#s2forinj">S2forINJ</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#s2forcat">S2forCat</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#scripts">Scripts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#main-script">Main Script</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="Sangria_Analysis.html">Sangria Analysis Module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Sangria_Analysis.html#spectral-and-noise-analysis">Spectral and Noise Analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Main_Sangria_Analysis.html">Main Script for Sangria Analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gbeval.html">gbeval Module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Sky_map.html">Sky_map</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Generate_sky_map.html">Generate_sky_map</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Fusion.html">Fusion.py and main_fusion.py</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Fusion_VGB.html">Fusion_VGB</a></li>
+<li class="toctree-l1"><a class="reference internal" href="GMM.html">GMM Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Map_Sky.html">MapSky Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Prior.html">Prior Module Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Normal_Test.html">Normal_Test Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Visualization.html">Visualization Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Convergence.html">Convergence Analysis Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Posterior.html">Posterior Analysis Documentation</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../MassiveBinariesBlackHoles/visualization_mbhb.html">VisualizationMBHB Module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../MassiveBinariesBlackHoles/Run_fusion_MBHB.html">RunFusion Module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../MassiveBinariesBlackHoles/mbhb_catalog_handler.html">MBHBCatalogHandler</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../MassiveBinariesBlackHoles/mbhbCatalogFusion.html">MBHB Catalog Processor</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../MassiveBinariesBlackHoles/mbhbeval.html">MBHB Evaluation</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">CATpyLISA</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Compute Overlap Statistics</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/GalacticBinaries/compute_overlap_statistics.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="compute-overlap-statistics">
+<h1>Compute Overlap Statistics<a class="headerlink" href="#compute-overlap-statistics" title="Link to this heading"></a></h1>
+<section id="overview">
+<h2>Overview<a class="headerlink" href="#overview" title="Link to this heading"></a></h2>
+<p>The <cite>compute_overlap_statistics</cite> module provides functionalities for calculating overlaps, scalar errors,
+and generating detailed plots for Galactic Binaries datasets. It also supports team-wise comparisons.</p>
+</section>
+<section id="classes">
+<h2>Classes<a class="headerlink" href="#classes" title="Link to this heading"></a></h2>
+<section id="overlapevaluator">
+<h3>OverlapEvaluator<a class="headerlink" href="#overlapevaluator" title="Link to this heading"></a></h3>
+<p>The <cite>OverlapEvaluator</cite> class evaluates overlaps and scalar errors for Galactic Binaries. It supports:
+- Calculations for individual sources.
+- Plotting overlaps, scalar errors, and posterior distributions.
+- Comparisons between teams.</p>
+<p><strong>Initialization</strong>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">evaluator</span> <span class="o">=</span> <span class="n">OverlapEvaluator</span><span class="p">(</span><span class="n">team_name</span><span class="o">=</span><span class="s2">&quot;APC&quot;</span><span class="p">,</span> <span class="n">workdir</span><span class="o">=</span><span class="s2">&quot;/path/to/workdir&quot;</span><span class="p">,</span> <span class="n">submitted_noise</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><strong>Parameters</strong>:
+- <cite>team_name</cite> <em>(str)</em>: Name of the team (e.g., “Gee-moo”, “APC”, “ETH”).
+- <cite>workdir</cite> <em>(str)</em>: Path to the working directory containing all required data.
+- <cite>submitted_noise</cite> <em>(bool, optional)</em>: If True, uses the submitted noise model. Defaults to True.</p>
+</section>
+</section>
+<section id="methods">
+<h2>Methods<a class="headerlink" href="#methods" title="Link to this heading"></a></h2>
+<section id="compute-statistics">
+<h3>compute_statistics<a class="headerlink" href="#compute-statistics" title="Link to this heading"></a></h3>
+<p>Calculates overlaps, scalar errors, and their statistics for selected sources.</p>
+<p><strong>Usage</strong>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">stats</span><span class="p">,</span> <span class="n">indices</span> <span class="o">=</span> <span class="n">evaluator</span><span class="o">.</span><span class="n">compute_statistics</span><span class="p">(</span><span class="n">sub</span><span class="o">=</span><span class="n">sub_catalog</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="s2">&quot;worst&quot;</span><span class="p">,</span> <span class="n">num_sources</span><span class="o">=</span><span class="mi">20</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><strong>Parameters</strong>:
+- <cite>sub</cite> <em>(np.ndarray)</em>: Submission catalog containing detected sources.
+- <cite>mode</cite> <em>(str, optional)</em>: Specifies whether to analyze “worst” (lowest SNR) or “best” (highest SNR) sources.</p>
+<blockquote>
+<div><p>Defaults to “worst”.</p>
+</div></blockquote>
+<ul class="simple">
+<li><p><cite>num_sources</cite> <em>(int, optional)</em>: Number of sources to analyze. Defaults to 20.</p></li>
+</ul>
+<p><strong>Returns</strong>:
+- <cite>dict</cite>: Dictionary containing overlap and scalar error statistics for the selected sources.
+- <cite>np.ndarray</cite>: Indices of the selected sources in the submission catalog.</p>
+</section>
+<section id="plot-detailed-statistics-single-team">
+<h3>plot_detailed_statistics_single_team<a class="headerlink" href="#plot-detailed-statistics-single-team" title="Link to this heading"></a></h3>
+<p>Generates detailed plots for overlaps and scalar errors for a specific source.</p>
+<p><strong>Usage</strong>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">evaluator</span><span class="o">.</span><span class="n">plot_detailed_statistics_single_team</span><span class="p">(</span>
+    <span class="n">stats</span><span class="o">=</span><span class="n">stats</span><span class="p">,</span>
+    <span class="n">index</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
+    <span class="n">sub</span><span class="o">=</span><span class="n">sub_catalog</span><span class="p">,</span>
+    <span class="n">inj</span><span class="o">=</span><span class="n">inj_catalog</span><span class="p">,</span>
+    <span class="n">snr</span><span class="o">=</span><span class="mf">30.5</span><span class="p">,</span>
+    <span class="n">output_dir</span><span class="o">=</span><span class="s2">&quot;output/path&quot;</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p><strong>Parameters</strong>:
+- <cite>stats</cite> <em>(dict)</em>: Dictionary containing overlap and scalar error statistics.
+- <cite>index</cite> <em>(int)</em>: Index of the source being analyzed.
+- <cite>sub</cite> <em>(np.ndarray)</em>: Submission catalog.
+- <cite>inj</cite> <em>(np.ndarray)</em>: Injection catalog.
+- <cite>snr</cite> <em>(float)</em>: Signal-to-noise ratio of the source.
+- <cite>output_dir</cite> <em>(str)</em>: Directory to save the plots.</p>
+</section>
+<section id="plot-posteriors">
+<h3>plot_posteriors<a class="headerlink" href="#plot-posteriors" title="Link to this heading"></a></h3>
+<p>Generates corner plots for posterior distributions for a specific source.</p>
+<p><strong>Usage</strong>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">evaluator</span><span class="o">.</span><span class="n">plot_posteriors</span><span class="p">(</span>
+    <span class="n">inj</span><span class="o">=</span><span class="n">inj_catalog</span><span class="p">,</span>
+    <span class="n">sub</span><span class="o">=</span><span class="n">sub_catalog</span><span class="p">,</span>
+    <span class="n">i_sub</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
+    <span class="n">i_match</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
+    <span class="n">output_dir</span><span class="o">=</span><span class="s2">&quot;output/path&quot;</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p><strong>Parameters</strong>:
+- <cite>inj</cite> <em>(np.ndarray)</em>: Injection catalog.
+- <cite>sub</cite> <em>(np.ndarray)</em>: Submission catalog.
+- <cite>i_sub</cite> <em>(int)</em>: Index of the source in the submission catalog.
+- <cite>i_match</cite> <em>(int)</em>: Index of the source in the injection catalog.
+- <cite>output_dir</cite> <em>(str)</em>: Directory to save the plots.</p>
+</section>
+<section id="plot-detailed-statistics-team-comparison">
+<h3>plot_detailed_statistics_team_comparison<a class="headerlink" href="#plot-detailed-statistics-team-comparison" title="Link to this heading"></a></h3>
+<p>Generates comparison plots for overlaps and scalar errors between two teams.</p>
+<p><strong>Usage</strong>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">evaluator</span><span class="o">.</span><span class="n">plot_detailed_statistics_team_comparison</span><span class="p">(</span>
+    <span class="n">stats</span><span class="o">=</span><span class="n">stats</span><span class="p">,</span>
+    <span class="n">index</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
+    <span class="n">output_dir</span><span class="o">=</span><span class="s2">&quot;output/path&quot;</span><span class="p">,</span>
+    <span class="n">snr</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+    <span class="n">team1</span><span class="o">=</span><span class="s2">&quot;APC&quot;</span><span class="p">,</span>
+    <span class="n">team2</span><span class="o">=</span><span class="s2">&quot;ETH&quot;</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p><strong>Parameters</strong>:
+- <cite>stats</cite> <em>(dict)</em>: Dictionary containing overlap and scalar error statistics.
+- <cite>index</cite> <em>(int)</em>: Index of the source being analyzed.
+- <cite>output_dir</cite> <em>(str)</em>: Directory to save the comparison plots.
+- <cite>snr</cite> <em>(float)</em>: Signal-to-noise ratio of the analyzed source.
+- <cite>team1</cite> <em>(str)</em>: Name of the first team.
+- <cite>team2</cite> <em>(str)</em>: Name of the second team.</p>
+</section>
+<section id="convert-to-dict">
+<h3>_convert_to_dict<a class="headerlink" href="#convert-to-dict" title="Link to this heading"></a></h3>
+<p><strong>Description</strong>:
+Converts source parameters into a standardized dictionary format for Galactic Binaries.</p>
+<p><strong>Usage</strong>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">standardized_dict</span> <span class="o">=</span> <span class="n">evaluator</span><span class="o">.</span><span class="n">_convert_to_dict</span><span class="p">(</span><span class="n">source</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><strong>Parameters</strong>:
+- <cite>source</cite> <em>(dict)</em>: Dictionary containing the source parameters.</p>
+<p><strong>Returns</strong>:
+- <cite>dict</cite>: Standardized dictionary format required for Galactic Binary evaluations.</p>
+<p><strong>Example</strong>:
+.. code-block:: python</p>
+<blockquote>
+<div><dl class="simple">
+<dt>source_dict = {</dt><dd><p>“Amplitude”: 1e-23,
+“Frequency”: 1.0,
+“Inclination”: 0.5,</p>
+</dd>
+</dl>
+<p>}</p>
+<p>standardized = evaluator._convert_to_dict(source_dict)</p>
+</div></blockquote>
+</section>
+<section id="get-ess">
+<h3>get_ess<a class="headerlink" href="#get-ess" title="Link to this heading"></a></h3>
+<p><strong>Description</strong>:
+Calculates the effective sample size (ESS) for each parameter in the posterior distribution.</p>
+<p><strong>Usage</strong>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">ess</span> <span class="o">=</span> <span class="n">evaluator</span><span class="o">.</span><span class="n">get_ess</span><span class="p">(</span><span class="n">pdf</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><strong>Parameters</strong>:
+- <cite>pdf</cite> <em>(np.ndarray)</em>: Posterior distribution of the source.</p>
+<p><strong>Returns</strong>:
+- <cite>dict</cite>: Dictionary containing the ESS for each parameter.</p>
+<p><strong>Example</strong>:
+.. code-block:: python</p>
+<blockquote>
+<div><p>pdf = evaluator.gb_eval.get_pdf(i_sub=0, full_chain=True)
+ess = evaluator.get_ess(pdf)
+print(ess)</p>
+</div></blockquote>
+</section>
+<section id="load-data">
+<h3>load_data<a class="headerlink" href="#load-data" title="Link to this heading"></a></h3>
+<p><strong>Description</strong>:
+Loads the data for injection and submission catalogs for the specified team.</p>
+<p><strong>Usage</strong>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">inj</span><span class="p">,</span> <span class="n">sub</span> <span class="o">=</span> <span class="n">evaluator</span><span class="o">.</span><span class="n">load_data</span><span class="p">()</span>
+</pre></div>
+</div>
+<p><strong>Returns</strong>:
+- <cite>np.ndarray</cite>: Injection catalog.
+- <cite>np.ndarray</cite>: Submission catalog.</p>
+<p><strong>Example</strong>:
+.. code-block:: python</p>
+<blockquote>
+<div><p>inj_catalog, sub_catalog = evaluator.load_data()</p>
+</div></blockquote>
+</section>
+<section id="get-sorted-indices">
+<h3>get_sorted_indices<a class="headerlink" href="#get-sorted-indices" title="Link to this heading"></a></h3>
+<p><strong>Description</strong>:
+Sorts source indices based on their SNR values for “best” or “worst” sources.</p>
+<p><strong>Usage</strong>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">indices</span> <span class="o">=</span> <span class="n">evaluator</span><span class="o">.</span><span class="n">get_sorted_indices</span><span class="p">(</span><span class="n">sub</span><span class="o">=</span><span class="n">sub_catalog</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="s2">&quot;worst&quot;</span><span class="p">,</span> <span class="n">num_sources</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><strong>Parameters</strong>:
+- <cite>sub</cite> <em>(np.ndarray)</em>: Submission catalog containing detected sources.
+- <cite>mode</cite> <em>(str, optional)</em>: Specifies whether to analyze “worst” (lowest SNR) or “best” (highest SNR) sources.</p>
+<blockquote>
+<div><p>Defaults to “worst”.</p>
+</div></blockquote>
+<ul class="simple">
+<li><p><cite>num_sources</cite> <em>(int, optional)</em>: Number of sources to analyze. Defaults to 20.</p></li>
+</ul>
+<p><strong>Returns</strong>:
+- <cite>np.ndarray</cite>: Sorted indices of the selected sources.</p>
+<p><strong>Example</strong>:
+.. code-block:: python</p>
+<blockquote>
+<div><p>indices = evaluator.get_sorted_indices(sub=sub_catalog, mode=”best”, num_sources=5)
+print(indices)</p>
+</div></blockquote>
+</section>
+<section id="s2forinj">
+<h3>S2forINJ<a class="headerlink" href="#s2forinj" title="Link to this heading"></a></h3>
+<p>Converts data from the injection catalog to a standardized dictionary format.</p>
+<dl>
+<dt><strong>Parameters</strong>:</dt><dd><ul class="simple">
+<li><p><cite>index</cite> (<em>int</em>): Index of the source in the injection catalog.</p></li>
+</ul>
+</dd>
+<dt><strong>Returns</strong>:</dt><dd><ul class="simple">
+<li><p><em>dict</em>: A dictionary containing the source parameters in a standardized format.</p></li>
+</ul>
+</dd>
+<dt><strong>Example</strong>:</dt><dd><div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">inj_dict</span> <span class="o">=</span> <span class="n">evaluator</span><span class="o">.</span><span class="n">S2forINJ</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">inj_dict</span><span class="p">)</span>
+<span class="c1"># Output: {&#39;Amplitude&#39;: ..., &#39;EclipticLatitude&#39;: ..., &#39;Frequency&#39;: ..., &#39;type&#39;: &#39;inj&#39;, &#39;snr&#39;: ...}</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</section>
+<section id="s2forcat">
+<h3>S2forCat<a class="headerlink" href="#s2forcat" title="Link to this heading"></a></h3>
+<p>Converts data from the submission catalog to a standardized dictionary format.</p>
+<dl>
+<dt><strong>Parameters</strong>:</dt><dd><ul class="simple">
+<li><p><cite>Cat</cite> (<em>pd.DataFrame</em>): DataFrame containing the catalog of submission sources.</p></li>
+<li><p><cite>index</cite> (<em>int</em>): Index of the source in the catalog.</p></li>
+</ul>
+</dd>
+<dt><strong>Returns</strong>:</dt><dd><ul class="simple">
+<li><p><em>dict</em>: A dictionary containing the source parameters in a standardized format.</p></li>
+</ul>
+</dd>
+<dt><strong>Example</strong>:</dt><dd><div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">cat_dict</span> <span class="o">=</span> <span class="n">evaluator</span><span class="o">.</span><span class="n">S2forCat</span><span class="p">(</span><span class="n">submission_catalog</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">cat_dict</span><span class="p">)</span>
+<span class="c1"># Output: {&#39;Amplitude&#39;: ..., &#39;EclipticLatitude&#39;: ..., &#39;Frequency&#39;: ..., &#39;type&#39;: &#39;Cat&#39;, &#39;snr&#39;: ...}</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</section>
+</section>
+<section id="scripts">
+<h2>Scripts<a class="headerlink" href="#scripts" title="Link to this heading"></a></h2>
+</section>
+<section id="main-script">
+<h2>Main Script<a class="headerlink" href="#main-script" title="Link to this heading"></a></h2>
+<p>The script <cite>main</cite> processes multiple teams to calculate overlaps, scalar errors, and generate detailed plots
+for both “best” and “worst” sources. It also generates team-wise comparison plots.</p>
+<p><strong>Workflow</strong>:
+1. Load data for injection and submission catalogs for each team.
+2. Calculate overlaps and scalar errors for best and worst sources.
+3. Generate:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>Detailed overlap and scalar error plots.</p></li>
+<li><p>Corner plots for posterior distributions.</p></li>
+<li><p>Comparison plots for overlaps between all team configurations.</p></li>
+</ul>
+</div></blockquote>
+<ol class="arabic simple" start="4">
+<li><p>Save results in organized directories under <cite>../Figures</cite>.</p></li>
+</ol>
+<p><strong>Example Script</strong>:
+.. code-block:: python</p>
+<blockquote>
+<div><p>import os
+import numpy as np
+from tqdm import tqdm
+from GalacticBinaries.compute_overlap_statistics import OverlapEvaluator
+from draw_overlap_distrib import plot_posteriors</p>
+<dl>
+<dt>def main():</dt><dd><p>workdir = “/home/gboileau/Documents/Postdoc/Data”
+base_output_dir = “../Figures”
+teams = [“Gee-moo”, “APC”, “ETH”, “AEI”, “USA”]
+modes = [“best”, “worst”]</p>
+<dl>
+<dt>for team in teams:</dt><dd><dl>
+<dt>for mode in modes:</dt><dd><p>team_output_dir = os.path.join(base_output_dir, team, mode.capitalize())
+if not os.path.exists(team_output_dir):</p>
+<blockquote>
+<div><p>os.makedirs(team_output_dir)</p>
+</div></blockquote>
+<p>evaluator = OverlapEvaluator(team_name=team, workdir=workdir, submitted_noise=True)
+inj, sub = evaluator.gb_eval.get_single_detection(thresh=0.0)</p>
+<p>stats, indices_original = evaluator.compute_statistics(sub=sub, mode=mode, num_sources=20)</p>
+<dl>
+<dt>for i in tqdm(indices_original):</dt><dd><p>snr = sub[i][“snr”]</p>
+<dl class="simple">
+<dt>evaluator.plot_detailed_statistics_single_team(</dt><dd><p>stats=stats,
+index=i,
+sub=sub,
+inj=inj,
+snr=snr,
+output_dir=team_output_dir,</p>
+</dd>
+</dl>
+<p>)</p>
+<dl class="simple">
+<dt>evaluator.plot_posteriors(</dt><dd><p>inj=inj,
+sub=sub,
+i_sub=sub[i][“index”],
+i_match=i,
+output_dir=team_output_dir,</p>
+</dd>
+</dl>
+<p>)</p>
+<dl class="simple">
+<dt>plot_posteriors(</dt><dd><p>i_sub=sub[i][“index”],
+i_match=i,</p>
+</dd>
+</dl>
+<p>)</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd>
+<dt>for team1 in teams:</dt><dd><dl>
+<dt>for team2 in teams:</dt><dd><dl>
+<dt>if team1 != team2:</dt><dd><p>comparison_dir = os.path.join(base_output_dir, f”Comparison_{team1}_vs_{team2}”)
+if not os.path.exists(comparison_dir):</p>
+<blockquote>
+<div><p>os.makedirs(comparison_dir)</p>
+</div></blockquote>
+<p>evaluator_team1 = OverlapEvaluator(team_name=team1, workdir=workdir, submitted_noise=True)
+evaluator_team2 = OverlapEvaluator(team_name=team2, workdir=workdir, submitted_noise=True)</p>
+<dl class="simple">
+<dt>evaluator_team1.plot_detailed_statistics_team_comparison(</dt><dd><p>stats=None,
+index=None,
+output_dir=comparison_dir,
+snr=None,
+team1=team1,
+team2=team2,</p>
+</dd>
+</dl>
+<p>)</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd>
+</dl>
+<p>print(“Processing complete. Results saved in ../Figures.”)</p>
+</dd>
+</dl>
+</div></blockquote>
+<p><strong>Execution</strong>:
+To run the script, execute:
+.. code-block:: bash</p>
+<blockquote>
+<div><p>python main.py</p>
+</div></blockquote>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="Check_VGB.html" class="btn btn-neutral float-left" title="CheckVBFusion Class Documentation" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="Sangria_Analysis.html" class="btn btn-neutral float-right" title="Sangria Analysis Module" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2024, Guillaume Boileau.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

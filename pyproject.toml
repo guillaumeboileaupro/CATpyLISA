@@ -1,0 +1,13 @@
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
+[tool.coverage.run]
+omit = [
+    # omit anything in a .local directory anywhere
+    "*main_*",
+    "GalacticBinaries/Sangria_Analysis.py",             
+    "*Sky_*",                 
+    "Visualization.py"     
+    ]
+
+

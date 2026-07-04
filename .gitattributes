@@ -1,0 +1,6 @@
+linked_data/gb_light_catalog2.npy filter=lfs diff=lfs merge=lfs -text
+linked_data/gb_light_catalog.npy filter=lfs diff=lfs merge=lfs -text
+linked_data/LDC2_sangria_training_v2.h5 filter=lfs diff=lfs merge=lfs -text
+linked_data/LDC2_spritz_mbhb1_training_v1.h5 filter=lfs diff=lfs merge=lfs -text
+linked_data/reduced_1_yr.h5 filter=lfs diff=lfs merge=lfs -text
+data/test/ filter=lfs diff=lfs merge=lfs -text

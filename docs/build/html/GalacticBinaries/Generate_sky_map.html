@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Generate_sky_map &mdash; CATpyLISA 0.1.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=19f00094" />
+
+  
+  <!--[if lt IE 9]>
+    <script src="../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script src="../_static/jquery.js?v=5d32c60e"></script>
+        <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+        <script src="../_static/documentation_options.js?v=01f34227"></script>
+        <script src="../_static/doctools.js?v=9bcbadda"></script>
+        <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Fusion.py and main_fusion.py" href="Fusion.html" />
+    <link rel="prev" title="Sky_map" href="Sky_map.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            CATpyLISA
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="Check_VGB.html">CheckVBFusion Class Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Check_VGB.html#main-script-workflow">Main Script Workflow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="compute_overlap_statistics.html">Compute Overlap Statistics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Sangria_Analysis.html">Sangria Analysis Module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Sangria_Analysis.html#spectral-and-noise-analysis">Spectral and Noise Analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Main_Sangria_Analysis.html">Main Script for Sangria Analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gbeval.html">gbeval Module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Sky_map.html">Sky_map</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Generate_sky_map</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#main-features">Main Features</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#workflow-example">Workflow Example</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#results">Results</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#script-execution">Script Execution</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="Fusion.html">Fusion.py and main_fusion.py</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Fusion_VGB.html">Fusion_VGB</a></li>
+<li class="toctree-l1"><a class="reference internal" href="GMM.html">GMM Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Map_Sky.html">MapSky Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Prior.html">Prior Module Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Normal_Test.html">Normal_Test Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Visualization.html">Visualization Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Convergence.html">Convergence Analysis Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Posterior.html">Posterior Analysis Documentation</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../MassiveBinariesBlackHoles/visualization_mbhb.html">VisualizationMBHB Module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../MassiveBinariesBlackHoles/Run_fusion_MBHB.html">RunFusion Module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../MassiveBinariesBlackHoles/mbhb_catalog_handler.html">MBHBCatalogHandler</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../MassiveBinariesBlackHoles/mbhbCatalogFusion.html">MBHB Catalog Processor</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../MassiveBinariesBlackHoles/mbhbeval.html">MBHB Evaluation</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">CATpyLISA</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Generate_sky_map</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/GalacticBinaries/Generate_sky_map.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="generate-sky-map">
+<h1>Generate_sky_map<a class="headerlink" href="#generate-sky-map" title="Link to this heading"></a></h1>
+<p>The <cite>Generate_sky_map</cite> script automates the generation of visualizations for galactic datasets. It processes data submissions and injections, creating scatter plots and histograms for galactic coordinates (XY, XZ, and YZ).</p>
+<section id="main-features">
+<h2>Main Features<a class="headerlink" href="#main-features" title="Link to this heading"></a></h2>
+<p>The script includes several key functions, detailed below:</p>
+<p><strong>load_and_process_datasets</strong></p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">load_and_process_datasets</span><span class="p">(</span><span class="n">workdir</span><span class="p">,</span> <span class="n">teams</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>This function loads and processes datasets for all specified teams.</p>
+<ul>
+<li><p><strong>Parameters</strong>:
+- <cite>workdir</cite> (str): Path to the working directory containing the data files.
+- <cite>teams</cite> (list): List of team names to process.</p></li>
+<li><p><strong>Returns</strong>:
+- <cite>dict</cite>: A dictionary of processed datasets, grouped by team.</p></li>
+<li><p><strong>Usage example</strong>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">datasets</span> <span class="o">=</span> <span class="n">load_and_process_datasets</span><span class="p">(</span><span class="s1">&#39;/path/to/workdir&#39;</span><span class="p">,</span> <span class="p">[</span><span class="s1">&#39;team1&#39;</span><span class="p">,</span> <span class="s1">&#39;team2&#39;</span><span class="p">])</span>
+</pre></div>
+</div>
+</li>
+</ul>
+<p>—</p>
+<p><strong>split_datasets</strong></p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">split_datasets</span><span class="p">(</span><span class="n">datasets</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Splits the datasets into three categories: submissions, standard injections, and full injections.</p>
+<ul>
+<li><p><strong>Parameters</strong>:
+- <cite>datasets</cite> (dict): Dictionary containing datasets for each team, with keys <cite>submissions</cite>, <cite>injections</cite>, and <cite>injections_full</cite>.</p></li>
+<li><p><strong>Returns</strong>:
+- <cite>tuple</cite>: Contains three dictionaries:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p><cite>submissions</cite>: Datasets for team submissions.</p></li>
+<li><p><cite>injections</cite>: Datasets for standard injections.</p></li>
+<li><p><cite>full_injections</cite>: Datasets for full injections.</p></li>
+</ul>
+</div></blockquote>
+</li>
+<li><p><strong>Usage example</strong>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">submissions</span><span class="p">,</span> <span class="n">injections</span><span class="p">,</span> <span class="n">full_injections</span> <span class="o">=</span> <span class="n">split_datasets</span><span class="p">(</span><span class="n">datasets</span><span class="p">)</span>
+</pre></div>
+</div>
+</li>
+</ul>
+<p>—</p>
+<p><strong>generate_plots</strong></p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">generate_plots</span><span class="p">(</span><span class="n">workdir</span><span class="p">,</span> <span class="n">datasets_sub</span><span class="p">,</span> <span class="n">datasets_inj</span><span class="p">,</span> <span class="n">datasets_injfull</span><span class="p">,</span> <span class="n">sky_map</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Generates and saves all required plots for submissions, injections, and full injections.</p>
+<ul>
+<li><p><strong>Parameters</strong>:
+- <cite>workdir</cite> (str): Path to the working directory where plots will be saved.
+- <cite>datasets_sub</cite> (dict): Datasets for team submissions.
+- <cite>datasets_inj</cite> (dict): Datasets for standard injections.
+- <cite>datasets_injfull</cite> (dict): Datasets for full injections.
+- <cite>sky_map</cite> (SkyMap): Instance of the <cite>SkyMap</cite> class used for generating the plots.</p></li>
+<li><p><strong>Usage example</strong>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">generate_plots</span><span class="p">(</span><span class="s1">&#39;/path/to/workdir&#39;</span><span class="p">,</span> <span class="n">submissions</span><span class="p">,</span> <span class="n">injections</span><span class="p">,</span> <span class="n">full_injections</span><span class="p">,</span> <span class="n">sky_map</span><span class="p">)</span>
+</pre></div>
+</div>
+</li>
+</ul>
+<p>—</p>
+</section>
+<section id="workflow-example">
+<h2>Workflow Example<a class="headerlink" href="#workflow-example" title="Link to this heading"></a></h2>
+<p>Here is an example of a complete workflow using the <cite>Generate_sky_map</cite> script:</p>
+<ol class="arabic">
+<li><p><strong>Retrieve all team names dynamically</strong>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">teams</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;team1&#39;</span><span class="p">,</span> <span class="s1">&#39;team2&#39;</span><span class="p">,</span> <span class="s1">&#39;team3&#39;</span><span class="p">]</span>
+</pre></div>
+</div>
+</li>
+<li><p><strong>Initialize the `SkyMap` instance</strong>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">sky_map</span> <span class="o">=</span> <span class="n">SkyMap</span><span class="p">(</span><span class="n">teams</span><span class="p">,</span> <span class="s1">&#39;/path/to/workdir&#39;</span><span class="p">)</span>
+</pre></div>
+</div>
+</li>
+<li><p><strong>Process datasets for all teams</strong>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">datasets</span> <span class="o">=</span> <span class="n">load_and_process_datasets</span><span class="p">(</span><span class="s1">&#39;/path/to/workdir&#39;</span><span class="p">,</span> <span class="n">teams</span><span class="p">)</span>
+</pre></div>
+</div>
+</li>
+<li><p><strong>Split datasets into categories</strong>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">submissions</span><span class="p">,</span> <span class="n">injections</span><span class="p">,</span> <span class="n">full_injections</span> <span class="o">=</span> <span class="n">split_datasets</span><span class="p">(</span><span class="n">datasets</span><span class="p">)</span>
+</pre></div>
+</div>
+</li>
+<li><p><strong>Generate all plots and save them in the `Figures` folder</strong>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">generate_plots</span><span class="p">(</span><span class="s1">&#39;/path/to/workdir&#39;</span><span class="p">,</span> <span class="n">submissions</span><span class="p">,</span> <span class="n">injections</span><span class="p">,</span> <span class="n">full_injections</span><span class="p">,</span> <span class="n">sky_map</span><span class="p">)</span>
+</pre></div>
+</div>
+</li>
+</ol>
+<p>—</p>
+</section>
+<section id="results">
+<h2>Results<a class="headerlink" href="#results" title="Link to this heading"></a></h2>
+<p>After running the script, the following outputs will be available:</p>
+<ol class="arabic simple">
+<li><p><strong>Scatter plots</strong>:
+- <cite>XY_sub.png</cite>, <cite>XY_inj.png</cite>, <cite>XY_injfull.png</cite>
+- <cite>XZ_sub.png</cite>, <cite>XZ_inj.png</cite>, <cite>XZ_injfull.png</cite>
+- <cite>YZ_sub.png</cite>, <cite>YZ_inj.png</cite>, <cite>YZ_injfull.png</cite></p></li>
+<li><p><strong>Histograms</strong>:
+- <cite>XY_sub_histogram.png</cite>, <cite>XY_inj_histogram.png</cite>, <cite>XY_injfull_histogram.png</cite>
+- <cite>XZ_sub_histogram.png</cite>, <cite>XZ_inj_histogram.png</cite>, <cite>XZ_injfull_histogram.png</cite>
+- <cite>YZ_sub_histogram.png</cite>, <cite>YZ_inj_histogram.png</cite>, <cite>YZ_injfull_histogram.png</cite></p></li>
+</ol>
+<p>—</p>
+</section>
+<section id="script-execution">
+<h2>Script Execution<a class="headerlink" href="#script-execution" title="Link to this heading"></a></h2>
+<p>To run the script, use the following command in the terminal:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>Generate_sky_map.py
+</pre></div>
+</div>
+<p>All generated plots will be saved in the <cite>Figures</cite> directory under the specified working directory.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="Sky_map.html" class="btn btn-neutral float-left" title="Sky_map" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="Fusion.html" class="btn btn-neutral float-right" title="Fusion.py and main_fusion.py" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2024, Guillaume Boileau.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

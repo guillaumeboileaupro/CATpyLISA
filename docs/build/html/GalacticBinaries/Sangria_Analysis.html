@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sangria Analysis Module &mdash; CATpyLISA 0.1.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=19f00094" />
+
+  
+  <!--[if lt IE 9]>
+    <script src="../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script src="../_static/jquery.js?v=5d32c60e"></script>
+        <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+        <script src="../_static/documentation_options.js?v=01f34227"></script>
+        <script src="../_static/doctools.js?v=9bcbadda"></script>
+        <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Main Script for Sangria Analysis" href="Main_Sangria_Analysis.html" />
+    <link rel="prev" title="Compute Overlap Statistics" href="compute_overlap_statistics.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            CATpyLISA
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="Check_VGB.html">CheckVBFusion Class Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Check_VGB.html#main-script-workflow">Main Script Workflow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="compute_overlap_statistics.html">Compute Overlap Statistics</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Sangria Analysis Module</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#overview">Overview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#key-features">Key Features</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#dependencies">Dependencies</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#classes">Classes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#sangriaanalysis">SangriaAnalysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#data-management">Data Management</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#catalog-generation">Catalog Generation</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="#spectral-and-noise-analysis">Spectral and Noise Analysis</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#signal-to-noise-ratio-snr">Signal-to-Noise Ratio (SNR)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#lisa-specific-calculations">LISA-Specific Calculations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#model-fitting">Model Fitting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#data-visualization">Data Visualization</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#plot-frequency-derivative">plot_frequency_derivative</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#plot-combined-strain">plot_combined_strain</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#plot-combined-sky-positions">plot_combined_sky_positions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#generate-combined-catalog">generate_combined_catalog</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="Main_Sangria_Analysis.html">Main Script for Sangria Analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gbeval.html">gbeval Module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Sky_map.html">Sky_map</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Generate_sky_map.html">Generate_sky_map</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Fusion.html">Fusion.py and main_fusion.py</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Fusion_VGB.html">Fusion_VGB</a></li>
+<li class="toctree-l1"><a class="reference internal" href="GMM.html">GMM Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Map_Sky.html">MapSky Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Prior.html">Prior Module Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Normal_Test.html">Normal_Test Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Visualization.html">Visualization Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Convergence.html">Convergence Analysis Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Posterior.html">Posterior Analysis Documentation</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../MassiveBinariesBlackHoles/visualization_mbhb.html">VisualizationMBHB Module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../MassiveBinariesBlackHoles/Run_fusion_MBHB.html">RunFusion Module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../MassiveBinariesBlackHoles/mbhb_catalog_handler.html">MBHBCatalogHandler</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../MassiveBinariesBlackHoles/mbhbCatalogFusion.html">MBHB Catalog Processor</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../MassiveBinariesBlackHoles/mbhbeval.html">MBHB Evaluation</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">CATpyLISA</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Sangria Analysis Module</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/GalacticBinaries/Sangria_Analysis.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="sangria-analysis-module">
+<h1>Sangria Analysis Module<a class="headerlink" href="#sangria-analysis-module" title="Link to this heading"></a></h1>
+<section id="overview">
+<h2>Overview<a class="headerlink" href="#overview" title="Link to this heading"></a></h2>
+<p>The <cite>Sangria_Analysis</cite> module is designed to streamline the analysis and visualization of Galactic Binary data. It provides tools for:
+- Managing team submissions and Galactic Binary data.
+- Generating catalogs for different Galactic Binary populations.
+- Analyzing spectral properties and noise components.
+- Fitting models to data for insights into source characteristics.
+- Visualizing frequency, amplitude, SNR, and sky positions across multiple datasets.</p>
+<p>This module integrates with external datasets and uses established noise models to process both synthetic and real-world data.</p>
+</section>
+<section id="key-features">
+<h2>Key Features<a class="headerlink" href="#key-features" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><strong>Data Management</strong>: Load and organize team submissions.</p></li>
+<li><p><strong>Catalog Generation</strong>: Create structured data catalogs for VGB, IGB, and DGB sources.</p></li>
+<li><p><strong>Spectral and Noise Analysis</strong>: Compute noise spectral densities and characteristic strain values.</p></li>
+<li><p><strong>Model Fitting</strong>: Apply and visualize power-law models for source characteristics.</p></li>
+<li><p><strong>Data Visualization</strong>: Generate plots for frequency, amplitude, SNR, and sky positions.</p></li>
+</ul>
+</section>
+<section id="dependencies">
+<h2>Dependencies<a class="headerlink" href="#dependencies" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><cite>numpy</cite></p></li>
+<li><p><cite>pandas</cite></p></li>
+<li><p><cite>matplotlib</cite></p></li>
+<li><p><cite>h5py</cite></p></li>
+<li><p><cite>astropy</cite></p></li>
+<li><p><cite>galactic_binaries</cite></p></li>
+<li><p><cite>compute_overlap_statistics</cite></p></li>
+</ul>
+</section>
+<section id="classes">
+<h2>Classes<a class="headerlink" href="#classes" title="Link to this heading"></a></h2>
+</section>
+<section id="sangriaanalysis">
+<h2>SangriaAnalysis<a class="headerlink" href="#sangriaanalysis" title="Link to this heading"></a></h2>
+<p>The <cite>SangriaAnalysis</cite> class centralizes operations for Galactic Binary data processing.</p>
+<p><strong>Initialization</strong>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">analysis</span> <span class="o">=</span> <span class="n">SangriaAnalysis</span><span class="p">(</span><span class="n">workdir</span><span class="o">=</span><span class="s2">&quot;/path/to/data&quot;</span><span class="p">,</span> <span class="n">src_folder</span><span class="o">=</span><span class="s2">&quot;Figures/&quot;</span><span class="p">,</span> <span class="n">submissions</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;APC&quot;</span><span class="p">,</span> <span class="s2">&quot;ETH&quot;</span><span class="p">,</span> <span class="s2">&quot;GEE&quot;</span><span class="p">])</span>
+</pre></div>
+</div>
+<p><strong>Parameters</strong>:
+- <cite>workdir</cite> <em>(str)</em>: Path to the working directory containing input data and results.
+- <cite>src_folder</cite> <em>(str)</em>: Directory for saving plots and other outputs.
+- <cite>submissions</cite> <em>(list of str)</em>: List of submission names (e.g., “APC”, “ETH”, “USA”).</p>
+<p><strong>Attributes</strong>:
+- <cite>teams</cite>: A list containing data for each submission after loading.
+- <cite>workdir</cite>: Path to the working directory.
+- <cite>src_folder</cite>: Directory for saving figures and outputs.
+- <cite>submissions</cite>: Names of the team submissions to load.</p>
+<p>—</p>
+</section>
+<section id="data-management">
+<h2>Data Management<a class="headerlink" href="#data-management" title="Link to this heading"></a></h2>
+<p><strong>load_gb_teams</strong></p>
+<p>Loads team submissions and organizes them for processing.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">analysis</span><span class="o">.</span><span class="n">load_gb_teams</span><span class="p">()</span>
+</pre></div>
+</div>
+<p><strong>Description</strong>:
+This method reads data from the specified submissions in the <cite>workdir</cite> and initializes the <cite>teams</cite> attribute. Each team’s data includes frequency, amplitude, and SNR information.</p>
+<p><strong>Parameters</strong>:
+None</p>
+<p><strong>Returns</strong>:
+- None: Updates the <cite>teams</cite> attribute internally.</p>
+<p>—</p>
+</section>
+<section id="catalog-generation">
+<h2>Catalog Generation<a class="headerlink" href="#catalog-generation" title="Link to this heading"></a></h2>
+<p><strong>generate_vgb_catalog</strong></p>
+<p>Creates a catalog for Verification Galactic Binary (VGB) sources.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">vgb_catalog</span> <span class="o">=</span> <span class="n">analysis</span><span class="o">.</span><span class="n">generate_vgb_catalog</span><span class="p">(</span><span class="n">hdf5_file</span><span class="o">=</span><span class="s2">&quot;vgb_data.h5&quot;</span><span class="p">,</span> <span class="n">output_csv</span><span class="o">=</span><span class="s2">&quot;vgb_catalog.csv&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><strong>Description</strong>:
+This method reads VGB data from an HDF5 file, computes necessary parameters (e.g., SNR, frequency derivatives), and saves the catalog as a CSV file.</p>
+<p><strong>Parameters</strong>:
+- <cite>hdf5_file</cite> <em>(str)</em>: Path to the HDF5 file containing VGB source data.
+- <cite>output_csv</cite> <em>(str)</em>: Path to save the catalog as a CSV file.</p>
+<p><strong>Returns</strong>:
+- <cite>pd.DataFrame</cite>: A catalog containing VGB data with columns such as <cite>Frequency</cite>, <cite>Amplitude</cite>, <cite>SNR</cite>, and <cite>Type</cite>.</p>
+<p><strong>generate_igb_catalog</strong></p>
+<p>Creates a catalog for Isolated Galactic Binary (IGB) sources.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">igb_catalog</span> <span class="o">=</span> <span class="n">analysis</span><span class="o">.</span><span class="n">generate_igb_catalog</span><span class="p">(</span><span class="n">hdf5_file</span><span class="o">=</span><span class="s2">&quot;igb_data.h5&quot;</span><span class="p">,</span> <span class="n">output_csv</span><span class="o">=</span><span class="s2">&quot;igb_catalog.csv&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><strong>Description</strong>:
+Reads IGB data from an HDF5 file and saves it as a structured catalog.</p>
+<p><strong>Parameters</strong>:
+- <cite>hdf5_file</cite> <em>(str)</em>: Path to the HDF5 file containing IGB source data.
+- <cite>output_csv</cite> <em>(str)</em>: Path to save the catalog as a CSV file.</p>
+<p><strong>Returns</strong>:
+- <cite>pd.DataFrame</cite>: A catalog containing IGB data with relevant properties.</p>
+<p><strong>generate_dgb_catalog</strong></p>
+<p>Creates a catalog for Detached Galactic Binary (DGB) sources, applying an optional SNR threshold.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">dgb_catalog</span> <span class="o">=</span> <span class="n">analysis</span><span class="o">.</span><span class="n">generate_dgb_catalog</span><span class="p">(</span><span class="n">hdf5_file</span><span class="o">=</span><span class="s2">&quot;dgb_data.h5&quot;</span><span class="p">,</span> <span class="n">output_csv</span><span class="o">=</span><span class="s2">&quot;dgb_catalog.csv&quot;</span><span class="p">,</span> <span class="n">snr_threshold</span><span class="o">=</span><span class="mi">7</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><strong>Description</strong>:
+Filters DGB sources based on a minimum SNR threshold and saves the resulting catalog.</p>
+<p><strong>Parameters</strong>:
+- <cite>hdf5_file</cite> <em>(str)</em>: Path to the HDF5 file containing DGB source data.
+- <cite>output_csv</cite> <em>(str)</em>: Path to save the catalog as a CSV file.
+- <cite>snr_threshold</cite> <em>(float)</em>: Minimum SNR value for including sources in the catalog.</p>
+<p><strong>Returns</strong>:
+- <cite>pd.DataFrame</cite>: A catalog containing DGB data.</p>
+<p><strong>plot_density_scatter</strong></p>
+<p>Generates a density scatter plot for sky positions of sources.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">analysis</span><span class="o">.</span><span class="n">plot_density_scatter</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="n">longitudes</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="n">latitudes</span><span class="p">,</span> <span class="n">output_file</span><span class="o">=</span><span class="s2">&quot;density_scatter.png&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><strong>Description</strong>:
+Plots the density of sources on the sky based on their positions.</p>
+<p><strong>Parameters</strong>:
+- <cite>x</cite> <em>(np.ndarray)</em>: Array of longitudes of sources.
+- <cite>y</cite> <em>(np.ndarray)</em>: Array of latitudes of sources.
+- <cite>output_file</cite> <em>(str)</em>: Path to save the density scatter plot.</p>
+<p><strong>Returns</strong>:
+- None</p>
+<p>—</p>
+</section>
+</section>
+<section id="spectral-and-noise-analysis">
+<h1>Spectral and Noise Analysis<a class="headerlink" href="#spectral-and-noise-analysis" title="Link to this heading"></a></h1>
+<p>This section provides details on spectral and noise-related functions, including the computation of noise spectral densities, characteristic strain, and Signal-to-Noise Ratio (SNR) for Galactic Binary sources.</p>
+<p>—</p>
+<p><strong>Sc</strong></p>
+<p>Computes the confusion noise spectral density caused by unresolved Galactic Binaries.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">confusion_noise</span> <span class="o">=</span> <span class="n">analysis</span><span class="o">.</span><span class="n">Sc</span><span class="p">(</span><span class="n">frequencies</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><strong>Parameters</strong>:
+- <cite>frequencies</cite> <em>(np.ndarray)</em>: Array of frequencies in Hz.</p>
+<p><strong>Returns</strong>:
+- <cite>np.ndarray</cite>: Spectral density values for confusion noise at each frequency.</p>
+<p>—</p>
+<p><strong>noise</strong></p>
+<p>Calculates instrumental noise components, including position noise and acceleration noise.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">P_OMS</span><span class="p">,</span> <span class="n">P_acc</span> <span class="o">=</span> <span class="n">analysis</span><span class="o">.</span><span class="n">noise</span><span class="p">(</span><span class="n">frequencies</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><strong>Parameters</strong>:
+- <cite>frequencies</cite> <em>(np.ndarray)</em>: Array of frequencies in Hz.</p>
+<p><strong>Returns</strong>:
+- <cite>tuple</cite>: Position noise (<cite>P_OMS</cite>) and acceleration noise (<cite>P_acc</cite>) components.</p>
+<p>—</p>
+<p><strong>Sn</strong></p>
+<p>Computes the total noise spectral density by combining all noise components.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">total_noise</span> <span class="o">=</span> <span class="n">analysis</span><span class="o">.</span><span class="n">Sn</span><span class="p">(</span><span class="n">frequencies</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><strong>Parameters</strong>:
+- <cite>frequencies</cite> <em>(np.ndarray)</em>: Array of frequencies in Hz.</p>
+<p><strong>Returns</strong>:
+- <cite>np.ndarray</cite>: Total noise spectral density at each frequency.</p>
+<p>—</p>
+<p><strong>Sx, Sa, Ss</strong></p>
+<p>Spectral density components for position, acceleration, and strain noise.</p>
+<p><strong>Sx</strong> computes the total position noise.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">position_noise</span> <span class="o">=</span> <span class="n">analysis</span><span class="o">.</span><span class="n">Sx</span><span class="p">(</span><span class="n">frequencies</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><strong>Sa</strong> computes the acceleration noise.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">acceleration_noise</span> <span class="o">=</span> <span class="n">analysis</span><span class="o">.</span><span class="n">Sa</span><span class="p">(</span><span class="n">frequencies</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><strong>Ss</strong> computes the strain noise.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">strain_noise</span> <span class="o">=</span> <span class="n">analysis</span><span class="o">.</span><span class="n">Ss</span><span class="p">(</span><span class="n">frequencies</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><strong>Parameters</strong>:
+- <cite>frequencies</cite> <em>(np.ndarray)</em>: Array of frequencies in Hz.</p>
+<p><strong>Returns</strong>:
+- <cite>np.ndarray</cite>: Noise spectral density for the respective component.</p>
+<p>—</p>
+<p><strong>SX, SXY, NA, RA, SA, NT, RT, ST</strong></p>
+<p>Advanced noise-related spectral density functions.</p>
+<p><strong>SX</strong> computes the spectral density of the X noise channel.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">sx_channel</span> <span class="o">=</span> <span class="n">analysis</span><span class="o">.</span><span class="n">SX</span><span class="p">(</span><span class="n">frequencies</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><strong>SXY</strong> computes the spectral density of the XY cross-channel noise.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">sxy_channel</span> <span class="o">=</span> <span class="n">analysis</span><span class="o">.</span><span class="n">SXY</span><span class="p">(</span><span class="n">frequencies</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><strong>NA, RA, SA</strong> are spectral density functions related to the noise amplitude, response, and total strain for the A channel.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">na</span> <span class="o">=</span> <span class="n">analysis</span><span class="o">.</span><span class="n">NA</span><span class="p">(</span><span class="n">frequencies</span><span class="p">)</span>
+<span class="n">ra</span> <span class="o">=</span> <span class="n">analysis</span><span class="o">.</span><span class="n">RA</span><span class="p">(</span><span class="n">frequencies</span><span class="p">)</span>
+<span class="n">sa</span> <span class="o">=</span> <span class="n">analysis</span><span class="o">.</span><span class="n">SA</span><span class="p">(</span><span class="n">frequencies</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><strong>NT, RT, ST</strong> compute similar values for the T channel.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">nt</span> <span class="o">=</span> <span class="n">analysis</span><span class="o">.</span><span class="n">NT</span><span class="p">(</span><span class="n">frequencies</span><span class="p">)</span>
+<span class="n">rt</span> <span class="o">=</span> <span class="n">analysis</span><span class="o">.</span><span class="n">RT</span><span class="p">(</span><span class="n">frequencies</span><span class="p">)</span>
+<span class="n">st</span> <span class="o">=</span> <span class="n">analysis</span><span class="o">.</span><span class="n">ST</span><span class="p">(</span><span class="n">frequencies</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><strong>Parameters</strong>:
+- <cite>frequencies</cite> <em>(np.ndarray)</em>: Array of frequencies in Hz.</p>
+<p><strong>Returns</strong>:
+- <cite>np.ndarray</cite>: Spectral density values for the respective channel or response.</p>
+<p>—</p>
+<p><strong>hc_approx</strong></p>
+<p>Approximates the characteristic strain of a source.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">hc</span> <span class="o">=</span> <span class="n">analysis</span><span class="o">.</span><span class="n">hc_approx</span><span class="p">(</span><span class="n">amplitude</span><span class="p">,</span> <span class="n">latitude</span><span class="p">,</span> <span class="n">inclination</span><span class="p">,</span> <span class="n">frequency</span><span class="p">,</span> <span class="n">Tobs</span><span class="o">=</span><span class="mf">365.25</span><span class="o">*</span><span class="mi">24</span><span class="o">*</span><span class="mi">3600</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><strong>Parameters</strong>:
+- <cite>amplitude</cite> <em>(float)</em>: Amplitude of the source signal.
+- <cite>latitude</cite> <em>(float)</em>: Ecliptic latitude of the source in radians.
+- <cite>inclination</cite> <em>(float)</em>: Inclination of the source in radians.
+- <cite>frequency</cite> <em>(float)</em>: Frequency of the source in Hz.
+- <cite>Tobs</cite> <em>(float, optional)</em>: Observation time in seconds. Default is one year.</p>
+<p><strong>Returns</strong>:
+- <cite>float</cite>: Approximated characteristic strain value.</p>
+<p>—</p>
+<section id="signal-to-noise-ratio-snr">
+<h2>Signal-to-Noise Ratio (SNR)<a class="headerlink" href="#signal-to-noise-ratio-snr" title="Link to this heading"></a></h2>
+<p><strong>Square_SNR_t_phi, Square_SNR_t_phi_iota, Square_SNR_t_phi_b, Square_SNR_t_phi_b_iota</strong></p>
+<p>Compute the squared SNR for specific combinations of source parameters.</p>
+<p><strong>Square_SNR_t_phi</strong></p>
+<p>Calculates squared SNR for time and phase parameters.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">snr_t_phi</span> <span class="o">=</span> <span class="n">analysis</span><span class="o">.</span><span class="n">Square_SNR_t_phi</span><span class="p">(</span><span class="n">amplitude</span><span class="p">,</span> <span class="n">latitude</span><span class="p">,</span> <span class="n">inclination</span><span class="p">,</span> <span class="n">noise_curve</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><strong>Square_SNR_t_phi_iota</strong></p>
+<p>Includes inclination in the SNR calculation.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">snr_t_phi_iota</span> <span class="o">=</span> <span class="n">analysis</span><span class="o">.</span><span class="n">Square_SNR_t_phi_iota</span><span class="p">(</span><span class="n">amplitude</span><span class="p">,</span> <span class="n">latitude</span><span class="p">,</span> <span class="n">noise_curve</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><strong>Square_SNR_t_phi_b</strong></p>
+<p>Includes ecliptic latitude in the SNR calculation.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">snr_t_phi_b</span> <span class="o">=</span> <span class="n">analysis</span><span class="o">.</span><span class="n">Square_SNR_t_phi_b</span><span class="p">(</span><span class="n">amplitude</span><span class="p">,</span> <span class="n">inclination</span><span class="p">,</span> <span class="n">noise_curve</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><strong>Square_SNR_t_phi_b_iota</strong></p>
+<p>Combines all parameters for the most comprehensive squared SNR calculation.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">snr_t_phi_b_iota</span> <span class="o">=</span> <span class="n">analysis</span><span class="o">.</span><span class="n">Square_SNR_t_phi_b_iota</span><span class="p">(</span><span class="n">amplitude</span><span class="p">,</span> <span class="n">noise_curve</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><strong>Parameters</strong>:
+- <cite>amplitude</cite> <em>(float)</em>: Amplitude of the source signal.
+- <cite>latitude</cite> <em>(float)</em>: Ecliptic latitude in radians.
+- <cite>inclination</cite> <em>(float)</em>: Inclination in radians.
+- <cite>noise_curve</cite> <em>(callable)</em>: Function for noise spectral density.</p>
+<p><strong>Returns</strong>:
+- <cite>float</cite>: Computed squared SNR value.</p>
+<p>—</p>
+<p><strong>SNR_Amp</strong></p>
+<p>Calculates the SNR for a given amplitude and noise curve.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">snr</span> <span class="o">=</span> <span class="n">analysis</span><span class="o">.</span><span class="n">SNR_Amp</span><span class="p">(</span><span class="n">amplitude</span><span class="p">,</span> <span class="n">frequency</span><span class="p">,</span> <span class="n">noise_curve</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><strong>Parameters</strong>:
+- <cite>amplitude</cite> <em>(float)</em>: Amplitude of the source signal.
+- <cite>frequency</cite> <em>(float)</em>: Frequency of the source in Hz.
+- <cite>noise_curve</cite> <em>(callable)</em>: Function for noise spectral density.</p>
+<p><strong>Returns</strong>:
+- <cite>float</cite>: Computed SNR value.</p>
+<p>—</p>
+</section>
+<section id="lisa-specific-calculations">
+<h2>LISA-Specific Calculations<a class="headerlink" href="#lisa-specific-calculations" title="Link to this heading"></a></h2>
+<p><strong>lisastrain</strong></p>
+<p>Computes the strain of a source using LISA-specific parameters.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">strain</span> <span class="o">=</span> <span class="n">analysis</span><span class="o">.</span><span class="n">lisastrain</span><span class="p">(</span><span class="n">frequency</span><span class="p">,</span> <span class="n">amplitude</span><span class="p">,</span> <span class="n">alpha</span><span class="p">,</span> <span class="n">beta</span><span class="p">,</span> <span class="n">kappa</span><span class="p">,</span> <span class="n">gamma</span><span class="p">,</span> <span class="n">fk</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><strong>Parameters</strong>:
+- <cite>frequency</cite> <em>(float)</em>: Frequency of the source in Hz.
+- <cite>amplitude</cite> <em>(float)</em>: Amplitude of the source signal.
+- <cite>alpha</cite> <em>(float)</em>: Parameter for noise model.
+- <cite>beta</cite> <em>(float)</em>: Parameter for noise model.
+- <cite>kappa</cite> <em>(float)</em>: Parameter for noise model.
+- <cite>gamma</cite> <em>(float)</em>: Parameter for noise model.
+- <cite>fk</cite> <em>(float)</em>: Knee frequency for the noise model.</p>
+<p><strong>Returns</strong>:
+- <cite>float</cite>: Computed strain value.</p>
+<p>—</p>
+<p><strong>Note</strong>:
+All functions are optimized for processing Galactic Binary datasets and adhere to the conventions used in LISA noise modeling and astrophysical signal analysis.</p>
+<p>—</p>
+</section>
+<section id="model-fitting">
+<h2>Model Fitting<a class="headerlink" href="#model-fitting" title="Link to this heading"></a></h2>
+<p><strong>power_law</strong></p>
+<p>Defines a power-law model to fit frequency and frequency derivative data.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">y</span> <span class="o">=</span> <span class="n">analysis</span><span class="o">.</span><span class="n">power_law</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">A</span><span class="p">,</span> <span class="n">alpha</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><strong>Parameters</strong>:
+- <cite>x</cite> <em>(np.ndarray)</em>: Array of input data.
+- <cite>A</cite> <em>(float)</em>: Amplitude of the power-law model.
+- <cite>alpha</cite> <em>(float)</em>: Exponent of the power-law model.</p>
+<p><strong>Returns</strong>:
+- <cite>np.ndarray</cite>: Computed values based on the input data.</p>
+<p><strong>fit_power_law</strong></p>
+<p>Fits a power-law model to the input data and computes uncertainties.</p>
+<p><strong>fit_power_law_vgb</strong></p>
+<p>Fits a power-law model specifically for VGB data.</p>
+<p>—</p>
+</section>
+<section id="data-visualization">
+<h2>Data Visualization<a class="headerlink" href="#data-visualization" title="Link to this heading"></a></h2>
+<p><strong>plot_frequency_amplitude</strong></p>
+<p>Generates a plot of frequency vs amplitude for all sources.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">analysis</span><span class="o">.</span><span class="n">plot_frequency_amplitude</span><span class="p">(</span><span class="n">df</span><span class="o">=</span><span class="n">catalog</span><span class="p">,</span> <span class="n">output_file</span><span class="o">=</span><span class="s2">&quot;freq_amp.png&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><strong>Parameters</strong>:
+- <cite>df</cite> <em>(pd.DataFrame)</em>: Catalog containing frequency and amplitude data.
+- <cite>output_file</cite> <em>(str)</em>: Path to save the plot.</p>
+<p><strong>plot_characteristic_strain</strong></p>
+<p>Visualizes the characteristic strain of sources against noise curves.</p>
+<p><strong>plot_team_submissions</strong></p>
+<p>Generates a plot comparing team submissions based on frequency and amplitude.</p>
+<p><strong>plot_sky_positions</strong></p>
+<p>Plots the sky positions of sources with different markers for each source type.</p>
+<p>—</p>
+<section id="plot-frequency-derivative">
+<h3>plot_frequency_derivative<a class="headerlink" href="#plot-frequency-derivative" title="Link to this heading"></a></h3>
+<p>Plots frequency versus frequency derivative for VGB sources, with markers based on source type.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">analysis</span><span class="o">.</span><span class="n">plot_frequency_derivative</span><span class="p">(</span>
+    <span class="n">GB</span><span class="o">=</span><span class="n">analysis</span><span class="o">.</span><span class="n">teams</span><span class="p">,</span>
+    <span class="n">Fre_vgb</span><span class="o">=</span><span class="n">vgb_data</span><span class="p">[</span><span class="s2">&quot;Frequency&quot;</span><span class="p">],</span>
+    <span class="n">Fdo_vgb</span><span class="o">=</span><span class="n">vgb_data</span><span class="p">[</span><span class="s2">&quot;fdot&quot;</span><span class="p">],</span>
+    <span class="n">Name_vgb</span><span class="o">=</span><span class="n">vgb_data</span><span class="p">[</span><span class="s2">&quot;Name&quot;</span><span class="p">],</span>
+    <span class="n">Type_vgb</span><span class="o">=</span><span class="n">vgb_data</span><span class="p">[</span><span class="s2">&quot;Type&quot;</span><span class="p">],</span>
+    <span class="n">Source_type</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;AMCVn&quot;</span><span class="p">,</span> <span class="s2">&quot;DWD&quot;</span><span class="p">,</span> <span class="s2">&quot;sdB&quot;</span><span class="p">,</span> <span class="s2">&quot;UCXB&quot;</span><span class="p">],</span>
+    <span class="n">Markers</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;x&quot;</span><span class="p">,</span> <span class="s2">&quot;o&quot;</span><span class="p">,</span> <span class="s2">&quot;*&quot;</span><span class="p">,</span> <span class="s2">&quot;s&quot;</span><span class="p">],</span>
+    <span class="n">Colors</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;blue&quot;</span><span class="p">,</span> <span class="s2">&quot;green&quot;</span><span class="p">,</span> <span class="s2">&quot;orange&quot;</span><span class="p">,</span> <span class="s2">&quot;purple&quot;</span><span class="p">],</span>
+    <span class="n">SrcFolder</span><span class="o">=</span><span class="s2">&quot;Figures/&quot;</span><span class="p">,</span>
+    <span class="n">output_file</span><span class="o">=</span><span class="s2">&quot;frequency_derivative_plot.png&quot;</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p><strong>Parameters</strong>:
+- <cite>GB</cite> <em>(list)</em>: List of team submission data.
+- <cite>Fre_vgb</cite> <em>(np.ndarray)</em>: Frequencies of VGB sources.
+- <cite>Fdo_vgb</cite> <em>(np.ndarray)</em>: Frequency derivatives of VGB sources.
+- <cite>Name_vgb</cite> <em>(list of str)</em>: Names of VGB sources.
+- <cite>Type_vgb</cite> <em>(np.ndarray)</em>: Types of VGB sources (e.g., “AMCVn”, “DWD”).
+- <cite>Source_type</cite> <em>(list of str)</em>: List of valid source types.
+- <cite>Markers</cite> <em>(list of str)</em>: Markers corresponding to each source type.
+- <cite>Colors</cite> <em>(list of str)</em>: Colors corresponding to each source type.
+- <cite>SrcFolder</cite> <em>(str)</em>: Directory for saving plots.
+- <cite>output_file</cite> <em>(str)</em>: Path to save the plot.</p>
+<p><strong>Returns</strong>:
+- None</p>
+</section>
+<section id="plot-combined-strain">
+<h3>plot_combined_strain<a class="headerlink" href="#plot-combined-strain" title="Link to this heading"></a></h3>
+<p>Generates a plot of characteristic strain for VGB, IGB, and DGB sources combined, overlayed with a noise curve.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">analysis</span><span class="o">.</span><span class="n">plot_combined_strain</span><span class="p">(</span>
+    <span class="n">GB</span><span class="o">=</span><span class="n">analysis</span><span class="o">.</span><span class="n">teams</span><span class="p">,</span>
+    <span class="n">Fre_vgb</span><span class="o">=</span><span class="n">vgb_data</span><span class="p">[</span><span class="s2">&quot;Frequency&quot;</span><span class="p">],</span>
+    <span class="n">Amp_vgb</span><span class="o">=</span><span class="n">vgb_data</span><span class="p">[</span><span class="s2">&quot;Amplitude&quot;</span><span class="p">],</span>
+    <span class="n">Fre_igb</span><span class="o">=</span><span class="n">igb_data</span><span class="p">[</span><span class="s2">&quot;Frequency&quot;</span><span class="p">],</span>
+    <span class="n">Amp_igb</span><span class="o">=</span><span class="n">igb_data</span><span class="p">[</span><span class="s2">&quot;Amplitude&quot;</span><span class="p">],</span>
+    <span class="n">Fre_dgb</span><span class="o">=</span><span class="n">dgb_data</span><span class="p">[</span><span class="s2">&quot;Frequency&quot;</span><span class="p">],</span>
+    <span class="n">Amp_dgb</span><span class="o">=</span><span class="n">dgb_data</span><span class="p">[</span><span class="s2">&quot;Amplitude&quot;</span><span class="p">],</span>
+    <span class="n">Sn</span><span class="o">=</span><span class="n">analysis</span><span class="o">.</span><span class="n">Sn</span><span class="p">,</span>
+    <span class="n">output_file</span><span class="o">=</span><span class="s2">&quot;combined_strain_plot.png&quot;</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p><strong>Parameters</strong>:
+- <cite>GB</cite> <em>(list)</em>: List of team submission data.
+- <cite>Fre_vgb</cite> <em>(np.ndarray)</em>: Frequencies of VGB sources.
+- <cite>Amp_vgb</cite> <em>(np.ndarray)</em>: Amplitudes of VGB sources.
+- <cite>Fre_igb</cite> <em>(np.ndarray)</em>: Frequencies of IGB sources.
+- <cite>Amp_igb</cite> <em>(np.ndarray)</em>: Amplitudes of IGB sources.
+- <cite>Fre_dgb</cite> <em>(np.ndarray)</em>: Frequencies of DGB sources.
+- <cite>Amp_dgb</cite> <em>(np.ndarray)</em>: Amplitudes of DGB sources.
+- <cite>Sn</cite> <em>(callable)</em>: Noise spectral density function.
+- <cite>output_file</cite> <em>(str)</em>: Path to save the plot.</p>
+<p><strong>Returns</strong>:
+- None</p>
+</section>
+<section id="plot-combined-sky-positions">
+<h3>plot_combined_sky_positions<a class="headerlink" href="#plot-combined-sky-positions" title="Link to this heading"></a></h3>
+<p>Generates a combined plot of sky positions for VGB, IGB, and DGB sources.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">analysis</span><span class="o">.</span><span class="n">plot_combined_sky_positions</span><span class="p">(</span>
+    <span class="n">GB</span><span class="o">=</span><span class="n">analysis</span><span class="o">.</span><span class="n">teams</span><span class="p">,</span>
+    <span class="n">Lon_vgb</span><span class="o">=</span><span class="n">vgb_data</span><span class="p">[</span><span class="s2">&quot;Longitude&quot;</span><span class="p">],</span>
+    <span class="n">Lat_vgb</span><span class="o">=</span><span class="n">vgb_data</span><span class="p">[</span><span class="s2">&quot;Latitude&quot;</span><span class="p">],</span>
+    <span class="n">Lon_igb</span><span class="o">=</span><span class="n">igb_data</span><span class="p">[</span><span class="s2">&quot;Longitude&quot;</span><span class="p">],</span>
+    <span class="n">Lat_igb</span><span class="o">=</span><span class="n">igb_data</span><span class="p">[</span><span class="s2">&quot;Latitude&quot;</span><span class="p">],</span>
+    <span class="n">Lon_dgb</span><span class="o">=</span><span class="n">dgb_data</span><span class="p">[</span><span class="s2">&quot;Longitude&quot;</span><span class="p">],</span>
+    <span class="n">Lat_dgb</span><span class="o">=</span><span class="n">dgb_data</span><span class="p">[</span><span class="s2">&quot;Latitude&quot;</span><span class="p">],</span>
+    <span class="n">Name_vgb</span><span class="o">=</span><span class="n">vgb_data</span><span class="p">[</span><span class="s2">&quot;Name&quot;</span><span class="p">],</span>
+    <span class="n">Type_vgb</span><span class="o">=</span><span class="n">vgb_data</span><span class="p">[</span><span class="s2">&quot;Type&quot;</span><span class="p">],</span>
+    <span class="n">Source_type</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;AMCVn&quot;</span><span class="p">,</span> <span class="s2">&quot;DWD&quot;</span><span class="p">,</span> <span class="s2">&quot;sdB&quot;</span><span class="p">,</span> <span class="s2">&quot;UCXB&quot;</span><span class="p">],</span>
+    <span class="n">Markers</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;x&quot;</span><span class="p">,</span> <span class="s2">&quot;o&quot;</span><span class="p">,</span> <span class="s2">&quot;*&quot;</span><span class="p">,</span> <span class="s2">&quot;s&quot;</span><span class="p">],</span>
+    <span class="n">Colors</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;blue&quot;</span><span class="p">,</span> <span class="s2">&quot;green&quot;</span><span class="p">,</span> <span class="s2">&quot;orange&quot;</span><span class="p">,</span> <span class="s2">&quot;purple&quot;</span><span class="p">],</span>
+    <span class="n">SrcFolder</span><span class="o">=</span><span class="s2">&quot;Figures/&quot;</span><span class="p">,</span>
+    <span class="n">output_file</span><span class="o">=</span><span class="s2">&quot;combined_sky_positions_plot.png&quot;</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p><strong>Parameters</strong>:
+- <cite>GB</cite> <em>(list)</em>: List of team submission data.
+- <cite>Lon_vgb</cite> <em>(np.ndarray)</em>: Longitudes of VGB sources in degrees.
+- <cite>Lat_vgb</cite> <em>(np.ndarray)</em>: Latitudes of VGB sources in degrees.
+- <cite>Lon_igb</cite> <em>(np.ndarray)</em>: Longitudes of IGB sources in degrees.
+- <cite>Lat_igb</cite> <em>(np.ndarray)</em>: Latitudes of IGB sources in degrees.
+- <cite>Lon_dgb</cite> <em>(np.ndarray)</em>: Longitudes of DGB sources in degrees.
+- <cite>Lat_dgb</cite> <em>(np.ndarray)</em>: Latitudes of DGB sources in degrees.
+- <cite>Name_vgb</cite> <em>(list of str)</em>: Names of VGB sources.
+- <cite>Type_vgb</cite> <em>(np.ndarray)</em>: Types of VGB sources.
+- <cite>Source_type</cite> <em>(list of str)</em>: List of valid source types.
+- <cite>Markers</cite> <em>(list of str)</em>: Markers corresponding to each source type.
+- <cite>Colors</cite> <em>(list of str)</em>: Colors corresponding to each source type.
+- <cite>SrcFolder</cite> <em>(str)</em>: Directory for saving plots.
+- <cite>output_file</cite> <em>(str)</em>: Path to save the plot.</p>
+<p><strong>Returns</strong>:
+- None</p>
+</section>
+<section id="generate-combined-catalog">
+<h3>generate_combined_catalog<a class="headerlink" href="#generate-combined-catalog" title="Link to this heading"></a></h3>
+<p>Generates a combined catalog for VGB, IGB, and DGB sources.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">combined_catalog</span> <span class="o">=</span> <span class="n">analysis</span><span class="o">.</span><span class="n">generate_combined_catalog</span><span class="p">(</span>
+    <span class="n">vgb_catalog</span><span class="o">=</span><span class="n">vgb_data</span><span class="p">,</span>
+    <span class="n">igb_catalog</span><span class="o">=</span><span class="n">igb_data</span><span class="p">,</span>
+    <span class="n">dgb_catalog</span><span class="o">=</span><span class="n">dgb_data</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p><strong>Parameters</strong>:
+- <cite>vgb_catalog</cite> <em>(pd.DataFrame)</em>: Catalog of VGB sources.
+- <cite>igb_catalog</cite> <em>(pd.DataFrame)</em>: Catalog of IGB sources.
+- <cite>dgb_catalog</cite> <em>(pd.DataFrame)</em>: Catalog of DGB sources.</p>
+<p><strong>Returns</strong>:
+- <cite>pd.DataFrame</cite>: Combined catalog containing data for all sources.</p>
+<p>—</p>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="compute_overlap_statistics.html" class="btn btn-neutral float-left" title="Compute Overlap Statistics" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="Main_Sangria_Analysis.html" class="btn btn-neutral float-right" title="Main Script for Sangria Analysis" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2024, Guillaume Boileau.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

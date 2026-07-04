@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VisualizationMBHB Module &mdash; CATpyLISA 0.1.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=19f00094" />
+
+  
+  <!--[if lt IE 9]>
+    <script src="../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script src="../_static/jquery.js?v=5d32c60e"></script>
+        <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+        <script src="../_static/documentation_options.js?v=01f34227"></script>
+        <script src="../_static/doctools.js?v=9bcbadda"></script>
+        <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="prev" title="RunFusion Module" href="Run_fusion_MBHB.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            CATpyLISA
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="../GalacticBinaries/gbeval.html">gbeval Module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../GalacticBinaries/Prior.html">Prior Module Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../GalacticBinaries/Check_VGB.html">CheckVBFusion Class Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../GalacticBinaries/Check_VGB.html#main-script-workflow">Main Script Workflow</a></li>
+</ul>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="mbhbeval.html">MBHB Evaluation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mbhb_catalog_handler.html">MBHBCatalogHandler</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mbhbCatalogFusion.html">MBHB Catalog Processor</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Run_fusion_MBHB.html">RunFusion Module</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">VisualizationMBHB Module</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#classes">Classes</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#visualizationmbhb">VisualizationMBHB</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#method-details">Method Details</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#init">__init__</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#load-datasets">_load_datasets</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#load-sangria-data">_load_sangria_data</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#get-data">get_data</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#plot-chirp-mass">plot_chirp_mass</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#plot-spin-projection">plot_spin_projection</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#plot-mass-ratio-vs-spin">plot_mass_ratio_vs_spin</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#plot-mass-distributions">plot_mass_distributions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#plot-sky-position">plot_sky_position</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#generate-ellipses">generate_ellipses</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#plot-cross-submissions">plot_cross_submissions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#main">__main__</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">CATpyLISA</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">VisualizationMBHB Module</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/MassiveBinariesBlackHoles/visualization_mbhb.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="visualizationmbhb-module">
+<h1>VisualizationMBHB Module<a class="headerlink" href="#visualizationmbhb-module" title="Link to this heading"></a></h1>
+<p>This module provides tools for visualizing and analyzing Massive Black Hole Binaries (MBHB) data. It includes classes and functions for data manipulation, visualization, and cross-team comparison.</p>
+<section id="classes">
+<h2>Classes<a class="headerlink" href="#classes" title="Link to this heading"></a></h2>
+<section id="visualizationmbhb">
+<h3>VisualizationMBHB<a class="headerlink" href="#visualizationmbhb" title="Link to this heading"></a></h3>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">VisualizationMBHB</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    A class to handle visualization and data manipulation for MBHB datasets.</span>
+
+<span class="sd">    Attributes</span>
+<span class="sd">    ----------</span>
+<span class="sd">    workdir : str</span>
+<span class="sd">        Working directory for data files.</span>
+<span class="sd">    src_apc_data : str</span>
+<span class="sd">        Path to APC data source.</span>
+<span class="sd">    sangria_file : str</span>
+<span class="sd">        Path to the Sangria data file.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+</pre></div>
+</div>
+<p><strong>Methods:</strong></p>
+<p>—</p>
+</section>
+</section>
+<section id="method-details">
+<h2>Method Details<a class="headerlink" href="#method-details" title="Link to this heading"></a></h2>
+<section id="init">
+<h3>__init__<a class="headerlink" href="#init" title="Link to this heading"></a></h3>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">workdir</span><span class="p">,</span> <span class="n">src_apc_data</span><span class="p">,</span> <span class="n">sangria_file</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Initializes the VisualizationMBHB class.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    workdir : str</span>
+<span class="sd">        Working directory path.</span>
+<span class="sd">    src_apc_data : str</span>
+<span class="sd">        Path to the APC data sources.</span>
+<span class="sd">    sangria_file : str</span>
+<span class="sd">        Path to the Sangria data file.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+</pre></div>
+</div>
+<p>—</p>
+</section>
+<section id="load-datasets">
+<h3>_load_datasets<a class="headerlink" href="#load-datasets" title="Link to this heading"></a></h3>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">_load_datasets</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Loads datasets for different teams.</span>
+
+<span class="sd">    Initializes MBHB evaluation objects and assigns their submission catalogs</span>
+<span class="sd">    to respective attributes for further processing.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+</pre></div>
+</div>
+<p>—</p>
+</section>
+<section id="load-sangria-data">
+<h3>_load_sangria_data<a class="headerlink" href="#load-sangria-data" title="Link to this heading"></a></h3>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">_load_sangria_data</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Loads Sangria data and prepares related datasets.</span>
+
+<span class="sd">    Reads TDI (Time-Delay Interferometry) data and MBHB injection catalogs.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+</pre></div>
+</div>
+<p>—</p>
+</section>
+<section id="get-data">
+<h3>get_data<a class="headerlink" href="#get-data" title="Link to this heading"></a></h3>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">get_data</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">team</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Retrieves and processes data for a specific team.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    team : str</span>
+<span class="sd">        The team identifier (&quot;APC&quot;, &quot;USA&quot;, &quot;EREBOR&quot;, or &quot;GEE&quot;).</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    tuple</span>
+<span class="sd">        Processed data including sorted catalogs, conversions, indices, and derived values.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+</pre></div>
+</div>
+<p>—</p>
+</section>
+<section id="plot-chirp-mass">
+<h3>plot_chirp_mass<a class="headerlink" href="#plot-chirp-mass" title="Link to this heading"></a></h3>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">plot_chirp_mass</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">derived_values</span><span class="p">,</span> <span class="n">team</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Plots the chirp mass distribution for a given team&#39;s data.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    derived_values : dict</span>
+<span class="sd">        Derived values including chirp mass.</span>
+<span class="sd">    team : str</span>
+<span class="sd">        Team identifier.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+</pre></div>
+</div>
+<p>—</p>
+</section>
+<section id="plot-spin-projection">
+<h3>plot_spin_projection<a class="headerlink" href="#plot-spin-projection" title="Link to this heading"></a></h3>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">plot_spin_projection</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">derived_values</span><span class="p">,</span> <span class="n">team</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Plots spin projections Xi1 and Xi2 for a given team&#39;s data.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    derived_values : dict</span>
+<span class="sd">        Derived values including spin projections.</span>
+<span class="sd">    team : str</span>
+<span class="sd">        Team identifier.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+</pre></div>
+</div>
+<p>—</p>
+</section>
+<section id="plot-mass-ratio-vs-spin">
+<h3>plot_mass_ratio_vs_spin<a class="headerlink" href="#plot-mass-ratio-vs-spin" title="Link to this heading"></a></h3>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">plot_mass_ratio_vs_spin</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">derived_values</span><span class="p">,</span> <span class="n">team</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Plots mass ratio versus spin projections for a given team&#39;s data.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    derived_values : dict</span>
+<span class="sd">        Derived values including mass ratio and spin projections.</span>
+<span class="sd">    team : str</span>
+<span class="sd">        Team identifier.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+</pre></div>
+</div>
+<p>—</p>
+</section>
+<section id="plot-mass-distributions">
+<h3>plot_mass_distributions<a class="headerlink" href="#plot-mass-distributions" title="Link to this heading"></a></h3>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">plot_mass_distributions</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">sorted_data</span><span class="p">,</span> <span class="n">keys</span><span class="p">,</span> <span class="n">team</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Plots distributions of component masses for a team&#39;s data.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    sorted_data : DataFrame</span>
+<span class="sd">        The sorted dataset for the team.</span>
+<span class="sd">    keys : dict</span>
+<span class="sd">        Keys for accessing dataset attributes.</span>
+<span class="sd">    team : str</span>
+<span class="sd">        Team identifier.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+</pre></div>
+</div>
+<p>—</p>
+</section>
+<section id="plot-sky-position">
+<h3>plot_sky_position<a class="headerlink" href="#plot-sky-position" title="Link to this heading"></a></h3>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">plot_sky_position</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">sorted_data</span><span class="p">,</span> <span class="n">keys</span><span class="p">,</span> <span class="n">team</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Plots sky positions (ecliptic latitude and longitude) of events.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    sorted_data : DataFrame</span>
+<span class="sd">        Sorted dataset for the team.</span>
+<span class="sd">    keys : dict</span>
+<span class="sd">        Keys for accessing dataset attributes.</span>
+<span class="sd">    team : str</span>
+<span class="sd">        Team identifier.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+</pre></div>
+</div>
+<p>—</p>
+</section>
+<section id="generate-ellipses">
+<h3>generate_ellipses<a class="headerlink" href="#generate-ellipses" title="Link to this heading"></a></h3>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">generate_ellipses</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">ecliptic_lat</span><span class="p">,</span> <span class="n">ecliptic_long</span><span class="p">,</span> <span class="n">errors</span><span class="p">,</span> <span class="n">team</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Generates uncertainty ellipses for sky localization.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    ecliptic_lat : array</span>
+<span class="sd">        Ecliptic latitude values.</span>
+<span class="sd">    ecliptic_long : array</span>
+<span class="sd">        Ecliptic longitude values.</span>
+<span class="sd">    errors : array</span>
+<span class="sd">        Error values for uncertainty ellipses.</span>
+<span class="sd">    team : str</span>
+<span class="sd">        Team identifier.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+</pre></div>
+</div>
+<p>—</p>
+</section>
+<section id="plot-cross-submissions">
+<h3>plot_cross_submissions<a class="headerlink" href="#plot-cross-submissions" title="Link to this heading"></a></h3>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">plot_cross_submissions</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">data_dict</span><span class="p">,</span> <span class="n">key</span><span class="p">,</span> <span class="n">team_list</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Compares a specific parameter across multiple team submissions.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    data_dict : dict</span>
+<span class="sd">        Data dictionary containing team-specific datasets.</span>
+<span class="sd">    key : str</span>
+<span class="sd">        Parameter to compare.</span>
+<span class="sd">    team_list : list</span>
+<span class="sd">        List of team identifiers for the comparison.</span>
+
+<span class="sd">    Example</span>
+<span class="sd">    -------</span>
+<span class="sd">    &gt;&gt;&gt; viz.plot_cross_submissions(data_dict, &quot;Mass1&quot;, [&quot;APC&quot;, &quot;USA&quot;])</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+</pre></div>
+</div>
+<p>—</p>
+</section>
+<section id="main">
+<h3>__main__<a class="headerlink" href="#main" title="Link to this heading"></a></h3>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">&quot;__main__&quot;</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Executes the main script for visualizing MBHB datasets.</span>
+
+<span class="sd">    Configures paths, initializes the `VisualizationMBHB` class, and generates plots</span>
+<span class="sd">    for all participating teams.</span>
+
+<span class="sd">    Example</span>
+<span class="sd">    -------</span>
+<span class="sd">    To run:</span>
+<span class="sd">    ```</span>
+<span class="sd">    python visualization_mbhb.py</span>
+<span class="sd">    ```</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">workdir</span> <span class="o">=</span> <span class="s2">&quot;/home/gboileau/Documents/Postdoc/Data&quot;</span>
+    <span class="n">src_apc_data</span> <span class="o">=</span> <span class="s2">&quot;APC_L2IT_noise_MBHBs/Noise_MBHBs&quot;</span>
+    <span class="n">sangria_file</span> <span class="o">=</span> <span class="s2">&quot;/home/gboileau/Documents/Postdoc/Data/LDC2_sangria_training_v2.h5&quot;</span>
+    <span class="n">output_dir</span> <span class="o">=</span> <span class="s2">&quot;/home/gboileau/Documents/Postdoc/Data/Figures&quot;</span>
+
+    <span class="n">viz</span> <span class="o">=</span> <span class="n">VisualizationMBHB</span><span class="p">(</span><span class="n">workdir</span><span class="p">,</span> <span class="n">src_apc_data</span><span class="p">,</span> <span class="n">sangria_file</span><span class="p">)</span>
+
+    <span class="n">teams</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;APC&quot;</span><span class="p">,</span> <span class="s2">&quot;USA&quot;</span><span class="p">,</span> <span class="s2">&quot;EREBOR&quot;</span><span class="p">,</span> <span class="s2">&quot;GEE&quot;</span><span class="p">]</span>
+    <span class="n">data_dict</span> <span class="o">=</span> <span class="p">{}</span>
+
+    <span class="k">for</span> <span class="n">team</span> <span class="ow">in</span> <span class="n">teams</span><span class="p">:</span>
+        <span class="n">sorted_inj</span><span class="p">,</span> <span class="n">sorted_cat</span><span class="p">,</span> <span class="n">sorted_data</span><span class="p">,</span> <span class="n">conversions</span><span class="p">,</span> <span class="n">new_indices</span><span class="p">,</span> <span class="n">new_index</span><span class="p">,</span> <span class="n">keys</span><span class="p">,</span> <span class="n">derived_values</span> <span class="o">=</span> <span class="n">viz</span><span class="o">.</span><span class="n">get_data</span><span class="p">(</span><span class="n">team</span><span class="p">)</span>
+        <span class="n">data_dict</span><span class="p">[</span><span class="n">team</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;data&quot;</span><span class="p">:</span> <span class="n">sorted_data</span><span class="p">,</span> <span class="s2">&quot;keys&quot;</span><span class="p">:</span> <span class="n">keys</span><span class="p">,</span> <span class="s2">&quot;derived&quot;</span><span class="p">:</span> <span class="n">derived_values</span><span class="p">}</span>
+
+        <span class="n">viz</span><span class="o">.</span><span class="n">plot_mass_distributions</span><span class="p">(</span><span class="n">sorted_data</span><span class="p">,</span> <span class="n">keys</span><span class="p">,</span> <span class="n">team</span><span class="p">)</span>
+        <span class="n">viz</span><span class="o">.</span><span class="n">plot_sky_position</span><span class="p">(</span><span class="n">sorted_data</span><span class="p">,</span> <span class="n">keys</span><span class="p">,</span> <span class="n">team</span><span class="p">)</span>
+        <span class="n">viz</span><span class="o">.</span><span class="n">plot_chirp_mass</span><span class="p">(</span><span class="n">derived_values</span><span class="p">,</span> <span class="n">team</span><span class="p">)</span>
+        <span class="n">viz</span><span class="o">.</span><span class="n">plot_spin_projection</span><span class="p">(</span><span class="n">derived_values</span><span class="p">,</span> <span class="n">team</span><span class="p">)</span>
+        <span class="n">viz</span><span class="o">.</span><span class="n">plot_mass_ratio_vs_spin</span><span class="p">(</span><span class="n">derived_values</span><span class="p">,</span> <span class="n">team</span><span class="p">)</span>
+
+    <span class="n">all_parameters</span> <span class="o">=</span> <span class="p">[</span>
+        <span class="s2">&quot;Mass1&quot;</span><span class="p">,</span> <span class="s2">&quot;Mass2&quot;</span><span class="p">,</span> <span class="s2">&quot;ChirpMass&quot;</span><span class="p">,</span> <span class="s2">&quot;ProjectedSpin1&quot;</span><span class="p">,</span> <span class="s2">&quot;ProjectedSpin2&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;Spin1&quot;</span><span class="p">,</span> <span class="s2">&quot;Spin2&quot;</span><span class="p">,</span> <span class="s2">&quot;Distance&quot;</span><span class="p">,</span> <span class="s2">&quot;EclipticLatitude&quot;</span><span class="p">,</span> <span class="s2">&quot;EclipticLongitude&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;Inclination&quot;</span><span class="p">,</span> <span class="s2">&quot;CoalescenceTime&quot;</span>
+    <span class="p">]</span>
+
+    <span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="n">all_parameters</span><span class="p">:</span>
+        <span class="k">for</span> <span class="n">team</span> <span class="ow">in</span> <span class="n">teams</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">key</span> <span class="ow">in</span> <span class="n">data_dict</span><span class="p">[</span><span class="n">team</span><span class="p">][</span><span class="s2">&quot;data&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">columns</span><span class="p">:</span>
+                <span class="n">viz</span><span class="o">.</span><span class="n">plot_cross_submissions</span><span class="p">(</span><span class="n">data_dict</span><span class="p">,</span> <span class="n">key</span><span class="p">,</span> <span class="n">teams</span><span class="p">)</span>
+
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;All plots have been generated and saved to: </span><span class="si">{</span><span class="n">output_dir</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="Run_fusion_MBHB.html" class="btn btn-neutral float-left" title="RunFusion Module" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2024, Guillaume Boileau.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>
