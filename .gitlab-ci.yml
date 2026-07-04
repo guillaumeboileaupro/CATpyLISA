@@ -1,0 +1,38 @@
+stages:
+  - build
+  - deploy
+
+build-docs:
+  stage: build
+  image: python:3.8
+  before_script:
+    - pip install sphinx sphinx_rtd_theme
+  script:
+    - cd docs
+    - make html
+  artifacts:
+    paths:
+      - docs/build/html
+    expire_in: 1 week
+
+pages:
+  stage: deploy
+  script:
+    - mv docs/build/html public
+  artifacts:
+    paths:
+      - public
+    only:
+      - main
+
+sync-wiki:
+  stage: deploy
+  script:
+    - git clone https://<gitlab-url>/<username>/<project>.wiki.git wiki
+    - cp -R docs/* wiki/
+    - cd wiki
+    - git add .
+    - git commit -m "Update Wiki from docs/"
+    - git push origin main
+  only:
+    - main
