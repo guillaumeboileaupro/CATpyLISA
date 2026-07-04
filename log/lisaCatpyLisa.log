@@ -1,0 +1,164 @@
+2025-05-27 09:37:15 - INFO - 🚀 Running /home/dsalabert/Workspace/lisa/lisa_l3_sandbox/run_lisa.py
+2025-05-27 09:37:15 - INFO - 🚀 ENV is set to: None
+2025-05-27 09:37:16 - INFO - Total execution time: 0.7740 seconds
+
+2025-05-27 09:37:16 - INFO - ✅ Script finished successfully.
+2025-05-27 10:59:06 - INFO - 🚀 Running /home/dsalabert/Workspace/lisa/lisa_l3_sandbox/run_lisa.py
+2025-05-27 10:59:06 - INFO - 🚀 ENV is set to: None
+2025-05-27 10:59:06 - ERROR - An error occurred: FusionProcessor.__init__() got an unexpected keyword argument 'config'
+2025-05-27 11:01:05 - INFO - Total execution time: 119.5790 seconds
+2025-05-27 11:01:05 - INFO - ✅ Script finished successfully.
+
+2025-05-27 11:01:09 - INFO - 🚀 Running /home/dsalabert/Workspace/lisa/lisa_l3_sandbox/run_lisa.py
+2025-05-27 11:01:09 - INFO - 🚀 ENV is set to: None
+2025-05-27 11:01:09 - ERROR - An error occurred: name 'submission_constants' is not defined
+2025-05-27 11:01:49 - INFO - 🚀 Running /home/dsalabert/Workspace/lisa/lisa_l3_sandbox/run_lisa.py
+2025-05-27 11:01:49 - INFO - 🚀 ENV is set to: None
+2025-05-27 11:02:02 - INFO - 🚀 Running /home/dsalabert/Workspace/lisa/lisa_l3_sandbox/run_lisa.py
+2025-05-27 11:02:02 - INFO - 🚀 ENV is set to: None
+2025-05-27 11:02:02 - ERROR - An error occurred: FusionProcessor.__init__() got an unexpected keyword argument 'config'
+2025-05-27 11:02:36 - INFO - 🚀 Running /home/dsalabert/Workspace/lisa/lisa_l3_sandbox/run_lisa.py
+2025-05-27 11:02:36 - INFO - 🚀 ENV is set to: None
+2025-05-27 11:02:36 - ERROR - An error occurred: FusionProcessor.__init__() got an unexpected keyword argument 'config'
+2025-05-27 11:03:54 - INFO - 🚀 Running /home/dsalabert/Workspace/lisa/lisa_l3_sandbox/run_lisa.py
+2025-05-27 11:03:54 - INFO - 🚀 ENV is set to: None
+2025-05-27 11:03:54 - ERROR - An error occurred: FusionProcessor.__init__() got an unexpected keyword argument 'config'
+2025-05-27 11:04:38 - INFO - 🚀 Running /home/dsalabert/Workspace/lisa/lisa_l3_sandbox/run_lisa.py
+2025-05-27 11:04:38 - INFO - 🚀 ENV is set to: None
+2025-05-27 11:39:19 - ERROR - An error occurred: 
+2025-05-27 11:39:24 - INFO - 🚀 Running /home/dsalabert/Workspace/lisa/lisa_l3_sandbox/run_lisa.py
+2025-05-27 11:39:24 - INFO - 🚀 ENV is set to: None
+2025-05-27 11:41:20 - ERROR - An error occurred: 
+2025-05-27 11:41:25 - INFO - 🚀 Running /home/dsalabert/Workspace/lisa/lisa_l3_sandbox/run_lisa.py
+2025-05-27 11:41:25 - INFO - 🚀 ENV is set to: None
+2025-05-27 11:41:25 - ERROR - An error occurred: name 'workdir' is not defined
+2025-05-27 11:42:11 - INFO - 🚀 Running /home/dsalabert/Workspace/lisa/lisa_l3_sandbox/run_lisa.py
+2025-05-27 11:42:11 - INFO - 🚀 ENV is set to: None
+2025-05-27 11:42:12 - ERROR - An error occurred: name 'workdir' is not defined
+2025-05-27 11:42:47 - INFO - 🚀 Running /home/dsalabert/Workspace/lisa/lisa_l3_sandbox/run_lisa.py
+2025-05-27 11:42:47 - INFO - 🚀 ENV is set to: None
+2025-05-27 11:42:47 - ERROR - An error occurred: name 'workdir' is not defined
+2025-05-27 11:43:13 - INFO - 🚀 Running /home/dsalabert/Workspace/lisa/lisa_l3_sandbox/run_lisa.py
+2025-05-27 11:43:13 - INFO - 🚀 ENV is set to: None
+2025-05-27 11:43:13 - ERROR - An error occurred: name 'workdir' is not defined
+2025-05-27 11:43:27 - INFO - 🚀 Running /home/dsalabert/Workspace/lisa/lisa_l3_sandbox/run_lisa.py
+2025-05-27 11:43:27 - INFO - 🚀 ENV is set to: None
+2025-05-27 11:43:53 - INFO - 🚀 Running /home/dsalabert/Workspace/lisa/lisa_l3_sandbox/run_lisa.py
+2025-05-27 11:43:53 - INFO - 🚀 ENV is set to: None
+2025-05-27 11:43:58 - ERROR - An error occurred: name 'workdir' is not defined
+2025-05-27 11:44:05 - INFO - Total execution time: 11.8295 seconds
+2025-05-27 11:44:05 - INFO - ✅ Script finished successfully.
+
+2025-05-27 11:44:22 - INFO - 🚀 Running /home/dsalabert/Workspace/lisa/lisa_l3_sandbox/run_lisa.py
+2025-05-27 11:44:22 - INFO - 🚀 ENV is set to: None
+2025-05-27 11:45:10 - ERROR - An error occurred: 
+2025-05-27 11:45:15 - INFO - 🚀 Running /home/dsalabert/Workspace/lisa/lisa_l3_sandbox/run_lisa.py
+2025-05-27 11:45:15 - INFO - 🚀 ENV is set to: None
+2025-05-27 11:45:15 - ERROR - An error occurred: name 'workdir' is not defined
+2025-05-27 11:45:50 - INFO - 🚀 Running /home/dsalabert/Workspace/lisa/lisa_l3_sandbox/run_lisa.py
+2025-05-27 11:45:50 - INFO - 🚀 ENV is set to: None
+2025-05-27 11:46:15 - ERROR - An error occurred: 
+2025-05-27 11:46:19 - INFO - 🚀 Running /home/dsalabert/Workspace/lisa/lisa_l3_sandbox/run_lisa.py
+2025-05-27 11:46:19 - INFO - 🚀 ENV is set to: None
+2025-05-27 11:46:19 - ERROR - An error occurred: name 'workdir' is not defined
+2025-05-27 11:46:31 - ERROR - An error occurred: 
+2025-05-27 11:46:38 - INFO - 🚀 Running /home/dsalabert/Workspace/lisa/lisa_l3_sandbox/run_lisa.py
+2025-05-27 11:46:38 - INFO - 🚀 ENV is set to: None
+2025-05-27 11:47:21 - ERROR - An error occurred: 
+2025-05-27 11:47:25 - INFO - 🚀 Running /home/dsalabert/Workspace/lisa/lisa_l3_sandbox/run_lisa.py
+2025-05-27 11:47:25 - INFO - 🚀 ENV is set to: None
+2025-05-27 11:51:03 - ERROR - An error occurred: 
+2025-05-27 11:51:17 - INFO - 🚀 Running /home/dsalabert/Workspace/lisa/lisa_l3_sandbox/run_lisa.py
+2025-05-27 11:51:17 - INFO - 🚀 ENV is set to: None
+2025-05-27 11:53:17 - ERROR - An error occurred: 
+2025-05-27 11:53:22 - INFO - 🚀 Running /home/dsalabert/Workspace/lisa/lisa_l3_sandbox/run_lisa.py
+2025-05-27 11:53:22 - INFO - 🚀 ENV is set to: None
+2025-05-27 11:54:15 - ERROR - An error occurred: 
+2025-05-27 12:09:55 - INFO - 🚀 Running /home/dsalabert/Workspace/lisa/lisa_l3_sandbox/run_lisa.py
+2025-05-27 12:09:55 - INFO - 🚀 ENV is set to: None
+2025-05-27 12:09:55 - ERROR - An error occurred: name 'GBEval' is not defined
+2025-05-27 12:10:20 - INFO - 🚀 Running /home/dsalabert/Workspace/lisa/lisa_l3_sandbox/run_lisa.py
+2025-05-27 12:10:20 - INFO - 🚀 ENV is set to: None
+2025-05-27 12:10:20 - ERROR - An error occurred: name 'GBEval' is not defined
+2025-05-27 12:10:35 - INFO - 🚀 Running /home/dsalabert/Workspace/lisa/lisa_l3_sandbox/run_lisa.py
+2025-05-27 12:10:35 - INFO - 🚀 ENV is set to: None
+2025-05-27 12:10:35 - ERROR - An error occurred: name 'GBEval' is not defined
+2025-05-27 12:11:30 - INFO - 🚀 Running /home/dsalabert/Workspace/lisa/lisa_l3_sandbox/run_lisa.py
+2025-05-27 12:11:30 - INFO - 🚀 ENV is set to: None
+2025-05-27 12:15:34 - INFO - 🚀 Running /home/dsalabert/Workspace/lisa/lisa_l3_sandbox/run_lisa.py
+2025-05-27 12:15:34 - INFO - 🚀 ENV is set to: None
+2025-05-27 12:43:46 - ERROR - An error occurred: 
+2025-05-27 12:43:51 - INFO - 🚀 Running /home/dsalabert/Workspace/lisa/lisa_l3_sandbox/run_lisa.py
+2025-05-27 12:43:51 - INFO - 🚀 ENV is set to: None
+2025-05-27 12:44:56 - ERROR - An error occurred: 
+2025-05-27 12:44:59 - INFO - 🚀 Running /home/dsalabert/Workspace/lisa/lisa_l3_sandbox/run_lisa.py
+2025-05-27 12:44:59 - INFO - 🚀 ENV is set to: None
+2025-05-27 13:20:58 - ERROR - An error occurred: 
+2025-05-27 13:21:03 - INFO - 🚀 Running /home/dsalabert/Workspace/lisa/lisa_l3_sandbox/run_lisa.py
+2025-05-27 13:21:03 - INFO - 🚀 ENV is set to: None
+2025-05-27 13:21:03 - ERROR - An error occurred: 'apc'
+2025-05-27 13:27:00 - INFO - 🚀 Running /home/dsalabert/Workspace/lisa/lisa_l3_sandbox/run_lisa.py
+2025-05-27 13:27:00 - INFO - 🚀 ENV is set to: None
+2025-05-27 13:27:00 - ERROR - An error occurred: 'apc'
+2025-05-27 13:59:06 - INFO - 🚀 Running /home/dsalabert/Workspace/lisa/lisa_l3_sandbox/run_lisa.py
+2025-05-27 13:59:06 - INFO - 🚀 ENV is set to: None
+2025-05-28 09:10:13 - INFO - 🚀 Running /home/dsalabert/Workspace/lisa/lisa_l3_sandbox/run_lisa.py
+2025-05-28 09:10:13 - INFO - 🚀 ENV is set to: None
+2025-05-28 09:33:14 - INFO - 🚀 Running /home/dsalabert/Workspace/lisa/lisa_l3_sandbox/run_lisa.py
+2025-05-28 09:33:14 - INFO - 🚀 ENV is set to: None
+2025-05-28 09:39:58 - ERROR - An error occurred: 
+2025-05-28 09:40:02 - INFO - 🚀 Running /home/dsalabert/Workspace/lisa/lisa_l3_sandbox/run_lisa.py
+2025-05-28 09:40:02 - INFO - 🚀 ENV is set to: None
+2025-05-28 09:40:02 - ERROR - An error occurred: expected str, bytes or os.PathLike object, not NoneType
+2025-05-28 09:41:06 - INFO - 🚀 Running /home/dsalabert/Workspace/lisa/lisa_l3_sandbox/run_lisa.py
+2025-05-28 09:41:06 - INFO - 🚀 ENV is set to: None
+2025-05-28 09:41:13 - ERROR - An error occurred: no field of name snr
+2025-05-28 10:14:58 - INFO - 🚀 Running /home/dsalabert/Workspace/lisa/lisa_l3_sandbox/run_lisa.py
+2025-05-28 10:14:58 - INFO - 🚀 ENV is set to: None
+2025-05-28 10:15:04 - ERROR - An error occurred: no field of name snr
+2025-05-28 10:17:35 - ERROR - An error occurred: 
+2025-05-28 10:17:39 - INFO - 🚀 Running /home/dsalabert/Workspace/lisa/lisa_l3_sandbox/run_lisa.py
+2025-05-28 10:17:39 - INFO - 🚀 ENV is set to: None
+2025-05-28 10:17:45 - ERROR - An error occurred: no field of name snr
+2025-05-28 10:18:48 - INFO - 🚀 Running /home/dsalabert/Workspace/lisa/lisa_l3_sandbox/run_lisa.py
+2025-05-28 10:18:48 - INFO - 🚀 ENV is set to: None
+2025-05-28 10:18:54 - ERROR - An error occurred: no field of name snr
+2025-05-28 10:20:13 - INFO - 🚀 Running /home/dsalabert/Workspace/lisa/lisa_l3_sandbox/run_lisa.py
+2025-05-28 10:20:13 - INFO - 🚀 ENV is set to: None
+2025-05-28 10:22:18 - ERROR - An error occurred: 
+2025-05-28 10:22:22 - INFO - 🚀 Running /home/dsalabert/Workspace/lisa/lisa_l3_sandbox/run_lisa.py
+2025-05-28 10:22:22 - INFO - 🚀 ENV is set to: None
+2025-05-28 10:22:38 - ERROR - An error occurred: no field of name snr
+2025-05-28 10:22:44 - INFO - 🚀 Running /home/dsalabert/Workspace/lisa/lisa_l3_sandbox/run_lisa.py
+2025-05-28 10:22:44 - INFO - 🚀 ENV is set to: None
+2025-05-28 10:22:52 - ERROR - An error occurred: no field of name snr
+2025-05-28 10:23:42 - INFO - 🚀 Running /home/dsalabert/Workspace/lisa/lisa_l3_sandbox/run_lisa.py
+2025-05-28 10:23:42 - INFO - 🚀 ENV is set to: None
+2025-05-28 10:30:23 - ERROR - An error occurred: 
+2025-05-28 10:30:27 - INFO - 🚀 Running /home/dsalabert/Workspace/lisa/lisa_l3_sandbox/run_lisa.py
+2025-05-28 10:30:27 - INFO - 🚀 ENV is set to: None
+2025-05-28 10:33:53 - ERROR - An error occurred: 
+2025-05-28 10:33:57 - INFO - 🚀 Running /home/dsalabert/Workspace/lisa/lisa_l3_sandbox/run_lisa.py
+2025-05-28 10:33:57 - INFO - 🚀 ENV is set to: None
+2025-05-28 10:35:08 - ERROR - An error occurred: 'FusionProcessor' object has no attribute 'run'
+2025-05-28 11:39:36 - INFO - 🚀 Running /home/dsalabert/Workspace/lisa/lisa_l3_tools/run_lisa.py
+2025-05-28 11:39:36 - INFO - 🚀 ENV is set to: None
+2025-05-28 11:39:36 - ERROR - An error occurred: FusionProcessor.__init__() missing 2 required positional arguments: 'src_folder' and 'fusion_folder'
+2025-05-28 11:40:31 - INFO - 🚀 Running /home/dsalabert/Workspace/lisa/lisa_l3_tools/run_lisa.py
+2025-05-28 11:40:31 - INFO - 🚀 ENV is set to: None
+2025-05-28 11:41:55 - INFO - 🚀 Running /home/dsalabert/Workspace/lisa/lisa_l3_tools/run_lisa.py
+2025-05-28 11:41:55 - INFO - 🚀 ENV is set to: None
+2025-05-28 11:47:46 - INFO - 🚀 Running /home/dsalabert/Workspace/lisa/lisa_l3_tools/run_lisa.py
+2025-05-28 11:47:46 - INFO - 🚀 ENV is set to: None
+2025-05-28 11:53:41 - INFO - 🚀 Running /home/dsalabert/Workspace/lisa/lisa_l3_tools/run_lisa.py
+2025-05-28 11:53:41 - INFO - 🚀 ENV is set to: None
+2025-05-28 11:57:39 - INFO - 🚀 Running /home/dsalabert/Workspace/lisa/lisa_l3_tools/run_lisa.py
+2025-05-28 11:57:39 - INFO - 🚀 ENV is set to: None
+2025-05-28 12:03:23 - INFO - 🚀 Running /home/dsalabert/Workspace/lisa/lisa_l3_tools/run_lisa.py
+2025-05-28 12:03:23 - INFO - 🚀 ENV is set to: None
+2025-05-28 12:05:58 - INFO - 🚀 Running /home/dsalabert/Workspace/lisa/lisa_l3_tools/run_lisa.py
+2025-05-28 12:05:58 - INFO - 🚀 ENV is set to: None
+2025-05-28 12:10:47 - INFO - 🚀 Running /home/dsalabert/Workspace/lisa/lisa_l3_tools/run_lisa.py
+2025-05-28 12:10:47 - INFO - 🚀 ENV is set to: None
+2025-06-04 16:14:38 - INFO - 🚀 Running /home/uz/vanniema/lisa_l3_tools/run_lisa.py
+2025-06-04 16:14:38 - INFO - 🚀 ENV is set to: None
