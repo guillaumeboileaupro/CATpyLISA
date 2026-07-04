@@ -1,0 +1,2115 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Visualization Documentation &mdash; CATpyLISA 0.1.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=19f00094" />
+
+  
+  <!--[if lt IE 9]>
+    <script src="../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script src="../_static/jquery.js?v=5d32c60e"></script>
+        <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+        <script src="../_static/documentation_options.js?v=01f34227"></script>
+        <script src="../_static/doctools.js?v=9bcbadda"></script>
+        <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Convergence Analysis Documentation" href="Convergence.html" />
+    <link rel="prev" title="Normal_Test Documentation" href="Normal_Test.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            CATpyLISA
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="Check_VGB.html">CheckVBFusion Class Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Check_VGB.html#main-script-workflow">Main Script Workflow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="compute_overlap_statistics.html">Compute Overlap Statistics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Sangria_Analysis.html">Sangria Analysis Module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Sangria_Analysis.html#spectral-and-noise-analysis">Spectral and Noise Analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Main_Sangria_Analysis.html">Main Script for Sangria Analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gbeval.html">gbeval Module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Sky_map.html">Sky_map</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Generate_sky_map.html">Generate_sky_map</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Fusion.html">Fusion.py and main_fusion.py</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Fusion_VGB.html">Fusion_VGB</a></li>
+<li class="toctree-l1"><a class="reference internal" href="GMM.html">GMM Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Map_Sky.html">MapSky Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Prior.html">Prior Module Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Normal_Test.html">Normal_Test Documentation</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Visualization Documentation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#introduction-and-context">Introduction and Context</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#purpose-and-scope">Purpose and Scope</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#key-concepts">Key Concepts</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#workflow-overview">Workflow Overview</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#input-data-structure">Input Data Structure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#output-data-structure">Output Data Structure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#visualization-process">Visualization Process</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#data-loading">Data Loading</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#plot-generation">Plot Generation</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#visualizer-class">Visualizer Class</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#init">__init__</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#colorsub">colorsub</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#load-injected-data">load_injected_data</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#load-injection-reduce">load_injection_reduce</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#load-vgb-catalog">load_vgb_catalog</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#calculate-fdot-bounds">calculate_fdot_bounds</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#amp-snr">Amp_SNR</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#plot-fdot-vs-frequency">plot_fdot_vs_frequency</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#plot-symlog-fdot-vs-frequency">plot_symlog_fdot_vs_frequency</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#plot-fdot-with-vgb">plot_fdot_with_vgb</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#plot-amplitude-vs-frequency">plot_amplitude_vs_frequency</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#plot-amplitude-with-vgb">plot_amplitude_with_VGB</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#plot-beta-vs-frequency">plot_beta_vs_frequency</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#plot-beta-with-vgb">plot_beta_with_VGB</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#plot-lambda-vs-frequency">plot_lambda_vs_frequency</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#plot-lambda-with-vgb">plot_lambda_with_VGB</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#plot-psi-vs-frequency">plot_psi_vs_frequency</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#plot-psi-with-vgb">plot_psi_with_VGB</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#plot-phi-vs-frequency">plot_phi_vs_frequency</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#plot-phi-with-vgb">plot_phi_with_VGB</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#plot-histogram-mass-chirp">plot_histogram_mass_chirp</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#plot-comparison-histograms">plot_comparison_histograms</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#plot-snr-vs-frequency">plot_snr_vs_frequency</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#plot-amplitude-recoveries">plot_amplitude_recoveries</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#plot-snr-levels">plot_snr_levels</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#plot-snr-scatter">plot_snr_scatter</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#plot-snr-overlap">plot_snr_overlap</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#plot-snr-overlap-histograms">plot_snr_overlap_histograms</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#plot-fdoubledot-vs-frequency">plot_fdoubledot_vs_frequency</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#plot-fdoubledot-vs-fdot">plot_fdoubledot_vs_fdot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id1">plot_fdot_vs_frequency</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#construct-individual-sources">construct_individual_sources</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#create-injection-source">create_injection_source</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id2">plot_snr_levels</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id3">plot_snr_scatter</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id4">plot_snr_overlap</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id5">plot_snr_overlap_histograms</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#hc-approx">hc_approx</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#mchirp">MChirp</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#dl">Dl</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#main-script-main-visualization-py">Main Script: main_visualization.py</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#overview">Overview</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#workflow">Workflow</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#importing-required-libraries">Importing Required Libraries</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#setting-up-directories">Setting Up Directories</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#initializing-the-visualizer">Initializing the Visualizer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#loading-injected-data-and-vgb-catalog">Loading Injected Data and VGB Catalog</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#initializing-gbeval-instances">Initializing GBEval Instances</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#testing-team-color-assignments">Testing Team Color Assignments</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#computing-chirp-mass-for-each-team">Computing Chirp Mass for Each Team</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#computing-frequency-derivative-bounds">Computing Frequency Derivative Bounds</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#defining-frequency-array">Defining Frequency Array</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#computing-amplitude-bounds">Computing Amplitude Bounds</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#generating-spatial-parameter-bounds">Generating Spatial Parameter Bounds</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#defining-beta-ecliptic-latitude-bounds">Defining ‘Beta’ (Ecliptic Latitude) Bounds</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#defining-ecliptic-longitude-bounds">Defining λ (Ecliptic Longitude) Bounds</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#defining-inclination-bounds">Defining ψ (Inclination) Bounds</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#defining-initial-phase-bounds">Defining φ (Initial Phase) Bounds</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#generating-scatter-plots">Generating Scatter Plots</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#plotting-fdot-vs-frequency">Plotting <cite>fdot</cite> vs Frequency</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#adding-vgb-sources-to-fdot-plot">Adding VGB Sources to <cite>fdot</cite> Plot</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#generating-histograms">Generating Histograms</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#plotting-chirp-mass-distribution">Plotting Chirp Mass Distribution</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#interactive-plots-with-bokeh">Interactive Plots with Bokeh</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#generating-final-visualizations">Generating Final Visualizations</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id6">Plotting <cite>fdot</cite> vs Frequency</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id7">Adding VGB Sources to <cite>fdot</cite> Plot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#plotting-amplitude-vs-frequency">Plotting Amplitude vs Frequency</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#adding-vgb-sources-to-amplitude-plot">Adding VGB Sources to Amplitude Plot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#plotting-beta-ecliptic-latitude-vs-frequency">Plotting Beta (Ecliptic Latitude) vs Frequency</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#adding-vgb-sources-to-beta-plot">Adding VGB Sources to Beta Plot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#plotting-ecliptic-longitude-vs-frequency">Plotting λ (Ecliptic Longitude) vs Frequency</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#adding-vgb-sources-to-plot">Adding VGB Sources to λ Plot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#plotting-inclination-vs-frequency">Plotting ψ (Inclination) vs Frequency</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id8">Adding VGB Sources to ψ Plot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#plotting-initial-phase-vs-frequency">Plotting φ (Initial Phase) vs Frequency</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id9">Adding VGB Sources to φ Plot</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#id10">Generating Histograms</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#comparing-detected-vs-injected-data">Comparing Detected vs Injected Data</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#generating-interactive-bokeh-plots">Generating Interactive Bokeh Plots</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#computing-maximum-overlap-per-team">Computing Maximum Overlap Per Team</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#final-snr-and-scatter-plot-analysis">Final SNR and Scatter Plot Analysis</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id11">Generating Scatter Plots</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#overlap-analysis">Overlap Analysis</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#computing-overlap-thresholds">Computing Overlap Thresholds</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#generating-overlap-histograms">Generating Overlap Histograms</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="Convergence.html">Convergence Analysis Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Posterior.html">Posterior Analysis Documentation</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../MassiveBinariesBlackHoles/visualization_mbhb.html">VisualizationMBHB Module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../MassiveBinariesBlackHoles/Run_fusion_MBHB.html">RunFusion Module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../MassiveBinariesBlackHoles/mbhb_catalog_handler.html">MBHBCatalogHandler</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../MassiveBinariesBlackHoles/mbhbCatalogFusion.html">MBHB Catalog Processor</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../MassiveBinariesBlackHoles/mbhbeval.html">MBHB Evaluation</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">CATpyLISA</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Visualization Documentation</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/GalacticBinaries/Visualization.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="visualization-documentation">
+<h1>Visualization Documentation<a class="headerlink" href="#visualization-documentation" title="Link to this heading"></a></h1>
+<section id="introduction-and-context">
+<h2>Introduction and Context<a class="headerlink" href="#introduction-and-context" title="Link to this heading"></a></h2>
+<section id="purpose-and-scope">
+<h3>Purpose and Scope<a class="headerlink" href="#purpose-and-scope" title="Link to this heading"></a></h3>
+<p>The <strong>Visualizer</strong> framework is designed to load, process, and visualize data related to <strong>Verification Galactic Binary (VGB)</strong> and their recovery across different research teams. The visualizations help analyze parameter distributions, signal-to-noise ratios (SNR), and overlaps between detected and injected data.</p>
+<p>The main goal of this framework is to generate various plots that aid in understanding the accuracy and efficiency of detections across different catalogs.</p>
+</section>
+<section id="key-concepts">
+<h3>Key Concepts<a class="headerlink" href="#key-concepts" title="Link to this heading"></a></h3>
+<blockquote>
+<div><p><strong>Injected Data</strong>: Reference dataset used to compare the performance of different teams.
+<strong>VGB Catalog</strong>: Known sources with well-defined parameters used as a benchmark.
+<strong>Amplitude and Frequency Bounds</strong>: Predefined limits for expected values in astrophysical data.
+<strong>Visualization Methods</strong>: Various plots generated to analyze and compare results.</p>
+</div></blockquote>
+</section>
+<section id="workflow-overview">
+<h3>Workflow Overview<a class="headerlink" href="#workflow-overview" title="Link to this heading"></a></h3>
+<p>The framework follows a structured workflow:</p>
+<blockquote>
+<div><dl class="simple">
+<dt><strong>Input Data</strong>:</dt><dd><ul class="simple">
+<li><p>Injected astrophysical data stored in <cite>.npz</cite> format.</p></li>
+<li><p>Catalogs submitted by different teams (e.g., APC, USA, ETH).</p></li>
+<li><p>Verification Galactic Binary (VGB) dataset.</p></li>
+</ul>
+</dd>
+<dt><strong>Processing Steps</strong>:</dt><dd><ul class="simple">
+<li><p>Load raw data and format it into structured Pandas DataFrames.</p></li>
+<li><p>Compute frequency derivatives and other necessary transformations.</p></li>
+<li><p>Generate various plots such as histograms, scatter plots, and SNR analysis.</p></li>
+</ul>
+</dd>
+<dt><strong>Output Data</strong>:</dt><dd><ul class="simple">
+<li><p>Figures stored in the designated output folder.</p></li>
+<li><p>Interactive Bokeh visualizations for amplitude recoveries.</p></li>
+</ul>
+</dd>
+</dl>
+</div></blockquote>
+<p>—</p>
+</section>
+</section>
+<section id="input-data-structure">
+<h2>Input Data Structure<a class="headerlink" href="#input-data-structure" title="Link to this heading"></a></h2>
+<p>The input data files are stored in <cite>.npz</cite> or <cite>.h5</cite> formats, containing key astrophysical parameters:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p><strong>Frequency</strong>: The gravitational wave frequency (Hz).</p></li>
+<li><p><strong>Amplitude</strong>: Signal strength in dimensionless units.</p></li>
+<li><p><strong>Frequency Derivative (fdot)</strong>: Change in frequency over time.</p></li>
+<li><p><strong>Ecliptic Latitude and Longitude</strong>: Source location in radians.</p></li>
+<li><p><strong>Inclination</strong>: Angle of the binary’s orbital plane relative to the observer.</p></li>
+<li><p><strong>Polarization</strong>: Orientation of the gravitational wave polarization.</p></li>
+<li><p><strong>Signal-to-Noise Ratio (SNR)</strong>: Measure of signal strength relative to noise.</p></li>
+</ul>
+</div></blockquote>
+<p>For example, a typical <cite>.npz</cite> file may contain:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Frequency, Amplitude, fdot, lat, lon, iota, phi, Pol, SNR
+1e-3, 1e-21, 1e-18, 0.5, 1.0, 0.7, 3.14, 1.57, 25
+</pre></div>
+</div>
+</section>
+<section id="output-data-structure">
+<h2>Output Data Structure<a class="headerlink" href="#output-data-structure" title="Link to this heading"></a></h2>
+<p>The output visualizations are saved in structured folders under <cite>Figures/Visualization</cite>. The directory structure is as follows:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>Visualization_Results/
+├── Histograms/
+│   ├── MassChirp_Histogram.png
+│   ├── SNR_Histogram.png
+├── ScatterPlots/
+│   ├── Fdot_vs_Frequency.png
+│   ├── Amplitude_vs_Frequency.png
+├── OverlapAnalysis/
+│   ├── SNR_Overlap.png
+│   ├── Comparison_Histogram.png
+└── Interactive/
+    ├── SNR_vs_Frequency.html
+    ├── Amplitude_Recoveries.html
+</pre></div>
+</div>
+<p>—</p>
+</section>
+<section id="visualization-process">
+<h2>Visualization Process<a class="headerlink" href="#visualization-process" title="Link to this heading"></a></h2>
+<section id="data-loading">
+<h3>Data Loading<a class="headerlink" href="#data-loading" title="Link to this heading"></a></h3>
+<blockquote>
+<div><ul class="simple">
+<li><p>Injected data and VGB catalogs are loaded from <cite>.npz</cite> and <cite>.h5</cite> files.</p></li>
+<li><p>Team submissions are processed using <cite>GBEval</cite> instances.</p></li>
+</ul>
+</div></blockquote>
+</section>
+<section id="plot-generation">
+<h3>Plot Generation<a class="headerlink" href="#plot-generation" title="Link to this heading"></a></h3>
+<blockquote>
+<div><ul class="simple">
+<li><p>Scatter plots and histograms are created to visualize data distributions.</p></li>
+<li><p>SNR vs Frequency plots are generated using Bokeh for interactive exploration.</p></li>
+<li><p>Comparison plots show differences between injected and recovered values.</p></li>
+</ul>
+</div></blockquote>
+<p>—</p>
+</section>
+</section>
+<section id="visualizer-class">
+<h2>Visualizer Class<a class="headerlink" href="#visualizer-class" title="Link to this heading"></a></h2>
+<section id="init">
+<h3>__init__<a class="headerlink" href="#init" title="Link to this heading"></a></h3>
+<p>Initializes the <cite>Visualizer</cite> class with paths to data sources and output directories.</p>
+<blockquote>
+<div><dl>
+<dt><strong>Parameters</strong>:</dt><dd><ul class="simple">
+<li><p><cite>workdir</cite> (<em>str</em>): Path to the working directory where outputs and figures will be saved.</p></li>
+<li><p><cite>src_data</cite> (<em>str</em>): Directory containing the input data files.</p></li>
+</ul>
+</dd>
+<dt><strong>Purpose</strong>:</dt><dd><p>Sets up the environment for handling injected data, VGB catalogs, and team submissions.</p>
+</dd>
+<dt><strong>Returns</strong>:</dt><dd><ul class="simple">
+<li><p>None.</p></li>
+</ul>
+</dd>
+<dt><strong>Example</strong>:</dt><dd><div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">visualizer</span> <span class="o">=</span> <span class="n">Visualizer</span><span class="p">(</span><span class="s2">&quot;/data/workdir&quot;</span><span class="p">,</span> <span class="s2">&quot;/data/src&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</div></blockquote>
+</section>
+<section id="colorsub">
+<h3>colorsub<a class="headerlink" href="#colorsub" title="Link to this heading"></a></h3>
+<p>Assigns a color to a given submission team.</p>
+<blockquote>
+<div><dl class="simple">
+<dt><strong>Parameters</strong>:</dt><dd><p><cite>namesub</cite> (<em>str</em>): Name of the team (e.g., “APC”, “USA”, “ETH”, “AEI”, “GEE”).</p>
+</dd>
+<dt><strong>Returns</strong>:</dt><dd><p><cite>str</cite>: The color code associated with the team.</p>
+</dd>
+</dl>
+<p><strong>Example</strong>:</p>
+<blockquote>
+<div><div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">color_apc</span> <span class="o">=</span> <span class="n">visualizer</span><span class="o">.</span><span class="n">colorsub</span><span class="p">(</span><span class="s2">&quot;APC&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">color_apc</span><span class="p">)</span>  <span class="c1"># Output: &#39;b&#39;</span>
+</pre></div>
+</div>
+</div></blockquote>
+</div></blockquote>
+</section>
+<section id="load-injected-data">
+<h3>load_injected_data<a class="headerlink" href="#load-injected-data" title="Link to this heading"></a></h3>
+<p>Loads and processes injected astrophysical data from an <cite>.npz</cite> file.</p>
+<blockquote>
+<div><dl>
+<dt><strong>Parameters</strong>:</dt><dd><ul class="simple">
+<li><p><cite>filename</cite> (<em>str</em>): Name of the injected data file (relative to <cite>workdir</cite>).</p></li>
+</ul>
+</dd>
+<dt><strong>Returns</strong>:</dt><dd><ul class="simple">
+<li><p><cite>pandas.DataFrame</cite>: Preprocessed injected data containing logarithmic values of parameters.</p></li>
+</ul>
+</dd>
+<dt><strong>Purpose</strong>:</dt><dd><p>This function extracts key astrophysical parameters from the injected dataset and applies logarithmic transformations where necessary.</p>
+</dd>
+<dt><strong>Example</strong>:</dt><dd><div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">injected_data</span> <span class="o">=</span> <span class="n">visualizer</span><span class="o">.</span><span class="n">load_injected_data</span><span class="p">(</span><span class="s2">&quot;injected_data.npz&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">injected_data</span><span class="o">.</span><span class="n">head</span><span class="p">())</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</div></blockquote>
+</section>
+<section id="load-injection-reduce">
+<h3>load_injection_reduce<a class="headerlink" href="#load-injection-reduce" title="Link to this heading"></a></h3>
+<p>Loads and processes reduced injection data from a CSV file.</p>
+<blockquote>
+<div><dl>
+<dt><strong>Returns</strong>:</dt><dd><ul class="simple">
+<li><p><cite>pandas.DataFrame</cite>: DataFrame containing processed injection data.</p></li>
+</ul>
+</dd>
+<dt><strong>Purpose</strong>:</dt><dd><p>This function loads injection data from a reduced dataset, extracts key parameters, and formats them into a structured table.</p>
+</dd>
+<dt><strong>Example</strong>:</dt><dd><div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">reduced_data</span> <span class="o">=</span> <span class="n">visualizer</span><span class="o">.</span><span class="n">load_injection_reduce</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">reduced_data</span><span class="o">.</span><span class="n">head</span><span class="p">())</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</div></blockquote>
+</section>
+<section id="load-vgb-catalog">
+<h3>load_vgb_catalog<a class="headerlink" href="#load-vgb-catalog" title="Link to this heading"></a></h3>
+<p>Loads and processes the Verification Galactic Binary (VGB) catalog from an <cite>.h5</cite> file.</p>
+<blockquote>
+<div><dl>
+<dt><strong>Parameters</strong>:</dt><dd><ul class="simple">
+<li><p><cite>filename</cite> (<em>str</em>): Name of the VGB catalog file.</p></li>
+</ul>
+</dd>
+<dt><strong>Returns</strong>:</dt><dd><ul class="simple">
+<li><p><cite>pandas.DataFrame</cite>: Processed VGB data with extracted parameters.</p></li>
+</ul>
+</dd>
+<dt><strong>Purpose</strong>:</dt><dd><p>This function extracts astrophysical parameters from the <cite>.h5</cite> dataset, calculates derived quantities like chirp mass and amplitude errors, and formats the data into a DataFrame.</p>
+</dd>
+<dt><strong>Example</strong>:</dt><dd><div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">vgb_data</span> <span class="o">=</span> <span class="n">visualizer</span><span class="o">.</span><span class="n">load_vgb_catalog</span><span class="p">(</span><span class="s2">&quot;LDC2_sangria_training_v2.h5&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">vgb_data</span><span class="o">.</span><span class="n">head</span><span class="p">())</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</div></blockquote>
+</section>
+<section id="calculate-fdot-bounds">
+<h3>calculate_fdot_bounds<a class="headerlink" href="#calculate-fdot-bounds" title="Link to this heading"></a></h3>
+<p>Calculates the lower and upper bounds for <cite>fdot</cite> (frequency derivative) for a specific team.</p>
+<blockquote>
+<div><dl class="simple">
+<dt><strong>Parameters</strong>:</dt><dd><ul class="simple">
+<li><p><cite>team_name</cite> (<em>str</em>): Name of the team (e.g., “APC”, “USA”, “ETH”, “AEI”, “GEE”).</p></li>
+<li><p><cite>frequencies</cite> (<em>numpy.ndarray</em>): Array of frequency values.</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Returns</strong>: <cite>dict</cite>: A dictionary containing:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p><cite>‘fdot_Lowerbound’</cite> (<em>numpy.ndarray</em>): Lower bound values for <cite>fdot</cite>.</p></li>
+<li><p><cite>‘fdot_Upperbound’</cite> (<em>numpy.ndarray</em>): Upper bound values for <cite>fdot</cite>.</p></li>
+<li><p><cite>‘C_fdot_Lower_latex’</cite> (<em>str</em>): LaTeX representation of the lower bound constant.</p></li>
+<li><p><cite>‘C_fdot_Upper_latex’</cite> (<em>str</em>): LaTeX representation of the upper bound constant.</p></li>
+</ul>
+</div></blockquote>
+<dl>
+<dt><strong>Purpose</strong>:</dt><dd><p>This function computes theoretical frequency derivative bounds based on team-specific constants.</p>
+</dd>
+<dt><strong>Example</strong>:</dt><dd><div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">fdot_bounds</span> <span class="o">=</span> <span class="n">visualizer</span><span class="o">.</span><span class="n">calculate_fdot_bounds</span><span class="p">(</span><span class="s2">&quot;APC&quot;</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">logspace</span><span class="p">(</span><span class="o">-</span><span class="mi">4</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">100</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">fdot_bounds</span><span class="p">[</span><span class="s1">&#39;fdot_Lowerbound&#39;</span><span class="p">])</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</div></blockquote>
+</section>
+<section id="amp-snr">
+<h3>Amp_SNR<a class="headerlink" href="#amp-snr" title="Link to this heading"></a></h3>
+<p>Computes the amplitude required to achieve a given signal-to-noise ratio (SNR).</p>
+<blockquote>
+<div><dl>
+<dt><strong>Parameters</strong>:</dt><dd><ul class="simple">
+<li><p><cite>SNR</cite> (<em>float</em>): Desired signal-to-noise ratio.</p></li>
+<li><p><cite>f0</cite> (<em>float</em>): Signal frequency in Hz.</p></li>
+<li><p><cite>S_A</cite> (<em>float</em>): Noise spectral density in Hz<sup>-1</sup>.</p></li>
+<li><p><cite>Tobs</cite> (<em>float</em>, default=1 year): Observation time in seconds.</p></li>
+</ul>
+</dd>
+<dt><strong>Returns</strong>:</dt><dd><ul class="simple">
+<li><p><cite>float</cite>: Amplitude corresponding to the given SNR.</p></li>
+</ul>
+</dd>
+<dt><strong>Purpose</strong>:</dt><dd><p>This function calculates the amplitude needed to reach a target SNR based on noise levels and observation time.</p>
+</dd>
+<dt><strong>Example</strong>:</dt><dd><div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">amplitude</span> <span class="o">=</span> <span class="n">visualizer</span><span class="o">.</span><span class="n">Amp_SNR</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mf">1e-3</span><span class="p">,</span> <span class="mf">1e-22</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">amplitude</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</div></blockquote>
+</section>
+<section id="plot-fdot-vs-frequency">
+<h3>plot_fdot_vs_frequency<a class="headerlink" href="#plot-fdot-vs-frequency" title="Link to this heading"></a></h3>
+<p>Generates and saves a plot of <cite>fdot</cite> vs frequency.</p>
+<blockquote>
+<div><dl>
+<dt><strong>Parameters</strong>:</dt><dd><ul class="simple">
+<li><p><cite>GB</cite> (<em>list</em>): List of <cite>GBEval</cite> instances containing sub-catalog data.</p></li>
+<li><p><cite>frequencies</cite> (<em>numpy.ndarray</em>): Array of frequency values for plotting.</p></li>
+<li><p><cite>fdot_bounds</cite> (<em>dict</em>): Dictionary containing lower and upper <cite>fdot</cite> bounds for each team.</p></li>
+<li><p><cite>linthresh</cite> (<em>float</em>): Threshold value for the symlog scale on the Y-axis.</p></li>
+<li><p><cite>subdir_name</cite> (<em>str</em>): Subdirectory where the plot will be saved.</p></li>
+<li><p><cite>close</cite> (<em>bool</em>, default=True): If True, closes the plot after saving; otherwise, displays it.</p></li>
+</ul>
+</dd>
+<dt><strong>Returns</strong>:</dt><dd><ul class="simple">
+<li><p>None.</p></li>
+</ul>
+</dd>
+<dt><strong>Purpose</strong>:</dt><dd><p>This function visualizes frequency derivatives against frequency, comparing team-submitted catalogs with injected data.</p>
+</dd>
+<dt><strong>Example</strong>:</dt><dd><div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">visualizer</span><span class="o">.</span><span class="n">plot_fdot_vs_frequency</span><span class="p">(</span><span class="n">GBs</span><span class="p">,</span> <span class="n">frequencies</span><span class="p">,</span> <span class="n">fdot_bounds</span><span class="p">,</span> <span class="mf">1e-21</span><span class="p">,</span> <span class="s2">&quot;plots&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</div></blockquote>
+</section>
+<section id="plot-symlog-fdot-vs-frequency">
+<h3>plot_symlog_fdot_vs_frequency<a class="headerlink" href="#plot-symlog-fdot-vs-frequency" title="Link to this heading"></a></h3>
+<p>Generates a symlog-scale plot of <cite>fdot</cite> vs frequency.</p>
+<blockquote>
+<div><dl>
+<dt><strong>Parameters</strong>:</dt><dd><ul class="simple">
+<li><p>Same as <cite>plot_fdot_vs_frequency</cite>.</p></li>
+</ul>
+</dd>
+<dt><strong>Returns</strong>:</dt><dd><ul class="simple">
+<li><p>None.</p></li>
+</ul>
+</dd>
+<dt><strong>Purpose</strong>:</dt><dd><p>This function plots <cite>fdot</cite> vs frequency with a symmetrical logarithmic scale on the Y-axis.</p>
+</dd>
+<dt><strong>Example</strong>:</dt><dd><div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">visualizer</span><span class="o">.</span><span class="n">plot_symlog_fdot_vs_frequency</span><span class="p">(</span><span class="n">GBs</span><span class="p">,</span> <span class="n">frequencies</span><span class="p">,</span> <span class="n">fdot_bounds</span><span class="p">,</span> <span class="mf">1e-21</span><span class="p">,</span> <span class="s2">&quot;plots&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</div></blockquote>
+</section>
+<section id="plot-fdot-with-vgb">
+<h3>plot_fdot_with_vgb<a class="headerlink" href="#plot-fdot-with-vgb" title="Link to this heading"></a></h3>
+<p>Generates a plot of <cite>fdot</cite> vs frequency, including the VGB catalog and injected data.</p>
+<blockquote>
+<div><dl>
+<dt><strong>Parameters</strong>:</dt><dd><ul class="simple">
+<li><p><cite>frequencies</cite> (<em>numpy.ndarray</em>): Array of frequency values.</p></li>
+<li><p><cite>fdot_bounds</cite> (<em>dict</em>): Dictionary of lower and upper <cite>fdot</cite> bounds.</p></li>
+<li><p><cite>GBs</cite> (<em>list</em>): List of <cite>GBEval</cite> instances representing different teams.</p></li>
+<li><p><cite>output_path</cite> (<em>str</em>): Path to save the generated plot.</p></li>
+<li><p><cite>close</cite> (<em>bool</em>, default=True): If True, closes the plot after saving; otherwise, displays it.</p></li>
+</ul>
+</dd>
+<dt><strong>Returns</strong>:</dt><dd><ul class="simple">
+<li><p>None.</p></li>
+</ul>
+</dd>
+<dt><strong>Purpose</strong>:</dt><dd><p>This function compares <cite>fdot</cite> vs frequency for the injected data, VGB sources, and team submissions.</p>
+</dd>
+<dt><strong>Example</strong>:</dt><dd><div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">visualizer</span><span class="o">.</span><span class="n">plot_fdot_with_vgb</span><span class="p">(</span><span class="n">frequencies</span><span class="p">,</span> <span class="n">fdot_bounds</span><span class="p">,</span> <span class="n">GBs</span><span class="p">,</span> <span class="s2">&quot;Figures/Fdot_vs_Frequency_VGB.png&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</div></blockquote>
+</section>
+<section id="plot-amplitude-vs-frequency">
+<h3>plot_amplitude_vs_frequency<a class="headerlink" href="#plot-amplitude-vs-frequency" title="Link to this heading"></a></h3>
+<p>Generates and saves a plot of amplitude vs frequency.</p>
+<blockquote>
+<div><dl>
+<dt><strong>Parameters</strong>:</dt><dd><ul class="simple">
+<li><p><cite>frequencies</cite> (<em>numpy.ndarray</em>): Array of frequency values.</p></li>
+<li><p><cite>A_Lowerbounds</cite> (<em>dict</em>): Dictionary of lower amplitude bounds for each submission.</p></li>
+<li><p><cite>A_Upperbounds</cite> (<em>dict</em>): Dictionary of upper amplitude bounds for each submission.</p></li>
+<li><p><cite>GBs</cite> (<em>list</em>): List of <cite>GBEval</cite> instances representing different teams.</p></li>
+<li><p><cite>output_path</cite> (<em>str</em>): Path to save the generated plot.</p></li>
+<li><p><cite>close</cite> (<em>bool</em>, default=True): If True, closes the plot after saving; otherwise, displays it.</p></li>
+</ul>
+</dd>
+<dt><strong>Returns</strong>:</dt><dd><ul class="simple">
+<li><p>None.</p></li>
+</ul>
+</dd>
+<dt><strong>Purpose</strong>:</dt><dd><p>This function compares amplitude recoveries against frequency for different submissions.</p>
+</dd>
+<dt><strong>Example</strong>:</dt><dd><div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">visualizer</span><span class="o">.</span><span class="n">plot_amplitude_vs_frequency</span><span class="p">(</span><span class="n">frequencies</span><span class="p">,</span> <span class="n">A_Lowerbounds</span><span class="p">,</span> <span class="n">A_Upperbounds</span><span class="p">,</span> <span class="n">GBs</span><span class="p">,</span> <span class="s2">&quot;Figures/Amplitude_vs_Frequency.png&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</div></blockquote>
+</section>
+<section id="plot-amplitude-with-vgb">
+<h3>plot_amplitude_with_VGB<a class="headerlink" href="#plot-amplitude-with-vgb" title="Link to this heading"></a></h3>
+<p>Generates and saves a plot of amplitude vs frequency, including injected data and VGB sources.</p>
+<blockquote>
+<div><dl>
+<dt><strong>Parameters</strong>:</dt><dd><ul class="simple">
+<li><p>Same as <cite>plot_amplitude_vs_frequency</cite>.</p></li>
+</ul>
+</dd>
+<dt><strong>Returns</strong>:</dt><dd><ul class="simple">
+<li><p>None.</p></li>
+</ul>
+</dd>
+<dt><strong>Purpose</strong>:</dt><dd><p>This function overlays injected data and verification binaries for a comparative visualization of amplitude recoveries.</p>
+</dd>
+<dt><strong>Example</strong>:</dt><dd><div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">visualizer</span><span class="o">.</span><span class="n">plot_amplitude_with_VGB</span><span class="p">(</span><span class="n">frequencies</span><span class="p">,</span> <span class="n">A_Lowerbounds</span><span class="p">,</span> <span class="n">A_Upperbounds</span><span class="p">,</span> <span class="n">GBs</span><span class="p">,</span> <span class="s2">&quot;Figures/Amplitude_vs_Frequency_VGB.png&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</div></blockquote>
+</section>
+<section id="plot-beta-vs-frequency">
+<h3>plot_beta_vs_frequency<a class="headerlink" href="#plot-beta-vs-frequency" title="Link to this heading"></a></h3>
+<p>Generates and saves a plot of ecliptic longitude (<cite>sin(Beta)</cite>) vs frequency.</p>
+<blockquote>
+<div><dl>
+<dt><strong>Parameters</strong>:</dt><dd><ul class="simple">
+<li><p><cite>frequencies</cite> (<em>numpy.ndarray</em>): Array of frequency values.</p></li>
+<li><p><cite>beta_Lowerbounds</cite> (<em>dict</em>): Dictionary of lower <cite>Beta</cite> bounds for each submission.</p></li>
+<li><p><cite>beta_Upperbounds</cite> (<em>dict</em>): Dictionary of upper <cite>Beta</cite> bounds for each submission.</p></li>
+<li><p><cite>GBs</cite> (<em>list</em>): List of <cite>GBEval</cite> instances representing different teams.</p></li>
+<li><p><cite>output_path</cite> (<em>str</em>): Path to save the generated plot.</p></li>
+<li><p><cite>close</cite> (<em>bool</em>, default=True): If True, closes the plot after saving; otherwise, displays it.</p></li>
+</ul>
+</dd>
+<dt><strong>Returns</strong>:</dt><dd><ul class="simple">
+<li><p>None.</p></li>
+</ul>
+</dd>
+<dt><strong>Purpose</strong>:</dt><dd><p>This function visualizes the distribution of ecliptic longitudes across different submissions.</p>
+</dd>
+<dt><strong>Example</strong>:</dt><dd><div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">visualizer</span><span class="o">.</span><span class="n">plot_beta_vs_frequency</span><span class="p">(</span><span class="n">frequencies</span><span class="p">,</span> <span class="n">beta_Lowerbounds</span><span class="p">,</span> <span class="n">beta_Upperbounds</span><span class="p">,</span> <span class="n">GBs</span><span class="p">,</span> <span class="s2">&quot;Figures/Beta_vs_Frequency.png&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</div></blockquote>
+</section>
+<section id="plot-beta-with-vgb">
+<h3>plot_beta_with_VGB<a class="headerlink" href="#plot-beta-with-vgb" title="Link to this heading"></a></h3>
+<p>Generates and saves a plot of ecliptic longitude (<cite>sin(Beta)</cite>) vs frequency, including VGB sources.</p>
+<blockquote>
+<div><dl>
+<dt><strong>Parameters</strong>:</dt><dd><ul class="simple">
+<li><p>Same as <cite>plot_beta_vs_frequency</cite>.</p></li>
+</ul>
+</dd>
+<dt><strong>Returns</strong>:</dt><dd><ul class="simple">
+<li><p>None.</p></li>
+</ul>
+</dd>
+<dt><strong>Purpose</strong>:</dt><dd><p>This function overlays VGB sources to analyze positional discrepancies between teams.</p>
+</dd>
+<dt><strong>Example</strong>:</dt><dd><div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">visualizer</span><span class="o">.</span><span class="n">plot_beta_with_VGB</span><span class="p">(</span><span class="n">frequencies</span><span class="p">,</span> <span class="n">beta_Lowerbounds</span><span class="p">,</span> <span class="n">beta_Upperbounds</span><span class="p">,</span> <span class="n">GBs</span><span class="p">,</span> <span class="s2">&quot;Figures/Beta_vs_Frequency_VGB.png&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</div></blockquote>
+</section>
+<section id="plot-lambda-vs-frequency">
+<h3>plot_lambda_vs_frequency<a class="headerlink" href="#plot-lambda-vs-frequency" title="Link to this heading"></a></h3>
+<p>Generates and saves a plot of ecliptic latitude (<cite>λ</cite>) vs frequency.</p>
+<blockquote>
+<div><dl>
+<dt><strong>Parameters</strong>:</dt><dd><ul class="simple">
+<li><p><cite>frequencies</cite> (<em>numpy.ndarray</em>): Array of frequency values.</p></li>
+<li><p><cite>lambda_Lowerbounds</cite> (<em>dict</em>): Dictionary of lower <cite>λ</cite> bounds for each submission.</p></li>
+<li><p><cite>lambda_Upperbounds</cite> (<em>dict</em>): Dictionary of upper <cite>λ</cite> bounds for each submission.</p></li>
+<li><p><cite>lambda_Lowerbounds2</cite> (<em>dict</em>): Alternative lower bounds (π/2-based).</p></li>
+<li><p><cite>lambda_Upperbounds2</cite> (<em>dict</em>): Alternative upper bounds (π/2-based).</p></li>
+<li><p><cite>GBs</cite> (<em>list</em>): List of <cite>GBEval</cite> instances representing different teams.</p></li>
+<li><p><cite>output_path</cite> (<em>str</em>): Path to save the generated plot.</p></li>
+<li><p><cite>close</cite> (<em>bool</em>, default=True): If True, closes the plot after saving; otherwise, displays it.</p></li>
+</ul>
+</dd>
+<dt><strong>Returns</strong>:</dt><dd><ul class="simple">
+<li><p>None.</p></li>
+</ul>
+</dd>
+<dt><strong>Purpose</strong>:</dt><dd><p>This function visualizes the latitude distribution of different submissions.</p>
+</dd>
+<dt><strong>Example</strong>:</dt><dd><div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">visualizer</span><span class="o">.</span><span class="n">plot_lambda_vs_frequency</span><span class="p">(</span><span class="n">frequencies</span><span class="p">,</span> <span class="n">lambda_Lowerbounds</span><span class="p">,</span> <span class="n">lambda_Upperbounds</span><span class="p">,</span> <span class="n">lambda_Lowerbounds2</span><span class="p">,</span> <span class="n">lambda_Upperbounds2</span><span class="p">,</span> <span class="n">GBs</span><span class="p">,</span> <span class="s2">&quot;Figures/Lambda_vs_Frequency.png&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</div></blockquote>
+</section>
+<section id="plot-lambda-with-vgb">
+<h3>plot_lambda_with_VGB<a class="headerlink" href="#plot-lambda-with-vgb" title="Link to this heading"></a></h3>
+<p>Generates and saves a plot of ecliptic latitude (<cite>λ</cite>) vs frequency, including VGB sources.</p>
+<blockquote>
+<div><dl>
+<dt><strong>Parameters</strong>:</dt><dd><ul class="simple">
+<li><p>Same as <cite>plot_lambda_vs_frequency</cite>.</p></li>
+</ul>
+</dd>
+<dt><strong>Returns</strong>:</dt><dd><ul class="simple">
+<li><p>None.</p></li>
+</ul>
+</dd>
+<dt><strong>Purpose</strong>:</dt><dd><p>This function overlays VGB data to analyze positional accuracy.</p>
+</dd>
+<dt><strong>Example</strong>:</dt><dd><div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">visualizer</span><span class="o">.</span><span class="n">plot_lambda_with_VGB</span><span class="p">(</span><span class="n">frequencies</span><span class="p">,</span> <span class="n">lambda_Lowerbounds</span><span class="p">,</span> <span class="n">lambda_Upperbounds</span><span class="p">,</span> <span class="n">lambda_Lowerbounds2</span><span class="p">,</span> <span class="n">lambda_Upperbounds2</span><span class="p">,</span> <span class="n">GBs</span><span class="p">,</span> <span class="s2">&quot;Figures/Lambda_vs_Frequency_VGB.png&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</div></blockquote>
+</section>
+<section id="plot-psi-vs-frequency">
+<h3>plot_psi_vs_frequency<a class="headerlink" href="#plot-psi-vs-frequency" title="Link to this heading"></a></h3>
+<p>Generates and saves a plot of polarization (<cite>ψ</cite>) vs frequency.</p>
+<blockquote>
+<div><dl>
+<dt><strong>Parameters</strong>:</dt><dd><ul class="simple">
+<li><p><cite>frequencies</cite> (<em>numpy.ndarray</em>): Array of frequency values.</p></li>
+<li><p><cite>psi_Lowerbounds</cite> (<em>dict</em>): Dictionary of lower <cite>ψ</cite> bounds for each submission.</p></li>
+<li><p><cite>psi_Upperbounds</cite> (<em>dict</em>): Dictionary of upper <cite>ψ</cite> bounds for each submission.</p></li>
+<li><p><cite>GBs</cite> (<em>list</em>): List of <cite>GBEval</cite> instances representing different teams.</p></li>
+<li><p><cite>output_path</cite> (<em>str</em>): Path to save the generated plot.</p></li>
+<li><p><cite>close</cite> (<em>bool</em>, default=True): If True, closes the plot after saving; otherwise, displays it.</p></li>
+</ul>
+</dd>
+<dt><strong>Returns</strong>:</dt><dd><ul class="simple">
+<li><p>None.</p></li>
+</ul>
+</dd>
+<dt><strong>Purpose</strong>:</dt><dd><p>This function visualizes the distribution of polarization angles across submissions.</p>
+</dd>
+<dt><strong>Example</strong>:</dt><dd><div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">visualizer</span><span class="o">.</span><span class="n">plot_psi_vs_frequency</span><span class="p">(</span><span class="n">frequencies</span><span class="p">,</span> <span class="n">psi_Lowerbounds</span><span class="p">,</span> <span class="n">psi_Upperbounds</span><span class="p">,</span> <span class="n">GBs</span><span class="p">,</span> <span class="s2">&quot;Figures/Psi_vs_Frequency.png&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</div></blockquote>
+</section>
+<section id="plot-psi-with-vgb">
+<h3>plot_psi_with_VGB<a class="headerlink" href="#plot-psi-with-vgb" title="Link to this heading"></a></h3>
+<p>Generates and saves a plot of polarization (<cite>ψ</cite>) vs frequency, including VGB sources.</p>
+<blockquote>
+<div><dl>
+<dt><strong>Parameters</strong>:</dt><dd><ul class="simple">
+<li><p>Same as <cite>plot_psi_vs_frequency</cite>.</p></li>
+</ul>
+</dd>
+<dt><strong>Returns</strong>:</dt><dd><ul class="simple">
+<li><p>None.</p></li>
+</ul>
+</dd>
+<dt><strong>Purpose</strong>:</dt><dd><p>This function overlays VGB polarization data for comparative analysis.</p>
+</dd>
+<dt><strong>Example</strong>:</dt><dd><div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">visualizer</span><span class="o">.</span><span class="n">plot_psi_with_VGB</span><span class="p">(</span><span class="n">frequencies</span><span class="p">,</span> <span class="n">psi_Lowerbounds</span><span class="p">,</span> <span class="n">psi_Upperbounds</span><span class="p">,</span> <span class="n">GBs</span><span class="p">,</span> <span class="s2">&quot;Figures/Psi_vs_Frequency_VGB.png&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</div></blockquote>
+</section>
+<section id="plot-phi-vs-frequency">
+<h3>plot_phi_vs_frequency<a class="headerlink" href="#plot-phi-vs-frequency" title="Link to this heading"></a></h3>
+<p>Generates and saves a plot of initial phase (<cite>φ₀</cite>) vs frequency.</p>
+<blockquote>
+<div><dl>
+<dt><strong>Parameters</strong>:</dt><dd><ul class="simple">
+<li><p><cite>frequencies</cite> (<em>numpy.ndarray</em>): Array of frequency values.</p></li>
+<li><p><cite>phi_Lowerbounds</cite> (<em>dict</em>): Dictionary of lower <cite>φ₀</cite> bounds for each submission.</p></li>
+<li><p><cite>phi_Upperbounds</cite> (<em>dict</em>): Dictionary of upper <cite>φ₀</cite> bounds for each submission.</p></li>
+<li><p><cite>GBs</cite> (<em>list</em>): List of <cite>GBEval</cite> instances representing different teams.</p></li>
+<li><p><cite>output_path</cite> (<em>str</em>): Path to save the generated plot.</p></li>
+<li><p><cite>close</cite> (<em>bool</em>, default=True): If True, closes the plot after saving; otherwise, displays it.</p></li>
+</ul>
+</dd>
+<dt><strong>Returns</strong>:</dt><dd><ul class="simple">
+<li><p>None.</p></li>
+</ul>
+</dd>
+<dt><strong>Purpose</strong>:</dt><dd><p>This function visualizes the distribution of the initial phase (<cite>φ₀</cite>) across submissions.</p>
+</dd>
+<dt><strong>Example</strong>:</dt><dd><div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">visualizer</span><span class="o">.</span><span class="n">plot_phi_vs_frequency</span><span class="p">(</span><span class="n">frequencies</span><span class="p">,</span> <span class="n">phi_Lowerbounds</span><span class="p">,</span> <span class="n">phi_Upperbounds</span><span class="p">,</span> <span class="n">GBs</span><span class="p">,</span> <span class="s2">&quot;Figures/Phi_vs_Frequency.png&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</div></blockquote>
+</section>
+<section id="plot-phi-with-vgb">
+<h3>plot_phi_with_VGB<a class="headerlink" href="#plot-phi-with-vgb" title="Link to this heading"></a></h3>
+<p>Generates and saves a plot of initial phase (<cite>φ₀</cite>) vs frequency, including VGB sources.</p>
+<blockquote>
+<div><dl>
+<dt><strong>Parameters</strong>:</dt><dd><ul class="simple">
+<li><p>Same as <cite>plot_phi_vs_frequency</cite>.</p></li>
+</ul>
+</dd>
+<dt><strong>Returns</strong>:</dt><dd><ul class="simple">
+<li><p>None.</p></li>
+</ul>
+</dd>
+<dt><strong>Purpose</strong>:</dt><dd><p>This function overlays VGB initial phase data for comparative analysis.</p>
+</dd>
+<dt><strong>Example</strong>:</dt><dd><div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">visualizer</span><span class="o">.</span><span class="n">plot_phi_with_VGB</span><span class="p">(</span><span class="n">frequencies</span><span class="p">,</span> <span class="n">phi_Lowerbounds</span><span class="p">,</span> <span class="n">phi_Upperbounds</span><span class="p">,</span> <span class="n">GBs</span><span class="p">,</span> <span class="s2">&quot;Figures/Phi_vs_Frequency_VGB.png&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</div></blockquote>
+</section>
+<section id="plot-histogram-mass-chirp">
+<h3>plot_histogram_mass_chirp<a class="headerlink" href="#plot-histogram-mass-chirp" title="Link to this heading"></a></h3>
+<p>Generates a histogram of chirp mass (<cite>MChirp</cite>) distributions.</p>
+<blockquote>
+<div><dl>
+<dt><strong>Parameters</strong>:</dt><dd><ul class="simple">
+<li><p><cite>MChirp_data</cite> (<em>dict</em>): Dictionary containing chirp masses for each submission.</p></li>
+<li><p><cite>GBs</cite> (<em>list</em>): List of <cite>GBEval</cite> instances representing different teams.</p></li>
+<li><p><cite>output_path</cite> (<em>str</em>): Path to save the generated plot.</p></li>
+<li><p><cite>close</cite> (<em>bool</em>, default=True): If True, closes the plot after saving; otherwise, displays it.</p></li>
+</ul>
+</dd>
+<dt><strong>Returns</strong>:</dt><dd><ul class="simple">
+<li><p>None.</p></li>
+</ul>
+</dd>
+<dt><strong>Purpose</strong>:</dt><dd><p>This function visualizes the distribution of chirp mass values across submissions.</p>
+</dd>
+<dt><strong>Example</strong>:</dt><dd><div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">visualizer</span><span class="o">.</span><span class="n">plot_histogram_mass_chirp</span><span class="p">(</span><span class="n">MChirp_data</span><span class="p">,</span> <span class="n">GBs</span><span class="p">,</span> <span class="s2">&quot;Figures/MChirp_Histogram.png&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</div></blockquote>
+</section>
+<section id="plot-comparison-histograms">
+<h3>plot_comparison_histograms<a class="headerlink" href="#plot-comparison-histograms" title="Link to this heading"></a></h3>
+<p>Generates and saves histograms comparing injected and recovered data.</p>
+<blockquote>
+<div><dl>
+<dt><strong>Parameters</strong>:</dt><dd><ul class="simple">
+<li><p><cite>GBs</cite> (<em>list</em>): List of <cite>GBEval</cite> instances representing different teams.</p></li>
+<li><p><cite>output_folder</cite> (<em>str</em>): Directory to save the generated histograms.</p></li>
+<li><p><cite>close</cite> (<em>bool</em>, default=True): If True, closes the plots after saving; otherwise, displays them.</p></li>
+</ul>
+</dd>
+<dt><strong>Returns</strong>:</dt><dd><ul class="simple">
+<li><p>None.</p></li>
+</ul>
+</dd>
+<dt><strong>Purpose</strong>:</dt><dd><p>This function generates histograms for all relevant parameters, comparing injected data with recovered data.</p>
+</dd>
+<dt><strong>Example</strong>:</dt><dd><div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">visualizer</span><span class="o">.</span><span class="n">plot_comparison_histograms</span><span class="p">(</span><span class="n">GBs</span><span class="p">,</span> <span class="s2">&quot;Figures/Comparison_Histograms&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</div></blockquote>
+</section>
+<section id="plot-snr-vs-frequency">
+<h3>plot_snr_vs_frequency<a class="headerlink" href="#plot-snr-vs-frequency" title="Link to this heading"></a></h3>
+<p>Creates an interactive Bokeh plot of SNR vs Frequency.</p>
+<blockquote>
+<div><dl>
+<dt><strong>Parameters</strong>:</dt><dd><ul class="simple">
+<li><p><cite>sources</cite> (<em>dict</em>): Dictionary of Bokeh <cite>ColumnDataSource</cite> objects for each submission.</p></li>
+<li><p><cite>output_file_path</cite> (<em>str</em>): Path to save the HTML file.</p></li>
+</ul>
+</dd>
+<dt><strong>Returns</strong>:</dt><dd><ul class="simple">
+<li><p>None.</p></li>
+</ul>
+</dd>
+<dt><strong>Purpose</strong>:</dt><dd><p>This function creates an interactive scatter plot of signal-to-noise ratio vs frequency.</p>
+</dd>
+<dt><strong>Example</strong>:</dt><dd><div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">visualizer</span><span class="o">.</span><span class="n">plot_snr_vs_frequency</span><span class="p">(</span><span class="n">sources</span><span class="p">,</span> <span class="s2">&quot;Figures/SNR_vs_Frequency.html&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</div></blockquote>
+</section>
+<section id="plot-amplitude-recoveries">
+<h3>plot_amplitude_recoveries<a class="headerlink" href="#plot-amplitude-recoveries" title="Link to this heading"></a></h3>
+<p>Generates an interactive Bokeh plot for amplitude recoveries.</p>
+<blockquote>
+<div><dl>
+<dt><strong>Parameters</strong>:</dt><dd><ul class="simple">
+<li><p><cite>sources_GBs</cite> (<em>dict</em>): Dictionary of <cite>ColumnDataSource</cite> objects for each submission.</p></li>
+<li><p><cite>source_INJ</cite> (<em>ColumnDataSource</em>): Bokeh <cite>ColumnDataSource</cite> object for injected data.</p></li>
+<li><p><cite>output_file_path</cite> (<em>str</em>): Path to save the HTML file.</p></li>
+</ul>
+</dd>
+<dt><strong>Returns</strong>:</dt><dd><ul class="simple">
+<li><p>None.</p></li>
+</ul>
+</dd>
+<dt><strong>Purpose</strong>:</dt><dd><p>This function visualizes recovered amplitudes compared to injected data.</p>
+</dd>
+<dt><strong>Example</strong>:</dt><dd><div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">visualizer</span><span class="o">.</span><span class="n">plot_amplitude_recoveries</span><span class="p">(</span><span class="n">sources_GBs</span><span class="p">,</span> <span class="n">source_INJ</span><span class="p">,</span> <span class="s2">&quot;Figures/Amplitude_Recoveries.html&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</div></blockquote>
+</section>
+<section id="plot-snr-levels">
+<h3>plot_snr_levels<a class="headerlink" href="#plot-snr-levels" title="Link to this heading"></a></h3>
+<p>Generates a plot of SNR levels for different submissions.</p>
+<blockquote>
+<div><dl>
+<dt><strong>Parameters</strong>:</dt><dd><ul class="simple">
+<li><p><cite>GBs</cite> (<em>list</em>): List of <cite>GBEval</cite> instances representing different teams.</p></li>
+<li><p><cite>output_folder</cite> (<em>str</em>): Directory to save the generated plots.</p></li>
+<li><p><cite>close</cite> (<em>bool</em>, default=True): If True, closes the plot after saving; otherwise, displays it.</p></li>
+</ul>
+</dd>
+<dt><strong>Returns</strong>:</dt><dd><ul class="simple">
+<li><p>None.</p></li>
+</ul>
+</dd>
+<dt><strong>Purpose</strong>:</dt><dd><p>This function categorizes signals by SNR levels and visualizes their distributions.</p>
+</dd>
+<dt><strong>Example</strong>:</dt><dd><div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">visualizer</span><span class="o">.</span><span class="n">plot_snr_levels</span><span class="p">(</span><span class="n">GBs</span><span class="p">,</span> <span class="s2">&quot;Figures/SNR_Levels&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</div></blockquote>
+</section>
+<section id="plot-snr-scatter">
+<h3>plot_snr_scatter<a class="headerlink" href="#plot-snr-scatter" title="Link to this heading"></a></h3>
+<p>Generates scatter plots of SNR vs amplitude recoveries for all teams.</p>
+<blockquote>
+<div><dl>
+<dt><strong>Parameters</strong>:</dt><dd><ul class="simple">
+<li><p><cite>GBs</cite> (<em>list</em>): List of <cite>GBEval</cite> instances representing different teams.</p></li>
+<li><p><cite>output_folder</cite> (<em>str</em>): Directory to save the generated scatter plots.</p></li>
+<li><p><cite>close</cite> (<em>bool</em>, default=True): If True, closes the plots after saving; otherwise, displays them.</p></li>
+</ul>
+</dd>
+<dt><strong>Returns</strong>:</dt><dd><ul class="simple">
+<li><p>None.</p></li>
+</ul>
+</dd>
+<dt><strong>Purpose</strong>:</dt><dd><p>This function provides an alternative visualization of SNR distributions.</p>
+</dd>
+<dt><strong>Example</strong>:</dt><dd><div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">visualizer</span><span class="o">.</span><span class="n">plot_snr_scatter</span><span class="p">(</span><span class="n">GBs</span><span class="p">,</span> <span class="s2">&quot;Figures/SNR_Scatter&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</div></blockquote>
+</section>
+<section id="plot-snr-overlap">
+<h3>plot_snr_overlap<a class="headerlink" href="#plot-snr-overlap" title="Link to this heading"></a></h3>
+<p>Generates scatter plots for each <cite>GBEval</cite> instance based on overlap threshold and SNR levels.</p>
+<blockquote>
+<div><dl>
+<dt><strong>Parameters</strong>:</dt><dd><ul class="simple">
+<li><p><cite>GBs</cite> (<em>list</em>): List of <cite>GBEval</cite> instances (e.g., <cite>[gb_apc, gb_usa, gb_eth, gb_gee, gb_aei]</cite>).</p></li>
+<li><p><cite>output_folder</cite> (<em>str</em>): Directory to save the generated plots.</p></li>
+<li><p><cite>thresh</cite> (<em>list</em>): List of overlap thresholds.</p></li>
+<li><p><cite>close</cite> (<em>bool</em>, default=True): If True, closes the plots after saving; otherwise, displays them.</p></li>
+</ul>
+</dd>
+<dt><strong>Returns</strong>:</dt><dd><ul class="simple">
+<li><p><cite>numpy.ndarray</cite>: Array <cite>SNR_Overlap</cite> containing the count of injections meeting the overlap criteria.</p></li>
+</ul>
+</dd>
+<dt><strong>Purpose</strong>:</dt><dd><p>This function generates scatter plots showing the correlation between overlap fraction and SNR.</p>
+</dd>
+<dt><strong>Example</strong>:</dt><dd><div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">SNR_Overlap</span> <span class="o">=</span> <span class="n">visualizer</span><span class="o">.</span><span class="n">plot_snr_overlap</span><span class="p">(</span><span class="n">GBs</span><span class="p">,</span> <span class="s2">&quot;Figures/SNR_Overlap&quot;</span><span class="p">,</span> <span class="p">[</span><span class="mf">0.1</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.75</span><span class="p">,</span> <span class="mf">0.9</span><span class="p">,</span> <span class="mf">0.99</span><span class="p">],</span> <span class="n">close</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</div></blockquote>
+</section>
+<section id="plot-snr-overlap-histograms">
+<h3>plot_snr_overlap_histograms<a class="headerlink" href="#plot-snr-overlap-histograms" title="Link to this heading"></a></h3>
+<p>Generates bar plots for SNR overlap counts at different threshold levels.</p>
+<blockquote>
+<div><dl>
+<dt><strong>Parameters</strong>:</dt><dd><ul class="simple">
+<li><p><cite>SNR_Overlap</cite> (<em>numpy.ndarray</em>): Array containing counts of injections per threshold and team.</p></li>
+<li><p><cite>output_folder</cite> (<em>str</em>): Directory to save the generated plots.</p></li>
+<li><p><cite>name_thresh</cite> (<em>list</em>): List of threshold names.</p></li>
+<li><p><cite>GBs</cite> (<em>list</em>): List of <cite>GBEval</cite> instances (e.g., <cite>[gb_usa, gb_eth, gb_apc, gb_aei, gb_gee]</cite>).</p></li>
+<li><p><cite>close</cite> (<em>bool</em>, default=True): If True, closes the plot after saving; otherwise, displays it.</p></li>
+</ul>
+</dd>
+<dt><strong>Returns</strong>:</dt><dd><ul class="simple">
+<li><p>None.</p></li>
+</ul>
+</dd>
+<dt><strong>Purpose</strong>:</dt><dd><p>This function creates bar plots to visualize how many injections meet different overlap thresholds.</p>
+</dd>
+<dt><strong>Example</strong>:</dt><dd><div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">visualizer</span><span class="o">.</span><span class="n">plot_snr_overlap_histograms</span><span class="p">(</span><span class="n">SNR_Overlap</span><span class="p">,</span> <span class="s2">&quot;Figures/SNR_Overlap_Hist&quot;</span><span class="p">,</span> <span class="p">[</span><span class="s2">&quot;0.1&quot;</span><span class="p">,</span> <span class="s2">&quot;0.5&quot;</span><span class="p">,</span> <span class="s2">&quot;0.75&quot;</span><span class="p">,</span> <span class="s2">&quot;0.9&quot;</span><span class="p">,</span> <span class="s2">&quot;0.99&quot;</span><span class="p">],</span> <span class="n">GBs</span><span class="p">,</span> <span class="n">close</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</div></blockquote>
+</section>
+<section id="plot-fdoubledot-vs-frequency">
+<h3>plot_fdoubledot_vs_frequency<a class="headerlink" href="#plot-fdoubledot-vs-frequency" title="Link to this heading"></a></h3>
+<p>Generates subplots for <cite>f̈</cite> (fdoubledot) vs frequency for each <cite>GBEval</cite> instance.</p>
+<blockquote>
+<div><dl>
+<dt><strong>Parameters</strong>:</dt><dd><ul class="simple">
+<li><p><cite>GBs</cite> (<em>list</em>): List of <cite>GBEval</cite> instances.</p></li>
+<li><p><cite>output_file_path</cite> (<em>str</em>): Path to save the generated plot.</p></li>
+<li><p><cite>close</cite> (<em>bool</em>, default=True): If True, closes the plot after saving; otherwise, displays it.</p></li>
+</ul>
+</dd>
+<dt><strong>Returns</strong>:</dt><dd><ul class="simple">
+<li><p>None.</p></li>
+</ul>
+</dd>
+<dt><strong>Purpose</strong>:</dt><dd><p>This function visualizes the second derivative of frequency against frequency for different teams.</p>
+</dd>
+<dt><strong>Example</strong>:</dt><dd><div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">visualizer</span><span class="o">.</span><span class="n">plot_fdoubledot_vs_frequency</span><span class="p">(</span><span class="n">GBs</span><span class="p">,</span> <span class="s2">&quot;Figures/Fdoubledot_vs_Frequency.png&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</div></blockquote>
+</section>
+<section id="plot-fdoubledot-vs-fdot">
+<h3>plot_fdoubledot_vs_fdot<a class="headerlink" href="#plot-fdoubledot-vs-fdot" title="Link to this heading"></a></h3>
+<p>Generates subplots for <cite>f̈</cite> (fdoubledot) vs <cite>fdot</cite> (frequency derivative) for each <cite>GBEval</cite> instance.</p>
+<blockquote>
+<div><dl>
+<dt><strong>Parameters</strong>:</dt><dd><ul class="simple">
+<li><p>Same as <cite>plot_fdoubledot_vs_frequency</cite>.</p></li>
+</ul>
+</dd>
+<dt><strong>Returns</strong>:</dt><dd><ul class="simple">
+<li><p>None.</p></li>
+</ul>
+</dd>
+<dt><strong>Purpose</strong>:</dt><dd><p>This function examines the correlation between <cite>fdot</cite> and <cite>f̈</cite>.</p>
+</dd>
+<dt><strong>Example</strong>:</dt><dd><div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">visualizer</span><span class="o">.</span><span class="n">plot_fdoubledot_vs_fdot</span><span class="p">(</span><span class="n">GBs</span><span class="p">,</span> <span class="s2">&quot;Figures/Fdoubledot_vs_Fdot.png&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</div></blockquote>
+</section>
+<section id="id1">
+<h3>plot_fdot_vs_frequency<a class="headerlink" href="#id1" title="Link to this heading"></a></h3>
+<p>Generates subplots for <cite>fdot</cite> vs frequency for each <cite>GBEval</cite> instance.</p>
+<blockquote>
+<div><dl>
+<dt><strong>Parameters</strong>:</dt><dd><ul class="simple">
+<li><p>Same as <cite>plot_fdoubledot_vs_frequency</cite>.</p></li>
+</ul>
+</dd>
+<dt><strong>Returns</strong>:</dt><dd><ul class="simple">
+<li><p>None.</p></li>
+</ul>
+</dd>
+<dt><strong>Purpose</strong>:</dt><dd><p>This function provides a detailed view of frequency evolution.</p>
+</dd>
+<dt><strong>Example</strong>:</dt><dd><div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">visualizer</span><span class="o">.</span><span class="n">plot_fdot_vs_frequency</span><span class="p">(</span><span class="n">GBs</span><span class="p">,</span> <span class="s2">&quot;Figures/Fdot_vs_Frequency.png&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</div></blockquote>
+</section>
+<section id="construct-individual-sources">
+<h3>construct_individual_sources<a class="headerlink" href="#construct-individual-sources" title="Link to this heading"></a></h3>
+<p>Constructs data sources for each submission with their specific attributes.</p>
+<blockquote>
+<div><dl>
+<dt><strong>Parameters</strong>:</dt><dd><ul class="simple">
+<li><p><cite>GBs</cite> (<em>list</em>): List of <cite>GBEval</cite> instances representing the submissions.</p></li>
+</ul>
+</dd>
+<dt><strong>Returns</strong>:</dt><dd><ul class="simple">
+<li><p><cite>dict</cite>: Dictionary of Bokeh <cite>ColumnDataSource</cite> objects for each submission.</p></li>
+</ul>
+</dd>
+<dt><strong>Purpose</strong>:</dt><dd><p>This function organizes submission data into interactive Bokeh plots.</p>
+</dd>
+<dt><strong>Example</strong>:</dt><dd><div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">sources</span> <span class="o">=</span> <span class="n">visualizer</span><span class="o">.</span><span class="n">construct_individual_sources</span><span class="p">(</span><span class="n">GBs</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">sources</span><span class="o">.</span><span class="n">keys</span><span class="p">())</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</div></blockquote>
+</section>
+<section id="create-injection-source">
+<h3>create_injection_source<a class="headerlink" href="#create-injection-source" title="Link to this heading"></a></h3>
+<p>Creates a Bokeh <cite>ColumnDataSource</cite> for injected data.</p>
+<blockquote>
+<div><dl>
+<dt><strong>Returns</strong>:</dt><dd><ul class="simple">
+<li><p><cite>ColumnDataSource</cite>: Source containing injection data for interactive visualizations.</p></li>
+</ul>
+</dd>
+<dt><strong>Purpose</strong>:</dt><dd><p>This function prepares injection data for Bokeh-based interactive plots.</p>
+</dd>
+<dt><strong>Example</strong>:</dt><dd><div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">source_inj</span> <span class="o">=</span> <span class="n">visualizer</span><span class="o">.</span><span class="n">create_injection_source</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">source_inj</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">keys</span><span class="p">())</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</div></blockquote>
+</section>
+<section id="id2">
+<h3>plot_snr_levels<a class="headerlink" href="#id2" title="Link to this heading"></a></h3>
+<p>Generates a plot of SNR levels for a specific team, showing amplitude recoveries.</p>
+<blockquote>
+<div><dl>
+<dt><strong>Parameters</strong>:</dt><dd><ul class="simple">
+<li><p><cite>GBs</cite> (<em>list</em>): List of <cite>GBEval</cite> instances representing the submissions.</p></li>
+<li><p><cite>output_folder</cite> (<em>str</em>): Directory to save the generated plots.</p></li>
+<li><p><cite>close</cite> (<em>bool</em>, default=True): If True, closes the plot after saving; otherwise, displays it.</p></li>
+</ul>
+</dd>
+<dt><strong>Returns</strong>:</dt><dd><ul class="simple">
+<li><p>None.</p></li>
+</ul>
+</dd>
+<dt><strong>Purpose</strong>:</dt><dd><p>This function groups recovered signals into different SNR ranges and visualizes their amplitude recoveries.</p>
+</dd>
+<dt><strong>Example</strong>:</dt><dd><div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">visualizer</span><span class="o">.</span><span class="n">plot_snr_levels</span><span class="p">(</span><span class="n">GBs</span><span class="p">,</span> <span class="s2">&quot;Figures/SNR_Levels&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</div></blockquote>
+</section>
+<section id="id3">
+<h3>plot_snr_scatter<a class="headerlink" href="#id3" title="Link to this heading"></a></h3>
+<p>Generates scatter plots of SNR vs amplitude recoveries for all teams.</p>
+<blockquote>
+<div><dl>
+<dt><strong>Parameters</strong>:</dt><dd><ul class="simple">
+<li><p><cite>GBs</cite> (<em>list</em>): List of <cite>GBEval</cite> instances representing different teams.</p></li>
+<li><p><cite>output_folder</cite> (<em>str</em>): Path to the folder where the plots will be saved.</p></li>
+<li><p><cite>close</cite> (<em>bool</em>, default=True): If True, closes the plots after saving; otherwise, displays them.</p></li>
+</ul>
+</dd>
+<dt><strong>Returns</strong>:</dt><dd><ul class="simple">
+<li><p>None.</p></li>
+</ul>
+</dd>
+<dt><strong>Purpose</strong>:</dt><dd><p>This function provides an alternative visualization of SNR distributions across different teams.</p>
+</dd>
+<dt><strong>Example</strong>:</dt><dd><div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">visualizer</span><span class="o">.</span><span class="n">plot_snr_scatter</span><span class="p">(</span><span class="n">GBs</span><span class="p">,</span> <span class="s2">&quot;Figures/SNR_Scatter&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</div></blockquote>
+</section>
+<section id="id4">
+<h3>plot_snr_overlap<a class="headerlink" href="#id4" title="Link to this heading"></a></h3>
+<p>Generates scatter plots for each <cite>GBEval</cite> instance based on overlap threshold and SNR levels.</p>
+<blockquote>
+<div><dl>
+<dt><strong>Parameters</strong>:</dt><dd><ul class="simple">
+<li><p><cite>GBs</cite> (<em>list</em>): List of <cite>GBEval</cite> instances.</p></li>
+<li><p><cite>output_folder</cite> (<em>str</em>): Path to save the generated plots.</p></li>
+<li><p><cite>thresh</cite> (<em>list</em>): List of overlap thresholds.</p></li>
+<li><p><cite>close</cite> (<em>bool</em>, default=True): If True, closes the plot after saving; otherwise, displays it.</p></li>
+</ul>
+</dd>
+<dt><strong>Returns</strong>:</dt><dd><ul class="simple">
+<li><p><cite>numpy.ndarray</cite>: Array <cite>SNR_Overlap</cite> containing the count of injections meeting the overlap criteria.</p></li>
+</ul>
+</dd>
+<dt><strong>Purpose</strong>:</dt><dd><p>This function categorizes recovered signals by overlap fraction and SNR levels.</p>
+</dd>
+<dt><strong>Example</strong>:</dt><dd><div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">SNR_Overlap</span> <span class="o">=</span> <span class="n">visualizer</span><span class="o">.</span><span class="n">plot_snr_overlap</span><span class="p">(</span><span class="n">GBs</span><span class="p">,</span> <span class="s2">&quot;Figures/SNR_Overlap&quot;</span><span class="p">,</span> <span class="p">[</span><span class="mf">0.1</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.75</span><span class="p">,</span> <span class="mf">0.9</span><span class="p">,</span> <span class="mf">0.99</span><span class="p">])</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</div></blockquote>
+</section>
+<section id="id5">
+<h3>plot_snr_overlap_histograms<a class="headerlink" href="#id5" title="Link to this heading"></a></h3>
+<p>Generates bar plots for SNR overlap counts at different threshold levels.</p>
+<blockquote>
+<div><dl>
+<dt><strong>Parameters</strong>:</dt><dd><ul class="simple">
+<li><p><cite>SNR_Overlap</cite> (<em>numpy.ndarray</em>): Array containing counts of injections per threshold and team.</p></li>
+<li><p><cite>output_folder</cite> (<em>str</em>): Path to save the generated plots.</p></li>
+<li><p><cite>name_thresh</cite> (<em>list</em>): List of threshold names.</p></li>
+<li><p><cite>GBs</cite> (<em>list</em>): List of <cite>GBEval</cite> instances.</p></li>
+<li><p><cite>close</cite> (<em>bool</em>, default=True): If True, closes the plot after saving; otherwise, displays it.</p></li>
+</ul>
+</dd>
+<dt><strong>Returns</strong>:</dt><dd><ul class="simple">
+<li><p>None.</p></li>
+</ul>
+</dd>
+<dt><strong>Purpose</strong>:</dt><dd><p>This function creates bar plots to visualize how many injections meet different overlap thresholds.</p>
+</dd>
+<dt><strong>Example</strong>:</dt><dd><div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">visualizer</span><span class="o">.</span><span class="n">plot_snr_overlap_histograms</span><span class="p">(</span><span class="n">SNR_Overlap</span><span class="p">,</span> <span class="s2">&quot;Figures/SNR_Overlap_Hist&quot;</span><span class="p">,</span> <span class="p">[</span><span class="s2">&quot;0.1&quot;</span><span class="p">,</span> <span class="s2">&quot;0.5&quot;</span><span class="p">,</span> <span class="s2">&quot;0.75&quot;</span><span class="p">,</span> <span class="s2">&quot;0.9&quot;</span><span class="p">,</span> <span class="s2">&quot;0.99&quot;</span><span class="p">],</span> <span class="n">GBs</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</div></blockquote>
+</section>
+<section id="hc-approx">
+<h3>hc_approx<a class="headerlink" href="#hc-approx" title="Link to this heading"></a></h3>
+<p>Calculates the characteristic strain (<cite>hc</cite>) approximation.</p>
+<blockquote>
+<div><dl>
+<dt><strong>Parameters</strong>:</dt><dd><ul class="simple">
+<li><p><cite>A</cite> (<em>float</em>): Amplitude of the signal.</p></li>
+<li><p><cite>b</cite> (<em>float</em>): Ecliptic latitude (in radians).</p></li>
+<li><p><cite>iota</cite> (<em>float</em>): Inclination angle (in radians).</p></li>
+<li><p><cite>f0</cite> (<em>float</em>): Frequency of the signal (in Hz).</p></li>
+<li><p><cite>Tobs</cite> (<em>float</em>, default=1 year): Observation time in seconds.</p></li>
+</ul>
+</dd>
+<dt><strong>Returns</strong>:</dt><dd><ul class="simple">
+<li><p><cite>float</cite>: Approximation of the characteristic strain (<cite>hc</cite>).</p></li>
+</ul>
+</dd>
+<dt><strong>Purpose</strong>:</dt><dd><p>This function estimates the characteristic strain based on the amplitude, frequency, and inclination.</p>
+</dd>
+<dt><strong>Example</strong>:</dt><dd><div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">hc_value</span> <span class="o">=</span> <span class="n">visualizer</span><span class="o">.</span><span class="n">hc_approx</span><span class="p">(</span><span class="mf">1e-21</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.7</span><span class="p">,</span> <span class="mf">1e-3</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</div></blockquote>
+</section>
+<section id="mchirp">
+<h3>MChirp<a class="headerlink" href="#mchirp" title="Link to this heading"></a></h3>
+<p>Calculates the chirp mass (<cite>MChirp</cite>) for a given submission.</p>
+<blockquote>
+<div><dl>
+<dt><strong>Parameters</strong>:</dt><dd><ul class="simple">
+<li><p><cite>gb</cite> (<em>GBEval</em>): Instance of <cite>GBEval</cite> containing submission data.</p></li>
+</ul>
+</dd>
+<dt><strong>Returns</strong>:</dt><dd><ul class="simple">
+<li><p><cite>numpy.ndarray</cite>: Array of chirp mass values.</p></li>
+</ul>
+</dd>
+<dt><strong>Purpose</strong>:</dt><dd><p>This function estimates the chirp mass for a given submission based on <cite>fdot</cite> and frequency.</p>
+</dd>
+<dt><strong>Example</strong>:</dt><dd><div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">mchirp_values</span> <span class="o">=</span> <span class="n">visualizer</span><span class="o">.</span><span class="n">MChirp</span><span class="p">(</span><span class="n">gb_apc</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</div></blockquote>
+</section>
+<section id="dl">
+<h3>Dl<a class="headerlink" href="#dl" title="Link to this heading"></a></h3>
+<p>Calculates the luminosity distance for a given submission.</p>
+<blockquote>
+<div><dl>
+<dt><strong>Parameters</strong>:</dt><dd><ul class="simple">
+<li><p><cite>gb</cite> (<em>GBEval</em>): Instance of <cite>GBEval</cite> containing submission data.</p></li>
+</ul>
+</dd>
+<dt><strong>Returns</strong>:</dt><dd><ul class="simple">
+<li><p><cite>numpy.ndarray</cite>: Array of luminosity distances.</p></li>
+</ul>
+</dd>
+<dt><strong>Purpose</strong>:</dt><dd><p>This function computes the luminosity distance based on frequency, amplitude, and frequency derivative.</p>
+</dd>
+<dt><strong>Example</strong>:</dt><dd><div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">dl_values</span> <span class="o">=</span> <span class="n">visualizer</span><span class="o">.</span><span class="n">Dl</span><span class="p">(</span><span class="n">gb_apc</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</div></blockquote>
+</section>
+</section>
+<section id="main-script-main-visualization-py">
+<h2>Main Script: main_visualization.py<a class="headerlink" href="#main-script-main-visualization-py" title="Link to this heading"></a></h2>
+<section id="overview">
+<h3>Overview<a class="headerlink" href="#overview" title="Link to this heading"></a></h3>
+<p>The <cite>main_visualization.py</cite> script manages the visualization data using the <cite>Visualizer</cite> class. It performs the following tasks:</p>
+<ul class="simple">
+<li><p>Initializes the <cite>Visualizer</cite> instance.</p></li>
+<li><p>Loads injected data and VGB catalogs.</p></li>
+<li><p>Creates <cite>GBEval</cite> instances for multiple research teams.</p></li>
+<li><p>Computes parameter bounds for <cite>fdot</cite>, <cite>amplitude</cite>, and spatial distributions.</p></li>
+<li><p>Generates <strong>static and interactive</strong> plots for analyzing parameter recoveries, signal-to-noise ratios (SNR), and overlaps.</p></li>
+</ul>
+</section>
+<section id="workflow">
+<h3>Workflow<a class="headerlink" href="#workflow" title="Link to this heading"></a></h3>
+<blockquote>
+<div><dl class="simple">
+<dt><strong>Initialization</strong>:</dt><dd><ul class="simple">
+<li><p>Sets up directories for input data and output figures.</p></li>
+<li><p>Loads injected data, VGB catalogs, and initializes <cite>GBEval</cite> instances.</p></li>
+</ul>
+</dd>
+<dt><strong>Parameter Computation</strong>:</dt><dd><ul class="simple">
+<li><p>Defines frequency arrays.</p></li>
+<li><p>Computes <cite>fdot</cite> bounds based on team-specific parameters.</p></li>
+<li><p>Computes amplitude limits for various SNR thresholds.</p></li>
+</ul>
+</dd>
+<dt><strong>Plot Generation</strong>:</dt><dd><ul class="simple">
+<li><p>Produces scatter plots (<cite>fdot</cite>, <cite>amplitude</cite>, <cite>spatial distribution</cite>).</p></li>
+<li><p>Generates histograms of mass chirp and parameter recoveries.</p></li>
+<li><p>Creates <strong>interactive</strong> Bokeh visualizations.</p></li>
+</ul>
+</dd>
+<dt><strong>SNR and Overlap Analysis</strong>:</dt><dd><ul class="simple">
+<li><p>Computes overlap thresholds.</p></li>
+<li><p>Generates SNR-based scatter plots and histograms.</p></li>
+</ul>
+</dd>
+</dl>
+</div></blockquote>
+</section>
+<section id="importing-required-libraries">
+<h3>Importing Required Libraries<a class="headerlink" href="#importing-required-libraries" title="Link to this heading"></a></h3>
+<p>The script starts by importing the necessary libraries:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">Visualization</span><span class="w"> </span><span class="kn">import</span> <span class="n">Visualizer</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">gbeval</span><span class="w"> </span><span class="kn">import</span> <span class="n">GBEval</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="kn">import</span> <span class="n">log10</span> <span class="k">as</span> <span class="n">l10</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="kn">import</span> <span class="n">pi</span>
+</pre></div>
+</div>
+<p>This section loads essential Python modules:</p>
+<blockquote>
+<div><p><strong>`from Visualization import Visualizer`</strong> : Imports the <cite>Visualizer</cite> class, which handles data processing and visualization.
+<strong>`from gbeval import GBEval`</strong> : Imports <cite>GBEval</cite>, which is used to process submission data from different teams.
+<strong>`import numpy as np`</strong> : NumPy is used for numerical operations.
+<strong>`from numpy import log10 as l10`</strong> : Aliases <cite>log10</cite> as <cite>l10</cite> for logarithmic transformations.
+<strong>`import os`</strong> : Used for file path management and directory creation.
+<strong>`from numpy import pi`</strong> : Imports the mathematical constant <cite>π</cite>, used for angular calculations.</p>
+</div></blockquote>
+<p>—</p>
+</section>
+<section id="setting-up-directories">
+<h3>Setting Up Directories<a class="headerlink" href="#setting-up-directories" title="Link to this heading"></a></h3>
+<p>The script defines the <strong>working directories</strong> for input data and output figures:</p>
+<blockquote>
+<div><blockquote>
+<div><div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">workdir</span> <span class="o">=</span> <span class="s2">&quot;/home/gboileau/Documents/Postdoc/Data&quot;</span>
+<span class="n">src_data</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">workdir</span><span class="si">}</span><span class="s2">/DATA_error_from_posterior&quot;</span>
+<span class="n">src_figures</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">workdir</span><span class="si">}</span><span class="s2">/Figures/Vizualisation&quot;</span>
+</pre></div>
+</div>
+</div></blockquote>
+<p><strong>`workdir`</strong> : Base directory containing all data files.
+<strong>`src_data`</strong> : Directory where the <strong>injected and team-submitted datasets</strong> are stored.
+<strong>`src_figures`</strong> : Directory where <strong>generated visualizations</strong> will be saved.</p>
+</div></blockquote>
+<p>The script ensures that the output directory exists:</p>
+<blockquote>
+<div><div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">if</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">src_figures</span><span class="p">):</span>
+    <span class="n">os</span><span class="o">.</span><span class="n">makedirs</span><span class="p">(</span><span class="n">src_figures</span><span class="p">)</span>
+</pre></div>
+</div>
+</div></blockquote>
+<p>If <strong>`Figures/Vizualisation`</strong> does not exist, it is <strong>automatically created</strong>.</p>
+<p>—</p>
+</section>
+<section id="initializing-the-visualizer">
+<h3>Initializing the Visualizer<a class="headerlink" href="#initializing-the-visualizer" title="Link to this heading"></a></h3>
+<p>The script initializes the <cite>Visualizer</cite> instance, which will be responsible for loading data and generating visualizations.</p>
+<blockquote>
+<div><blockquote>
+<div><div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Initializing Visualizer...&quot;</span><span class="p">)</span>
+<span class="n">visualizer</span> <span class="o">=</span> <span class="n">Visualizer</span><span class="p">(</span><span class="n">workdir</span><span class="p">,</span> <span class="n">src_data</span><span class="p">)</span>
+</pre></div>
+</div>
+</div></blockquote>
+<dl class="simple">
+<dt><strong>`Visualizer(workdir, src_data)`</strong> :</dt><dd><ul class="simple">
+<li><p>Loads injected data from <cite>src_data</cite>.</p></li>
+<li><p>Prepares the <strong>VGB catalog</strong> for analysis.</p></li>
+<li><p>Initializes methods for <strong>parameter computation and plotting</strong>.</p></li>
+</ul>
+</dd>
+</dl>
+</div></blockquote>
+<p>—</p>
+</section>
+<section id="loading-injected-data-and-vgb-catalog">
+<h3>Loading Injected Data and VGB Catalog<a class="headerlink" href="#loading-injected-data-and-vgb-catalog" title="Link to this heading"></a></h3>
+<p>Once the <cite>Visualizer</cite> is initialized, the script loads:</p>
+<ul>
+<li><p>The <strong>reduced injected dataset</strong> (<cite>injected_reduce_data</cite>).</p></li>
+<li><p>The <strong>full injected dataset</strong> (<cite>injected_data</cite>).</p></li>
+<li><p>The <strong>Verification Galactic Binary (VGB) catalog</strong> (<cite>vgb_catalog</cite>).</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Loading injected and vgb data...&quot;</span><span class="p">)</span>
+<span class="n">injected_reduce_data</span> <span class="o">=</span> <span class="n">visualizer</span><span class="o">.</span><span class="n">injected_reduce_data</span>
+<span class="n">injected_data</span> <span class="o">=</span> <span class="n">visualizer</span><span class="o">.</span><span class="n">injected_data</span>
+<span class="n">vgb_catalog</span> <span class="o">=</span> <span class="n">visualizer</span><span class="o">.</span><span class="n">vgb_catalog</span>
+</pre></div>
+</div>
+</li>
+</ul>
+<blockquote>
+<div><p><strong>`visualizer.injected_reduce_data`</strong> : Reduced version of the injected dataset.
+<strong>`visualizer.injected_data`</strong> : Full dataset of injected sources.
+<strong>`visualizer.vgb_catalog`</strong> : Catalog of <strong>VGB sources</strong> used as a reference.</p>
+</div></blockquote>
+</section>
+<section id="initializing-gbeval-instances">
+<h3>Initializing GBEval Instances<a class="headerlink" href="#initializing-gbeval-instances" title="Link to this heading"></a></h3>
+<p>The script initializes <cite>GBEval</cite> instances for each participating research team.
+These instances process and evaluate the submission data.</p>
+<blockquote>
+<div><div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Initializing GBEval instances...&quot;</span><span class="p">)</span>
+<span class="n">gb_apc</span> <span class="o">=</span> <span class="n">GBEval</span><span class="p">(</span><span class="s1">&#39;apc-l2it&#39;</span><span class="p">,</span> <span class="n">workdir</span><span class="p">,</span> <span class="n">submitted_noise</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">gb_usa</span> <span class="o">=</span> <span class="n">GBEval</span><span class="p">(</span><span class="s1">&#39;msfc-montana&#39;</span><span class="p">,</span> <span class="n">workdir</span><span class="p">,</span> <span class="n">submitted_noise</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">gb_eth</span> <span class="o">=</span> <span class="n">GBEval</span><span class="p">(</span><span class="s1">&#39;eth&#39;</span><span class="p">,</span> <span class="n">workdir</span><span class="p">,</span> <span class="n">submitted_noise</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">gb_aei</span> <span class="o">=</span> <span class="n">GBEval</span><span class="p">(</span><span class="s1">&#39;erebor&#39;</span><span class="p">,</span> <span class="n">workdir</span><span class="p">,</span> <span class="n">submitted_noise</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">gb_gee</span> <span class="o">=</span> <span class="n">GBEval</span><span class="p">(</span><span class="s1">&#39;Gee-moo&#39;</span><span class="p">,</span> <span class="n">workdir</span><span class="p">,</span> <span class="n">submitted_noise</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">GBs</span> <span class="o">=</span> <span class="p">[</span><span class="n">gb_apc</span><span class="p">,</span> <span class="n">gb_usa</span><span class="p">,</span> <span class="n">gb_eth</span><span class="p">,</span> <span class="n">gb_aei</span><span class="p">,</span> <span class="n">gb_gee</span><span class="p">]</span>
+</pre></div>
+</div>
+<dl class="simple">
+<dt><strong>`GBEval(team_name, workdir, submitted_noise=True)`</strong> :</dt><dd><ul class="simple">
+<li><p>Loads submission data for the specified <cite>team_name</cite>.</p></li>
+<li><p>Retrieves noise levels if <cite>submitted_noise=True</cite>.</p></li>
+</ul>
+</dd>
+</dl>
+</div></blockquote>
+<ul class="simple">
+<li><dl class="simple">
+<dt>The teams processed are:</dt><dd><p><strong>APC</strong> (<cite>apc-l2it</cite>)
+<strong>MSFC-Montana</strong> (<cite>msfc-montana</cite>)
+<strong>ETH</strong> (<cite>eth</cite>)
+<strong>Erebor</strong> (<cite>erebor</cite>)
+<strong>Gee-Moo</strong> (<cite>Gee-moo</cite>)</p>
+</dd>
+</dl>
+</li>
+</ul>
+<p>—</p>
+</section>
+<section id="testing-team-color-assignments">
+<h3>Testing Team Color Assignments<a class="headerlink" href="#testing-team-color-assignments" title="Link to this heading"></a></h3>
+<p>Each team is assigned a <strong>specific color</strong> for visualization purposes.</p>
+<blockquote>
+<div><blockquote>
+<div><div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Testing team colors:&quot;</span><span class="p">)</span>
+<span class="n">teams</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;apc-l2it&#39;</span><span class="p">,</span> <span class="s1">&#39;msfc-montana&#39;</span><span class="p">,</span> <span class="s1">&#39;eth&#39;</span><span class="p">,</span> <span class="s1">&#39;erebor&#39;</span><span class="p">,</span> <span class="s1">&#39;Gee-moo&#39;</span><span class="p">,</span> <span class="s1">&#39;unknown&#39;</span><span class="p">]</span>
+<span class="k">for</span> <span class="n">team</span> <span class="ow">in</span> <span class="n">teams</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Team: </span><span class="si">{</span><span class="n">team</span><span class="si">}</span><span class="s2">, Color: </span><span class="si">{</span><span class="n">visualizer</span><span class="o">.</span><span class="n">colorsub</span><span class="p">(</span><span class="n">team</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div></blockquote>
+<dl class="simple">
+<dt><strong>`visualizer.colorsub(team)`</strong> :</dt><dd><ul class="simple">
+<li><p>Returns the <strong>assigned color</strong> for each team.</p></li>
+<li><p>If the team is <strong>unknown</strong>, it assigns a default color.</p></li>
+</ul>
+</dd>
+</dl>
+</div></blockquote>
+<p>—</p>
+</section>
+<section id="computing-chirp-mass-for-each-team">
+<h3>Computing Chirp Mass for Each Team<a class="headerlink" href="#computing-chirp-mass-for-each-team" title="Link to this heading"></a></h3>
+<p>The script computes the <strong>Chirp Mass</strong> (<cite>MChirp</cite>) for each team’s detected sources.</p>
+<blockquote>
+<div><blockquote>
+<div><div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">MChirp_data</span> <span class="o">=</span> <span class="p">{</span><span class="s1">&#39;APC&#39;</span><span class="p">:</span> <span class="n">visualizer</span><span class="o">.</span><span class="n">MChirp</span><span class="p">(</span><span class="n">gb_apc</span><span class="p">),</span>
+               <span class="s1">&#39;USA&#39;</span><span class="p">:</span> <span class="n">visualizer</span><span class="o">.</span><span class="n">MChirp</span><span class="p">(</span><span class="n">gb_usa</span><span class="p">),</span>
+               <span class="s1">&#39;ETH&#39;</span><span class="p">:</span> <span class="n">visualizer</span><span class="o">.</span><span class="n">MChirp</span><span class="p">(</span><span class="n">gb_eth</span><span class="p">),</span>
+               <span class="s1">&#39;AEI&#39;</span><span class="p">:</span> <span class="n">visualizer</span><span class="o">.</span><span class="n">MChirp</span><span class="p">(</span><span class="n">gb_aei</span><span class="p">),</span>
+               <span class="s1">&#39;GEE&#39;</span><span class="p">:</span> <span class="n">visualizer</span><span class="o">.</span><span class="n">MChirp</span><span class="p">(</span><span class="n">gb_gee</span><span class="p">)}</span>
+</pre></div>
+</div>
+</div></blockquote>
+<p><strong>`visualizer.MChirp(gb_instance)`</strong> : Computes the <strong>Chirp Mass</strong> for a given <cite>GBEval</cite> instance.
+<strong>Why it matters</strong> : The <strong>Chirp Mass</strong> is a fundamental quantity in gravitational wave physics.</p>
+</div></blockquote>
+<p>—</p>
+</section>
+<section id="computing-frequency-derivative-bounds">
+<h3>Computing Frequency Derivative Bounds<a class="headerlink" href="#computing-frequency-derivative-bounds" title="Link to this heading"></a></h3>
+<p>Each team has <strong>predefined bounds</strong> for the frequency derivative (<cite>fdot</cite>), based on scaling constants.</p>
+<blockquote>
+<div><blockquote>
+<div><div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">Cst_fdot</span> <span class="o">=</span> <span class="p">{</span><span class="s1">&#39;APC&#39;</span><span class="p">:</span> <span class="p">{</span><span class="s1">&#39;C_fdot_Lower&#39;</span><span class="p">:</span> <span class="mf">1.25e-6</span><span class="p">,</span>
+                    <span class="s1">&#39;C_fdot_Upper&#39;</span><span class="p">:</span> <span class="mf">1e-5</span><span class="p">,</span>
+                    <span class="s1">&#39;power_Lower&#39;</span><span class="p">:</span> <span class="mi">15</span><span class="o">/</span><span class="mi">3</span><span class="p">,</span>
+                    <span class="s1">&#39;power_Upper&#39;</span><span class="p">:</span> <span class="mi">11</span><span class="o">/</span><span class="mi">3</span><span class="p">},</span>
+            <span class="s1">&#39;USA&#39;</span><span class="p">:</span> <span class="p">{</span><span class="s1">&#39;C_fdot_Lower&#39;</span><span class="p">:</span> <span class="o">-</span><span class="mf">5e-6</span><span class="p">,</span>
+                    <span class="s1">&#39;C_fdot_Upper&#39;</span><span class="p">:</span> <span class="mf">1e-6</span><span class="p">,</span>
+                    <span class="s1">&#39;power_Lower&#39;</span><span class="p">:</span> <span class="mi">13</span><span class="o">/</span><span class="mi">3</span><span class="p">,</span>
+                    <span class="s1">&#39;power_Upper&#39;</span><span class="p">:</span> <span class="mi">11</span><span class="o">/</span><span class="mi">3</span><span class="p">},</span>
+            <span class="s1">&#39;ETH&#39;</span><span class="p">:</span> <span class="p">{</span><span class="s1">&#39;C_fdot_Lower&#39;</span><span class="p">:</span> <span class="o">-</span><span class="mf">5e-6</span><span class="p">,</span>
+                    <span class="s1">&#39;C_fdot_Upper&#39;</span><span class="p">:</span> <span class="mf">0.82e-6</span><span class="p">,</span>
+                    <span class="s1">&#39;power_Lower&#39;</span><span class="p">:</span> <span class="mi">13</span><span class="o">/</span><span class="mi">3</span><span class="p">,</span>
+                    <span class="s1">&#39;power_Upper&#39;</span><span class="p">:</span> <span class="mi">11</span><span class="o">/</span><span class="mi">3</span><span class="p">},</span>
+            <span class="s1">&#39;AEI&#39;</span><span class="p">:</span> <span class="p">{</span><span class="s1">&#39;C_fdot_Lower&#39;</span><span class="p">:</span> <span class="o">-</span><span class="mf">5e-6</span><span class="p">,</span>
+                    <span class="s1">&#39;C_fdot_Upper&#39;</span><span class="p">:</span> <span class="mf">1e-6</span><span class="p">,</span>
+                    <span class="s1">&#39;power_Lower&#39;</span><span class="p">:</span> <span class="mi">13</span><span class="o">/</span><span class="mi">3</span><span class="p">,</span>
+                    <span class="s1">&#39;power_Upper&#39;</span><span class="p">:</span> <span class="mi">11</span><span class="o">/</span><span class="mi">3</span><span class="p">},</span>
+            <span class="s1">&#39;GEE&#39;</span><span class="p">:</span> <span class="p">{</span><span class="s1">&#39;C_fdot_Lower&#39;</span><span class="p">:</span> <span class="mf">1.25e-6</span><span class="p">,</span>
+                    <span class="s1">&#39;C_fdot_Upper&#39;</span><span class="p">:</span> <span class="mf">1e-5</span><span class="p">,</span>
+                    <span class="s1">&#39;power_Lower&#39;</span><span class="p">:</span> <span class="mi">15</span><span class="o">/</span><span class="mi">3</span><span class="p">,</span>
+                    <span class="s1">&#39;power_Upper&#39;</span><span class="p">:</span> <span class="mi">11</span><span class="o">/</span><span class="mi">3</span><span class="p">}}</span>
+</pre></div>
+</div>
+</div></blockquote>
+<dl class="simple">
+<dt><strong>Each team has</strong> :</dt><dd><ul class="simple">
+<li><p>A <strong>lower and upper bound</strong> (<cite>C_fdot_Lower</cite>, <cite>C_fdot_Upper</cite>).</p></li>
+<li><p>A <strong>power law exponent</strong> (<cite>power_Lower</cite>, <cite>power_Upper</cite>).</p></li>
+</ul>
+</dd>
+</dl>
+</div></blockquote>
+<p>—</p>
+</section>
+<section id="defining-frequency-array">
+<h3>Defining Frequency Array<a class="headerlink" href="#defining-frequency-array" title="Link to this heading"></a></h3>
+<p>A <strong>logarithmically spaced frequency array</strong> is created for visualization and parameter computations.</p>
+<blockquote>
+<div><blockquote>
+<div><div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">frequencies</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">logspace</span><span class="p">(</span><span class="o">-</span><span class="mf">4.</span><span class="p">,</span> <span class="n">l10</span><span class="p">(</span><span class="mf">.3</span><span class="p">),</span> <span class="mi">10000</span><span class="p">)</span>
+</pre></div>
+</div>
+</div></blockquote>
+<dl class="simple">
+<dt><strong>Why?</strong></dt><dd><ul class="simple">
+<li><p>Logarithmic spacing provides <strong>better resolution</strong> at low frequencies.</p></li>
+<li><p>The array spans from <strong>10⁻⁴ Hz to 0.3 Hz</strong>.</p></li>
+</ul>
+</dd>
+</dl>
+</div></blockquote>
+<p>—</p>
+</section>
+<section id="computing-amplitude-bounds">
+<h3>Computing Amplitude Bounds<a class="headerlink" href="#computing-amplitude-bounds" title="Link to this heading"></a></h3>
+<p>The script calculates <strong>amplitude limits</strong> for different <strong>signal-to-noise ratios (SNRs)</strong>.</p>
+<blockquote>
+<div><blockquote>
+<div><div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">A_bounds</span> <span class="o">=</span> <span class="p">{</span><span class="s1">&#39;APC&#39;</span><span class="p">:</span> <span class="p">{</span><span class="s1">&#39;Lowerbound&#39;</span><span class="p">:</span> <span class="n">visualizer</span><span class="o">.</span><span class="n">Amp_SNR</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span> <span class="n">frequencies</span><span class="p">,</span> <span class="n">gb_apc</span><span class="o">.</span><span class="n">noise</span><span class="p">(</span><span class="n">frequencies</span><span class="p">)),</span>
+                    <span class="s1">&#39;Upperbound&#39;</span><span class="p">:</span> <span class="n">visualizer</span><span class="o">.</span><span class="n">Amp_SNR</span><span class="p">(</span><span class="mi">1000</span><span class="p">,</span> <span class="n">frequencies</span><span class="p">,</span> <span class="n">gb_apc</span><span class="o">.</span><span class="n">noise</span><span class="p">(</span><span class="n">frequencies</span><span class="p">))},</span>
+            <span class="s1">&#39;USA&#39;</span><span class="p">:</span> <span class="p">{</span><span class="s1">&#39;Lowerbound&#39;</span><span class="p">:</span> <span class="n">visualizer</span><span class="o">.</span><span class="n">Amp_SNR</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span> <span class="n">frequencies</span><span class="p">,</span> <span class="n">gb_usa</span><span class="o">.</span><span class="n">noise</span><span class="p">(</span><span class="n">frequencies</span><span class="p">)),</span>
+                    <span class="s1">&#39;Upperbound&#39;</span><span class="p">:</span> <span class="n">visualizer</span><span class="o">.</span><span class="n">Amp_SNR</span><span class="p">(</span><span class="mi">1000</span><span class="p">,</span> <span class="n">frequencies</span><span class="p">,</span> <span class="n">gb_usa</span><span class="o">.</span><span class="n">noise</span><span class="p">(</span><span class="n">frequencies</span><span class="p">))},</span>
+            <span class="s1">&#39;ETH&#39;</span><span class="p">:</span> <span class="p">{</span><span class="s1">&#39;Lowerbound&#39;</span><span class="p">:</span> <span class="n">visualizer</span><span class="o">.</span><span class="n">Amp_SNR</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span> <span class="n">frequencies</span><span class="p">,</span> <span class="n">gb_eth</span><span class="o">.</span><span class="n">noise</span><span class="p">(</span><span class="n">frequencies</span><span class="p">)),</span>
+                    <span class="s1">&#39;Upperbound&#39;</span><span class="p">:</span> <span class="n">visualizer</span><span class="o">.</span><span class="n">Amp_SNR</span><span class="p">(</span><span class="mi">1000</span><span class="p">,</span> <span class="n">frequencies</span><span class="p">,</span> <span class="n">gb_eth</span><span class="o">.</span><span class="n">noise</span><span class="p">(</span><span class="n">frequencies</span><span class="p">))},</span>
+            <span class="s1">&#39;AEI&#39;</span><span class="p">:</span> <span class="p">{</span><span class="s1">&#39;Lowerbound&#39;</span><span class="p">:</span> <span class="n">visualizer</span><span class="o">.</span><span class="n">Amp_SNR</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="n">frequencies</span><span class="p">,</span> <span class="n">gb_aei</span><span class="o">.</span><span class="n">noise</span><span class="p">(</span><span class="n">frequencies</span><span class="p">)),</span>
+                    <span class="s1">&#39;Upperbound&#39;</span><span class="p">:</span> <span class="n">visualizer</span><span class="o">.</span><span class="n">Amp_SNR</span><span class="p">(</span><span class="mi">1000</span><span class="p">,</span> <span class="n">frequencies</span><span class="p">,</span> <span class="n">gb_aei</span><span class="o">.</span><span class="n">noise</span><span class="p">(</span><span class="n">frequencies</span><span class="p">))},</span>
+            <span class="s1">&#39;GEE&#39;</span><span class="p">:</span> <span class="p">{</span><span class="s1">&#39;Lowerbound&#39;</span><span class="p">:</span> <span class="n">visualizer</span><span class="o">.</span><span class="n">Amp_SNR</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span> <span class="n">frequencies</span><span class="p">,</span> <span class="n">gb_gee</span><span class="o">.</span><span class="n">noise</span><span class="p">(</span><span class="n">frequencies</span><span class="p">)),</span>
+                    <span class="s1">&#39;Upperbound&#39;</span><span class="p">:</span> <span class="n">visualizer</span><span class="o">.</span><span class="n">Amp_SNR</span><span class="p">(</span><span class="mi">1000</span><span class="p">,</span> <span class="n">frequencies</span><span class="p">,</span> <span class="n">gb_gee</span><span class="o">.</span><span class="n">noise</span><span class="p">(</span><span class="n">frequencies</span><span class="p">))}}</span>
+</pre></div>
+</div>
+</div></blockquote>
+<dl class="simple">
+<dt><strong>`visualizer.Amp_SNR(SNR, frequencies, noise)`</strong> :</dt><dd><ul class="simple">
+<li><p>Computes the <strong>minimum detectable amplitude</strong> for a given SNR.</p></li>
+</ul>
+</dd>
+<dt><strong>Thresholds</strong> :</dt><dd><p><strong>7</strong> (lower bound).
+<strong>1000</strong> (upper bound).</p>
+</dd>
+</dl>
+</div></blockquote>
+</section>
+<section id="generating-spatial-parameter-bounds">
+<h3>Generating Spatial Parameter Bounds<a class="headerlink" href="#generating-spatial-parameter-bounds" title="Link to this heading"></a></h3>
+<dl class="simple">
+<dt>This section defines <strong>bounds for spatial parameters</strong>:</dt><dd><p><strong>Ecliptic latitude (`Beta`)</strong> : Defines the position of the source in the sky.
+<strong>Ecliptic longitude (`λ`)</strong> : Angular position of the source.
+<strong>Inclination (`ψ`)</strong> : Angle between the source’s orbital plane and the observer.
+<strong>Initial phase (`φ`)</strong> : Defines the starting phase of the waveform.</p>
+</dd>
+</dl>
+</section>
+<section id="defining-beta-ecliptic-latitude-bounds">
+<h3>Defining ‘Beta’ (Ecliptic Latitude) Bounds<a class="headerlink" href="#defining-beta-ecliptic-latitude-bounds" title="Link to this heading"></a></h3>
+<p>The ecliptic latitude (<cite>Beta</cite>) is constrained between <cite>-1</cite> and <cite>1</cite> for all teams.</p>
+<blockquote>
+<div><blockquote>
+<div><div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">beta_bounds</span> <span class="o">=</span> <span class="p">{</span><span class="s1">&#39;APC&#39;</span><span class="p">:</span> <span class="p">{</span><span class="s1">&#39;Lowerbound&#39;</span><span class="p">:</span> <span class="o">-</span><span class="mi">1</span> <span class="o">+</span> <span class="mi">0</span><span class="o">*</span><span class="n">frequencies</span><span class="p">,</span>
+                       <span class="s1">&#39;Upperbound&#39;</span><span class="p">:</span> <span class="mi">1</span> <span class="o">+</span> <span class="mi">0</span><span class="o">*</span><span class="n">frequencies</span><span class="p">},</span>
+               <span class="s1">&#39;USA&#39;</span><span class="p">:</span> <span class="p">{</span><span class="s1">&#39;Lowerbound&#39;</span><span class="p">:</span> <span class="o">-</span><span class="mi">1</span> <span class="o">+</span> <span class="mi">0</span><span class="o">*</span><span class="n">frequencies</span><span class="p">,</span>
+                       <span class="s1">&#39;Upperbound&#39;</span><span class="p">:</span> <span class="mi">1</span> <span class="o">+</span> <span class="mi">0</span><span class="o">*</span><span class="n">frequencies</span><span class="p">},</span>
+               <span class="s1">&#39;ETH&#39;</span><span class="p">:</span> <span class="p">{</span><span class="s1">&#39;Lowerbound&#39;</span><span class="p">:</span> <span class="o">-</span><span class="mi">1</span> <span class="o">+</span> <span class="mi">0</span><span class="o">*</span><span class="n">frequencies</span><span class="p">,</span>
+                       <span class="s1">&#39;Upperbound&#39;</span><span class="p">:</span> <span class="mi">1</span> <span class="o">+</span> <span class="mi">0</span><span class="o">*</span><span class="n">frequencies</span><span class="p">},</span>
+               <span class="s1">&#39;AEI&#39;</span><span class="p">:</span> <span class="p">{</span><span class="s1">&#39;Lowerbound&#39;</span><span class="p">:</span> <span class="o">-</span><span class="mi">1</span> <span class="o">+</span> <span class="mi">0</span><span class="o">*</span><span class="n">frequencies</span><span class="p">,</span>
+                       <span class="s1">&#39;Upperbound&#39;</span><span class="p">:</span> <span class="mi">1</span> <span class="o">+</span> <span class="mi">0</span><span class="o">*</span><span class="n">frequencies</span><span class="p">},</span>
+               <span class="s1">&#39;GEE&#39;</span><span class="p">:</span> <span class="p">{</span><span class="s1">&#39;Lowerbound&#39;</span><span class="p">:</span> <span class="o">-</span><span class="mi">1</span> <span class="o">+</span> <span class="mi">0</span><span class="o">*</span><span class="n">frequencies</span><span class="p">,</span>
+                       <span class="s1">&#39;Upperbound&#39;</span><span class="p">:</span> <span class="mi">1</span> <span class="o">+</span> <span class="mi">0</span><span class="o">*</span><span class="n">frequencies</span><span class="p">}}</span>
+</pre></div>
+</div>
+</div></blockquote>
+<dl class="simple">
+<dt><strong>Why these values?</strong></dt><dd><ul class="simple">
+<li><p>In a normalized system, <cite>Beta</cite> is defined between <cite>-1</cite> and <cite>1</cite>, representing the range of possible locations.</p></li>
+</ul>
+</dd>
+</dl>
+</div></blockquote>
+<p>—</p>
+</section>
+<section id="defining-ecliptic-longitude-bounds">
+<h3>Defining λ (Ecliptic Longitude) Bounds<a class="headerlink" href="#defining-ecliptic-longitude-bounds" title="Link to this heading"></a></h3>
+<p>The script assigns <strong>longitude constraints</strong> with additional <cite>Lowerbound2</cite> and <cite>Upperbound2</cite> values.</p>
+<blockquote>
+<div><blockquote>
+<div><div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">lambda_bounds</span> <span class="o">=</span> <span class="p">{</span><span class="s1">&#39;APC&#39;</span><span class="p">:</span> <span class="p">{</span><span class="s1">&#39;Lowerbound&#39;</span><span class="p">:</span> <span class="o">-</span><span class="n">pi</span> <span class="o">+</span> <span class="mi">0</span><span class="o">*</span><span class="n">frequencies</span><span class="p">,</span>
+                         <span class="s1">&#39;Upperbound&#39;</span><span class="p">:</span> <span class="n">pi</span> <span class="o">+</span> <span class="mi">0</span><span class="o">*</span><span class="n">frequencies</span><span class="p">,</span>
+                         <span class="s1">&#39;Lowerbound2&#39;</span><span class="p">:</span> <span class="o">-</span><span class="n">pi</span><span class="o">/</span><span class="mi">2</span> <span class="o">+</span> <span class="mi">0</span><span class="o">*</span><span class="n">frequencies</span><span class="p">,</span>
+                         <span class="s1">&#39;Upperbound2&#39;</span><span class="p">:</span> <span class="n">pi</span><span class="o">/</span><span class="mi">2</span> <span class="o">+</span> <span class="mi">0</span><span class="o">*</span><span class="n">frequencies</span><span class="p">},</span>
+                 <span class="s1">&#39;USA&#39;</span><span class="p">:</span> <span class="p">{</span><span class="s1">&#39;Lowerbound&#39;</span><span class="p">:</span> <span class="o">-</span><span class="n">pi</span> <span class="o">+</span> <span class="mi">0</span><span class="o">*</span><span class="n">frequencies</span><span class="p">,</span>
+                         <span class="s1">&#39;Upperbound&#39;</span><span class="p">:</span> <span class="n">pi</span> <span class="o">+</span> <span class="mi">0</span><span class="o">*</span><span class="n">frequencies</span><span class="p">,</span>
+                         <span class="s1">&#39;Lowerbound2&#39;</span><span class="p">:</span> <span class="o">-</span><span class="n">pi</span><span class="o">/</span><span class="mi">2</span> <span class="o">+</span> <span class="mi">0</span><span class="o">*</span><span class="n">frequencies</span><span class="p">,</span>
+                         <span class="s1">&#39;Upperbound2&#39;</span><span class="p">:</span> <span class="n">pi</span><span class="o">/</span><span class="mi">2</span> <span class="o">+</span> <span class="mi">0</span><span class="o">*</span><span class="n">frequencies</span><span class="p">},</span>
+                 <span class="s1">&#39;ETH&#39;</span><span class="p">:</span> <span class="p">{</span><span class="s1">&#39;Lowerbound&#39;</span><span class="p">:</span> <span class="o">-</span><span class="n">pi</span> <span class="o">+</span> <span class="mi">0</span><span class="o">*</span><span class="n">frequencies</span><span class="p">,</span>
+                         <span class="s1">&#39;Upperbound&#39;</span><span class="p">:</span> <span class="n">pi</span> <span class="o">+</span> <span class="mi">0</span><span class="o">*</span><span class="n">frequencies</span><span class="p">,</span>
+                         <span class="s1">&#39;Lowerbound2&#39;</span><span class="p">:</span> <span class="o">-</span><span class="n">pi</span><span class="o">/</span><span class="mi">2</span> <span class="o">+</span> <span class="mi">0</span><span class="o">*</span><span class="n">frequencies</span><span class="p">,</span>
+                         <span class="s1">&#39;Upperbound2&#39;</span><span class="p">:</span> <span class="n">pi</span><span class="o">/</span><span class="mi">2</span> <span class="o">+</span> <span class="mi">0</span><span class="o">*</span><span class="n">frequencies</span><span class="p">},</span>
+                 <span class="s1">&#39;AEI&#39;</span><span class="p">:</span> <span class="p">{</span><span class="s1">&#39;Lowerbound&#39;</span><span class="p">:</span> <span class="o">-</span><span class="n">pi</span> <span class="o">+</span> <span class="mi">0</span><span class="o">*</span><span class="n">frequencies</span><span class="p">,</span>
+                         <span class="s1">&#39;Upperbound&#39;</span><span class="p">:</span> <span class="n">pi</span> <span class="o">+</span> <span class="mi">0</span><span class="o">*</span><span class="n">frequencies</span><span class="p">,</span>
+                         <span class="s1">&#39;Lowerbound2&#39;</span><span class="p">:</span> <span class="o">-</span><span class="n">pi</span><span class="o">/</span><span class="mi">2</span> <span class="o">+</span> <span class="mi">0</span><span class="o">*</span><span class="n">frequencies</span><span class="p">,</span>
+                         <span class="s1">&#39;Upperbound2&#39;</span><span class="p">:</span> <span class="n">pi</span><span class="o">/</span><span class="mi">2</span> <span class="o">+</span> <span class="mi">0</span><span class="o">*</span><span class="n">frequencies</span><span class="p">},</span>
+                 <span class="s1">&#39;GEE&#39;</span><span class="p">:</span> <span class="p">{</span><span class="s1">&#39;Lowerbound&#39;</span><span class="p">:</span> <span class="o">-</span><span class="n">pi</span> <span class="o">+</span> <span class="mi">0</span><span class="o">*</span><span class="n">frequencies</span><span class="p">,</span>
+                         <span class="s1">&#39;Upperbound&#39;</span><span class="p">:</span> <span class="n">pi</span> <span class="o">+</span> <span class="mi">0</span><span class="o">*</span><span class="n">frequencies</span><span class="p">,</span>
+                         <span class="s1">&#39;Lowerbound2&#39;</span><span class="p">:</span> <span class="o">-</span><span class="n">pi</span><span class="o">/</span><span class="mi">2</span> <span class="o">+</span> <span class="mi">0</span><span class="o">*</span><span class="n">frequencies</span><span class="p">,</span>
+                         <span class="s1">&#39;Upperbound2&#39;</span><span class="p">:</span> <span class="n">pi</span><span class="o">/</span><span class="mi">2</span> <span class="o">+</span> <span class="mi">0</span><span class="o">*</span><span class="n">frequencies</span><span class="p">}}</span>
+</pre></div>
+</div>
+</div></blockquote>
+<dl class="simple">
+<dt><strong>Why multiple bounds?</strong></dt><dd><ul class="simple">
+<li><p><cite>Lowerbound</cite> and <cite>Upperbound</cite> define the standard longitude range (<cite>-π</cite> to <cite>π</cite>).</p></li>
+<li><p><cite>Lowerbound2</cite> and <cite>Upperbound2</cite> restrict the area further (<cite>-π/2</cite> to <cite>π/2</cite>).</p></li>
+</ul>
+</dd>
+</dl>
+</div></blockquote>
+<p>—</p>
+</section>
+<section id="defining-inclination-bounds">
+<h3>Defining ψ (Inclination) Bounds<a class="headerlink" href="#defining-inclination-bounds" title="Link to this heading"></a></h3>
+<p>Inclination (<cite>ψ</cite>) defines how the source is tilted relative to the observer.</p>
+<blockquote>
+<div><blockquote>
+<div><div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">psi_bounds</span> <span class="o">=</span> <span class="p">{</span><span class="s1">&#39;APC&#39;</span><span class="p">:</span> <span class="p">{</span><span class="s1">&#39;Lowerbound&#39;</span><span class="p">:</span> <span class="mi">0</span> <span class="o">+</span> <span class="mi">0</span><span class="o">*</span><span class="n">frequencies</span><span class="p">,</span>
+                      <span class="s1">&#39;Upperbound&#39;</span><span class="p">:</span> <span class="n">pi</span> <span class="o">+</span> <span class="mi">0</span><span class="o">*</span><span class="n">frequencies</span><span class="p">},</span>
+              <span class="s1">&#39;USA&#39;</span><span class="p">:</span> <span class="p">{</span><span class="s1">&#39;Lowerbound&#39;</span><span class="p">:</span> <span class="mi">0</span> <span class="o">+</span> <span class="mi">0</span><span class="o">*</span><span class="n">frequencies</span><span class="p">,</span>
+                      <span class="s1">&#39;Upperbound&#39;</span><span class="p">:</span> <span class="n">pi</span> <span class="o">+</span> <span class="mi">0</span><span class="o">*</span><span class="n">frequencies</span><span class="p">},</span>
+              <span class="s1">&#39;ETH&#39;</span><span class="p">:</span> <span class="p">{</span><span class="s1">&#39;Lowerbound&#39;</span><span class="p">:</span> <span class="mi">0</span> <span class="o">+</span> <span class="mi">0</span><span class="o">*</span><span class="n">frequencies</span><span class="p">,</span>
+                      <span class="s1">&#39;Upperbound&#39;</span><span class="p">:</span> <span class="n">pi</span> <span class="o">+</span> <span class="mi">0</span><span class="o">*</span><span class="n">frequencies</span><span class="p">},</span>
+              <span class="s1">&#39;AEI&#39;</span><span class="p">:</span> <span class="p">{</span><span class="s1">&#39;Lowerbound&#39;</span><span class="p">:</span> <span class="mi">0</span> <span class="o">+</span> <span class="mi">0</span><span class="o">*</span><span class="n">frequencies</span><span class="p">,</span>
+                      <span class="s1">&#39;Upperbound&#39;</span><span class="p">:</span> <span class="n">pi</span> <span class="o">+</span> <span class="mi">0</span><span class="o">*</span><span class="n">frequencies</span><span class="p">},</span>
+              <span class="s1">&#39;GEE&#39;</span><span class="p">:</span> <span class="p">{</span><span class="s1">&#39;Lowerbound&#39;</span><span class="p">:</span> <span class="mi">0</span> <span class="o">+</span> <span class="mi">0</span><span class="o">*</span><span class="n">frequencies</span><span class="p">,</span>
+                      <span class="s1">&#39;Upperbound&#39;</span><span class="p">:</span> <span class="n">pi</span> <span class="o">+</span> <span class="mi">0</span><span class="o">*</span><span class="n">frequencies</span><span class="p">}}</span>
+</pre></div>
+</div>
+</div></blockquote>
+<dl class="simple">
+<dt><strong>Why `0` to `π`?</strong></dt><dd><ul class="simple">
+<li><p>This covers all possible inclination angles of the source’s orbit.</p></li>
+</ul>
+</dd>
+</dl>
+</div></blockquote>
+<p>—</p>
+</section>
+<section id="defining-initial-phase-bounds">
+<h3>Defining φ (Initial Phase) Bounds<a class="headerlink" href="#defining-initial-phase-bounds" title="Link to this heading"></a></h3>
+<p>The initial phase (<cite>φ</cite>) sets the reference point of the waveform.</p>
+<blockquote>
+<div><blockquote>
+<div><div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">phi_bounds</span> <span class="o">=</span> <span class="p">{</span><span class="s1">&#39;APC&#39;</span><span class="p">:</span> <span class="p">{</span><span class="s1">&#39;Lowerbound&#39;</span><span class="p">:</span> <span class="mi">0</span> <span class="o">+</span> <span class="mi">0</span><span class="o">*</span><span class="n">frequencies</span><span class="p">,</span>
+                      <span class="s1">&#39;Upperbound&#39;</span><span class="p">:</span> <span class="mi">2</span><span class="o">*</span><span class="n">pi</span> <span class="o">+</span> <span class="mi">0</span><span class="o">*</span><span class="n">frequencies</span><span class="p">},</span>
+              <span class="s1">&#39;USA&#39;</span><span class="p">:</span> <span class="p">{</span><span class="s1">&#39;Lowerbound&#39;</span><span class="p">:</span> <span class="mi">0</span> <span class="o">+</span> <span class="mi">0</span><span class="o">*</span><span class="n">frequencies</span><span class="p">,</span>
+                      <span class="s1">&#39;Upperbound&#39;</span><span class="p">:</span> <span class="mi">2</span><span class="o">*</span><span class="n">pi</span> <span class="o">+</span> <span class="mi">0</span><span class="o">*</span><span class="n">frequencies</span><span class="p">},</span>
+              <span class="s1">&#39;ETH&#39;</span><span class="p">:</span> <span class="p">{</span><span class="s1">&#39;Lowerbound&#39;</span><span class="p">:</span> <span class="mi">0</span> <span class="o">+</span> <span class="mi">0</span><span class="o">*</span><span class="n">frequencies</span><span class="p">,</span>
+                      <span class="s1">&#39;Upperbound&#39;</span><span class="p">:</span> <span class="mi">2</span><span class="o">*</span><span class="n">pi</span> <span class="o">+</span> <span class="mi">0</span><span class="o">*</span><span class="n">frequencies</span><span class="p">},</span>
+              <span class="s1">&#39;AEI&#39;</span><span class="p">:</span> <span class="p">{</span><span class="s1">&#39;Lowerbound&#39;</span><span class="p">:</span> <span class="mi">0</span> <span class="o">+</span> <span class="mi">0</span><span class="o">*</span><span class="n">frequencies</span><span class="p">,</span>
+                      <span class="s1">&#39;Upperbound&#39;</span><span class="p">:</span> <span class="mi">2</span><span class="o">*</span><span class="n">pi</span> <span class="o">+</span> <span class="mi">0</span><span class="o">*</span><span class="n">frequencies</span><span class="p">},</span>
+              <span class="s1">&#39;GEE&#39;</span><span class="p">:</span> <span class="p">{</span><span class="s1">&#39;Lowerbound&#39;</span><span class="p">:</span> <span class="mi">0</span> <span class="o">+</span> <span class="mi">0</span><span class="o">*</span><span class="n">frequencies</span><span class="p">,</span>
+                      <span class="s1">&#39;Upperbound&#39;</span><span class="p">:</span> <span class="mi">2</span><span class="o">*</span><span class="n">pi</span> <span class="o">+</span> <span class="mi">0</span><span class="o">*</span><span class="n">frequencies</span><span class="p">}}</span>
+</pre></div>
+</div>
+</div></blockquote>
+<dl class="simple">
+<dt><strong>Why `0` to `2π`?</strong></dt><dd><ul class="simple">
+<li><p>This covers a full cycle of the wave’s phase evolution.</p></li>
+</ul>
+</dd>
+</dl>
+</div></blockquote>
+<p>—</p>
+</section>
+</section>
+<section id="generating-scatter-plots">
+<h2>Generating Scatter Plots<a class="headerlink" href="#generating-scatter-plots" title="Link to this heading"></a></h2>
+<p>These plots visualize how different parameters evolve with frequency.</p>
+<section id="plotting-fdot-vs-frequency">
+<h3>Plotting <cite>fdot</cite> vs Frequency<a class="headerlink" href="#plotting-fdot-vs-frequency" title="Link to this heading"></a></h3>
+<blockquote>
+<div><blockquote>
+<div><div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">output_path</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">src_figures</span><span class="si">}</span><span class="s2">/Prior_fdotvsf.png&quot;</span>
+<span class="n">visualizer</span><span class="o">.</span><span class="n">plot_fdot_vs_frequency</span><span class="p">(</span><span class="n">GBs</span><span class="p">,</span> <span class="n">frequencies</span><span class="p">,</span> <span class="n">fdot_bounds</span><span class="p">,</span> <span class="n">linthresh_value</span><span class="p">,</span> <span class="n">subdir_name</span><span class="o">=</span><span class="s2">&quot;plots&quot;</span><span class="p">,</span> <span class="n">close</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</pre></div>
+</div>
+</div></blockquote>
+<p><strong>Displays how the frequency derivative `fdot` changes</strong> with frequency.</p>
+</div></blockquote>
+</section>
+<section id="adding-vgb-sources-to-fdot-plot">
+<h3>Adding VGB Sources to <cite>fdot</cite> Plot<a class="headerlink" href="#adding-vgb-sources-to-fdot-plot" title="Link to this heading"></a></h3>
+<blockquote>
+<div><blockquote>
+<div><div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">output_path_vgb</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">src_figures</span><span class="si">}</span><span class="s2">/Prior_fdotvsf_VGB.png&quot;</span>
+<span class="n">visualizer</span><span class="o">.</span><span class="n">plot_fdot_with_vgb</span><span class="p">(</span><span class="n">frequencies</span><span class="p">,</span> <span class="n">fdot_bounds</span><span class="p">,</span> <span class="n">GBs</span><span class="p">,</span> <span class="n">output_path_vgb</span><span class="p">,</span> <span class="n">close</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</pre></div>
+</div>
+</div></blockquote>
+<p><strong>Compares detected signals with the reference VGB catalog.</strong></p>
+</div></blockquote>
+<p>—</p>
+</section>
+</section>
+<section id="generating-histograms">
+<h2>Generating Histograms<a class="headerlink" href="#generating-histograms" title="Link to this heading"></a></h2>
+<section id="plotting-chirp-mass-distribution">
+<h3>Plotting Chirp Mass Distribution<a class="headerlink" href="#plotting-chirp-mass-distribution" title="Link to this heading"></a></h3>
+<blockquote>
+<div><blockquote>
+<div><div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">output_path_histogram</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">src_figures</span><span class="si">}</span><span class="s2">/HistMassChirp.png&quot;</span>
+<span class="n">visualizer</span><span class="o">.</span><span class="n">plot_histogram_mass_chirp</span><span class="p">(</span><span class="n">MChirp_data</span><span class="p">,</span> <span class="n">GBs</span><span class="p">,</span> <span class="n">output_path_histogram</span><span class="p">,</span> <span class="n">close</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</pre></div>
+</div>
+</div></blockquote>
+<p><strong>Shows the detected mass distribution for each team.</strong></p>
+</div></blockquote>
+<p>—</p>
+</section>
+</section>
+<section id="interactive-plots-with-bokeh">
+<h2>Interactive Plots with Bokeh<a class="headerlink" href="#interactive-plots-with-bokeh" title="Link to this heading"></a></h2>
+<p>Generating interactive visualizations:</p>
+<blockquote>
+<div><blockquote>
+<div><div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">sources_inj</span> <span class="o">=</span> <span class="n">visualizer</span><span class="o">.</span><span class="n">create_injection_source</span><span class="p">()</span>
+<span class="n">sources_GBs</span> <span class="o">=</span> <span class="n">visualizer</span><span class="o">.</span><span class="n">construct_individual_sources</span><span class="p">(</span><span class="n">GBs</span><span class="p">)</span>
+
+<span class="n">output_file_path</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">src_figures</span><span class="si">}</span><span class="s2">/Bokeh_Plot/SNR_vs_freq.html&quot;</span>
+<span class="n">visualizer</span><span class="o">.</span><span class="n">plot_snr_vs_frequency</span><span class="p">(</span><span class="n">sources_GBs</span><span class="p">,</span> <span class="n">output_file_path</span><span class="p">)</span>
+
+<span class="n">output_file_path</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">src_figures</span><span class="si">}</span><span class="s2">/Bokeh_Plot/Amplitude_Recoveries.html&quot;</span>
+<span class="n">visualizer</span><span class="o">.</span><span class="n">plot_amplitude_recoveries</span><span class="p">(</span><span class="n">sources_GBs</span><span class="p">,</span> <span class="n">sources_inj</span><span class="p">,</span> <span class="n">output_file_path</span><span class="p">)</span>
+</pre></div>
+</div>
+</div></blockquote>
+<p><strong>Allows exploration of SNR and amplitude recoveries dynamically.</strong></p>
+</div></blockquote>
+<p>—</p>
+</section>
+<section id="generating-final-visualizations">
+<h2>Generating Final Visualizations<a class="headerlink" href="#generating-final-visualizations" title="Link to this heading"></a></h2>
+<dl class="simple">
+<dt>This section executes the <strong>final visualizations</strong>, covering:</dt><dd><p><strong>Frequency evolution</strong> of <cite>fdot</cite> and amplitudes.
+<strong>Spatial parameter distributions</strong> (<cite>Beta</cite>, <cite>λ</cite>, <cite>ψ</cite>, <cite>φ</cite>).
+<strong>Chirp mass histograms</strong>.
+<strong>Interactive visualizations with Bokeh</strong>.
+<strong>SNR-based scatter plots</strong>.
+<strong>Overlap analysis</strong>.</p>
+</dd>
+</dl>
+<p>—</p>
+<section id="id6">
+<h3>Plotting <cite>fdot</cite> vs Frequency<a class="headerlink" href="#id6" title="Link to this heading"></a></h3>
+<p>The script generates two <strong>scatter plots</strong> for <cite>fdot</cite>:
+1. <strong>Linear plot</strong>.
+2. <strong>Symmetric log-scale plot</strong>.</p>
+<blockquote>
+<div><blockquote>
+<div><div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">visualizer</span><span class="o">.</span><span class="n">plot_fdot_vs_frequency</span><span class="p">(</span><span class="n">GBs</span><span class="p">,</span> <span class="n">frequencies</span><span class="p">,</span> <span class="n">fdot_bounds</span><span class="p">,</span> <span class="n">linthresh_value</span><span class="p">,</span> <span class="n">subdir_name</span><span class="o">=</span><span class="s2">&quot;plots&quot;</span><span class="p">,</span> <span class="n">close</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">visualizer</span><span class="o">.</span><span class="n">plot_symlog_fdot_vs_frequency</span><span class="p">(</span><span class="n">GBs</span><span class="p">,</span> <span class="n">frequencies</span><span class="p">,</span> <span class="n">fdot_bounds</span><span class="p">,</span> <span class="n">linthresh_value</span><span class="p">,</span> <span class="n">subdir_name</span><span class="o">=</span><span class="n">src_figures</span><span class="p">,</span> <span class="n">close</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</pre></div>
+</div>
+</div></blockquote>
+<dl class="simple">
+<dt><strong>Why two versions?</strong></dt><dd><ul class="simple">
+<li><p>The <strong>standard plot</strong> allows direct comparisons.</p></li>
+<li><p>The <strong>log-scale plot</strong> enhances visualization of small <cite>fdot</cite> variations.</p></li>
+</ul>
+</dd>
+</dl>
+</div></blockquote>
+</section>
+<section id="id7">
+<h3>Adding VGB Sources to <cite>fdot</cite> Plot<a class="headerlink" href="#id7" title="Link to this heading"></a></h3>
+<p>The VGB catalog is overlaid on <cite>fdot</cite> plots for <strong>direct comparison</strong>.</p>
+<blockquote>
+<div><blockquote>
+<div><div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">output_path_vgb</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">src_figures</span><span class="si">}</span><span class="s2">/Prior_fdotvsf_VGB.png&quot;</span>
+<span class="n">visualizer</span><span class="o">.</span><span class="n">plot_fdot_with_vgb</span><span class="p">(</span><span class="n">frequencies</span><span class="p">,</span> <span class="n">fdot_bounds</span><span class="p">,</span> <span class="n">GBs</span><span class="p">,</span> <span class="n">output_path_vgb</span><span class="p">,</span> <span class="n">close</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</pre></div>
+</div>
+</div></blockquote>
+<dl class="simple">
+<dt><strong>Purpose</strong>:</dt><dd><ul class="simple">
+<li><p>Shows <strong>how detected sources align with known VGB sources</strong>.</p></li>
+</ul>
+</dd>
+</dl>
+</div></blockquote>
+<p>—</p>
+</section>
+<section id="plotting-amplitude-vs-frequency">
+<h3>Plotting Amplitude vs Frequency<a class="headerlink" href="#plotting-amplitude-vs-frequency" title="Link to this heading"></a></h3>
+<p>The script generates <strong>amplitude recovery plots</strong> for different teams.</p>
+<blockquote>
+<div><blockquote>
+<div><div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">output_path_ampl</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">src_figures</span><span class="si">}</span><span class="s2">/Prior_Amplvsf.png&quot;</span>
+<span class="n">visualizer</span><span class="o">.</span><span class="n">plot_amplitude_vs_frequency</span><span class="p">(</span><span class="n">frequencies</span><span class="p">,</span> <span class="n">A_Lowerbounds</span><span class="p">,</span> <span class="n">A_Upperbounds</span><span class="p">,</span> <span class="n">GBs</span><span class="p">,</span> <span class="n">output_path_ampl</span><span class="p">,</span> <span class="n">close</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</pre></div>
+</div>
+</div></blockquote>
+<p><strong>Illustrates the expected vs detected amplitude constraints</strong>.</p>
+</div></blockquote>
+</section>
+<section id="adding-vgb-sources-to-amplitude-plot">
+<h3>Adding VGB Sources to Amplitude Plot<a class="headerlink" href="#adding-vgb-sources-to-amplitude-plot" title="Link to this heading"></a></h3>
+<blockquote>
+<div><blockquote>
+<div><div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">output_path_vgb</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">src_figures</span><span class="si">}</span><span class="s2">/Prior_Amplvsf_VGB.png&quot;</span>
+<span class="n">visualizer</span><span class="o">.</span><span class="n">plot_amplitude_with_VGB</span><span class="p">(</span><span class="n">frequencies</span><span class="p">,</span> <span class="n">A_Lowerbounds</span><span class="p">,</span> <span class="n">A_Upperbounds</span><span class="p">,</span> <span class="n">GBs</span><span class="p">,</span> <span class="n">output_path_vgb</span><span class="p">,</span> <span class="n">close</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</pre></div>
+</div>
+</div></blockquote>
+<p><strong>Comparing the reference sources with detected signals</strong>.</p>
+</div></blockquote>
+<p>—</p>
+</section>
+<section id="plotting-beta-ecliptic-latitude-vs-frequency">
+<h3>Plotting Beta (Ecliptic Latitude) vs Frequency<a class="headerlink" href="#plotting-beta-ecliptic-latitude-vs-frequency" title="Link to this heading"></a></h3>
+<blockquote>
+<div><div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">output_path_ampl</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">src_figures</span><span class="si">}</span><span class="s2">/Prior_sinbetavsf.png&quot;</span>
+<span class="n">visualizer</span><span class="o">.</span><span class="n">plot_beta_vs_frequency</span><span class="p">(</span><span class="n">frequencies</span><span class="p">,</span> <span class="n">beta_Lowerbounds</span><span class="p">,</span> <span class="n">beta_Upperbounds</span><span class="p">,</span> <span class="n">GBs</span><span class="p">,</span> <span class="n">output_path_ampl</span><span class="p">,</span> <span class="n">close</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</pre></div>
+</div>
+</div></blockquote>
+</section>
+<section id="adding-vgb-sources-to-beta-plot">
+<h3>Adding VGB Sources to Beta Plot<a class="headerlink" href="#adding-vgb-sources-to-beta-plot" title="Link to this heading"></a></h3>
+<blockquote>
+<div><div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">output_path_vgb</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">src_figures</span><span class="si">}</span><span class="s2">/Prior_sinbetavsf_VGB.png&quot;</span>
+<span class="n">visualizer</span><span class="o">.</span><span class="n">plot_beta_with_VGB</span><span class="p">(</span><span class="n">frequencies</span><span class="p">,</span> <span class="n">beta_Lowerbounds</span><span class="p">,</span> <span class="n">beta_Upperbounds</span><span class="p">,</span> <span class="n">GBs</span><span class="p">,</span> <span class="n">output_path_vgb</span><span class="p">,</span> <span class="n">close</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</pre></div>
+</div>
+</div></blockquote>
+<p>—</p>
+</section>
+<section id="plotting-ecliptic-longitude-vs-frequency">
+<h3>Plotting λ (Ecliptic Longitude) vs Frequency<a class="headerlink" href="#plotting-ecliptic-longitude-vs-frequency" title="Link to this heading"></a></h3>
+<blockquote>
+<div><div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">output_path_ampl</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">src_figures</span><span class="si">}</span><span class="s2">/Prior_lambdavsf.png&quot;</span>
+<span class="n">visualizer</span><span class="o">.</span><span class="n">plot_lambda_vs_frequency</span><span class="p">(</span><span class="n">frequencies</span><span class="p">,</span> <span class="n">lambda_Lowerbounds</span><span class="p">,</span> <span class="n">lambda_Upperbounds</span><span class="p">,</span> <span class="n">lambda_Lowerbounds2</span><span class="p">,</span> <span class="n">lambda_Upperbounds2</span><span class="p">,</span> <span class="n">GBs</span><span class="p">,</span> <span class="n">output_path_ampl</span><span class="p">,</span> <span class="n">close</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</pre></div>
+</div>
+</div></blockquote>
+</section>
+<section id="adding-vgb-sources-to-plot">
+<h3>Adding VGB Sources to λ Plot<a class="headerlink" href="#adding-vgb-sources-to-plot" title="Link to this heading"></a></h3>
+<blockquote>
+<div><div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">output_path_vgb</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">src_figures</span><span class="si">}</span><span class="s2">/Prior_lambdavsf_VGB.png&quot;</span>
+<span class="n">visualizer</span><span class="o">.</span><span class="n">plot_lambda_with_VGB</span><span class="p">(</span><span class="n">frequencies</span><span class="p">,</span> <span class="n">lambda_Lowerbounds</span><span class="p">,</span> <span class="n">lambda_Upperbounds</span><span class="p">,</span> <span class="n">lambda_Lowerbounds2</span><span class="p">,</span> <span class="n">lambda_Upperbounds2</span><span class="p">,</span> <span class="n">GBs</span><span class="p">,</span> <span class="n">output_path_vgb</span><span class="p">,</span> <span class="n">close</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</pre></div>
+</div>
+</div></blockquote>
+<p>—</p>
+</section>
+<section id="plotting-inclination-vs-frequency">
+<h3>Plotting ψ (Inclination) vs Frequency<a class="headerlink" href="#plotting-inclination-vs-frequency" title="Link to this heading"></a></h3>
+<blockquote>
+<div><div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">output_path_ampl</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">src_figures</span><span class="si">}</span><span class="s2">/Prior_psivsf.png&quot;</span>
+<span class="n">visualizer</span><span class="o">.</span><span class="n">plot_psi_vs_frequency</span><span class="p">(</span><span class="n">frequencies</span><span class="p">,</span> <span class="n">psi_Lowerbounds</span><span class="p">,</span> <span class="n">psi_Upperbounds</span><span class="p">,</span> <span class="n">GBs</span><span class="p">,</span> <span class="n">output_path_ampl</span><span class="p">,</span> <span class="n">close</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</pre></div>
+</div>
+</div></blockquote>
+</section>
+<section id="id8">
+<h3>Adding VGB Sources to ψ Plot<a class="headerlink" href="#id8" title="Link to this heading"></a></h3>
+<blockquote>
+<div><div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">output_path_vgb</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">src_figures</span><span class="si">}</span><span class="s2">/Prior_psivsf_VGB.png&quot;</span>
+<span class="n">visualizer</span><span class="o">.</span><span class="n">plot_psi_with_VGB</span><span class="p">(</span><span class="n">frequencies</span><span class="p">,</span> <span class="n">psi_Lowerbounds</span><span class="p">,</span> <span class="n">psi_Upperbounds</span><span class="p">,</span> <span class="n">GBs</span><span class="p">,</span> <span class="n">output_path_vgb</span><span class="p">,</span> <span class="n">close</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</pre></div>
+</div>
+</div></blockquote>
+<p>—</p>
+</section>
+<section id="plotting-initial-phase-vs-frequency">
+<h3>Plotting φ (Initial Phase) vs Frequency<a class="headerlink" href="#plotting-initial-phase-vs-frequency" title="Link to this heading"></a></h3>
+<blockquote>
+<div><div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">output_path_ampl</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">src_figures</span><span class="si">}</span><span class="s2">/Prior_phivsf.png&quot;</span>
+<span class="n">visualizer</span><span class="o">.</span><span class="n">plot_phi_vs_frequency</span><span class="p">(</span><span class="n">frequencies</span><span class="p">,</span> <span class="n">phi_Lowerbounds</span><span class="p">,</span> <span class="n">phi_Upperbounds</span><span class="p">,</span> <span class="n">GBs</span><span class="p">,</span> <span class="n">output_path_ampl</span><span class="p">,</span> <span class="n">close</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</pre></div>
+</div>
+</div></blockquote>
+</section>
+<section id="id9">
+<h3>Adding VGB Sources to φ Plot<a class="headerlink" href="#id9" title="Link to this heading"></a></h3>
+<blockquote>
+<div><div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">output_path_vgb</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">src_figures</span><span class="si">}</span><span class="s2">/Prior_phivsf_VGB.png&quot;</span>
+<span class="n">visualizer</span><span class="o">.</span><span class="n">plot_phi_with_VGB</span><span class="p">(</span><span class="n">frequencies</span><span class="p">,</span> <span class="n">phi_Lowerbounds</span><span class="p">,</span> <span class="n">phi_Upperbounds</span><span class="p">,</span> <span class="n">GBs</span><span class="p">,</span> <span class="n">output_path_vgb</span><span class="p">,</span> <span class="n">close</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</pre></div>
+</div>
+</div></blockquote>
+<p>—</p>
+</section>
+</section>
+<section id="id10">
+<h2>Generating Histograms<a class="headerlink" href="#id10" title="Link to this heading"></a></h2>
+<p>The script generates <strong>histograms of chirp mass distributions</strong>.</p>
+<blockquote>
+<div><blockquote>
+<div><div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">output_path_histogram</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">src_figures</span><span class="si">}</span><span class="s2">/HistMassChirp.png&quot;</span>
+<span class="n">visualizer</span><span class="o">.</span><span class="n">plot_histogram_mass_chirp</span><span class="p">(</span><span class="n">MChirp_data</span><span class="p">,</span> <span class="n">GBs</span><span class="p">,</span> <span class="n">output_path_histogram</span><span class="p">,</span> <span class="n">close</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</pre></div>
+</div>
+</div></blockquote>
+<p><strong>Shows how the detected chirp mass values compare across teams</strong>.</p>
+</div></blockquote>
+<section id="comparing-detected-vs-injected-data">
+<h3>Comparing Detected vs Injected Data<a class="headerlink" href="#comparing-detected-vs-injected-data" title="Link to this heading"></a></h3>
+<blockquote>
+<div><blockquote>
+<div><div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">visualizer</span><span class="o">.</span><span class="n">plot_comparison_histograms</span><span class="p">(</span><span class="n">GBs</span><span class="p">,</span> <span class="n">src_figures</span><span class="p">,</span> <span class="n">close</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</pre></div>
+</div>
+</div></blockquote>
+<p><strong>Purpose</strong>: Highlights <strong>differences between detected and expected values</strong>.</p>
+</div></blockquote>
+<p>—</p>
+</section>
+</section>
+<section id="generating-interactive-bokeh-plots">
+<h2>Generating Interactive Bokeh Plots<a class="headerlink" href="#generating-interactive-bokeh-plots" title="Link to this heading"></a></h2>
+<p><strong>Creates interactive visualizations</strong> for SNR and amplitude comparisons.</p>
+<blockquote>
+<div><blockquote>
+<div><div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">sources_inj</span> <span class="o">=</span> <span class="n">visualizer</span><span class="o">.</span><span class="n">create_injection_source</span><span class="p">()</span>
+<span class="n">sources_GBs</span> <span class="o">=</span> <span class="n">visualizer</span><span class="o">.</span><span class="n">construct_individual_sources</span><span class="p">(</span><span class="n">GBs</span><span class="p">)</span>
+
+<span class="k">if</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">src_figures</span><span class="si">}</span><span class="s2">/Bokeh_Plot&quot;</span><span class="p">):</span>
+    <span class="n">os</span><span class="o">.</span><span class="n">makedirs</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">src_figures</span><span class="si">}</span><span class="s2">/Bokeh_Plot&quot;</span><span class="p">)</span>
+
+<span class="n">output_file_path</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">src_figures</span><span class="si">}</span><span class="s2">/Bokeh_Plot/SNR_vs_freq.html&quot;</span>
+<span class="n">visualizer</span><span class="o">.</span><span class="n">plot_snr_vs_frequency</span><span class="p">(</span><span class="n">sources_GBs</span><span class="p">,</span> <span class="n">output_file_path</span><span class="p">)</span>
+
+<span class="n">output_file_path</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">src_figures</span><span class="si">}</span><span class="s2">/Bokeh_Plot/Amplitude_Recoveries.html&quot;</span>
+<span class="n">visualizer</span><span class="o">.</span><span class="n">plot_amplitude_recoveries</span><span class="p">(</span><span class="n">sources_GBs</span><span class="p">,</span> <span class="n">sources_inj</span><span class="p">,</span> <span class="n">output_file_path</span><span class="p">)</span>
+</pre></div>
+</div>
+</div></blockquote>
+<dl class="simple">
+<dt><strong>Why Bokeh?</strong></dt><dd><ul class="simple">
+<li><p>Allows <strong>zooming, hovering, and filtering</strong> of data interactively.</p></li>
+</ul>
+</dd>
+</dl>
+</div></blockquote>
+<p>—</p>
+</section>
+<section id="computing-maximum-overlap-per-team">
+<h2>Computing Maximum Overlap Per Team<a class="headerlink" href="#computing-maximum-overlap-per-team" title="Link to this heading"></a></h2>
+<p>Each team’s <strong>maximum overlap value</strong> is extracted.</p>
+<blockquote>
+<div><blockquote>
+<div><div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">overlaps</span> <span class="o">=</span> <span class="p">{</span><span class="n">gb</span><span class="o">.</span><span class="n">team</span><span class="p">:</span> <span class="n">gb</span><span class="o">.</span><span class="n">get_max_overlap</span><span class="p">()</span> <span class="k">for</span> <span class="n">gb</span> <span class="ow">in</span> <span class="n">GBs</span><span class="p">}</span>
+</pre></div>
+</div>
+</div></blockquote>
+<dl class="simple">
+<dt><strong>What is an overlap?</strong></dt><dd><ul class="simple">
+<li><p>A metric comparing detected sources to injected signals.</p></li>
+</ul>
+</dd>
+</dl>
+</div></blockquote>
+<p>—</p>
+</section>
+<section id="final-snr-and-scatter-plot-analysis">
+<h2>Final SNR and Scatter Plot Analysis<a class="headerlink" href="#final-snr-and-scatter-plot-analysis" title="Link to this heading"></a></h2>
+<p>The script generates <strong>SNR-based visualizations</strong>.</p>
+<blockquote>
+<div><div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">if</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">src_figures</span><span class="si">}</span><span class="s2">/SNR&quot;</span><span class="p">):</span>
+    <span class="n">os</span><span class="o">.</span><span class="n">makedirs</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">src_figures</span><span class="si">}</span><span class="s2">/SNR&quot;</span><span class="p">)</span>
+<span class="n">visualizer</span><span class="o">.</span><span class="n">plot_snr_levels</span><span class="p">(</span><span class="n">GBs</span><span class="p">,</span> <span class="n">output_folder</span><span class="p">,</span> <span class="n">close</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</pre></div>
+</div>
+</div></blockquote>
+<section id="id11">
+<h3>Generating Scatter Plots<a class="headerlink" href="#id11" title="Link to this heading"></a></h3>
+<blockquote>
+<div><blockquote>
+<div><div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">visualizer</span><span class="o">.</span><span class="n">plot_snr_scatter</span><span class="p">(</span><span class="n">GBs</span><span class="p">,</span> <span class="n">output_folder</span><span class="p">,</span> <span class="n">close</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</pre></div>
+</div>
+</div></blockquote>
+<p><strong>Purpose</strong>: Shows the relationship between <strong>SNR and amplitude recovery</strong>.</p>
+</div></blockquote>
+<p>—</p>
+</section>
+</section>
+<section id="overlap-analysis">
+<h2>Overlap Analysis<a class="headerlink" href="#overlap-analysis" title="Link to this heading"></a></h2>
+<p>The script computes <strong>signal-to-noise ratio (SNR) overlap metrics</strong>, which evaluate how well the detected signals match the injected ones.</p>
+<section id="computing-overlap-thresholds">
+<h3>Computing Overlap Thresholds<a class="headerlink" href="#computing-overlap-thresholds" title="Link to this heading"></a></h3>
+<p>The script defines <strong>six threshold values</strong> to classify the overlap levels.</p>
+<blockquote>
+<div><blockquote>
+<div><div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">output_folder</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">src_figures</span><span class="si">}</span><span class="s2">/SNR/Overlap_thresh/&quot;</span>
+<span class="k">if</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">output_folder</span><span class="p">):</span> <span class="n">os</span><span class="o">.</span><span class="n">makedirs</span><span class="p">(</span><span class="n">output_folder</span><span class="p">)</span>
+
+<span class="n">thresh</span> <span class="o">=</span> <span class="p">[</span><span class="mf">0.1</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.75</span><span class="p">,</span> <span class="mf">0.9</span><span class="p">,</span> <span class="mf">0.99</span><span class="p">,</span> <span class="mf">0.999</span><span class="p">]</span>
+<span class="n">name_thresh</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;0.1&#39;</span><span class="p">,</span> <span class="s1">&#39;0.5&#39;</span><span class="p">,</span> <span class="s1">&#39;0.75&#39;</span><span class="p">,</span> <span class="s1">&#39;0.9&#39;</span><span class="p">,</span> <span class="s1">&#39;0.99&#39;</span><span class="p">,</span> <span class="s1">&#39;0.999&#39;</span><span class="p">]</span>
+
+<span class="n">SNR_Overlap</span> <span class="o">=</span> <span class="n">visualizer</span><span class="o">.</span><span class="n">plot_snr_overlap</span><span class="p">(</span><span class="n">GBs</span><span class="p">,</span> <span class="n">output_folder</span><span class="p">,</span> <span class="n">thresh</span><span class="p">,</span> <span class="n">close</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</pre></div>
+</div>
+</div></blockquote>
+<dl class="simple">
+<dt><strong>Threshold values (`thresh`)</strong>:</dt><dd><ul class="simple">
+<li><p><cite>0.1</cite>: Loose detection criteria.</p></li>
+<li><p><cite>0.5</cite>: Medium overlap.</p></li>
+<li><p><cite>0.75, 0.9, 0.99, 0.999</cite>: Strict matching.</p></li>
+</ul>
+</dd>
+<dt><strong>Functionality</strong>:</dt><dd><dl class="simple">
+<dt><strong>`visualizer.plot_snr_overlap(GBs, output_folder, thresh, close=True)`</strong>:</dt><dd><ul class="simple">
+<li><p>Computes overlap statistics for each team.</p></li>
+<li><p>Saves the results in <strong>SNR/Overlap_thresh/</strong>.</p></li>
+</ul>
+</dd>
+</dl>
+</dd>
+</dl>
+</div></blockquote>
+<p>—</p>
+</section>
+<section id="generating-overlap-histograms">
+<h3>Generating Overlap Histograms<a class="headerlink" href="#generating-overlap-histograms" title="Link to this heading"></a></h3>
+<p>The script generates <strong>bar plots</strong> to show how many detections satisfy each overlap threshold.</p>
+<blockquote>
+<div><div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">output_folder</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">src_figures</span><span class="si">}</span><span class="s2">/SNR/Hist&quot;</span>
+<span class="k">if</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">output_folder</span><span class="p">):</span> <span class="n">os</span><span class="o">.</span><span class="n">makedirs</span><span class="p">(</span><span class="n">output_folder</span><span class="p">)</span>
+
+<span class="n">visualizer</span><span class="o">.</span><span class="n">plot_snr_overlap_histograms</span><span class="p">(</span><span class="n">SNR_Overlap</span><span class="p">,</span> <span class="n">output_folder</span><span class="p">,</span> <span class="n">name_thresh</span><span class="p">,</span> <span class="n">GBs</span><span class="p">,</span> <span class="n">close</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</pre></div>
+</div>
+<dl class="simple">
+<dt><strong>Why histograms?</strong></dt><dd><ul class="simple">
+<li><p>To <strong>visualize the distribution of overlap values</strong> across teams.</p></li>
+<li><p>Helps analyze <strong>which thresholds have the most detections</strong>.</p></li>
+</ul>
+</dd>
+</dl>
+</div></blockquote>
+<p>—</p>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="Normal_Test.html" class="btn btn-neutral float-left" title="Normal_Test Documentation" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="Convergence.html" class="btn btn-neutral float-right" title="Convergence Analysis Documentation" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2024, Guillaume Boileau.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

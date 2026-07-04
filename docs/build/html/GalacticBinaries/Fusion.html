@@ -1,0 +1,1450 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fusion.py and main_fusion.py &mdash; CATpyLISA 0.1.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=19f00094" />
+
+  
+  <!--[if lt IE 9]>
+    <script src="../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script src="../_static/jquery.js?v=5d32c60e"></script>
+        <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+        <script src="../_static/documentation_options.js?v=01f34227"></script>
+        <script src="../_static/doctools.js?v=9bcbadda"></script>
+        <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Fusion_VGB" href="Fusion_VGB.html" />
+    <link rel="prev" title="Generate_sky_map" href="Generate_sky_map.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            CATpyLISA
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="Check_VGB.html">CheckVBFusion Class Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Check_VGB.html#main-script-workflow">Main Script Workflow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="compute_overlap_statistics.html">Compute Overlap Statistics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Sangria_Analysis.html">Sangria Analysis Module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Sangria_Analysis.html#spectral-and-noise-analysis">Spectral and Noise Analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Main_Sangria_Analysis.html">Main Script for Sangria Analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gbeval.html">gbeval Module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Sky_map.html">Sky_map</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Generate_sky_map.html">Generate_sky_map</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Fusion.py and main_fusion.py</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#purpose-and-scope">Purpose and Scope</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#fusion-py">Fusion.py</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#core-features">Core Features</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#fusionprocessor-methods">FusionProcessor Methods</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#init">__init__</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#set-visualization-params">_set_visualization_params</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#load-catalog">load_catalog</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#s2forinj">S2forINJ</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#s2forcat">S2forCat</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#compare-catalogs">compare_catalogs</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#check-overlap">_check_overlap</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#find-duplicates">_find_duplicates</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#std12">STD12</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#upperlimit">upperlimit</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#lowerlimit">lowerlimit</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#mean-std-cat">Mean_STD_Cat</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#delatedmultiple">delatedmultiple</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#make-plot-1-2">make_plot_1_2</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#make-plot-12-3">make_plot_12_3</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#patch-index-overlap">Patch_Index_Overlap</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#compare-catalogs-overlap">compare_catalogs_overlap</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#compare-catalogs-overlap-only">compare_catalogs_overlap_Only</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#compare-catalogs-overlap-only-combine">compare_catalogs_overlap_Only_Combine</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#compare-catalogs-overlap-combine">compare_catalogs_overlap_Combine</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#generate-plots">generate_plots</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#generate-3sub-plots">generate_3sub_plots</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#latex-from-parameter-name">latex_from_parameter_name</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#name-to-df">name_to_df</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#team-to-name">team_to_name</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#scale-params-error">scale_params_error</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#scale-params">scale_params</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id1">check_overlap</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id2">find_duplicates</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id3">STD12</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id4">upperlimit</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id5">lowerlimit</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id6">Mean_STD_Cat</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id7">delatedmultiple</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#main-fusion-py">main_fusion.py</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#overview">Overview</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#workflow">Workflow</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#advanced-workflow">Advanced Workflow</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#results-and-outputs">Results and Outputs</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#data-organization">Data Organization</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#input-data">Input Data</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#output-data">Output Data</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#folder-structure">Folder Structure</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#glossary">Glossary</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#conclusion">Conclusion</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="Fusion_VGB.html">Fusion_VGB</a></li>
+<li class="toctree-l1"><a class="reference internal" href="GMM.html">GMM Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Map_Sky.html">MapSky Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Prior.html">Prior Module Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Normal_Test.html">Normal_Test Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Visualization.html">Visualization Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Convergence.html">Convergence Analysis Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Posterior.html">Posterior Analysis Documentation</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../MassiveBinariesBlackHoles/visualization_mbhb.html">VisualizationMBHB Module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../MassiveBinariesBlackHoles/Run_fusion_MBHB.html">RunFusion Module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../MassiveBinariesBlackHoles/mbhb_catalog_handler.html">MBHBCatalogHandler</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../MassiveBinariesBlackHoles/mbhbCatalogFusion.html">MBHB Catalog Processor</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../MassiveBinariesBlackHoles/mbhbeval.html">MBHB Evaluation</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">CATpyLISA</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Fusion.py and main_fusion.py</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/GalacticBinaries/Fusion.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="fusion-py-and-main-fusion-py">
+<h1>Fusion.py and main_fusion.py<a class="headerlink" href="#fusion-py-and-main-fusion-py" title="Link to this heading"></a></h1>
+<section id="purpose-and-scope">
+<h2>Purpose and Scope<a class="headerlink" href="#purpose-and-scope" title="Link to this heading"></a></h2>
+<p>The <cite>Fusion.py</cite> module and the <cite>main_fusion.py</cite> script form an essential part of an astrophysical data analysis framework. These components enable researchers to identify overlapping entries between catalogs, clean merged results, and generate visualizations for in-depth analysis.</p>
+</section>
+<section id="fusion-py">
+<h2>Fusion.py<a class="headerlink" href="#fusion-py" title="Link to this heading"></a></h2>
+<p>The <cite>Fusion.py</cite> module contains the core logic for comparing and merging catalogs, as well as generating visualizations. It is highly modular and allows users to customize thresholds, parameters, and comparison strategies.</p>
+<section id="core-features">
+<h3>Core Features<a class="headerlink" href="#core-features" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p><strong>Multi-Catalog Comparison</strong>:
+Enables comparisons between two or three catalogs, producing merged results with overlap scores.</p></li>
+<li><p><strong>Data Cleaning</strong>:
+Removes duplicates and redundant entries in merged results, ensuring clean and consistent datasets.</p></li>
+<li><p><strong>Visualizations</strong>:
+Produces scatter plots, parameter-specific distributions, and recovery rate visualizations to help interpret the overlap results.</p></li>
+<li><p><strong>Threshold-Based Filtering</strong>:
+Supports thresholds like signal-to-noise ratio (SNR) and standard deviations for precise filtering during comparisons.</p></li>
+</ul>
+</section>
+<section id="fusionprocessor-methods">
+<h3>FusionProcessor Methods<a class="headerlink" href="#fusionprocessor-methods" title="Link to this heading"></a></h3>
+<p>The <cite>Fusion.py</cite> module centers around the <cite>FusionProcessor</cite> class, which provides the following methods:</p>
+<section id="init">
+<h4>__init__<a class="headerlink" href="#init" title="Link to this heading"></a></h4>
+<p>Initializes the <cite>FusionProcessor</cite> class, setting up the working directories, source folders, and visualization parameters.</p>
+<p><strong>Purpose</strong>:
+This method ensures that the processor is properly configured with paths for input data, results storage, and visualizations. Additionally, it calls the <cite>_set_visualization_params</cite> method to establish consistent plotting styles.</p>
+<dl class="simple">
+<dt><strong>Parameters</strong>:</dt><dd><ul class="simple">
+<li><p><cite>workdir</cite> (str): Path to the working directory where data and results are stored.</p></li>
+<li><p><cite>src_folder</cite> (str): Path to the folder containing input data.</p></li>
+<li><p><cite>fusion_folder</cite> (str): Path to the folder where fusion results will be saved.</p></li>
+</ul>
+</dd>
+<dt><strong>Returns</strong>:</dt><dd><ul class="simple">
+<li><p>None.</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Internal Details</strong>:
+The <cite>__init__</cite> method creates essential directories if they do not already exist. This ensures that the workflow is not interrupted due to missing paths.</p>
+<dl>
+<dt><strong>Example</strong>:</dt><dd><div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Initialize the FusionProcessor</span>
+<span class="n">fusion</span> <span class="o">=</span> <span class="n">FusionProcessor</span><span class="p">(</span>
+    <span class="n">workdir</span><span class="o">=</span><span class="s2">&quot;/path/to/workdir&quot;</span><span class="p">,</span>
+    <span class="n">src_folder</span><span class="o">=</span><span class="s2">&quot;/path/to/src_folder&quot;</span><span class="p">,</span>
+    <span class="n">fusion_folder</span><span class="o">=</span><span class="s2">&quot;/path/to/fusion_results&quot;</span>
+<span class="p">)</span>
+
+<span class="c1"># Verify the initialized paths</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Working directory: </span><span class="si">{</span><span class="n">fusion</span><span class="o">.</span><span class="n">workdir</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Fusion folder: </span><span class="si">{</span><span class="n">fusion</span><span class="o">.</span><span class="n">fusion_folder</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</section>
+<section id="set-visualization-params">
+<h4>_set_visualization_params<a class="headerlink" href="#set-visualization-params" title="Link to this heading"></a></h4>
+<p>Configures default visualization settings, such as font sizes, LaTeX compatibility, and figure dimensions.</p>
+<p><strong>Purpose</strong>:
+This method ensures that all plots have a consistent and professional appearance, making them suitable for presentations or publications.</p>
+<dl class="simple">
+<dt><strong>Parameters</strong>:</dt><dd><ul class="simple">
+<li><p>None.</p></li>
+</ul>
+</dd>
+<dt><strong>Returns</strong>:</dt><dd><ul class="simple">
+<li><p>None.</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Internal Details</strong>:
+Sets global <cite>matplotlib</cite> parameters, including font sizes, LaTeX settings, and figure sizes. This guarantees that all visualizations generated by the <cite>FusionProcessor</cite> adhere to a uniform style.</p>
+<dl>
+<dt><strong>Example</strong>:</dt><dd><div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Automatically applied during initialization</span>
+<span class="n">fusion</span><span class="o">.</span><span class="n">_set_visualization_params</span><span class="p">()</span>
+
+<span class="c1"># All plots will now have consistent styling</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</section>
+<section id="load-catalog">
+<h4>load_catalog<a class="headerlink" href="#load-catalog" title="Link to this heading"></a></h4>
+<p>Loads a catalog from a CSV file or generates it using a <cite>GBEval</cite> object if the file is missing.</p>
+<p><strong>Purpose</strong>:
+To provide a structured DataFrame for further processing. This method ensures that the catalog is either loaded from an existing file or created from a <cite>GBEval</cite> object.</p>
+<dl class="simple">
+<dt><strong>Parameters</strong>:</dt><dd><ul class="simple">
+<li><p><cite>name</cite> (str): The name of the catalog to load (e.g., <cite>“APC”</cite> or <cite>“USA”</cite>).</p></li>
+<li><p><cite>gbeval</cite> (GBEval): A <cite>GBEval</cite> object used to generate the catalog if the file is not found.</p></li>
+</ul>
+</dd>
+<dt><strong>Returns</strong>:</dt><dd><ul class="simple">
+<li><p><cite>DataFrame</cite>: A Pandas DataFrame containing the catalog data.</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Internal Details</strong>:
+If the specified catalog file is missing, this method uses the <cite>gbeval</cite> object to generate the catalog, which is then saved as a CSV file for future use.</p>
+<dl>
+<dt><strong>Example</strong>:</dt><dd><div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Load the APC catalog</span>
+<span class="n">catalogue_APC</span> <span class="o">=</span> <span class="n">fusion</span><span class="o">.</span><span class="n">load_catalog</span><span class="p">(</span><span class="s2">&quot;APC&quot;</span><span class="p">,</span> <span class="n">gbeval_apc</span><span class="p">)</span>
+
+<span class="c1"># Display the first few rows of the catalog</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">catalogue_APC</span><span class="o">.</span><span class="n">head</span><span class="p">())</span>
+
+<span class="c1"># If the catalog file is missing, it will be generated using gbeval_apc</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</section>
+<section id="s2forinj">
+<h4>S2forINJ<a class="headerlink" href="#s2forinj" title="Link to this heading"></a></h4>
+<p>Extracts specific injection data from a catalog based on a given index.</p>
+<p><strong>Purpose</strong>:
+This method retrieves all parameters for a specific injected signal, facilitating further analysis or comparison with catalog results.</p>
+<dl class="simple">
+<dt><strong>Parameters</strong>:</dt><dd><ul class="simple">
+<li><p><cite>index</cite> (int): The index of the desired injection in the catalog.</p></li>
+</ul>
+</dd>
+<dt><strong>Returns</strong>:</dt><dd><ul class="simple">
+<li><p><cite>dict</cite>: A dictionary containing the parameters and values for the specified injection, such as <cite>Amplitude</cite>, <cite>Frequency</cite>, and <cite>SNR</cite>.</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Internal Details</strong>:
+The method reads the relevant row from the <cite>dfINJ</cite> DataFrame and converts it into a structured dictionary. This allows for easy integration with other functions requiring injection data.</p>
+<dl>
+<dt><strong>Example</strong>:</dt><dd><div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Retrieve the data for the 5th injection</span>
+<span class="n">injection_data</span> <span class="o">=</span> <span class="n">fusion</span><span class="o">.</span><span class="n">S2forINJ</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span>
+
+<span class="c1"># Access specific parameters</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Amplitude: </span><span class="si">{</span><span class="n">injection_data</span><span class="p">[</span><span class="s1">&#39;Amplitude&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Frequency: </span><span class="si">{</span><span class="n">injection_data</span><span class="p">[</span><span class="s1">&#39;Frequency&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;SNR: </span><span class="si">{</span><span class="n">injection_data</span><span class="p">[</span><span class="s1">&#39;snr&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</section>
+<section id="s2forcat">
+<h4>S2forCat<a class="headerlink" href="#s2forcat" title="Link to this heading"></a></h4>
+<p>Extracts data for a specific entry from a catalog at a given index.</p>
+<p><strong>Purpose</strong>:
+To convert catalog row data into a structured dictionary for streamlined processing and analysis.</p>
+<dl class="simple">
+<dt><strong>Parameters</strong>:</dt><dd><ul class="simple">
+<li><p><cite>Cat</cite> (DataFrame): The catalog as a Pandas DataFrame.</p></li>
+<li><p><cite>index</cite> (int): The index of the desired entry in the catalog.</p></li>
+</ul>
+</dd>
+<dt><strong>Returns</strong>:</dt><dd><ul class="simple">
+<li><p><cite>dict</cite>: A dictionary containing all relevant parameters for the specified catalog entry, including its <cite>Amplitude</cite>, <cite>Frequency</cite>, <cite>fdot</cite>, and more.</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Internal Details</strong>:
+The method reads a row from the catalog and formats it as a dictionary, making it compatible with other comparison and visualization functions.</p>
+<dl>
+<dt><strong>Example</strong>:</dt><dd><div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Extract data for the 3rd entry in the APC catalog</span>
+<span class="n">entry_data</span> <span class="o">=</span> <span class="n">fusion</span><span class="o">.</span><span class="n">S2forCat</span><span class="p">(</span><span class="n">catalogue_APC</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>
+
+<span class="c1"># Print specific parameter values</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Amplitude: </span><span class="si">{</span><span class="n">entry_data</span><span class="p">[</span><span class="s1">&#39;Amplitude&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Frequency: </span><span class="si">{</span><span class="n">entry_data</span><span class="p">[</span><span class="s1">&#39;Frequency&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</section>
+<section id="compare-catalogs">
+<h4>compare_catalogs<a class="headerlink" href="#compare-catalogs" title="Link to this heading"></a></h4>
+<p>Compares two catalogs based on specific parameters and thresholds, identifying overlapping entries.</p>
+<p><strong>Purpose</strong>:
+To merge data from two catalogs by checking overlaps in key parameters such as <cite>Frequency</cite> or <cite>Amplitude</cite>.</p>
+<dl class="simple">
+<dt><strong>Parameters</strong>:</dt><dd><ul class="simple">
+<li><p><cite>cat1</cite> (DataFrame): The first catalog to compare.</p></li>
+<li><p><cite>cat2</cite> (DataFrame): The second catalog to compare.</p></li>
+<li><p><cite>Params_set</cite> (list): List of parameters to compare (e.g., <cite>[“Frequency”, “Amplitude”]</cite>).</p></li>
+<li><p><cite>Nb_std</cite> (int): Number of standard deviations to use as a threshold for overlap detection.</p></li>
+</ul>
+</dd>
+<dt><strong>Returns</strong>:</dt><dd><ul class="simple">
+<li><p><cite>DataFrame</cite>: A merged DataFrame containing the overlapping entries and their indices from both catalogs.</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Internal Details</strong>:
+The method iterates through all entries in <cite>cat1</cite> and compares them to <cite>cat2</cite> based on the given <cite>Params_set</cite>. It calculates whether entries overlap using statistical thresholds and records the results in a new DataFrame.</p>
+<dl>
+<dt><strong>Example</strong>:</dt><dd><div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">catalogue_APC</span> <span class="o">=</span> <span class="n">fusion</span><span class="o">.</span><span class="n">load_catalog</span><span class="p">(</span><span class="s2">&quot;APC&quot;</span><span class="p">,</span> <span class="n">gbeval_apc</span><span class="p">)</span>
+<span class="n">catalogue_USA</span> <span class="o">=</span> <span class="n">fusion</span><span class="o">.</span><span class="n">load_catalog</span><span class="p">(</span><span class="s2">&quot;USA&quot;</span><span class="p">,</span> <span class="n">gbeval_usa</span><span class="p">)</span>
+<span class="n">merged_results</span> <span class="o">=</span> <span class="n">fusion</span><span class="o">.</span><span class="n">compare_catalogs</span><span class="p">(</span>
+    <span class="n">cat1</span><span class="o">=</span><span class="n">catalogue_APC</span><span class="p">,</span>
+    <span class="n">cat2</span><span class="o">=</span><span class="n">catalogue_USA</span><span class="p">,</span>
+    <span class="n">Params_set</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;Frequency&quot;</span><span class="p">,</span> <span class="s2">&quot;Amplitude&quot;</span><span class="p">],</span>
+    <span class="n">Nb_std</span><span class="o">=</span><span class="mi">3</span>
+<span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">merged_results</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</section>
+<section id="check-overlap">
+<h4>_check_overlap<a class="headerlink" href="#check-overlap" title="Link to this heading"></a></h4>
+<p>Checks if two values with associated errors overlap within a given threshold.</p>
+<p><strong>Purpose</strong>:
+To determine whether two intervals defined by their centers and errors overlap. This is essential for catalog comparisons where parameter uncertainties are considered.</p>
+<dl class="simple">
+<dt><strong>Parameters</strong>:</dt><dd><ul class="simple">
+<li><p><cite>interval1</cite> (tuple): A tuple containing the center and error of the first interval, e.g., <cite>(center1, error1)</cite>.</p></li>
+<li><p><cite>interval2</cite> (tuple): A tuple containing the center and error of the second interval, e.g., <cite>(center2, error2)</cite>.</p></li>
+</ul>
+</dd>
+<dt><strong>Returns</strong>:</dt><dd><ul class="simple">
+<li><p><cite>bool</cite>: True if the two intervals overlap, False otherwise.</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Internal Details</strong>:
+The function uses a simple mathematical condition to check whether the intervals intersect by comparing the ranges defined by their centers and errors.</p>
+<dl>
+<dt><strong>Example</strong>:</dt><dd><div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">overlap_detected</span> <span class="o">=</span> <span class="n">fusion</span><span class="o">.</span><span class="n">_check_overlap</span><span class="p">(</span>
+    <span class="n">interval1</span><span class="o">=</span><span class="p">(</span><span class="mf">10.5</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">),</span>
+    <span class="n">interval2</span><span class="o">=</span><span class="p">(</span><span class="mf">10.7</span><span class="p">,</span> <span class="mf">0.2</span><span class="p">)</span>
+<span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">overlap_detected</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</section>
+<section id="find-duplicates">
+<h4>_find_duplicates<a class="headerlink" href="#find-duplicates" title="Link to this heading"></a></h4>
+<p>Identifies duplicate values in a list and returns their indices.</p>
+<p><strong>Purpose</strong>:
+To help clean data by identifying and grouping duplicate entries within a list.</p>
+<dl class="simple">
+<dt><strong>Parameters</strong>:</dt><dd><ul class="simple">
+<li><p><cite>lst</cite> (list): A list of values to check for duplicates.</p></li>
+</ul>
+</dd>
+<dt><strong>Returns</strong>:</dt><dd><ul class="simple">
+<li><p><cite>dict</cite>: A dictionary where each key is a duplicate value, and the corresponding value is a list of indices where the duplicate occurs.</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Internal Details</strong>:
+The method iterates over the list and counts occurrences of each value, recording the indices of duplicates.</p>
+<dl>
+<dt><strong>Example</strong>:</dt><dd><div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">values</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">5</span><span class="p">]</span>
+<span class="n">duplicates</span> <span class="o">=</span> <span class="n">fusion</span><span class="o">.</span><span class="n">find_duplicates</span><span class="p">(</span><span class="n">values</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">duplicates</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</section>
+<section id="std12">
+<h4>STD12<a class="headerlink" href="#std12" title="Link to this heading"></a></h4>
+<p>Computes the combined standard deviation for two values.</p>
+<p><strong>Purpose</strong>:
+To calculate the root-mean-square (RMS) standard deviation for two independent measurements.</p>
+<dl class="simple">
+<dt><strong>Parameters</strong>:</dt><dd><ul class="simple">
+<li><p><cite>STD1</cite> (float): The standard deviation of the first measurement.</p></li>
+<li><p><cite>STD2</cite> (float): The standard deviation of the second measurement.</p></li>
+</ul>
+</dd>
+<dt><strong>Returns</strong>:</dt><dd><ul class="simple">
+<li><p><cite>float</cite>: The combined standard deviation.</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Internal Details</strong>:
+The RMS formula is used to combine the two standard deviations:
+<cite>RMS = sqrt((STD1**2 + STD2**2) / 2)</cite></p>
+<dl>
+<dt><strong>Example</strong>:</dt><dd><div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">combined_std</span> <span class="o">=</span> <span class="n">fusion</span><span class="o">.</span><span class="n">STD12</span><span class="p">(</span><span class="n">STD1</span><span class="o">=</span><span class="mf">0.05</span><span class="p">,</span> <span class="n">STD2</span><span class="o">=</span><span class="mf">0.07</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">combined_std</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</section>
+<section id="upperlimit">
+<h4>upperlimit<a class="headerlink" href="#upperlimit" title="Link to this heading"></a></h4>
+<p>Calculates the upper limit of two intervals.</p>
+<p><strong>Purpose</strong>:
+To compute the maximum upper bound between two intervals defined by their centers and errors.</p>
+<dl class="simple">
+<dt><strong>Parameters</strong>:</dt><dd><ul class="simple">
+<li><p><cite>mean1</cite> (float): The center of the first interval.</p></li>
+<li><p><cite>std1</cite> (float): The error of the first interval.</p></li>
+<li><p><cite>mean2</cite> (float): The center of the second interval.</p></li>
+<li><p><cite>std2</cite> (float): The error of the second interval.</p></li>
+</ul>
+</dd>
+<dt><strong>Returns</strong>:</dt><dd><ul class="simple">
+<li><p><cite>float</cite>: The upper limit of the two intervals.</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Internal Details</strong>:
+The upper limit is computed as the maximum value of <cite>mean1 + std1</cite> and <cite>mean2 + std2</cite>.</p>
+<dl>
+<dt><strong>Example</strong>:</dt><dd><div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">upper</span> <span class="o">=</span> <span class="n">fusion</span><span class="o">.</span><span class="n">upperlimit</span><span class="p">(</span><span class="n">mean1</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">std1</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span> <span class="n">mean2</span><span class="o">=</span><span class="mf">9.8</span><span class="p">,</span> <span class="n">std2</span><span class="o">=</span><span class="mf">0.7</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">upper</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</section>
+<section id="lowerlimit">
+<h4>lowerlimit<a class="headerlink" href="#lowerlimit" title="Link to this heading"></a></h4>
+<p>Calculates the lower limit of two intervals.</p>
+<p><strong>Purpose</strong>:
+To compute the minimum lower bound between two intervals defined by their centers and errors.</p>
+<dl class="simple">
+<dt><strong>Parameters</strong>:</dt><dd><ul class="simple">
+<li><p><cite>mean1</cite> (float): The center of the first interval.</p></li>
+<li><p><cite>std1</cite> (float): The error of the first interval.</p></li>
+<li><p><cite>mean2</cite> (float): The center of the second interval.</p></li>
+<li><p><cite>std2</cite> (float): The error of the second interval.</p></li>
+</ul>
+</dd>
+<dt><strong>Returns</strong>:</dt><dd><ul class="simple">
+<li><p><cite>float</cite>: The lower limit of the two intervals.</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Internal Details</strong>:
+The lower limit is computed as the minimum value of <cite>mean1 - std1</cite> and <cite>mean2 - std2</cite>.</p>
+<dl>
+<dt><strong>Example</strong>:</dt><dd><div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">lower</span> <span class="o">=</span> <span class="n">fusion</span><span class="o">.</span><span class="n">lowerlimit</span><span class="p">(</span><span class="n">mean1</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">std1</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span> <span class="n">mean2</span><span class="o">=</span><span class="mf">9.8</span><span class="p">,</span> <span class="n">std2</span><span class="o">=</span><span class="mf">0.7</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">lower</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</section>
+<section id="mean-std-cat">
+<h4>Mean_STD_Cat<a class="headerlink" href="#mean-std-cat" title="Link to this heading"></a></h4>
+<p>Calculates the mean and combined errors for two catalog entries.</p>
+<p><strong>Purpose</strong>:
+To merge two catalog entries by averaging their parameter values and computing their combined standard deviations.</p>
+<dl class="simple">
+<dt><strong>Parameters</strong>:</dt><dd><ul class="simple">
+<li><p><cite>input_cat1</cite> (dict): The first catalog entry, containing parameter values and errors.</p></li>
+<li><p><cite>input_cat2</cite> (dict): The second catalog entry, containing parameter values and errors.</p></li>
+</ul>
+</dd>
+<dt><strong>Returns</strong>:</dt><dd><ul class="simple">
+<li><p><cite>dict</cite>: A dictionary containing the averaged parameters, combined errors, and calculated limits.</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Internal Details</strong>:
+For each parameter, the mean value is computed, and the errors are combined using the <cite>STD12</cite> function. The upper and lower limits are also calculated.</p>
+<dl>
+<dt><strong>Example</strong>:</dt><dd><div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">merged_entry</span> <span class="o">=</span> <span class="n">fusion</span><span class="o">.</span><span class="n">Mean_STD_Cat</span><span class="p">(</span><span class="n">entry1</span><span class="p">,</span> <span class="n">entry2</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">merged_entry</span><span class="p">[</span><span class="s2">&quot;Amplitude&quot;</span><span class="p">])</span>  <span class="c1"># Averaged amplitude</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">merged_entry</span><span class="p">[</span><span class="s2">&quot;Error_Amplitude&quot;</span><span class="p">])</span>  <span class="c1"># Combined error for amplitude</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</section>
+<section id="delatedmultiple">
+<h4>delatedmultiple<a class="headerlink" href="#delatedmultiple" title="Link to this heading"></a></h4>
+<p>Removes duplicate entries from a catalog based on overlap scores.</p>
+<p><strong>Purpose</strong>:
+To clean a catalog by retaining only the most significant entry among duplicates.</p>
+<dl class="simple">
+<dt><strong>Parameters</strong>:</dt><dd><ul class="simple">
+<li><p><cite>srcload</cite> (str): Path to the CSV file containing the catalog to clean.</p></li>
+<li><p><cite>levelFusion</cite> (str): Fusion level to determine how duplicates are identified (e.g., <cite>“1_2”</cite> or <cite>“12_3”</cite>).</p></li>
+</ul>
+</dd>
+<dt><strong>Returns</strong>:</dt><dd><ul class="simple">
+<li><p>None. The cleaned catalog is saved to the same file.</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Internal Details</strong>:
+The function identifies duplicate entries based on the <cite>Index</cite> and <cite>Overlap</cite> columns, keeping the entry with the highest overlap score.</p>
+<dl>
+<dt><strong>Example</strong>:</dt><dd><div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">fusion</span><span class="o">.</span><span class="n">delatedmultiple</span><span class="p">(</span><span class="n">srcload</span><span class="o">=</span><span class="s2">&quot;/path/to/catalog.csv&quot;</span><span class="p">,</span> <span class="n">levelFusion</span><span class="o">=</span><span class="s2">&quot;1_2&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</section>
+<section id="make-plot-1-2">
+<h4>make_plot_1_2<a class="headerlink" href="#make-plot-1-2" title="Link to this heading"></a></h4>
+<p>Generates scatter plots for visualizing the comparison between two catalogs.</p>
+<p><strong>Purpose</strong>:
+To provide a visual representation of the overlap between two catalogs, highlighting key parameters like <cite>Frequency</cite> and <cite>Amplitude</cite>.</p>
+<dl>
+<dt><strong>Parameters</strong>:</dt><dd><ul class="simple">
+<li><p><cite>srcsave</cite> (str): Directory where the plots will be saved.</p></li>
+<li><p><cite>catalogue_1</cite> (list): The first catalog being compared.</p></li>
+<li><p><cite>name_1</cite> (str): Name of the first catalog.</p></li>
+<li><p><cite>catalogue_2</cite> (list): The second catalog being compared.</p></li>
+<li><p><cite>name_2</cite> (str): Name of the second catalog.</p></li>
+<li><p><cite>Cat_1_2</cite> (DataFrame): DataFrame containing the merged results.</p></li>
+<li><p><cite>save_string</cite> (str): File name suffix for saving the plots.</p></li>
+</ul>
+</dd>
+<dt><strong>Returns</strong>:</dt><dd><ul class="simple">
+<li><p>None.</p></li>
+</ul>
+</dd>
+<dt><strong>Example</strong>:</dt><dd><div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">fusion</span><span class="o">.</span><span class="n">make_plot_1_2</span><span class="p">(</span>
+    <span class="n">srcsave</span><span class="o">=</span><span class="s2">&quot;/path/to/plots&quot;</span><span class="p">,</span>
+    <span class="n">catalogue_1</span><span class="o">=</span><span class="n">catalogue_APC</span><span class="p">,</span>
+    <span class="n">name_1</span><span class="o">=</span><span class="s2">&quot;APC&quot;</span><span class="p">,</span>
+    <span class="n">catalogue_2</span><span class="o">=</span><span class="n">catalogue_USA</span><span class="p">,</span>
+    <span class="n">name_2</span><span class="o">=</span><span class="s2">&quot;USA&quot;</span><span class="p">,</span>
+    <span class="n">Cat_1_2</span><span class="o">=</span><span class="n">merged_data</span><span class="p">,</span>
+    <span class="n">save_string</span><span class="o">=</span><span class="s2">&quot;APC_USA_comparison&quot;</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</section>
+<section id="make-plot-12-3">
+<h4>make_plot_12_3<a class="headerlink" href="#make-plot-12-3" title="Link to this heading"></a></h4>
+<p>Generates visualizations for the comparison of three catalogs.</p>
+<p><strong>Purpose</strong>:
+To visualize the overlaps and parameter relationships between three catalogs, emphasizing intersections and discrepancies.</p>
+<dl>
+<dt><strong>Parameters</strong>:</dt><dd><ul class="simple">
+<li><p><cite>srcsave</cite> (str): Directory where the plots will be saved.</p></li>
+<li><p><cite>src_catalogue_12</cite> (str): Path to the CSV file containing the merged results of the first two catalogs.</p></li>
+<li><p><cite>name_12</cite> (str): Combined name of the first two catalogs.</p></li>
+<li><p><cite>catalogue_3</cite> (list): The third catalog being compared.</p></li>
+<li><p><cite>name_3</cite> (str): Name of the third catalog.</p></li>
+<li><p><cite>Cat_12_3</cite> (DataFrame): DataFrame containing the merged results of the three catalogs.</p></li>
+<li><p><cite>save_string</cite> (str): File name suffix for saving the plots.</p></li>
+</ul>
+</dd>
+<dt><strong>Returns</strong>:</dt><dd><ul class="simple">
+<li><p>None.</p></li>
+</ul>
+</dd>
+<dt><strong>Example</strong>:</dt><dd><div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">fusion</span><span class="o">.</span><span class="n">make_plot_12_3</span><span class="p">(</span>
+    <span class="n">srcsave</span><span class="o">=</span><span class="s2">&quot;/path/to/plots&quot;</span><span class="p">,</span>
+    <span class="n">src_catalogue_12</span><span class="o">=</span><span class="s2">&quot;/path/to/merged_12.csv&quot;</span><span class="p">,</span>
+    <span class="n">name_12</span><span class="o">=</span><span class="s2">&quot;APC_USA&quot;</span><span class="p">,</span>
+    <span class="n">catalogue_3</span><span class="o">=</span><span class="n">catalogue_ETH</span><span class="p">,</span>
+    <span class="n">name_3</span><span class="o">=</span><span class="s2">&quot;ETH&quot;</span><span class="p">,</span>
+    <span class="n">Cat_12_3</span><span class="o">=</span><span class="n">merged_data_12_3</span><span class="p">,</span>
+    <span class="n">save_string</span><span class="o">=</span><span class="s2">&quot;APC_USA_ETH_comparison&quot;</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</section>
+<section id="patch-index-overlap">
+<h4>Patch_Index_Overlap<a class="headerlink" href="#patch-index-overlap" title="Link to this heading"></a></h4>
+<p>Updates overlap and index information in a secondary catalog based on a primary one.</p>
+<p><strong>Purpose</strong>:
+To synchronize the overlap and index data between two merged catalogs.</p>
+<dl class="simple">
+<dt><strong>Parameters</strong>:</dt><dd><ul class="simple">
+<li><p><cite>src_catalogue_12</cite> (str): Path to the CSV file of the first merged catalog.</p></li>
+<li><p><cite>src_catalogue_12_3</cite> (str): Path to the CSV file of the second merged catalog.</p></li>
+</ul>
+</dd>
+<dt><strong>Returns</strong>:</dt><dd><ul class="simple">
+<li><p>None. The updated second catalog is saved to the same path.</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Internal Details</strong>:
+The function reads the data from the first catalog (<cite>src_catalogue_12</cite>) and updates the relevant columns (<cite>Overlap_1_2</cite>, <cite>Index_cat_1</cite>, <cite>Index_cat_2</cite>) in the second catalog (<cite>src_catalogue_12_3</cite>).</p>
+<dl>
+<dt><strong>Example</strong>:</dt><dd><div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">fusion</span><span class="o">.</span><span class="n">Patch_Index_Overlap</span><span class="p">(</span>
+    <span class="n">src_catalogue_12</span><span class="o">=</span><span class="s2">&quot;/path/to/catalogue_12.csv&quot;</span><span class="p">,</span>
+    <span class="n">src_catalogue_12_3</span><span class="o">=</span><span class="s2">&quot;/path/to/catalogue_12_3.csv&quot;</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</section>
+<section id="compare-catalogs-overlap">
+<h4>compare_catalogs_overlap<a class="headerlink" href="#compare-catalogs-overlap" title="Link to this heading"></a></h4>
+<p>Compares two catalogs and identifies overlapping entries based on specified parameters and thresholds.</p>
+<p><strong>Purpose</strong>:
+To produce merged results by identifying overlapping entries in two catalogs.</p>
+<dl>
+<dt><strong>Parameters</strong>:</dt><dd><ul class="simple">
+<li><p><cite>catalogue_1</cite> (list): The first catalog to compare.</p></li>
+<li><p><cite>name_1</cite> (str): Name of the first catalog.</p></li>
+<li><p><cite>gb1</cite> (object): Metadata object for the first catalog.</p></li>
+<li><p><cite>catalogue_2</cite> (list): The second catalog to compare.</p></li>
+<li><p><cite>name_2</cite> (str): Name of the second catalog.</p></li>
+<li><p><cite>gb2</cite> (object): Metadata object for the second catalog.</p></li>
+<li><p><cite>Params_set</cite> (list): List of parameters to compare (e.g., <cite>[“Frequency”]</cite>).</p></li>
+<li><p><cite>Nb_std</cite> (int): Number of standard deviations for the overlap threshold.</p></li>
+<li><p><cite>save_name</cite> (str): Directory name for saving the results.</p></li>
+<li><p><cite>thresh</cite> (float): Threshold for overlap detection.</p></li>
+</ul>
+</dd>
+<dt><strong>Returns</strong>:</dt><dd><ul class="simple">
+<li><p>None. The merged results are saved as a CSV file.</p></li>
+</ul>
+</dd>
+<dt><strong>Example</strong>:</dt><dd><div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">fusion</span><span class="o">.</span><span class="n">compare_catalogs_overlap</span><span class="p">(</span>
+    <span class="n">catalogue_1</span><span class="o">=</span><span class="n">catalogue_APC</span><span class="p">,</span>
+    <span class="n">name_1</span><span class="o">=</span><span class="s2">&quot;APC&quot;</span><span class="p">,</span>
+    <span class="n">gb1</span><span class="o">=</span><span class="n">gb_apc</span><span class="p">,</span>
+    <span class="n">catalogue_2</span><span class="o">=</span><span class="n">catalogue_USA</span><span class="p">,</span>
+    <span class="n">name_2</span><span class="o">=</span><span class="s2">&quot;USA&quot;</span><span class="p">,</span>
+    <span class="n">gb2</span><span class="o">=</span><span class="n">gb_usa</span><span class="p">,</span>
+    <span class="n">Params_set</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;Frequency&quot;</span><span class="p">],</span>
+    <span class="n">Nb_std</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span>
+    <span class="n">save_name</span><span class="o">=</span><span class="s2">&quot;APC_USA_results&quot;</span><span class="p">,</span>
+    <span class="n">thresh</span><span class="o">=</span><span class="mf">0.1</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</section>
+<section id="compare-catalogs-overlap-only">
+<h4>compare_catalogs_overlap_Only<a class="headerlink" href="#compare-catalogs-overlap-only" title="Link to this heading"></a></h4>
+<p>Compares two catalogs with specific SNR and overlap thresholds.</p>
+<p><strong>Purpose</strong>:
+To filter and compare catalog entries based on signal-to-noise ratio (SNR) and overlap thresholds.</p>
+<dl>
+<dt><strong>Parameters</strong>:</dt><dd><ul class="simple">
+<li><p><cite>catalogue_1</cite> (list): The first catalog.</p></li>
+<li><p><cite>name_1</cite> (str): Name of the first catalog.</p></li>
+<li><p><cite>gb1</cite> (object): Metadata object for the first catalog.</p></li>
+<li><p><cite>catalogue_2</cite> (list): The second catalog.</p></li>
+<li><p><cite>name_2</cite> (str): Name of the second catalog.</p></li>
+<li><p><cite>gb2</cite> (object): Metadata object for the second catalog.</p></li>
+<li><p><cite>Params_set</cite> (list): List of parameters for comparison.</p></li>
+<li><p><cite>nstd</cite> (int): Number of standard deviations for thresholding.</p></li>
+<li><p><cite>save_name</cite> (str): Directory for saving results.</p></li>
+<li><p><cite>snrthresh</cite> (float): SNR threshold for filtering.</p></li>
+<li><p><cite>thresh</cite> (float): Overlap threshold.</p></li>
+</ul>
+</dd>
+<dt><strong>Returns</strong>:</dt><dd><ul class="simple">
+<li><p>None. Results are saved to a CSV file.</p></li>
+</ul>
+</dd>
+<dt><strong>Example</strong>:</dt><dd><div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">fusion</span><span class="o">.</span><span class="n">compare_catalogs_overlap_Only</span><span class="p">(</span>
+    <span class="n">catalogue_1</span><span class="o">=</span><span class="n">catalogue_APC</span><span class="p">,</span>
+    <span class="n">name_1</span><span class="o">=</span><span class="s2">&quot;APC&quot;</span><span class="p">,</span>
+    <span class="n">gb1</span><span class="o">=</span><span class="n">gb_apc</span><span class="p">,</span>
+    <span class="n">catalogue_2</span><span class="o">=</span><span class="n">catalogue_ETH</span><span class="p">,</span>
+    <span class="n">name_2</span><span class="o">=</span><span class="s2">&quot;ETH&quot;</span><span class="p">,</span>
+    <span class="n">gb2</span><span class="o">=</span><span class="n">gb_eth</span><span class="p">,</span>
+    <span class="n">Params_set</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;Frequency&quot;</span><span class="p">],</span>
+    <span class="n">nstd</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
+    <span class="n">save_name</span><span class="o">=</span><span class="s2">&quot;APC_ETH_only_results&quot;</span><span class="p">,</span>
+    <span class="n">snrthresh</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span>
+    <span class="n">thresh</span><span class="o">=</span><span class="mf">0.05</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</section>
+<section id="compare-catalogs-overlap-only-combine">
+<h4>compare_catalogs_overlap_Only_Combine<a class="headerlink" href="#compare-catalogs-overlap-only-combine" title="Link to this heading"></a></h4>
+<p>Compares the merged results of two catalogs with a third catalog, applying SNR and overlap thresholds.</p>
+<p><strong>Purpose</strong>:
+To analyze intersections between a third catalog and the merged results of two initial catalogs.</p>
+<dl>
+<dt><strong>Parameters</strong>:</dt><dd><ul class="simple">
+<li><p><cite>name_1</cite> (str): Name of the first catalog.</p></li>
+<li><p><cite>gb1</cite> (object): Metadata object for the first catalog.</p></li>
+<li><p><cite>name_2</cite> (str): Name of the second catalog.</p></li>
+<li><p><cite>catalogue_3</cite> (list): The third catalog.</p></li>
+<li><p><cite>name_3</cite> (str): Name of the third catalog.</p></li>
+<li><p><cite>gb3</cite> (object): Metadata object for the third catalog.</p></li>
+<li><p><cite>Params_set</cite> (list): List of parameters for comparison.</p></li>
+<li><p><cite>load_name</cite> (str): Name of the directory containing merged results of the first two catalogs.</p></li>
+<li><p><cite>save_name</cite> (str): Directory for saving the results.</p></li>
+<li><p><cite>snrthresh</cite> (float): SNR threshold.</p></li>
+<li><p><cite>thresh</cite> (float): Overlap threshold.</p></li>
+</ul>
+</dd>
+<dt><strong>Returns</strong>:</dt><dd><ul class="simple">
+<li><p>None. The merged results are saved as a CSV file.</p></li>
+</ul>
+</dd>
+<dt><strong>Example</strong>:</dt><dd><div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">fusion</span><span class="o">.</span><span class="n">compare_catalogs_overlap_Only_Combine</span><span class="p">(</span>
+    <span class="n">name_1</span><span class="o">=</span><span class="s2">&quot;APC&quot;</span><span class="p">,</span>
+    <span class="n">gb1</span><span class="o">=</span><span class="n">gb_apc</span><span class="p">,</span>
+    <span class="n">name_2</span><span class="o">=</span><span class="s2">&quot;USA&quot;</span><span class="p">,</span>
+    <span class="n">catalogue_3</span><span class="o">=</span><span class="n">catalogue_ETH</span><span class="p">,</span>
+    <span class="n">name_3</span><span class="o">=</span><span class="s2">&quot;ETH&quot;</span><span class="p">,</span>
+    <span class="n">gb3</span><span class="o">=</span><span class="n">gb_eth</span><span class="p">,</span>
+    <span class="n">Params_set</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;Frequency&quot;</span><span class="p">],</span>
+    <span class="n">load_name</span><span class="o">=</span><span class="s2">&quot;APC_USA_results&quot;</span><span class="p">,</span>
+    <span class="n">save_name</span><span class="o">=</span><span class="s2">&quot;APC_USA_ETH_results&quot;</span><span class="p">,</span>
+    <span class="n">snrthresh</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span>
+    <span class="n">thresh</span><span class="o">=</span><span class="mf">0.05</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</section>
+<section id="compare-catalogs-overlap-combine">
+<h4>compare_catalogs_overlap_Combine<a class="headerlink" href="#compare-catalogs-overlap-combine" title="Link to this heading"></a></h4>
+<p>Compares the merged results of two catalogs with a third catalog, without applying SNR filtering.</p>
+<p><strong>Purpose</strong>:
+To analyze intersections between a third catalog and the merged results of two initial catalogs, using parameter-based thresholds.</p>
+<dl>
+<dt><strong>Parameters</strong>:</dt><dd><ul class="simple">
+<li><p>Same as <cite>compare_catalogs_overlap_Only_Combine</cite>, but without the <cite>snrthresh</cite> parameter.</p></li>
+</ul>
+</dd>
+<dt><strong>Returns</strong>:</dt><dd><ul class="simple">
+<li><p>None. Results are saved as a CSV file.</p></li>
+</ul>
+</dd>
+<dt><strong>Example</strong>:</dt><dd><div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">fusion</span><span class="o">.</span><span class="n">compare_catalogs_overlap_Combine</span><span class="p">(</span>
+    <span class="n">name_1</span><span class="o">=</span><span class="s2">&quot;APC&quot;</span><span class="p">,</span>
+    <span class="n">gb1</span><span class="o">=</span><span class="n">gb_apc</span><span class="p">,</span>
+    <span class="n">name_2</span><span class="o">=</span><span class="s2">&quot;USA&quot;</span><span class="p">,</span>
+    <span class="n">catalogue_3</span><span class="o">=</span><span class="n">catalogue_ETH</span><span class="p">,</span>
+    <span class="n">name_3</span><span class="o">=</span><span class="s2">&quot;ETH&quot;</span><span class="p">,</span>
+    <span class="n">gb3</span><span class="o">=</span><span class="n">gb_eth</span><span class="p">,</span>
+    <span class="n">Params_set</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;Frequency&quot;</span><span class="p">],</span>
+    <span class="n">load_name</span><span class="o">=</span><span class="s2">&quot;APC_USA_results&quot;</span><span class="p">,</span>
+    <span class="n">save_name</span><span class="o">=</span><span class="s2">&quot;APC_USA_ETH_results&quot;</span><span class="p">,</span>
+    <span class="n">thresh</span><span class="o">=</span><span class="mf">0.05</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</section>
+<section id="generate-plots">
+<h4>generate_plots<a class="headerlink" href="#generate-plots" title="Link to this heading"></a></h4>
+<p>Generates and saves comparison plots for two-catalog analyses.</p>
+<p><strong>Purpose</strong>:
+To visualize the number of candidates and recovery rates for each parameter set across multiple standard deviation thresholds.</p>
+<dl class="simple">
+<dt><strong>Parameters</strong>:</dt><dd><ul class="simple">
+<li><p><cite>Nb_binaries</cite> (np.ndarray): Number of candidates for each combination of parameters and thresholds.</p></li>
+<li><p><cite>Max_candidate</cite> (list): Maximum number of candidates for each subplot.</p></li>
+<li><p><cite>Only_value</cite> (list): Values for delta f without SNR threshold.</p></li>
+<li><p><cite>Only_value_SNR</cite> (list): Values for delta f with SNR threshold.</p></li>
+<li><p><cite>X_tick</cite> (list): Labels for x-axis, representing parameter sets.</p></li>
+<li><p><cite>Name_subplot</cite> (list): Titles for each subplot, representing catalog comparisons.</p></li>
+<li><p><cite>Nb_std</cite> (list): List of standard deviation thresholds.</p></li>
+<li><p><cite>Color</cite> (list): List of colors for the plots.</p></li>
+<li><p><cite>save_path</cite> (str): Directory where plots will be saved.</p></li>
+</ul>
+</dd>
+<dt><strong>Returns</strong>:</dt><dd><ul class="simple">
+<li><p>None. The plots are saved as PNG files.</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Internal Details</strong>:
+This method creates two types of plots:
+1. Absolute number of candidates for each comparison.
+2. Recovery rates as percentages, normalized by <cite>Max_candidate</cite>.</p>
+<dl>
+<dt><strong>Example</strong>:</dt><dd><div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">fusion</span><span class="o">.</span><span class="n">generate_plots</span><span class="p">(</span>
+    <span class="n">Nb_binaries</span><span class="o">=</span><span class="n">Nb_binaries_data</span><span class="p">,</span>
+    <span class="n">Max_candidate</span><span class="o">=</span><span class="n">max_candidates</span><span class="p">,</span>
+    <span class="n">Only_value</span><span class="o">=</span><span class="n">only_values</span><span class="p">,</span>
+    <span class="n">Only_value_SNR</span><span class="o">=</span><span class="n">only_values_snr</span><span class="p">,</span>
+    <span class="n">X_tick</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;[f]&quot;</span><span class="p">,</span> <span class="s2">&quot;[f, A]&quot;</span><span class="p">,</span> <span class="s2">&quot;[f, A, fdot]&quot;</span><span class="p">],</span>
+    <span class="n">Name_subplot</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;APC vs USA&quot;</span><span class="p">,</span> <span class="s2">&quot;APC vs ETH&quot;</span><span class="p">],</span>
+    <span class="n">Nb_std</span><span class="o">=</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">],</span>
+    <span class="n">Color</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;red&quot;</span><span class="p">,</span> <span class="s2">&quot;blue&quot;</span><span class="p">,</span> <span class="s2">&quot;green&quot;</span><span class="p">],</span>
+    <span class="n">save_path</span><span class="o">=</span><span class="s2">&quot;/path/to/save/plots&quot;</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</section>
+<section id="generate-3sub-plots">
+<h4>generate_3sub_plots<a class="headerlink" href="#generate-3sub-plots" title="Link to this heading"></a></h4>
+<p>Generates and saves visualizations for three-catalog comparisons, showing candidate counts and recovery rates.</p>
+<p><strong>Purpose</strong>:
+To analyze and compare intersections between three catalogs visually.</p>
+<dl class="simple">
+<dt><strong>Parameters</strong>:</dt><dd><ul class="simple">
+<li><p><cite>Nb_binaries_3SUB</cite> (np.ndarray): Number of candidates for each parameter set and threshold.</p></li>
+<li><p><cite>Max_candidate_3SUB</cite> (list): Maximum number of candidates for each subplot.</p></li>
+<li><p><cite>Only_value_3SUB</cite> (list): Values for delta f without SNR threshold.</p></li>
+<li><p><cite>Only_value_3SUB_SNR</cite> (list): Values for delta f with SNR threshold.</p></li>
+<li><p><cite>X_tick</cite> (list): Labels for x-axis.</p></li>
+<li><p><cite>Name_subplot_3SUB</cite> (list): Titles for each subplot.</p></li>
+<li><p><cite>Nb_std</cite> (list): List of standard deviation thresholds.</p></li>
+<li><p><cite>Color</cite> (list): Colors for the plots.</p></li>
+<li><p><cite>save_path</cite> (str): Path to save the plots.</p></li>
+</ul>
+</dd>
+<dt><strong>Returns</strong>:</dt><dd><ul class="simple">
+<li><p>None. Plots are saved as PNG files.</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Internal Details</strong>:
+This method produces:
+1. Candidate count plots for three-catalog intersections.
+2. Recovery rate plots normalized by <cite>Max_candidate_3SUB</cite>.</p>
+<dl>
+<dt><strong>Example</strong>:</dt><dd><div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">fusion</span><span class="o">.</span><span class="n">generate_3sub_plots</span><span class="p">(</span>
+    <span class="n">Nb_binaries_3SUB</span><span class="o">=</span><span class="n">Nb_binaries_3SUB_data</span><span class="p">,</span>
+    <span class="n">Max_candidate_3SUB</span><span class="o">=</span><span class="n">max_candidates_3sub</span><span class="p">,</span>
+    <span class="n">Only_value_3SUB</span><span class="o">=</span><span class="n">only_values_3sub</span><span class="p">,</span>
+    <span class="n">Only_value_3SUB_SNR</span><span class="o">=</span><span class="n">only_values_snr_3sub</span><span class="p">,</span>
+    <span class="n">X_tick</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;[f]&quot;</span><span class="p">,</span> <span class="s2">&quot;[f, A]&quot;</span><span class="p">],</span>
+    <span class="n">Name_subplot_3SUB</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;APC ∩ USA ∩ ETH&quot;</span><span class="p">,</span> <span class="s2">&quot;APC ∩ ETH ∩ USA&quot;</span><span class="p">],</span>
+    <span class="n">Nb_std</span><span class="o">=</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">],</span>
+    <span class="n">Color</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;red&quot;</span><span class="p">,</span> <span class="s2">&quot;blue&quot;</span><span class="p">],</span>
+    <span class="n">save_path</span><span class="o">=</span><span class="s2">&quot;/path/to/save/3sub_plots&quot;</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</section>
+<section id="latex-from-parameter-name">
+<h4>latex_from_parameter_name<a class="headerlink" href="#latex-from-parameter-name" title="Link to this heading"></a></h4>
+<p>Returns the LaTeX representation of a given parameter.</p>
+<p><strong>Purpose</strong>:
+To provide a clear and standardized LaTeX label for a parameter, suitable for plots and reports.</p>
+<dl>
+<dt><strong>Parameters</strong>:</dt><dd><ul class="simple">
+<li><p><cite>Params_string</cite> (str): The name of the parameter (e.g., <cite>“Frequency”</cite>).</p></li>
+</ul>
+</dd>
+<dt><strong>Returns</strong>:</dt><dd><ul class="simple">
+<li><p><cite>str</cite>: LaTeX-formatted string for the parameter.</p></li>
+</ul>
+</dd>
+<dt><strong>Example</strong>:</dt><dd><div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">latex_label</span> <span class="o">=</span> <span class="n">fusion</span><span class="o">.</span><span class="n">latex_from_parameter_name</span><span class="p">(</span><span class="s2">&quot;Frequency&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">latex_label</span><span class="p">)</span>  <span class="c1"># Output: f</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</section>
+<section id="name-to-df">
+<h4>name_to_df<a class="headerlink" href="#name-to-df" title="Link to this heading"></a></h4>
+<p>Maps a dataset name (e.g., <cite>ETH</cite>, <cite>APC</cite>) to its corresponding DataFrame.</p>
+<p><strong>Purpose</strong>:
+To quickly retrieve the DataFrame associated with a team or dataset name.</p>
+<dl>
+<dt><strong>Parameters</strong>:</dt><dd><ul class="simple">
+<li><p><cite>Name</cite> (str): Name of the dataset (e.g., <cite>“ETH”</cite>, <cite>“APC”</cite>).</p></li>
+</ul>
+</dd>
+<dt><strong>Returns</strong>:</dt><dd><ul class="simple">
+<li><p><cite>DataFrame</cite>: The corresponding catalog as a Pandas DataFrame.</p></li>
+</ul>
+</dd>
+<dt><strong>Example</strong>:</dt><dd><div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">df_eth</span> <span class="o">=</span> <span class="n">fusion</span><span class="o">.</span><span class="n">name_to_df</span><span class="p">(</span><span class="s2">&quot;ETH&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">df_eth</span><span class="o">.</span><span class="n">head</span><span class="p">())</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</section>
+<section id="team-to-name">
+<h4>team_to_name<a class="headerlink" href="#team-to-name" title="Link to this heading"></a></h4>
+<p>Maps a team identifier to its corresponding name.</p>
+<p><strong>Purpose</strong>:
+To standardize team names for consistency in comparisons and visualizations.</p>
+<dl>
+<dt><strong>Parameters</strong>:</dt><dd><ul class="simple">
+<li><p><cite>Team</cite> (object): The team identifier (e.g., <cite>gb_eth.team</cite>).</p></li>
+</ul>
+</dd>
+<dt><strong>Returns</strong>:</dt><dd><ul class="simple">
+<li><p><cite>str</cite>: The standardized name of the team.</p></li>
+</ul>
+</dd>
+<dt><strong>Example</strong>:</dt><dd><div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">team_name</span> <span class="o">=</span> <span class="n">fusion</span><span class="o">.</span><span class="n">team_to_name</span><span class="p">(</span><span class="n">gb_eth</span><span class="o">.</span><span class="n">team</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">team_name</span><span class="p">)</span>  <span class="c1"># Output: ETH</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</section>
+<section id="scale-params-error">
+<h4>scale_params_error<a class="headerlink" href="#scale-params-error" title="Link to this heading"></a></h4>
+<p>Sets the axis scale for plots based on the parameter type, applying logarithmic scales for specific parameters.</p>
+<p><strong>Purpose</strong>:
+To adjust the x- and y-axis scales in plots to ensure proper visualization of data with varying magnitudes.</p>
+<dl class="simple">
+<dt><strong>Parameters</strong>:</dt><dd><ul class="simple">
+<li><p><cite>params</cite> (str): The parameter name (e.g., <cite>“Frequency”</cite>, <cite>“Amplitude”</cite>).</p></li>
+</ul>
+</dd>
+<dt><strong>Returns</strong>:</dt><dd><ul class="simple">
+<li><p>None.</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Internal Details</strong>:
+This function applies a logarithmic scale to both axes for parameters like <cite>Frequency</cite> and <cite>Amplitude</cite>. For angular parameters (<cite>lat</cite>, <cite>lon</cite>, etc.), it uses a linear scale.</p>
+<dl>
+<dt><strong>Example</strong>:</dt><dd><div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">()</span>
+<span class="n">fusion</span><span class="o">.</span><span class="n">scale_params_error</span><span class="p">(</span><span class="s2">&quot;Frequency&quot;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">scatter</span><span class="p">([</span><span class="mf">1e-3</span><span class="p">,</span> <span class="mf">1e-2</span><span class="p">],</span> <span class="p">[</span><span class="mf">1e-5</span><span class="p">,</span> <span class="mf">1e-4</span><span class="p">])</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</section>
+<section id="scale-params">
+<h4>scale_params<a class="headerlink" href="#scale-params" title="Link to this heading"></a></h4>
+<p>Sets the axis scale for plots without error bars, using logarithmic or linear scales based on the parameter type.</p>
+<p><strong>Purpose</strong>:
+To adjust the x- and y-axis scales for visualizing parameter relationships without considering errors.</p>
+<dl class="simple">
+<dt><strong>Parameters</strong>:</dt><dd><ul class="simple">
+<li><p><cite>params</cite> (str): The parameter name (e.g., <cite>“Frequency”</cite>, <cite>“Pol”</cite>).</p></li>
+</ul>
+</dd>
+<dt><strong>Returns</strong>:</dt><dd><ul class="simple">
+<li><p>None.</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Internal Details</strong>:
+Similar to <cite>scale_params_error</cite>, but applies scales for visualizing direct parameter relationships.</p>
+<dl>
+<dt><strong>Example</strong>:</dt><dd><div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">()</span>
+<span class="n">fusion</span><span class="o">.</span><span class="n">scale_params</span><span class="p">(</span><span class="s2">&quot;Amplitude&quot;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">([</span><span class="mf">1e-26</span><span class="p">,</span> <span class="mf">1e-25</span><span class="p">,</span> <span class="mf">1e-24</span><span class="p">],</span> <span class="p">[</span><span class="mf">1e-20</span><span class="p">,</span> <span class="mf">1e-19</span><span class="p">,</span> <span class="mf">1e-18</span><span class="p">])</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</section>
+<section id="id1">
+<h4>check_overlap<a class="headerlink" href="#id1" title="Link to this heading"></a></h4>
+<p>Verifies whether two intervals overlap, based on their centers and errors.</p>
+<p><strong>Purpose</strong>:
+To determine if two data points with associated uncertainties overlap, facilitating the detection of matching entries in catalogs.</p>
+<dl class="simple">
+<dt><strong>Parameters</strong>:</dt><dd><ul class="simple">
+<li><p><cite>interval1</cite> (tuple): A tuple containing the center and error of the first interval, e.g., <cite>(center1, error1)</cite>.</p></li>
+<li><p><cite>interval2</cite> (tuple): A tuple containing the center and error of the second interval, e.g., <cite>(center2, error2)</cite>.</p></li>
+</ul>
+</dd>
+<dt><strong>Returns</strong>:</dt><dd><ul class="simple">
+<li><p><cite>bool</cite>: True if the intervals overlap, False otherwise.</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Internal Details</strong>:
+The function calculates whether the ranges defined by <cite>center ± error</cite> for both intervals intersect.</p>
+<dl>
+<dt><strong>Example</strong>:</dt><dd><div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">overlap</span> <span class="o">=</span> <span class="n">fusion</span><span class="o">.</span><span class="n">check_overlap</span><span class="p">((</span><span class="mf">10.0</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">),</span> <span class="p">(</span><span class="mf">10.3</span><span class="p">,</span> <span class="mf">0.4</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">overlap</span><span class="p">)</span>  <span class="c1"># Output: True</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</section>
+<section id="id2">
+<h4>find_duplicates<a class="headerlink" href="#id2" title="Link to this heading"></a></h4>
+<p>Identifies duplicate values in a list and returns their indices.</p>
+<p><strong>Purpose</strong>:
+To detect and group duplicate elements in a dataset, facilitating data cleaning or debugging.</p>
+<dl class="simple">
+<dt><strong>Parameters</strong>:</dt><dd><ul class="simple">
+<li><p><cite>lst</cite> (list): A list of values to check for duplicates.</p></li>
+</ul>
+</dd>
+<dt><strong>Returns</strong>:</dt><dd><ul class="simple">
+<li><p><cite>dict</cite>: A dictionary where each key is a duplicate value, and the corresponding value is a list of indices where the duplicate occurs.</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Internal Details</strong>:
+The method iterates over the list and tracks the indices of values that appear more than once.</p>
+<dl>
+<dt><strong>Example</strong>:</dt><dd><div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">values</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">5</span><span class="p">]</span>
+<span class="n">duplicates</span> <span class="o">=</span> <span class="n">fusion</span><span class="o">.</span><span class="n">find_duplicates</span><span class="p">(</span><span class="n">values</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">duplicates</span><span class="p">)</span>  <span class="c1"># Output: {1: [0, 5], 2: [1, 3]}</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</section>
+<section id="id3">
+<h4>STD12<a class="headerlink" href="#id3" title="Link to this heading"></a></h4>
+<p>Calculates the root-mean-square (RMS) standard deviation for two independent measurements.</p>
+<p><strong>Purpose</strong>:
+To compute the combined uncertainty when merging two measurements with independent errors.</p>
+<dl class="simple">
+<dt><strong>Parameters</strong>:</dt><dd><ul class="simple">
+<li><p><cite>STD1</cite> (float): Standard deviation of the first measurement.</p></li>
+<li><p><cite>STD2</cite> (float): Standard deviation of the second measurement.</p></li>
+</ul>
+</dd>
+<dt><strong>Returns</strong>:</dt><dd><ul class="simple">
+<li><p><cite>float</cite>: The combined standard deviation.</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Internal Details</strong>:
+The RMS formula used is:
+<cite>RMS = sqrt((STD1**2 + STD2**2) / 2)</cite></p>
+<dl>
+<dt><strong>Example</strong>:</dt><dd><div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">combined_std</span> <span class="o">=</span> <span class="n">fusion</span><span class="o">.</span><span class="n">STD12</span><span class="p">(</span><span class="mf">0.05</span><span class="p">,</span> <span class="mf">0.07</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">combined_std</span><span class="p">)</span>  <span class="c1"># Output: 0.05916079783099616</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</section>
+<section id="id4">
+<h4>upperlimit<a class="headerlink" href="#id4" title="Link to this heading"></a></h4>
+<p>Calculates the upper limit of two intervals based on their centers and errors.</p>
+<p><strong>Purpose</strong>:
+To determine the maximum upper bound between two intervals, helping in visualizing or analyzing parameter ranges.</p>
+<dl class="simple">
+<dt><strong>Parameters</strong>:</dt><dd><ul class="simple">
+<li><p><cite>mean1</cite> (float): The center of the first interval.</p></li>
+<li><p><cite>std1</cite> (float): The error of the first interval.</p></li>
+<li><p><cite>mean2</cite> (float): The center of the second interval.</p></li>
+<li><p><cite>std2</cite> (float): The error of the second interval.</p></li>
+</ul>
+</dd>
+<dt><strong>Returns</strong>:</dt><dd><ul class="simple">
+<li><p><cite>float</cite>: The upper limit of the two intervals.</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Internal Details</strong>:
+The method computes the upper bound for each interval as <cite>mean + std</cite>, then returns the maximum of these two values.</p>
+<dl>
+<dt><strong>Example</strong>:</dt><dd><div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">upper</span> <span class="o">=</span> <span class="n">fusion</span><span class="o">.</span><span class="n">upperlimit</span><span class="p">(</span><span class="n">mean1</span><span class="o">=</span><span class="mf">10.5</span><span class="p">,</span> <span class="n">std1</span><span class="o">=</span><span class="mf">0.2</span><span class="p">,</span> <span class="n">mean2</span><span class="o">=</span><span class="mf">9.8</span><span class="p">,</span> <span class="n">std2</span><span class="o">=</span><span class="mf">0.4</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">upper</span><span class="p">)</span>  <span class="c1"># Output: 10.7</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</section>
+<section id="id5">
+<h4>lowerlimit<a class="headerlink" href="#id5" title="Link to this heading"></a></h4>
+<p>Calculates the lower limit of two intervals based on their centers and errors.</p>
+<p><strong>Purpose</strong>:
+To determine the minimum lower bound between two intervals, aiding in data validation or plotting boundaries.</p>
+<dl class="simple">
+<dt><strong>Parameters</strong>:</dt><dd><ul class="simple">
+<li><p><cite>mean1</cite> (float): The center of the first interval.</p></li>
+<li><p><cite>std1</cite> (float): The error of the first interval.</p></li>
+<li><p><cite>mean2</cite> (float): The center of the second interval.</p></li>
+<li><p><cite>std2</cite> (float): The error of the second interval.</p></li>
+</ul>
+</dd>
+<dt><strong>Returns</strong>:</dt><dd><ul class="simple">
+<li><p><cite>float</cite>: The lower limit of the two intervals.</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Internal Details</strong>:
+The method computes the lower bound for each interval as <cite>mean - std</cite>, then returns the minimum of these two values.</p>
+<dl>
+<dt><strong>Example</strong>:</dt><dd><div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">lower</span> <span class="o">=</span> <span class="n">fusion</span><span class="o">.</span><span class="n">lowerlimit</span><span class="p">(</span><span class="n">mean1</span><span class="o">=</span><span class="mf">10.5</span><span class="p">,</span> <span class="n">std1</span><span class="o">=</span><span class="mf">0.2</span><span class="p">,</span> <span class="n">mean2</span><span class="o">=</span><span class="mf">9.8</span><span class="p">,</span> <span class="n">std2</span><span class="o">=</span><span class="mf">0.4</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">lower</span><span class="p">)</span>  <span class="c1"># Output: 9.4</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</section>
+<section id="id6">
+<h4>Mean_STD_Cat<a class="headerlink" href="#id6" title="Link to this heading"></a></h4>
+<p>Calculates the mean and combined errors for two catalog entries.</p>
+<p><strong>Purpose</strong>:
+To merge two catalog entries by averaging their parameter values and calculating their combined standard deviations.</p>
+<dl class="simple">
+<dt><strong>Parameters</strong>:</dt><dd><ul class="simple">
+<li><p><cite>input_cat1</cite> (dict): The first catalog entry, containing parameter values and errors.</p></li>
+<li><p><cite>input_cat2</cite> (dict): The second catalog entry, containing parameter values and errors.</p></li>
+</ul>
+</dd>
+<dt><strong>Returns</strong>:</dt><dd><ul class="simple">
+<li><p><cite>dict</cite>: A dictionary containing the averaged parameters, combined errors, and calculated limits.</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Internal Details</strong>:
+The function calculates:
+1. The mean of each parameter.
+2. The combined standard deviation using <cite>STD12</cite>.
+3. The upper and lower limits for each parameter.</p>
+<dl>
+<dt><strong>Example</strong>:</dt><dd><div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">merged_entry</span> <span class="o">=</span> <span class="n">fusion</span><span class="o">.</span><span class="n">Mean_STD_Cat</span><span class="p">(</span><span class="n">entry1</span><span class="p">,</span> <span class="n">entry2</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">merged_entry</span><span class="p">[</span><span class="s2">&quot;Amplitude&quot;</span><span class="p">])</span>  <span class="c1"># Averaged amplitude</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">merged_entry</span><span class="p">[</span><span class="s2">&quot;Error_Amplitude&quot;</span><span class="p">])</span>  <span class="c1"># Combined error for amplitude</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</section>
+<section id="id7">
+<h4>delatedmultiple<a class="headerlink" href="#id7" title="Link to this heading"></a></h4>
+<p>Removes duplicate entries from a catalog based on overlap scores.</p>
+<p><strong>Purpose</strong>:
+To clean a catalog by retaining only the most significant entry among duplicates, ensuring consistent and accurate results.</p>
+<dl class="simple">
+<dt><strong>Parameters</strong>:</dt><dd><ul class="simple">
+<li><p><cite>srcload</cite> (str): Path to the CSV file containing the catalog to clean.</p></li>
+<li><p><cite>levelFusion</cite> (str): Fusion level to determine how duplicates are identified (e.g., <cite>“1_2”</cite> or <cite>“12_3”</cite>).</p></li>
+</ul>
+</dd>
+<dt><strong>Returns</strong>:</dt><dd><ul class="simple">
+<li><p>None. The cleaned catalog is saved back to the same file.</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Internal Details</strong>:
+The function identifies duplicate entries by examining <cite>Index</cite> and <cite>Overlap</cite> columns. It keeps the entry with the highest overlap score and removes others.</p>
+<dl>
+<dt><strong>Example</strong>:</dt><dd><div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">fusion</span><span class="o">.</span><span class="n">delatedmultiple</span><span class="p">(</span><span class="n">srcload</span><span class="o">=</span><span class="s2">&quot;/path/to/catalog.csv&quot;</span><span class="p">,</span> <span class="n">levelFusion</span><span class="o">=</span><span class="s2">&quot;1_2&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</section>
+</section>
+</section>
+<section id="main-fusion-py">
+<h2>main_fusion.py<a class="headerlink" href="#main-fusion-py" title="Link to this heading"></a></h2>
+<p>This script demonstrates how to use the <cite>FusionProcessor</cite> class to perform astrophysical catalog analysis. It loads the necessary data, applies various comparison algorithms, and generates visualizations of the results.</p>
+<section id="overview">
+<h3>Overview<a class="headerlink" href="#overview" title="Link to this heading"></a></h3>
+<p>The <cite>main_fusion.py</cite> script provides a structured pipeline for:
+- Loading astrophysical catalogs.
+- Comparing two or three catalogs based on specific parameters.
+- Cleaning and saving the merged results.
+- Generating visualizations for analysis.</p>
+</section>
+<section id="workflow">
+<h3>Workflow<a class="headerlink" href="#workflow" title="Link to this heading"></a></h3>
+<p><strong>Initialization</strong>
+The script starts by setting up directories and initializing objects for each team’s catalog using the <cite>GBEval</cite> class. It also creates an instance of the <cite>FusionProcessor</cite> class to handle comparisons and visualizations.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">Fusion</span><span class="w"> </span><span class="kn">import</span> <span class="n">FusionProcessor</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">gbeval</span><span class="w"> </span><span class="kn">import</span> <span class="n">GBEval</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+
+<span class="n">workdir</span> <span class="o">=</span> <span class="s2">&quot;/home/gboileau/Documents/Postdoc/Data&quot;</span>
+<span class="n">src_folder</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">workdir</span><span class="si">}</span><span class="s2">/Figures&quot;</span>
+<span class="n">fusion_folder</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">src_folder</span><span class="si">}</span><span class="s2">/Mean_FusionL3_Me_Injection&quot;</span>
+<span class="n">fusion</span> <span class="o">=</span> <span class="n">FusionProcessor</span><span class="p">(</span><span class="n">workdir</span><span class="p">,</span> <span class="n">src_folder</span><span class="p">,</span> <span class="n">fusion_folder</span><span class="p">)</span>
+
+<span class="n">gb_eth</span> <span class="o">=</span> <span class="n">GBEval</span><span class="p">(</span><span class="s1">&#39;eth&#39;</span><span class="p">,</span> <span class="n">workdir</span><span class="p">)</span>
+<span class="n">gb_apc</span> <span class="o">=</span> <span class="n">GBEval</span><span class="p">(</span><span class="s1">&#39;apc-l2it&#39;</span><span class="p">,</span> <span class="n">workdir</span><span class="p">)</span>
+<span class="n">gb_usa</span> <span class="o">=</span> <span class="n">GBEval</span><span class="p">(</span><span class="s1">&#39;msfc-montana&#39;</span><span class="p">,</span> <span class="n">workdir</span><span class="p">)</span>
+<span class="n">gb_aei</span> <span class="o">=</span> <span class="n">GBEval</span><span class="p">(</span><span class="s1">&#39;erebor&#39;</span><span class="p">,</span> <span class="n">workdir</span><span class="p">)</span>
+<span class="n">gb_gee</span> <span class="o">=</span> <span class="n">GBEval</span><span class="p">(</span><span class="s1">&#39;Gee-moo&#39;</span><span class="p">,</span> <span class="n">workdir</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><strong>Loading Catalogs</strong>
+The catalogs for each team are loaded using the <cite>load_catalog</cite> method of <cite>FusionProcessor</cite>. These catalogs serve as the basis for the subsequent comparisons and analyses.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">catalogue_AEI</span> <span class="o">=</span> <span class="n">fusion</span><span class="o">.</span><span class="n">load_catalog</span><span class="p">(</span><span class="s2">&quot;AEI_full.csv&quot;</span><span class="p">,</span> <span class="n">gb_aei</span><span class="p">)</span>
+<span class="n">catalogue_USA</span> <span class="o">=</span> <span class="n">fusion</span><span class="o">.</span><span class="n">load_catalog</span><span class="p">(</span><span class="s2">&quot;USA_full.csv&quot;</span><span class="p">,</span> <span class="n">gb_usa</span><span class="p">)</span>
+<span class="n">catalogue_ETH</span> <span class="o">=</span> <span class="n">fusion</span><span class="o">.</span><span class="n">load_catalog</span><span class="p">(</span><span class="s2">&quot;ETH_full.csv&quot;</span><span class="p">,</span> <span class="n">gb_eth</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><strong>Defining Parameters and Folders</strong>
+The script defines comparison parameters, folder structures, and metadata necessary for organizing the results and visualizations.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">Nb_std</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">5</span><span class="p">]</span>
+<span class="n">Params_sets</span> <span class="o">=</span> <span class="p">[[</span><span class="s1">&#39;Frequency&#39;</span><span class="p">],</span> <span class="p">[</span><span class="s1">&#39;Frequency&#39;</span><span class="p">,</span> <span class="s1">&#39;Amplitude&#39;</span><span class="p">]]</span>
+<span class="n">Folders</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;Without_thresh_AEI_USA&#39;</span><span class="p">,</span> <span class="s1">&#39;Without_thresh_AEI_ETH&#39;</span><span class="p">]</span>
+<span class="n">Names</span> <span class="o">=</span> <span class="p">[[</span><span class="n">gb_aei</span><span class="o">.</span><span class="n">team</span><span class="p">,</span> <span class="n">gb_usa</span><span class="o">.</span><span class="n">team</span><span class="p">],</span> <span class="p">[</span><span class="n">gb_aei</span><span class="o">.</span><span class="n">team</span><span class="p">,</span> <span class="n">gb_eth</span><span class="o">.</span><span class="n">team</span><span class="p">]]</span>
+</pre></div>
+</div>
+<p><strong>Comparison and Visualization</strong>
+For each folder and parameter set, the script performs catalog comparisons, cleans the results, and generates visualizations.
+The comparison is conducted using the <cite>compare_catalogs_overlap_Only</cite> method, followed by data cleaning with <cite>delatedmultiple</cite> and visualizations with <cite>make_plot_1_2</cite>.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">for</span> <span class="n">folder</span> <span class="ow">in</span> <span class="n">Folders</span><span class="p">:</span>
+    <span class="k">for</span> <span class="n">nstd</span> <span class="ow">in</span> <span class="n">Nb_std</span><span class="p">:</span>
+        <span class="n">srcload</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">SrcFolder</span><span class="si">}{</span><span class="n">Fusion_Folder</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="n">nstd</span><span class="si">}</span><span class="s2">STD/</span><span class="si">{</span><span class="n">folder</span><span class="si">}</span><span class="s2">/Data/</span><span class="si">{</span><span class="n">save_string</span><span class="si">}</span><span class="s2">.csv&quot;</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">srcload</span><span class="p">):</span>
+            <span class="n">compare_catalogs_overlap_Only</span><span class="p">(</span>
+                <span class="n">Catalogue</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">Names</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="mi">0</span><span class="p">],</span> <span class="n">GB</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="mi">0</span><span class="p">],</span>
+                <span class="n">Catalogue</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">Names</span><span class="p">[</span><span class="mi">1</span><span class="p">][</span><span class="mi">1</span><span class="p">],</span> <span class="n">GB</span><span class="p">[</span><span class="mi">1</span><span class="p">][</span><span class="mi">1</span><span class="p">],</span>
+                <span class="n">Params_sets</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">nstd</span><span class="p">,</span> <span class="n">folder</span><span class="p">,</span> <span class="n">thresh</span><span class="o">=-</span><span class="mf">0.1</span>
+            <span class="p">)</span>
+        <span class="n">make_plot_1_2</span><span class="p">(</span>
+            <span class="n">srcsave</span><span class="p">,</span>
+            <span class="n">catalogue_AEI</span><span class="p">,</span>
+            <span class="n">gb_aei</span><span class="o">.</span><span class="n">team</span><span class="p">,</span>
+            <span class="n">catalogue_USA</span><span class="p">,</span>
+            <span class="n">gb_usa</span><span class="o">.</span><span class="n">team</span><span class="p">,</span>
+            <span class="n">Cat_1_2</span><span class="p">,</span>
+            <span class="n">save_string</span>
+        <span class="p">)</span>
+</pre></div>
+</div>
+<p><strong>Saving Results</strong>
+All merged results and generated plots are saved in organized folders. These outputs provide a clear and reproducible structure for further analysis and validation.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">os</span><span class="o">.</span><span class="n">makedirs</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">fusion_folder</span><span class="si">}</span><span class="s2">/Results&quot;</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">fusion</span><span class="o">.</span><span class="n">save_results</span><span class="p">(</span><span class="n">Cat_1_2</span><span class="p">,</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">fusion_folder</span><span class="si">}</span><span class="s2">/Results/</span><span class="si">{</span><span class="n">save_string</span><span class="si">}</span><span class="s2">.csv&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="advanced-workflow">
+<h3>Advanced Workflow<a class="headerlink" href="#advanced-workflow" title="Link to this heading"></a></h3>
+<p><strong>Processing Multiple Parameter Sets</strong>
+The script loops through different parameter sets and standard deviation thresholds. Each combination is processed to identify overlaps, clean results, and generate plots. This approach ensures that all relevant configurations are analyzed.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">for</span> <span class="n">params</span> <span class="ow">in</span> <span class="n">Params_sets</span><span class="p">:</span>
+    <span class="k">for</span> <span class="n">nstd</span> <span class="ow">in</span> <span class="n">Nb_std</span><span class="p">:</span>
+        <span class="n">save_string</span> <span class="o">=</span> <span class="s1">&#39;_&#39;</span><span class="o">.</span><span class="n">join</span><span class="p">([</span><span class="n">param</span><span class="p">[:</span><span class="mi">3</span><span class="p">]</span> <span class="k">for</span> <span class="n">param</span> <span class="ow">in</span> <span class="n">params</span><span class="p">])</span>
+        <span class="n">srcload</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">SrcFolder</span><span class="si">}{</span><span class="n">Fusion_Folder</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="n">nstd</span><span class="si">}</span><span class="s2">STD/</span><span class="si">{</span><span class="n">folder</span><span class="si">}</span><span class="s2">/Data/</span><span class="si">{</span><span class="n">save_string</span><span class="si">}</span><span class="s2">.csv&quot;</span>
+
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">srcload</span><span class="p">):</span>
+            <span class="n">fusion</span><span class="o">.</span><span class="n">compare_catalogs_overlap_Only</span><span class="p">(</span>
+                <span class="n">catalogue_AEI</span><span class="p">,</span> <span class="s2">&quot;AEI&quot;</span><span class="p">,</span> <span class="n">gb_aei</span><span class="p">,</span>
+                <span class="n">catalogue_USA</span><span class="p">,</span> <span class="s2">&quot;USA&quot;</span><span class="p">,</span> <span class="n">gb_usa</span><span class="p">,</span>
+                <span class="n">params</span><span class="p">,</span> <span class="n">nstd</span><span class="p">,</span> <span class="n">folder</span><span class="p">,</span> <span class="n">thresh</span><span class="o">=-</span><span class="mf">0.1</span>
+            <span class="p">)</span>
+
+        <span class="n">fusion</span><span class="o">.</span><span class="n">delatedmultiple</span><span class="p">(</span><span class="n">srcload</span><span class="p">,</span> <span class="s2">&quot;1_2&quot;</span><span class="p">)</span>
+        <span class="n">Cat_1_2</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">srcload</span><span class="p">)</span>
+
+        <span class="n">fusion</span><span class="o">.</span><span class="n">make_plot_1_2</span><span class="p">(</span>
+            <span class="n">srcsave</span><span class="o">=</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">fusion_folder</span><span class="si">}</span><span class="s2">/Plots/</span><span class="si">{</span><span class="n">save_string</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span>
+            <span class="n">catalogue_1</span><span class="o">=</span><span class="n">catalogue_AEI</span><span class="p">,</span>
+            <span class="n">name_1</span><span class="o">=</span><span class="s2">&quot;AEI&quot;</span><span class="p">,</span>
+            <span class="n">catalogue_2</span><span class="o">=</span><span class="n">catalogue_USA</span><span class="p">,</span>
+            <span class="n">name_2</span><span class="o">=</span><span class="s2">&quot;USA&quot;</span><span class="p">,</span>
+            <span class="n">Cat_1_2</span><span class="o">=</span><span class="n">Cat_1_2</span><span class="p">,</span>
+            <span class="n">save_string</span><span class="o">=</span><span class="n">save_string</span>
+        <span class="p">)</span>
+</pre></div>
+</div>
+<p><strong>Combining Results for Three-Catalog Analysis</strong>
+The script handles cases where the merged results of two catalogs are compared with a third catalog. This process leverages the <cite>compare_catalogs_overlap_Combine</cite> method for three-catalog intersections.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">save_string_12_3</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">save_string</span><span class="si">}</span><span class="s2">_USA&quot;</span>
+<span class="n">srcload_12_3</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">SrcFolder</span><span class="si">}{</span><span class="n">Fusion_Folder</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="n">nstd</span><span class="si">}</span><span class="s2">STD/</span><span class="si">{</span><span class="n">folder</span><span class="si">}</span><span class="s2">/Data/</span><span class="si">{</span><span class="n">save_string_12_3</span><span class="si">}</span><span class="s2">.csv&quot;</span>
+
+<span class="k">if</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">srcload_12_3</span><span class="p">):</span>
+    <span class="n">fusion</span><span class="o">.</span><span class="n">compare_catalogs_overlap_Combine</span><span class="p">(</span>
+        <span class="s2">&quot;AEI&quot;</span><span class="p">,</span> <span class="n">gb_aei</span><span class="p">,</span> <span class="s2">&quot;USA&quot;</span><span class="p">,</span> <span class="n">catalogue_ETH</span><span class="p">,</span> <span class="s2">&quot;ETH&quot;</span><span class="p">,</span> <span class="n">gb_eth</span><span class="p">,</span>
+        <span class="n">params</span><span class="p">,</span> <span class="n">save_name</span><span class="o">=</span><span class="n">folder</span><span class="p">,</span> <span class="n">load_name</span><span class="o">=</span><span class="n">save_string</span><span class="p">,</span> <span class="n">thresh</span><span class="o">=-</span><span class="mf">0.1</span>
+    <span class="p">)</span>
+
+<span class="n">Cat_12_3</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">srcload_12_3</span><span class="p">)</span>
+<span class="n">fusion</span><span class="o">.</span><span class="n">make_plot_12_3</span><span class="p">(</span>
+    <span class="n">srcsave</span><span class="o">=</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">fusion_folder</span><span class="si">}</span><span class="s2">/Plots/</span><span class="si">{</span><span class="n">save_string_12_3</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span>
+    <span class="n">src_catalogue_12</span><span class="o">=</span><span class="n">srcload</span><span class="p">,</span>
+    <span class="n">name_12</span><span class="o">=</span><span class="s2">&quot;AEI_USA&quot;</span><span class="p">,</span>
+    <span class="n">catalogue_3</span><span class="o">=</span><span class="n">catalogue_ETH</span><span class="p">,</span>
+    <span class="n">name_3</span><span class="o">=</span><span class="s2">&quot;ETH&quot;</span><span class="p">,</span>
+    <span class="n">Cat_12_3</span><span class="o">=</span><span class="n">Cat_12_3</span><span class="p">,</span>
+    <span class="n">save_string</span><span class="o">=</span><span class="n">save_string_12_3</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p><strong>Visualization of Three-Catalog Intersections</strong>
+The script generates detailed plots to analyze overlaps among three catalogs. This is achieved using the <cite>generate_3sub_plots</cite> method, which produces both absolute candidate counts and recovery rates.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">fusion</span><span class="o">.</span><span class="n">generate_3sub_plots</span><span class="p">(</span>
+    <span class="n">Nb_binaries_3SUB</span><span class="o">=</span><span class="n">Nb_binaries_3SUB</span><span class="p">,</span>
+    <span class="n">Max_candidate_3SUB</span><span class="o">=</span><span class="n">Max_candidate_3SUB</span><span class="p">,</span>
+    <span class="n">Only_value_3SUB</span><span class="o">=</span><span class="n">Only_value_3SUB</span><span class="p">,</span>
+    <span class="n">Only_value_3SUB_SNR</span><span class="o">=</span><span class="n">Only_value_3SUB_SNR</span><span class="p">,</span>
+    <span class="n">X_tick</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;[f]&quot;</span><span class="p">,</span> <span class="s2">&quot;[f, A]&quot;</span><span class="p">],</span>
+    <span class="n">Name_subplot_3SUB</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;AEI ∩ USA ∩ ETH&quot;</span><span class="p">,</span> <span class="s2">&quot;APC ∩ USA ∩ GEE&quot;</span><span class="p">],</span>
+    <span class="n">Nb_std</span><span class="o">=</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">],</span>
+    <span class="n">Color</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;red&quot;</span><span class="p">,</span> <span class="s2">&quot;blue&quot;</span><span class="p">,</span> <span class="s2">&quot;green&quot;</span><span class="p">],</span>
+    <span class="n">save_path</span><span class="o">=</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">fusion_folder</span><span class="si">}</span><span class="s2">/3Sub_Plots&quot;</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="results-and-outputs">
+<h3>Results and Outputs<a class="headerlink" href="#results-and-outputs" title="Link to this heading"></a></h3>
+<p>The script saves all processed data, cleaned catalogs, and generated plots into organized directories. These outputs include:
+- <strong>Merged Catalogs</strong>: Cleaned and merged catalog results saved as CSV files.
+- <strong>Plots</strong>: Visualizations showing parameter overlaps and recovery rates.
+- <strong>Logs</strong>: Optional logs documenting the workflow for reproducibility.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">output_path</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">fusion_folder</span><span class="si">}</span><span class="s2">/Final_Results&quot;</span>
+<span class="n">os</span><span class="o">.</span><span class="n">makedirs</span><span class="p">(</span><span class="n">output_path</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">fusion</span><span class="o">.</span><span class="n">save_results</span><span class="p">(</span><span class="n">Cat_12_3</span><span class="p">,</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">output_path</span><span class="si">}</span><span class="s2">/Merged_AEI_USA_ETH.csv&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="data-organization">
+<h2>Data Organization<a class="headerlink" href="#data-organization" title="Link to this heading"></a></h2>
+<p>The input and output data follow a structured format.</p>
+<section id="input-data">
+<h3>Input Data<a class="headerlink" href="#input-data" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p>Catalogs: CSV files containing astrophysical data (<cite>catalogue_APC</cite>, <cite>catalogue_USA</cite>, etc.).</p></li>
+<li><p>Thresholds: Standard deviation values (<cite>Nb_std</cite>) and comparison parameters (<cite>Params_set</cite>).</p></li>
+</ul>
+</section>
+<section id="output-data">
+<h3>Output Data<a class="headerlink" href="#output-data" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p>Merged results: Cleaned and processed CSV files saved in organized folders.</p></li>
+<li><p>Visualizations: PNG files showing overlaps and parameter distributions.</p></li>
+</ul>
+</section>
+<section id="folder-structure">
+<h3>Folder Structure<a class="headerlink" href="#folder-structure" title="Link to this heading"></a></h3>
+<p>The results are organized as follows:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>fusion_results/
+├── Only/
+│   ├── APC_USA/
+│   │   ├── Data/
+│   │   ├── Error/
+│   │   ├── Overlap/
+│   │   ├── Figure/
+│   │   └── VSparams/
+│   ├── APC_ETH/
+│   └── ...
+├── Compile_plots/
+│   ├── 3Sub_Compile_Nb_candidateposter.png
+│   └── 3Sub_Compile_Relatifposter.png
+</pre></div>
+</div>
+</section>
+</section>
+<section id="glossary">
+<h2>Glossary<a class="headerlink" href="#glossary" title="Link to this heading"></a></h2>
+<p>Only:
+Refers to the processing and analysis pipeline for the latest catalog merging approach.</p>
+<p>3Sub:
+Indicates comparisons and visualizations involving three catalogs simultaneously.</p>
+<p>SNR Threshold:
+Signal-to-noise ratio threshold applied during catalog comparison.</p>
+</section>
+<section id="conclusion">
+<h2>Conclusion<a class="headerlink" href="#conclusion" title="Link to this heading"></a></h2>
+<p>The <cite>Fusion.py</cite> module, combined with <cite>main_fusion.py</cite>, offers a robust framework for astrophysical catalog analysis and visualization. Its modular design and automation capabilities make it ideal for large-scale data processing.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="Generate_sky_map.html" class="btn btn-neutral float-left" title="Generate_sky_map" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="Fusion_VGB.html" class="btn btn-neutral float-right" title="Fusion_VGB" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2024, Guillaume Boileau.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>
