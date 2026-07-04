@@ -1,0 +1,1180 @@
+import copy
+import glob
+import h5py
+import numpy as np
+import numpy.lib.recfunctions as recf
+import matplotlib.pyplot as plt
+import os
+import pandas as pd
+import pickle
+from scipy.interpolate import InterpolatedUnivariateSpline as spline
+from tqdm import tqdm
+import yaml
+import sys
+import numpy.lib.recfunctions as rfn
+from ldc.lisa.noise import AnalyticNoise
+from ldc.common.series import XYZ2AET, TDI, FrequencySeries
+from ldc.waveform.fastGB import FastGB
+from ldc.lisa.noise import simple_snr
+from ldc.common.tools import compute_tdi_snr
+from ldc.common.tools import window
+from lisacattools.catalog import GWCatalogs, GWCatalogType
+import logging
+import warnings
+logging.getLogger("lisacattools").setLevel(logging.ERROR)
+logging.getLogger("matplotlib.mathtext").setLevel(logging.ERROR)
+warnings.filterwarnings("ignore", category=RuntimeWarning)
+logging.basicConfig(level=logging.INFO, format="%(levelname)s: %(message)s")
+
+CONFIG_FILE = os.path.join(os.path.dirname(__file__), "..", "config.yaml")
+with open(CONFIG_FILE, "r", encoding="utf-8") as file:
+    config = yaml.safe_load(file)
+WORKDIR = config.get("workdir")
+PROJECT_ROOT = config.get("project_root")
+if not WORKDIR:
+    raise ValueError("WORKDIR is not defined in config.yaml")
+
+
+    
+def download(fn):
+    """
+    Downloads a file from a predefined list of URLs based on the filename.
+
+    Parameters
+    ----------
+    fn : str
+        The full path (directory + filename) to save the downloaded file.
+
+    Returns
+    -------
+    None
+    """
+
+    dirname = os.path.dirname(fn)
+    basename = os.path.basename(fn)
+
+    url = dict({'LDC2_sangria_training_v2.h5':'https://lisa-ldc.lal.in2p3.fr/media/uploads/LDC2_sangria_training_v2.h5',
+                'lejeune-ldc2a-training-gb-new.yaml':'https://lisa-ldc.lal.in2p3.fr/media/uploads/submission/lejeune-ldc2a-training-gb-new.yaml',
+                'pdf-new':'https://lisa-ldc.lal.in2p3.fr/media/uploads/submission/pdf-new.tar.gz',
+                'UCB.h5':'https://lisa-ldc.lal.in2p3.fr/media/uploads/submission/MSFC-Montana_12mo_catalog.tgz',
+                'APC_L2IT_sangria-noise.csv':'https://lisa-ldc.lal.in2p3.fr/media/uploads/submission/APC_L2IT_noise_MBHBs.tar.gz',
+                'APC_L2IT-ldc2a-mbhb.yaml':'https://lisa-ldc.lal.in2p3.fr/media/uploads/submission/APC_L2IT_noise_MBHBs.tar.gz',
+                'Chain':'https://lisa-ldc.lal.in2p3.fr/media/uploads/submission/Chain.tar.xz',
+                'ETH-LDC2-sangria-training-v2-training-gb-cut.yaml':'https://lisa-ldc.lal.in2p3.fr/media/uploads/submission/ETH-LDC2-sangria-training-v2-training-gb-cut.yaml',
+                })
+    o = os.path.join(dirname, url[basename].split('/')[-1])
+    os.system(f'wget {url[basename]} -O {o}')
+    if o[-2:]=='gz':
+        os.system(f"tar -xzf {o} -C {fn}")
+
+def get_light_gb_injection(sangria_fn, snr_thresh=2):
+    """
+    Returns a lightweight version of the GB injection catalog, consolidating all source types.
+
+    Parameters
+    ----------
+    sangria_fn : str
+        Path to the sangria dataset file (HDF5 format).
+    snr_thresh : float, optional
+        Signal-to-noise ratio threshold (default is 2).
+
+    Returns
+    -------
+    np.recarray
+        Lightweight catalog containing filtered Galactic Binary injections.
+    """
+    pop = ['dgb', 'igb', 'vgb']
+    p = ['Amplitude', 'EclipticLatitude', 'EclipticLongitude', 'Frequency', 
+         'FrequencyDerivative',  'Inclination',  'InitialPhase', 'Polarization']
+    cat = []
+    stype = []
+    for i,k in enumerate(pop):
+        with h5py.File(sangria_fn, 'r') as f:
+            scat = f[f"sky/{k}/cat"][:]
+            #units = f[f"sky/{k}/units"][:] 
+        snr = simple_snr(scat['Frequency'], scat["Amplitude"], incl=scat["Inclination"])
+        selec = snr>snr_thresh
+        scat = scat[selec]
+        
+        filtered = [x for x in scat.dtype.names if x in p]
+        scat = scat[filtered]
+        if i>0:
+            scat = scat.astype(cat[0].dtype)
+        stype += [k]*len(scat)
+        cat.append(scat)
+
+    cat = np.hstack(cat)
+    cat = recf.append_fields(cat, ["type"], [np.array(stype)], usemask=False)
+
+    tdidata = TDI.load(sangria_fn, "obs/tdi")
+    dt = tdidata.X.attrs["dt"]
+    df = 1/len(tdidata.t)/dt
+    frequencies = np.fft.rfftfreq( int(len(tdidata.t) / dt), d=dt)
+    noise = AnalyticNoise(frequencies, model="sangria", wd=1)
+    GB = FastGB(delta_t=dt, T=1/df)
+        
+    def compute_snr(s):
+        """
+        Computes the signal-to-noise ratio (SNR) for a given galactic binary signal.
+
+        Parameters
+        ----------
+        s : dict
+            Parameters of the galactic binary signal.
+        oversample : int, optional
+            Oversampling factor for the frequency-domain signal (default is 2).
+
+        Returns
+        -------
+        float
+            Signal-to-noise ratio (SNR) of the input signal.
+        """    
+        pGB = dict(zip(s.dtype.names, s))
+        X,Y,Z = GB.get_fd_tdixyz(template=pGB, oversample=2)
+        A,E,T = XYZ2AET(X, Y, Z)
+        A.attrs = X.attrs
+        snr = compute_tdi_snr(dict({"A":A,"E":E,"T":T}), noise, AET=True, ignore_T=True)
+        snr = np.sqrt(snr['A2']+snr['E2'])
+        return snr
+        
+    snrl = [compute_snr(s) for s in cat]
+    cat = recf.append_fields(cat, ["snr"], [snrl], usemask=False)
+    return cat
+    
+def get_dgb_samples(s, inds=None, column=None):
+    """
+    Retrieves samples from the DGB dataset stored in an HDF5 file.
+
+    Parameters
+    ----------
+    s : str
+        Path to the HDF5 file containing DGB samples.
+    inds : list, optional
+        Indices to retrieve (default is None).
+    column : int, optional
+        Column to retrieve (default is None).
+
+    Returns
+    -------
+    np.ndarray
+        The requested samples.
+    """
+    with h5py.File(s, "r") as f:
+        if inds is None and column is not None:
+            samples = f["dgb"]["samples"][:, column]
+        elif inds is not None and column is not None:
+            samples = f["dgb"]["samples"][inds, column]
+        elif inds is not None and column is None:
+            samples = f["dgb"]["samples"][inds, :]
+        else:
+            samples = f["dgb"]["samples"][:]
+    return samples
+
+dname = {'Frequency':'Frequency', 
+         'Frequency Derivative':'FrequencyDerivative',
+         'Amplitude':'Amplitude', 'Ecliptic Longitude':'EclipticLongitude',
+         'Initial Phase':'InitialPhase', 'Polarization':'Polarization', 
+         'Ecliptic Latitude':'EclipticLatitude',
+         'Inclination':'Inclination'}
+
+class GBEval:
+    """
+    Class for Galactic Binary evaluation in LISA data challenges.
+
+    Attributes
+    ----------
+    workdir : str
+        Working directory path.
+    team : str
+        Name of the team being evaluated.
+    inj_cat : np.recarray
+        Injection catalog.
+    sub_cat : np.recarray
+        Submission catalog.
+
+    Methods
+    -------
+    get_pdf(i_inj=None, i_sub=None, full_chain=False):
+        Retrieves PDF data for a specific injection or submission index.
+    load_submission(what):
+        Converts a YAML submission file into a recarray.
+    compute_overlap(s1, s2, oversample=2, A1=None, E1=None, returnAE=False):
+        Computes the overlap between two signals.
+    ...
+    """
+
+    _cache = {}
+
+    def __new__(cls, team, workdir, *args, **kwargs):
+        """
+        Create a new instance or retrieve it from the cache if it already exists.
+
+        Parameters:
+        ----------
+        team : str
+            Name of the team being evaluated.
+        workdir : str
+            Working directory path.
+
+        Returns:
+        -------
+        GBEval
+            A new or cached instance of GBEval for the specified team.
+        """
+        if team in cls._cache:
+            print(f"Using cached GBEval instance for team: {team}")
+            return cls._cache[team]
+        instance = super(GBEval, cls).__new__(cls)
+        cls._cache[team] = instance
+        return instance    
+    
+    def __init__(self, team, workdir, sangria_fn='LDC2_sangria_training_v2.h5',
+                 submitted_noise=False):
+        """
+        Initializes the GBEval class.
+
+        Parameters
+        ----------
+        team : str
+            The name of the team being evaluated.
+        workdir : str
+            The working directory path.
+        sangria_fn : str, optional
+            The filename for the sangria dataset (default is 'LDC2_sangria_training_v2.h5').
+        submitted_noise : bool, optional
+            Indicates whether to use submitted noise (default is False).
+        """
+        if hasattr(self, '_initialized') and self._initialized:
+            return                 
+        self.workdir = workdir
+        self.data_loaded = False 
+        #print("workdir:",workdir)
+        self.team = team
+        print("team:", team)
+        self.teamdir = os.path.join(workdir, team)
+        os.makedirs(os.path.dirname(self.teamdir), exist_ok=True)
+        self.color = self.colorsub(self.team)
+        print("teamdir:", os.path.join(workdir, team))
+        self.inj_cat = self.load_injection(sangria_fn=os.path.join(workdir, sangria_fn))
+        self.inj_cat = self.inj_cat[self.inj_cat["snr"]>4]
+        self.sub_cat = self.load_submission('catalog')
+        if self.sub_cat is None:
+            raise ValueError(f"Data for team {self.team} could not be loaded. Verify the mapping and submission files.")
+
+        print("Loading candidate catalogs and noise model")
+        self.noise, self.noise_name = self.load_noise(submitted_noise)
+        tdidata = TDI.load(os.path.join(workdir, sangria_fn), "obs/tdi")
+        dt = tdidata.X.attrs["dt"]
+        df = 1/len(tdidata.t)/dt
+        self.GB = FastGB(delta_t=dt, T=1/df)
+        self._initialized = True
+
+    def colorsub(self, namesub):
+        """
+        Retrieve the plotting color for a given team name.
+
+        Parameters:
+        ----------
+        namesub : str
+            Team name or identifier.
+
+        Returns:
+        -------
+        str
+            Corresponding color code.
+        """
+        colors = {'apc-l2it': 'b',
+                  'msfc-montana': 'r',
+                  'eth': 'g',
+                  'erebor': 'Tab:orange',
+                  'Gee-moo': 'Tab:purple',
+                  'APC': 'b',
+                  'USA': 'r',
+                  'ETH': 'g',
+                  'AEI': 'Tab:orange',
+                  'GEE': 'Tab:purple'}
+        if namesub in list(colors.keys()):
+            return colors[namesub]
+        else: 
+            return 'k'         
+            
+        
+    def get_pdf(self, i_inj=None, i_sub=None, full_chain=False):
+        """
+        Retrieves the posterior distribution for a specific injection or submission index.
+
+        Parameters
+        ----------
+        i_inj : int, optional
+            Index of the injection to retrieve (default is None).
+        i_sub : int, optional
+            Index of the submission to retrieve (default is None).
+        full_chain : bool, optional
+            Whether to return the full chain (default is False).
+
+        Returns
+        -------
+        np.recarray or pd.DataFrame
+            The posterior distribution data.
+        """
+
+
+        if i_inj is not None:
+            if not self.match[i_inj]:
+                print("no match")
+                return
+            i_c = np.argmax(np.array(self.match[i_inj])[:,1])
+            i_sub = int(np.array(self.match[i_inj])[i_c,0])
+
+        if self.team =='eth':
+            f0 = self.sub_cat["Frequency"][i_sub]
+            idx = np.argmin(np.abs(self.pdf_f0-f0*1000))
+            csv_file = self.pdf_file[idx]
+            ldc_chain = np.genfromtxt(csv_file, names=True, delimiter=",")
+            ldc_chain["Frequency"] *= 1e-3
+            negative_longitude_mask = ldc_chain["EclipticLongitude"] < 0
+            ldc_chain["EclipticLongitude"][negative_longitude_mask] += 2*np.pi
+            return ldc_chain
+        
+        if self.team =='apc-l2it':
+            f0 = self.sub_cat["Frequency"][i_sub]
+            idx = np.argmin(np.abs(self.pdf_f0-f0*1000))
+            csv_file = self.pdf_file[idx]
+            ldc_chain = np.genfromtxt(csv_file, names=True, delimiter=",")
+            if full_chain:
+                return ldc_chain
+            if f'Frequency_{i_sub}' not in ldc_chain.dtype.names:
+                return None
+            names = [n for n in ldc_chain.dtype.names if n.split('_')[-1]==str(i_sub)]
+            ldc_chain = ldc_chain[names]
+            names_ = [n.split("_")[0] for n in names]
+            ldc_chain.dtype.names = names_
+            ldc_chain["Frequency"] *= 1e-3
+            return ldc_chain
+            
+        if self.team == 'Gee-moo':
+            h5_file_path = os.path.join(self.teamdir, 'GB', f"{i_sub}.h5")
+            if not os.path.exists(h5_file_path):
+                return None
+            with h5py.File(h5_file_path, 'r') as f:
+                data = f['posterior'][:]
+            df = pd.DataFrame(data)
+            df_filtered = df[['ecliptic_longitude', 'ecliptic_latitude', 'inclination', 'amplitude', 'frequency', 'frequency_dot']].copy()
+            df_filtered.loc[:, 'InitialPhase'] = 0.5 * (df['phi_L'] - df['phi_R'])
+            df_filtered.loc[:, 'Polarization'] = df['phi_L'] + df['phi_R']
+            df_filtered.rename(columns={
+                'frequency': 'Frequency',
+                'amplitude': 'Amplitude',
+                'frequency_dot': 'FrequencyDerivative',
+                'ecliptic_longitude': 'EclipticLongitude',
+                'ecliptic_latitude': 'EclipticLatitude',
+                'inclination': 'Inclination'
+            }, inplace=True)
+            return df_filtered
+
+        if self.team=='msfc-montana':
+            record = self.sub_cat["record"][i_sub]
+            if i_sub < self.ucb_catalog.get_dataset("detections").shape[0]:
+                ucb_samples_attr = self.ucb_catalog.get_attr_source_samples(record)
+                ucb_samples = self.ucb_catalog.get_source_samples(record, ucb_samples_attr)
+            else:
+                ucb_samples_attr = self.vgb_catalog.get_attr_source_samples(record)
+                ucb_samples = self.vgb_catalog.get_source_samples(record, ucb_samples_attr)
+            
+            pdf = ucb_samples.to_records(index=False)
+            new_names = list(pdf.dtype.names).copy()
+            for n in dname.keys():
+                if n in new_names:
+                    i = new_names.index(n)
+                    new_names[i] = dname[n]
+            pdf.dtype.names = new_names
+            return pdf
+
+        if self.team =='erebor':
+            
+            submission = os.path.join(self.teamdir, "team_erebor_LDC_submission_Sangria.h5")
+
+            with h5py.File(submission, 'r') as f:
+                samples_group = f['dgb']['samples']
+                df = pd.DataFrame(samples_group[:])
+            df_filtered = df[df[0] == i_sub]
+            dnames = {
+                3: 'Frequency',
+                2: 'Amplitude',
+                4: 'FrequencyDerivative',
+                9: 'EclipticLongitude',
+                6: 'InitialPhase',
+                8: 'Polarization',
+                10: 'EclipticLatitude',
+                7: 'Inclination'
+            }
+
+            columns_to_keep = list(dnames.keys())
+
+            cat = df_filtered.iloc[:, columns_to_keep]
+
+            cat = cat.rename(columns=dnames)
+            cat["InitialPhase"] *= -1.
+
+            cat.index = [i for i in range(len(cat))]
+            
+                
+            numpy_cat = cat.to_numpy()
+            dtype = np.dtype([('Frequency', '<f8'), 
+                              ('Amplitude', '<f8'), 
+                              ('FrequencyDerivative', '<f8'), 
+                              ('EclipticLongitude', '<f8'), 
+                              ('InitialPhase', '<f8'), 
+                              ('Polarization', '<f8'), 
+                              ('EclipticLatitude', '<f8'), 
+                              ('Inclination', '<f8')])                
+            ldc_chain = np.empty(numpy_cat.shape[0], dtype=dtype)
+            for i, col_name in enumerate(cat.columns):
+                ldc_chain[col_name] = numpy_cat[:, i]
+            ldc_chain = np.array(ldc_chain, dtype=dtype)         
+            return ldc_chain
+            
+    def load_submission(self, what):
+        """
+        Converts a YAML submission file into a recarray.
+
+        Parameters
+        ----------
+        what : str
+            The type of submission to load ('catalog').
+
+        Returns
+        -------
+        np.recarray
+            Submission data.
+        """
+        if self.team=="eth":
+            yml_solution = os.path.join(self.teamdir, "ETH-LDC2-sangria-training-v2-training-gb-only.yaml")
+            yml_solution = os.path.join(self.teamdir, "ETH-LDC2-sangria-training-v2-training-gb-cut.yaml")
+            if not os.path.exists(yml_solution):
+                download(yml_solution)
+            csv_dir = os.path.join(self.teamdir, "Chain")
+            if not os.path.exists(csv_dir):
+                download(csv_dir)
+            self.pdf_file = sorted(glob.glob(os.path.join(csv_dir, "*.csv")))
+            self.pdf_f0 = [float(fn.split('frequency')[-1].split('nHz')[0])/10**6 for fn in self.pdf_file]
+            if what=='catalog':
+                L = yaml.load(open(yml_solution, "r"), yaml.Loader)
+                df = pd.DataFrame(L["estimates"])
+                names = list(df.columns)
+                cat = np.rec.fromarrays([np.nan*np.zeros((len(df)))]*len(names),
+                                        names=names)
+                for i_n, n in enumerate(df.columns):
+                    v = [df[n][i] for i in range(len(df))]
+                    v = np.array([float(e) for e in v])
+                    cat[n] = v[:]
+                units = L["units"]
+                if units["Frequency"]=='mHz':
+                    cat["Frequency"] *= 1e-3
+                negative_longitude_mask = cat["EclipticLongitude"] < 0
+                cat["EclipticLongitude"][negative_longitude_mask] += 2*np.pi
+                idx2 = np.arange(len(df))
+                cat = recf.append_fields(cat, ['index'], [idx2], usemask=False)
+                return cat
+
+        if self.team=="apc-l2it":
+            yml_solution = os.path.join(self.teamdir, "lejeune-ldc2a-training-gb-new.yaml")
+            if not os.path.exists(yml_solution):
+                download(yml_solution)
+            csv_dir = os.path.join(self.teamdir, "pdf-new")
+            if not os.path.exists(csv_dir):
+                download(csv_dir)
+            self.pdf_file = sorted(glob.glob(os.path.join(csv_dir, "*.csv")))
+            pdf_fmin = [float(fn.split('-')[-2]) for fn in self.pdf_file]
+            pdf_fmax = [float(fn.split('-')[-1].split(".pdf")[0]) for fn in self.pdf_file]
+            self.pdf_f0 = (np.array(pdf_fmin)+np.array(pdf_fmax))/2.
+            if what=='catalog':
+                L = yaml.load(open(yml_solution, "r"), yaml.Loader)
+                df = pd.DataFrame(L["estimates"])
+                names_err = [n+'_error' for n in df.columns]
+                names = list(df.columns)+names_err
+                cat = np.rec.fromarrays([np.nan*np.zeros((len(df)))]*len(names),
+                                        names=names)
+                for i_n, n in enumerate(df.columns):
+                    v = [df[n][i].split(" +/- ") for i in range(len(df))]
+                    v = np.array([[float(e[0]), float(e[1])] for e in v])
+                    cat[n] = v[:,0]
+                    cat[names_err[i_n]] = v[:,1]
+                units = L["units"]
+                if units["Frequency"]=='mHz':
+                    cat["Frequency"] *= 1e-3
+                    cat["Frequency_error"] *= 1e-3
+                idx2 = np.arange(len(df))
+                cat = recf.append_fields(cat, ['index'], [idx2], usemask=False)
+                return cat
+        if self.team == "Gee-moo" and what == 'catalog':
+            GB_fn = os.path.join(self.teamdir, 'catalog.h5')
+            self.pdf_file = sorted(glob.glob(os.path.join(self.teamdir, 'GB', "*.h5")))
+            
+            if not os.path.exists(GB_fn):
+                download(GB_fn)
+            
+            with h5py.File(GB_fn, 'r') as f:
+                samples_group = f['GB']['detection']
+                df = pd.DataFrame(samples_group[:])
+            
+            df_filtered = df[['source_id', 'ecliptic_longitude', 'ecliptic_latitude', 'inclination', 'amplitude', 
+                              'frequency', 'frequency_dot', 'ecliptic_longitude_error', 'ecliptic_latitude_error', 
+                              'inclination_error', 'amplitude_error', 'frequency_error', 'frequency_dot_error']].copy()
+
+            df_filtered.loc[:, 'InitialPhase'] = 0.5 * (df['phi_L'] - df['phi_R'])
+            df_filtered.loc[:, 'Polarization'] = df['phi_L'] + df['phi_R']
+            df_filtered.loc[:, 'InitialPhase_error'] = 0.5 * np.sqrt(df['phi_L_error']**2 + df['phi_R_error']**2)
+            df_filtered.loc[:, 'Polarization_error'] = np.sqrt(df['phi_L_error']**2 + df['phi_R_error']**2)
+
+            dnames = {
+                'frequency': 'Frequency',
+                'amplitude': 'Amplitude',
+                'frequency_dot': 'FrequencyDerivative',
+                'ecliptic_longitude': 'EclipticLongitude',
+                'ecliptic_latitude': 'EclipticLatitude',
+                'inclination': 'Inclination',
+                'frequency_error': 'Frequency_error',
+                'amplitude_error': 'Amplitude_error',
+                'frequency_dot_error': 'FrequencyDerivative_error',
+                'ecliptic_longitude_error': 'EclipticLongitude_error',
+                'ecliptic_latitude_error': 'EclipticLatitude_error',
+                'inclination_error': 'Inclination_error'
+            }
+
+            df_filtered = df_filtered.rename(columns=dnames)
+
+            # Add index columns
+            df_filtered['record'] = df_filtered.index
+            df_filtered['index'] = np.arange(len(df_filtered))
+
+            # Create the record array
+            names = list(df_filtered.columns)
+            cat = np.rec.fromarrays([df_filtered[v].to_numpy() for v in names], names=names)
+
+            return cat
+        if self.team=="msfc-montana" and what=='catalog':
+            ucb_fn = os.path.join(self.teamdir, 'UCB.h5')
+            vgb_fn = os.path.join(self.teamdir, 'VGB.h5')
+            if not os.path.exists(ucb_fn):
+                download(ucb_fn)
+            if not os.path.exists(vgb_fn):
+                download(vgb_fn)
+            #print(GWCatalogType)    
+            catalogs = GWCatalogs.create(GWCatalogType.UCB, self.teamdir, "UCB.h5")
+            catalogs_vgb = GWCatalogs.create(GWCatalogType.UCB, self.teamdir, "VGB.h5")
+            self.ucb_catalog = catalogs.get_last_catalog()
+            self.vgb_catalog = catalogs_vgb.get_last_catalog()
+            T = self.ucb_catalog.get_dataset("detections")
+            T_vgb = self.vgb_catalog.get_dataset("detections")
+            T = pd.concat([T, T_vgb])
+            
+            #T = T[T["evidence"]>0.9]
+            dname["evidence"] = 'evidence'
+            N = len(dname.keys())
+            cat = np.rec.fromarrays([np.nan*np.zeros((len(T)))]*N,
+                                    names=list(dname.values()))
+            for k,v in dname.items():
+                cat[v] = T[k]
+            idx1 = [i for i in T.index]
+            idx2 = np.arange(len(T))
+            cat = recf.append_fields(cat, ['record', 'index'],
+                                     [np.array(idx1), idx2], usemask=False)
+            return cat
+
+        if self.team=="erebor":
+            submission = os.path.join(self.teamdir, "team_erebor_LDC_submission_Sangria.h5")
+            binary_ids = get_dgb_samples(submission, column=0)
+            binary_uid = np.array(list(set(binary_ids))).astype('int')
+            dnames = {'Frequency':3, 'Amplitude':2, 'FrequencyDerivative':4,
+                      'EclipticLongitude':9, 
+                      'InitialPhase':6,
+                      'Polarization':8,
+                      'EclipticLatitude':10,
+                      'Inclination':7}
+            names = list(dnames.keys())
+            cat = np.rec.fromarrays([np.nan*np.zeros((len(binary_uid)))]*len(names),
+                                    names=names)
+            #inds = [np.where(binary_ids.astype(int) ==  i)[0][0] for i in binary_uid]
+            index_dict = {value: idx for idx, value in enumerate(binary_ids)}
+            inds = [index_dict[i] for i in binary_uid]
+            for k,v in dnames.items():
+                cat[k] = get_dgb_samples(submission, inds=inds, column=v)
+            idx = np.arange(len(cat))
+            cat["InitialPhase"] *= -1.
+            cat = recf.append_fields(cat, ['index'], [idx], usemask=False)
+            return cat
+            
+    def load_noise(self, submitted_noise=False):
+        """
+        Loads the noise power spectral density (PSD) for the LISA mission.
+
+        Parameters
+        ----------
+        submitted_noise : bool, optional
+            If True, uses team-submitted noise PSDs; otherwise, uses the default
+            "sangria" model (default is False).
+
+        Returns
+        -------
+        tuple
+            - `spline`: Interpolated function for the noise PSD.
+            - `str`: Name of the noise model.
+
+        Notes
+        -----
+        For specific teams, their submitted noise models are fetched if `submitted_noise=True`. 
+        Otherwise, the default "sangria" noise model is used.
+        """
+        if submitted_noise:
+            if self.team=='eth_radler_noise':
+                noise_model = "SciRDv1"
+                frequencies = np.logspace(-4., -1.9, 1000)
+                ldc_noise = AnalyticNoise(frequencies, model=noise_model, wd=1)
+                f = spline(frequencies, ldc_noise.psd(option='A'))
+                return f, noise_model
+            if self.team=='eth':
+                noise_fn = os.path.join(self.teamdir, 'ETH_sangria_noise.csv')
+                if not os.path.exists(noise_fn):
+                    download(noise_fn)
+                psd = pd.read_csv(noise_fn, delimiter=",")  
+                f = spline(psd['f'], psd['A'])
+                return f, self.team
+            if self.team=='apc-l2it':
+                noise_fn = os.path.join(self.teamdir, 'APC_L2IT_sangria-noise.csv')
+                if not os.path.exists(noise_fn):
+                    download(noise_fn)
+                psd = np.genfromtxt(noise_fn, names=True, delimiter=",")['meanPSD']
+                frqs = np.logspace(-4., -1.9, 100)
+                f = spline(frqs, psd)
+                return f, self.team
+            if self.team=='Gee-moo':
+                noise_fn = os.path.join(self.teamdir, 'APC_L2IT_sangria-noise.csv')
+                if not os.path.exists(noise_fn):
+                    download(noise_fn)
+                psd = np.genfromtxt(noise_fn, names=True, delimiter=",")['meanPSD']
+                frqs = np.logspace(-4., -1.9, 100)
+                f = spline(frqs, psd)
+                return f, self.team                
+            if self.team=='msfc-montana':
+                noise_fn = os.path.join(self.teamdir, 'psd.dat')
+                psd = np.genfromtxt(noise_fn, names=True)
+                f = spline(psd['f'][0:-1:4], 2*psd["SnA2"][0:-1:4])
+                return f, self.team
+                
+        frequencies = np.logspace(-4., -1.9, 1000)
+        ldc_noise = AnalyticNoise(frequencies, model="sangria", wd=1)
+        f = spline(frequencies, ldc_noise.psd(option='A'))
+        return f, 'sangria'
+
+    def load_injection(self, sangria_fn, pop=['dgb', 'igb', 'vgb'], snr_thresh=2):
+        """Load a light version of the true catalog used to build the dataset,
+        based on some SNR threshold. .
+        """
+        if not os.path.exists(sangria_fn):
+            download(sangria_fn)
+        pop_str = '-'.join(pop)
+        light_injection = os.path.join(self.workdir,f"gb_light_catalog.npy")
+        if not os.path.exists(light_injection):
+            cat = get_light_gb_injection(sangria_fn)
+            np.save(light_injection, cat)
+        else:
+            cat = np.load(light_injection)
+        for p in ["dgb", "igb", "vgb"]:
+            if p not in pop:
+                cat = cat[~cat["type"]==p]
+        filtered_cat = cat[cat["snr"] > snr_thresh]
+        indices = np.arange(len(filtered_cat))
+        filtered_cat = rfn.append_fields(filtered_cat, 'Index', indices, usemask=False)
+        return filtered_cat
+        
+    def compute_overlap(self, s1, s2, oversample=2, A1=None, E1=None, returnAE=False):
+        """
+        Computes the overlap between two signals.
+
+        Parameters
+        ----------
+        s1 : dict
+            First signal parameters.
+        s2 : dict
+            Second signal parameters.
+        oversample : int, optional
+            Oversampling factor (default is 2).
+        A1, E1 : FrequencySeries, optional
+            Precomputed frequency series for the first signal.
+        returnAE : bool, optional
+            Whether to return A and E series (default is False).
+
+        Returns
+        -------
+        float
+            Computed overlap.
+        """
+        if A1 is None:
+            A1,E1,T1 = XYZ2AET(*self.GB.get_fd_tdixyz(template=s1, oversample=oversample))
+        A2,E2,T2 = XYZ2AET(*self.GB.get_fd_tdixyz(template=s2, oversample=oversample))
+        SA = np.mean(self.noise(A1.f))
+
+        size1, size2 = len(A1), len(A2)
+        kmin1, kmin2 = A1.attrs["kmin"], A2.attrs['kmin']
+
+        bd, bm = (0, kmin1-kmin2) if kmin2<kmin1 else (kmin2-kmin1, 0)
+        ed = size1 if size1-bd<size2-bm else size2-bm+bd
+        em = bm+(ed-bd)
+
+        olap = 0
+        if ed>bd and em>bm:
+            n1 = np.sum((np.abs(A1.values)**2 + np.abs(E1.values)**2) /SA)
+            n2 = np.sum((np.abs(A2.values)**2 + np.abs(E2.values)**2) /SA)
+            AAi = A1.values[bd:ed]*np.conj(A2.values[bm:em]) # reduced to common freq
+            EEi = E1.values[bd:ed]*np.conj(E2.values[bm:em])
+            olap = np.sum(np.real(AAi) + np.real(EEi))/SA
+            olap = np.abs(olap)/np.sqrt(n1*n2)
+        if returnAE:
+            return olap, A1, E1, A2, E2
+        return olap
+        
+    def compute_scaled_error(self, s1, s2, oversample=2, A1=None, E1=None, returnAE=False):
+        """
+        Computes the overlap using Stefan's method, which includes a penalty for differences.
+
+        Parameters
+        ----------
+        s1 : dict
+            First signal parameters.
+        s2 : dict
+            Second signal parameters.
+        oversample : int, optional
+            Oversampling factor (default is 2).
+        A1, E1 : FrequencySeries, optional
+            Precomputed frequency series for the first signal.
+        returnAE : bool, optional
+            Whether to return A and E series (default is False).
+
+        Returns
+        -------
+        float
+            Computed overlap using Stefan's method.
+        """    
+        if A1 is None:
+            A1,E1,T1 = XYZ2AET(*self.GB.get_fd_tdixyz(template=s1, oversample=oversample))
+        A2,E2,T2 = XYZ2AET(*self.GB.get_fd_tdixyz(template=s2, oversample=oversample))
+        SA = np.mean(self.noise(A1.f))
+
+        
+        size1, size2 = len(A1), len(A2)
+        kmin1, kmin2 = A1.attrs["kmin"], A2.attrs['kmin']
+
+        bd, bm = (0, kmin1-kmin2) if kmin2<kmin1 else (kmin2-kmin1, 0)
+        ed = size1 if size1-bd<size2-bm else size2-bm+bd
+        em = bm+(ed-bd)
+
+        olap = 0
+        if ed>bd and em>bm:
+            n1 = np.sum((np.abs(A1.values)**2 + np.abs(E1.values)**2) /SA)
+            n2 = np.sum((np.abs(A2.values)**2 + np.abs(E2.values)**2) /SA)
+            AAi = A1.values[bd:ed]*np.conj(A2.values[bm:em]) 
+            EEi = E1.values[bd:ed]*np.conj(E2.values[bm:em])
+            olap = n1 + n2 - 2*np.sum(np.real(AAi) + np.real(EEi))/SA
+            olap = np.abs(olap)/np.sqrt(n1*n2)
+        if returnAE:
+            return olap, A1, E1, A2, E2
+        return olap
+                
+    def make_match(self, thresh=0.1, oversample=2):
+        """
+        Matches injections to submissions based on overlap thresholds.
+
+        Parameters
+        ----------
+        thresh : float, optional
+            Overlap threshold for matching (default is 0.1).
+        oversample : int, optional
+            Oversampling factor (default is 2).
+
+        Returns
+        -------
+        dict
+            Mapping of injection indices to matched submission indices and overlaps.
+        """
+
+        add_field = ["snr"]
+        match = {}
+        deltaf = 1e-5
+        for i_s in tqdm(range(len(self.inj_cat))):
+            s = self.inj_cat[i_s]
+            pGB1 = dict(zip(s.dtype.names, s))
+            match[i_s] = []
+            f0 = s["Frequency"]
+            selec = (self.sub_cat["Frequency"]>f0-deltaf)
+            selec &= (self.sub_cat["Frequency"]<f0+deltaf)
+            A1,E1,T1 = XYZ2AET(*self.GB.get_fd_tdixyz(template=pGB1, oversample=oversample))
+            for s1 in self.sub_cat[selec]:
+                pGB2 = dict(zip(s1.dtype.names, s1))
+                olap = self.compute_overlap(pGB1, pGB2, A1=A1, E1=E1, oversample=oversample)
+                if olap>thresh:
+                    match[i_s].append((s1["index"], olap))
+        return match
+
+    def make_match_stefan(self, thresh=0.1, oversample=2):
+        """
+        Matches injections to submissions using Stefan's overlap method.
+
+        Parameters
+        ----------
+        thresh : float, optional
+            Overlap threshold for matching (default is 0.1).
+        oversample : int, optional
+            Oversampling factor (default is 2).
+
+        Returns
+        -------
+        dict
+            Mapping of injection indices to matched submission indices and overlaps.
+        """    
+        add_field = ["snr"]
+        match = {}
+        deltaf = 1e-5
+        for i_s in tqdm(range(len(self.inj_cat))):
+            s = self.inj_cat[i_s]
+            pGB1 = dict(zip(s.dtype.names, s))
+            match[i_s] = []
+            f0 = s["Frequency"]
+            selec = (self.sub_cat["Frequency"]>f0-deltaf)
+            selec &= (self.sub_cat["Frequency"]<f0+deltaf)
+            A1,E1,T1 = XYZ2AET(*self.GB.get_fd_tdixyz(template=pGB1,
+                                                      oversample=oversample))
+            for s1 in self.sub_cat[selec]:
+                pGB2 = dict(zip(s1.dtype.names, s1))
+                olap = self.compute_overlap_stefan(pGB1, pGB2, A1=A1, E1=E1,
+                                            oversample=oversample)
+                if olap>thresh:
+                    match[i_s].append((s1["index"], olap))
+        return match
+
+    def get_AE(self, s, oversample=2):
+        """
+        Retrieves A and E series for a given signal.
+
+        Parameters
+        ----------
+        s : dict
+            Signal parameters.
+        oversample : int, optional
+            Oversampling factor (default is 2).
+
+        Returns
+        -------
+        tuple
+            A and E frequency series.
+        """    
+        pGB = dict(zip(s.dtype.names, s))
+        X,Y,Z = self.GB.get_fd_tdixyz(template=pGB, oversample=oversample)
+        A,E,T = XYZ2AET(X, Y, Z)
+        A.attrs = X.attrs
+        return A, E
+    
+    def compute_snr(self, s, oversample=2):
+        """
+        Computes the signal-to-noise ratio (SNR) for a given signal.
+
+        Parameters
+        ----------
+        s : dict
+            Signal parameters.
+        oversample : int, optional
+            Oversampling factor (default is 2).
+
+        Returns
+        -------
+        float
+            Computed SNR value.
+        """    
+        pGB = dict(zip(s.dtype.names, s))
+        X,Y,Z = self.GB.get_fd_tdixyz(template=pGB, oversample=oversample)
+        A,E,T = XYZ2AET(X, Y, Z)
+        A.attrs = X.attrs
+        noise = {"A":FrequencySeries(self.noise(X.f), fs=X.f)}
+        snr = compute_tdi_snr(dict({"A":A,"E":E,"T":T}), noise, AET=True,
+                              ignore_T=True)
+        snr = np.sqrt(snr['A2']+snr['E2'])
+        return snr
+
+    
+    def add_submission_snr(self):
+        """
+        Computes and adds SNR values to the submission catalog.
+
+        Returns
+        -------
+        None
+        """    
+        snrl = np.zeros((len(self.sub_cat)))
+        for  i in tqdm(range(len(self.sub_cat))):
+            snrl[i] = self.compute_snr(self.sub_cat[i])
+        self.sub_cat = recf.append_fields(self.sub_cat, ["snr"], [snrl], usemask=False)
+
+    def get_multimatch(self, thresh=0.9):
+        """
+        Identifies injections matched to multiple submissions.
+
+        Parameters
+        ----------
+        thresh : float, optional
+            Overlap threshold for determining matches (default is 0.9).
+
+        Returns
+        -------
+        np.ndarray
+            Indices of injections matched to multiple submissions.
+        """    
+        multim_inj = [k for k,v in self.match.items() if len(v)>1]
+        multim_inj = [k for k in multim_inj
+                      if (np.array(self.match[k])[:,1]>thresh).sum()>1]
+
+        discard = np.zeros((len(multim_inj))).astype(bool)
+        for k, inj in enumerate(multim_inj):
+            f0 = self.inj_cat["Frequency"][inj]
+            neighbours = np.where((self.inj_cat["Frequency"]>f0-1e-5) & (self.inj_cat["Frequency"]<f0+1e-5))[0]
+            neighbours = list(neighbours)
+            neighbours.remove(inj)
+            neighbours_match = [j[0] for i in neighbours
+                                for j in self.match[i] if j[1]>thresh]
+
+            detections = np.array(self.match[inj])[:,1]>thresh
+            detections = np.array(self.match[inj])[detections, 0]
+            for n in detections:
+                if n in neighbours_match:
+                    discard[k] = True
+        multim_inj = np.array(multim_inj)[~discard]
+        return multim_inj
+
+    
+    def get_lowmatch(self, thresh=0.9):
+        """
+        Identifies low matches between submissions and injections.
+
+        Parameters
+        ----------
+        thresh : float, optional
+            Overlap threshold for determining low matches (default is 0.9).
+
+        Returns
+        -------
+        dict
+            Mapping of submission indices to low-matched injections.
+        """    
+        sub, inj = self._get_best_match(thresh=thresh)
+        low_match = {}
+        for s in sub:
+            wh = np.where(sub["index"]==s["index"])[0]
+            if len(wh)>1:
+                low_match[int(s["index"])] = inj[wh]
+        return low_match
+
+    def get_spurious_detection(self):
+        """
+        Identifies spurious detections in the submission catalog.
+
+        Returns
+        -------
+        np.recarray
+            Subset of the submission catalog corresponding to spurious detections.
+        """    
+        all_match = list(set([m[0] for k,v in self.match.items()
+                              for m in v]))
+        false = [i for i in self.sub_cat["index"] if i not in all_match]
+        false = np.array(false).astype(int)
+        return self.sub_cat[false]
+
+    def get_partial_detection(self, thresh=0.9, injection=True):
+        """
+        Identifies partial detections based on overlap thresholds.
+
+        Parameters
+        ----------
+        thresh : float, optional
+            Overlap threshold for determining partial matches (default is 0.9).
+        injection : bool, optional
+            Whether to identify partial matches for injections (default is True).
+
+        Returns
+        -------
+        np.recarray
+            Subset of the catalog corresponding to partial detections.
+        """    
+        if injection:
+            partial = [k for k,v in self.match.items()
+                       if len(v)>0 and np.array(v)[:,1].max()<thresh]
+            return self.inj_cat[partial]
+        all_match = list(set([m[0] for k,v in self.match.items()
+                              for m in v if m[1]>thresh]))
+        no_no_match = list(set([m[0] for k,v in self.match.items()
+                                for m in v]))
+        false = [i for i in self.sub_cat["index"]
+                 if i not in all_match and i in no_no_match]
+        false = np.array(false).astype(int)
+        return self.sub_cat[false]
+
+    def get_max_overlap(self):
+        """
+        Computes the maximum overlap for each injection.
+
+        Returns
+        -------
+        list
+            List of maximum overlaps for each injection.
+        """    
+        max_olap = [np.array(v)[:,1].max() if len(v)>0 else 0 for k,v in self.match.items()]
+        return max_olap
+        
+    def get_max_overlap_stefan(self):
+        """
+        Computes the maximum overlap using Stefan's method for each injection.
+
+        Returns
+        -------
+        list
+            List of maximum overlaps for each injection using Stefan's method.
+        """    
+        max_olap = [np.array(v)[:,1].max() if len(v)>0 else 0 for k,v in self.match.items()]
+        return max_olap 
+               
+    def get_true_detection(self, thresh=0.9, injection=True):
+        """
+        Identifies true detections based on overlap thresholds.
+
+        Parameters
+        ----------
+        thresh : float, optional
+            Overlap threshold for determining true matches (default is 0.9).
+        injection : bool, optional
+            Whether to identify true matches for injections (default is True).
+
+        Returns
+        -------
+        np.recarray
+            Subset of the catalog corresponding to true detections.
+        """    
+        if injection:
+            all_match = [k for k,v in self.match.items()
+                         if len(v)>0 and np.array(v)[:,1].max()>thresh]
+            return self.inj_cat[all_match]
+        all_match_ = list(set([m[0] for k,v in self.match.items()
+                               for m in v if m[1]>thresh]))
+        return self.sub_cat[np.array(all_match_).astype(int)]
+
+    def _get_best_match(self, thresh=0.9, return_index=False):
+        """
+        Retrieves the best match for each injection based on overlap.
+
+        Parameters
+        ----------
+        thresh : float, optional
+            Overlap threshold for determining the best match (default is 0.9).
+        return_index : bool, optional
+            If True, returns the indices of matched injections (default is False).
+
+        Returns
+        -------
+        tuple
+            Subset of submissions and injections corresponding to the best matches.
+            If `return_index` is True, also returns the indices of matched injections.
+        """
+        all_match = [np.array(v)[np.argmax(np.array(v)[:,1]),0]
+                     for k,v in self.match.items()
+                     if len(v)>0 and np.array(v)[:,1].max()>thresh]
+        all_match = np.array(all_match).astype(int)
+        all_ref = [k for k,v in self.match.items()
+                   if len(v)>0 and np.array(v)[:,1].max()>thresh]
+        sub, inj = self.sub_cat[all_match], self.inj_cat[all_ref]
+        if return_index:
+            return sub, inj, all_ref
+        return sub, inj
+    
+    def get_single_detection(self, thresh=0.9):
+        """
+        Identifies single detections for injections.
+
+        Parameters
+        ----------
+        thresh : float, optional
+            Overlap threshold for determining single detections (default is 0.9).
+
+        Returns
+        -------
+        tuple
+            Subset of injections and submissions corresponding to single detections.
+        """    
+        sub, inj = self._get_best_match(thresh=thresh)
+        inj, idx = np.unique(inj, return_index=True)
+        sub = sub[idx]
+        sub, idx = np.unique(sub, return_index=True)
+        inj = inj[idx]
+        return inj, sub
+    
+    def get_missing(self, thresh=0.1, Index=False):
+        """
+        Identifies missing detections based on overlap thresholds.
+
+        Parameters
+        ----------
+        thresh : float, optional
+            Overlap threshold for determining missing detections (default is 0.1).
+
+        Returns
+        -------
+        np.recarray
+            Subset of the injection catalog corresponding to missing detections.
+        """
+        missing = [k for k,v in self.match.items()
+                   if len(v)==0 or np.array(v)[:,1].max()<thresh]
+        valid_missing = [k for k in missing if k < len(self.inj_cat)]     
+        if Index:
+            return self.inj_cat[missing], valid_missing 
+        else:
+            return self.inj_cat[missing]                    
+                       
+    def save_workspace(self):
+        """
+        Saves the current workspace (noise model, catalogs, and matches).
+
+        Returns
+        -------
+        None
+        """    
+        d = dict({"noise":self.noise, "inj_cat":self.inj_cat, "sub_cat":self.sub_cat})
+        if hasattr(self, 'match'):
+                 d["match"] = self.match
+        fn = os.path.join(self.teamdir, f"match_noise-{self.noise_name}.pkl")
+        pickle.dump(d, open(fn, "wb"))
+
+    def load_from_workspace(self):
+        """
+        Loads a saved workspace if available.
+
+        Returns
+        -------
+        None
+        """
+        fn = os.path.join(self.teamdir, f"match_noise-{self.noise_name}.pkl")
+        if os.path.exists(fn):
+            d = pickle.load(open(fn, "rb"))
+            self.match = d["match"]
+            self.sub_cat = d["sub_cat"]
+            self.inj_cat = d["inj_cat"]
+        else:
+            match = self.make_match()
+            self.match = match
+            self.add_submission_snr()
+            self.save_workspace() 
+        self.data_loaded = True 
+        
+    def is_loaded(self):
+        """
+        Check if the workspace data has been successfully loaded.
+
+        Returns:
+        - bool: True if data is loaded, False otherwise.
+        """
+        return self.data_loaded            

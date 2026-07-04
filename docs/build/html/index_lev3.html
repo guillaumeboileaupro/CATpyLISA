@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Welcome to CATpyLISA’s documentation! &mdash; CATpyLISA 0.1.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=19f00094" />
+
+  
+  <!--[if lt IE 9]>
+    <script src="_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script src="_static/jquery.js?v=5d32c60e"></script>
+        <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+        <script src="_static/documentation_options.js?v=01f34227"></script>
+        <script src="_static/doctools.js?v=9bcbadda"></script>
+        <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+        <script async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="CheckVBFusion Class Documentation" href="GalacticBinaries/Check_VGB.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="#" class="icon icon-home">
+            CATpyLISA
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="GalacticBinaries/Check_VGB.html">CheckVBFusion Class Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="GalacticBinaries/Check_VGB.html#main-script-workflow">Main Script Workflow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="GalacticBinaries/compute_overlap_statistics.html">Compute Overlap Statistics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="GalacticBinaries/Sangria_Analysis.html">Sangria Analysis Module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="GalacticBinaries/Sangria_Analysis.html#spectral-and-noise-analysis">Spectral and Noise Analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="GalacticBinaries/Main_Sangria_Analysis.html">Main Script for Sangria Analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="GalacticBinaries/gbeval.html">gbeval Module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="GalacticBinaries/Sky_map.html">Sky_map</a></li>
+<li class="toctree-l1"><a class="reference internal" href="GalacticBinaries/Generate_sky_map.html">Generate_sky_map</a></li>
+<li class="toctree-l1"><a class="reference internal" href="GalacticBinaries/Fusion.html">Fusion.py and main_fusion.py</a></li>
+<li class="toctree-l1"><a class="reference internal" href="GalacticBinaries/Fusion_VGB.html">Fusion_VGB</a></li>
+<li class="toctree-l1"><a class="reference internal" href="GalacticBinaries/GMM.html">GMM Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="GalacticBinaries/Map_Sky.html">MapSky Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="GalacticBinaries/Prior.html">Prior Module Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="GalacticBinaries/Normal_Test.html">Normal_Test Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="GalacticBinaries/Visualization.html">Visualization Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="GalacticBinaries/Convergence.html">Convergence Analysis Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="GalacticBinaries/Posterior.html">Posterior Analysis Documentation</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="MassiveBinariesBlackHoles/visualization_mbhb.html">VisualizationMBHB Module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="MassiveBinariesBlackHoles/Run_fusion_MBHB.html">RunFusion Module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="MassiveBinariesBlackHoles/mbhb_catalog_handler.html">MBHBCatalogHandler</a></li>
+<li class="toctree-l1"><a class="reference internal" href="MassiveBinariesBlackHoles/mbhbCatalogFusion.html">MBHB Catalog Processor</a></li>
+<li class="toctree-l1"><a class="reference internal" href="MassiveBinariesBlackHoles/mbhbeval.html">MBHB Evaluation</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="#">CATpyLISA</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="#" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Welcome to CATpyLISA’s documentation!</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/index.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="welcome-to-catpylisa-s-documentation">
+<h1>Welcome to CATpyLISA’s documentation!<a class="headerlink" href="#welcome-to-catpylisa-s-documentation" title="Link to this heading"></a></h1>
+<section id="galacticbinaries">
+<h2>GalacticBinaries<a class="headerlink" href="#galacticbinaries" title="Link to this heading"></a></h2>
+<div class="toctree-wrapper compound">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="GalacticBinaries/Check_VGB.html">CheckVBFusion Class Documentation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="GalacticBinaries/Check_VGB.html#overview">Overview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="GalacticBinaries/Check_VGB.html#methods">Methods</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Check_VGB.html#paramsposteriorvgb">ParamsposteriorVGB</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Check_VGB.html#get-name-cat">get_Name_Cat</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Check_VGB.html#get-criteria-cat">get_Criteria_Cat</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Check_VGB.html#add-error-ellipse">add_error_ellipse</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Check_VGB.html#load-team-data">load_team_data</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Check_VGB.html#plot-vgb-for-submission">plot_vgb_for_submission</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Check_VGB.html#plot-sky-positions">plot_sky_positions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Check_VGB.html#process-submission-data">process_submission_data</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Check_VGB.html#plot-posteriors-vgb">plot_posteriors_VGB</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Check_VGB.html#plot-chains-vgb">plot_chains_VGB</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Check_VGB.html#load-or-generate-vgb">load_or_generate_vgb</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Check_VGB.html#nametogb">nametogb</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Check_VGB.html#nametocat">nametocat</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Check_VGB.html#nametoteamname">nametoTeamname</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Check_VGB.html#id1">add_error_ellipse</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Check_VGB.html#id2">plot_vgb_for_submission</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Check_VGB.html#id3">plot_sky_positions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Check_VGB.html#data-set-stat">data_set_stat</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Check_VGB.html#save-submission-results">save_submission_results</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Check_VGB.html#handle-aei-specific-cases">handle_aei_specific_cases</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Check_VGB.html#validate-file-paths">validate_file_paths</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Check_VGB.html#id4">plot_posteriors_VGB</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Check_VGB.html#id5">plot_chains_VGB</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Check_VGB.html#id6">ParamsposteriorVGB</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Check_VGB.html#id7">load_or_generate_vgb</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Check_VGB.html#id8">load_team_data</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="GalacticBinaries/Check_VGB.html#main-script-workflow">Main Script Workflow</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="GalacticBinaries/Check_VGB.html#initialization">Initialization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="GalacticBinaries/Check_VGB.html#data-processing">Data Processing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="GalacticBinaries/Check_VGB.html#visualization">Visualization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="GalacticBinaries/Check_VGB.html#error-and-performance-analysis">Error and Performance Analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="GalacticBinaries/Check_VGB.html#reports-and-summaries">Reports and Summaries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="GalacticBinaries/Check_VGB.html#team-comparisons-and-overlap-analysis">Team Comparisons and Overlap Analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="GalacticBinaries/Check_VGB.html#report-generation">Report Generation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="GalacticBinaries/Check_VGB.html#vgb-catalog-and-sky-position-errors">VGB Catalog and Sky Position Errors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="GalacticBinaries/Check_VGB.html#analyzing-overlap-distribution">Analyzing Overlap Distribution</a></li>
+<li class="toctree-l2"><a class="reference internal" href="GalacticBinaries/Check_VGB.html#sky-positions-analysis">Sky Positions Analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="GalacticBinaries/Check_VGB.html#detecting-missing-submissions">Detecting Missing Submissions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="GalacticBinaries/Check_VGB.html#analyzing-partial-detections">Analyzing Partial Detections</a></li>
+<li class="toctree-l2"><a class="reference internal" href="GalacticBinaries/Check_VGB.html#detailed-reports-generation">Detailed Reports Generation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="GalacticBinaries/Check_VGB.html#posterior-distributions-and-mcmc-chains">Posterior Distributions and MCMC Chains</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="GalacticBinaries/compute_overlap_statistics.html">Compute Overlap Statistics</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="GalacticBinaries/compute_overlap_statistics.html#overview">Overview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="GalacticBinaries/compute_overlap_statistics.html#classes">Classes</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/compute_overlap_statistics.html#overlapevaluator">OverlapEvaluator</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="GalacticBinaries/compute_overlap_statistics.html#methods">Methods</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/compute_overlap_statistics.html#compute-statistics">compute_statistics</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/compute_overlap_statistics.html#plot-detailed-statistics-single-team">plot_detailed_statistics_single_team</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/compute_overlap_statistics.html#plot-posteriors">plot_posteriors</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/compute_overlap_statistics.html#plot-detailed-statistics-team-comparison">plot_detailed_statistics_team_comparison</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/compute_overlap_statistics.html#convert-to-dict">_convert_to_dict</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/compute_overlap_statistics.html#get-ess">get_ess</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/compute_overlap_statistics.html#load-data">load_data</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/compute_overlap_statistics.html#get-sorted-indices">get_sorted_indices</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/compute_overlap_statistics.html#s2forinj">S2forINJ</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/compute_overlap_statistics.html#s2forcat">S2forCat</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="GalacticBinaries/compute_overlap_statistics.html#scripts">Scripts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="GalacticBinaries/compute_overlap_statistics.html#main-script">Main Script</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="GalacticBinaries/Sangria_Analysis.html">Sangria Analysis Module</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="GalacticBinaries/Sangria_Analysis.html#overview">Overview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="GalacticBinaries/Sangria_Analysis.html#key-features">Key Features</a></li>
+<li class="toctree-l2"><a class="reference internal" href="GalacticBinaries/Sangria_Analysis.html#dependencies">Dependencies</a></li>
+<li class="toctree-l2"><a class="reference internal" href="GalacticBinaries/Sangria_Analysis.html#classes">Classes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="GalacticBinaries/Sangria_Analysis.html#sangriaanalysis">SangriaAnalysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="GalacticBinaries/Sangria_Analysis.html#data-management">Data Management</a></li>
+<li class="toctree-l2"><a class="reference internal" href="GalacticBinaries/Sangria_Analysis.html#catalog-generation">Catalog Generation</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="GalacticBinaries/Sangria_Analysis.html#spectral-and-noise-analysis">Spectral and Noise Analysis</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="GalacticBinaries/Sangria_Analysis.html#signal-to-noise-ratio-snr">Signal-to-Noise Ratio (SNR)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="GalacticBinaries/Sangria_Analysis.html#lisa-specific-calculations">LISA-Specific Calculations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="GalacticBinaries/Sangria_Analysis.html#model-fitting">Model Fitting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="GalacticBinaries/Sangria_Analysis.html#data-visualization">Data Visualization</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Sangria_Analysis.html#plot-frequency-derivative">plot_frequency_derivative</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Sangria_Analysis.html#plot-combined-strain">plot_combined_strain</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Sangria_Analysis.html#plot-combined-sky-positions">plot_combined_sky_positions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Sangria_Analysis.html#generate-combined-catalog">generate_combined_catalog</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="GalacticBinaries/Main_Sangria_Analysis.html">Main Script for Sangria Analysis</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="GalacticBinaries/Main_Sangria_Analysis.html#overview">Overview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="GalacticBinaries/Main_Sangria_Analysis.html#workflow">Workflow</a></li>
+<li class="toctree-l2"><a class="reference internal" href="GalacticBinaries/Main_Sangria_Analysis.html#dependencies">Dependencies</a></li>
+<li class="toctree-l2"><a class="reference internal" href="GalacticBinaries/Main_Sangria_Analysis.html#usage">Usage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="GalacticBinaries/Main_Sangria_Analysis.html#script-breakdown">Script Breakdown</a></li>
+<li class="toctree-l2"><a class="reference internal" href="GalacticBinaries/Main_Sangria_Analysis.html#catalog-generation">Catalog Generation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="GalacticBinaries/Main_Sangria_Analysis.html#visualization">Visualization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="GalacticBinaries/Main_Sangria_Analysis.html#model-fitting">Model Fitting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="GalacticBinaries/Main_Sangria_Analysis.html#combined-analysis">Combined Analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="GalacticBinaries/Main_Sangria_Analysis.html#execution">Execution</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="GalacticBinaries/gbeval.html">gbeval Module</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="GalacticBinaries/gbeval.html#overview">Overview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="GalacticBinaries/gbeval.html#dependencies">Dependencies</a></li>
+<li class="toctree-l2"><a class="reference internal" href="GalacticBinaries/gbeval.html#content">Content</a></li>
+<li class="toctree-l2"><a class="reference internal" href="GalacticBinaries/gbeval.html#functions">Functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="GalacticBinaries/gbeval.html#classes">Classes</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/gbeval.html#gbeval">GBEval</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="GalacticBinaries/Sky_map.html">Sky_map</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="GalacticBinaries/Sky_map.html#skymap-class">SkyMap Class</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Sky_map.html#methods">Methods</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="GalacticBinaries/Generate_sky_map.html">Generate_sky_map</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="GalacticBinaries/Generate_sky_map.html#main-features">Main Features</a></li>
+<li class="toctree-l2"><a class="reference internal" href="GalacticBinaries/Generate_sky_map.html#workflow-example">Workflow Example</a></li>
+<li class="toctree-l2"><a class="reference internal" href="GalacticBinaries/Generate_sky_map.html#results">Results</a></li>
+<li class="toctree-l2"><a class="reference internal" href="GalacticBinaries/Generate_sky_map.html#script-execution">Script Execution</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="GalacticBinaries/Fusion.html">Fusion.py and main_fusion.py</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="GalacticBinaries/Fusion.html#purpose-and-scope">Purpose and Scope</a></li>
+<li class="toctree-l2"><a class="reference internal" href="GalacticBinaries/Fusion.html#fusion-py">Fusion.py</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Fusion.html#core-features">Core Features</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Fusion.html#fusionprocessor-methods">FusionProcessor Methods</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="GalacticBinaries/Fusion.html#main-fusion-py">main_fusion.py</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Fusion.html#overview">Overview</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Fusion.html#workflow">Workflow</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Fusion.html#advanced-workflow">Advanced Workflow</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Fusion.html#results-and-outputs">Results and Outputs</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="GalacticBinaries/Fusion.html#data-organization">Data Organization</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Fusion.html#input-data">Input Data</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Fusion.html#output-data">Output Data</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Fusion.html#folder-structure">Folder Structure</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="GalacticBinaries/Fusion.html#glossary">Glossary</a></li>
+<li class="toctree-l2"><a class="reference internal" href="GalacticBinaries/Fusion.html#conclusion">Conclusion</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="GalacticBinaries/Fusion_VGB.html">Fusion_VGB</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="GalacticBinaries/Fusion_VGB.html#introduction-and-context">Introduction and Context</a></li>
+<li class="toctree-l2"><a class="reference internal" href="GalacticBinaries/Fusion_VGB.html#purpose-and-scope">Purpose and Scope</a></li>
+<li class="toctree-l2"><a class="reference internal" href="GalacticBinaries/Fusion_VGB.html#key-concepts">Key Concepts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="GalacticBinaries/Fusion_VGB.html#workflow-overview">Workflow Overview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="GalacticBinaries/Fusion_VGB.html#input-data-structure">Input Data Structure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="GalacticBinaries/Fusion_VGB.html#output-data-structure">Output Data Structure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="GalacticBinaries/Fusion_VGB.html#fusion-process">Fusion Process</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Fusion_VGB.html#catalog-loading">Catalog Loading</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Fusion_VGB.html#overlap-detection">Overlap Detection</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Fusion_VGB.html#data-cleaning">Data Cleaning</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Fusion_VGB.html#visualization">Visualization</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="GalacticBinaries/Fusion_VGB.html#fusionvgbprocessor">FusionVGBProcessor</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Fusion_VGB.html#init">__init__</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Fusion_VGB.html#load-catalog">load_catalog</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Fusion_VGB.html#process-submission">process_submission</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Fusion_VGB.html#generate-catalog">_generate_catalog</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Fusion_VGB.html#format-catalog-vgb">_format_catalog_vgb</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Fusion_VGB.html#s2forvgb">S2forVGB</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Fusion_VGB.html#latex-from-parameter-name">latex_from_parameter_name</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Fusion_VGB.html#scale-params-error-rel">scale_params_error_rel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Fusion_VGB.html#scale-params">scale_params</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Fusion_VGB.html#find-duplicates">find_duplicates</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Fusion_VGB.html#delated-multiple">delated_multiple</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Fusion_VGB.html#make-plot-1-2">make_plot_1_2</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Fusion_VGB.html#compare-catalogs-overlap">compare_catalogs_overlap</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Fusion_VGB.html#compare-catalogs-overlap-only">compare_catalogs_overlap_Only</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Fusion_VGB.html#generate-vgb-plots">generate_vgb_plots</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="GalacticBinaries/Fusion_VGB.html#main-fusion-vgb-py">main_fusion_vgb.py</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Fusion_VGB.html#overview">Overview</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Fusion_VGB.html#workflow">Workflow</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="GalacticBinaries/Fusion_VGB.html#code-walkthrough">Code Walkthrough</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Fusion_VGB.html#initialization">Initialization</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Fusion_VGB.html#loading-catalogs">Loading Catalogs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Fusion_VGB.html#id1">Overlap Detection</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Fusion_VGB.html#id2">Data Cleaning</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Fusion_VGB.html#id3">Visualization</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="GalacticBinaries/Fusion_VGB.html#conclusion">Conclusion</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="GalacticBinaries/GMM.html">GMM Documentation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="GalacticBinaries/GMM.html#introduction-and-context">Introduction and Context</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/GMM.html#purpose-and-scope">Purpose and Scope</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/GMM.html#key-concepts">Key Concepts</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/GMM.html#workflow-overview">Workflow Overview</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/GMM.html#input-data-structure">Input Data Structure</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/GMM.html#output-data-structure">Output Data Structure</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/GMM.html#functions">Functions</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="GalacticBinaries/GMM.html#philosophy-and-methodology">Philosophy and Methodology</a></li>
+<li class="toctree-l2"><a class="reference internal" href="GalacticBinaries/GMM.html#workflow-and-functionality">Workflow and Functionality</a></li>
+<li class="toctree-l2"><a class="reference internal" href="GalacticBinaries/GMM.html#differences-between-process-all-submissions-and-process-selected-parameters">Differences Between <cite>process_all_submissions</cite> and <cite>process_selected_parameters</cite></a></li>
+<li class="toctree-l2"><a class="reference internal" href="GalacticBinaries/GMM.html#integration-of-functions">Integration of Functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="GalacticBinaries/GMM.html#main-gmm-documentation">main_gmm Documentation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/GMM.html#overview">Overview</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/GMM.html#workflow">Workflow</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/GMM.html#id2">Input Data Structure</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/GMM.html#id3">Output Data Structure</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="GalacticBinaries/GMM.html#main-gmm-workflow">main_gmm Workflow</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/GMM.html#initialization">Initialization</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/GMM.html#data-loading">Data Loading</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/GMM.html#submission-processing">Submission Processing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/GMM.html#visualization">Visualization</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/GMM.html#parameter-processing">Parameter Processing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/GMM.html#usage">Usage</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/GMM.html#expected-outputs">Expected Outputs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/GMM.html#dependencies">Dependencies</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/GMM.html#error-handling">Error Handling</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="GalacticBinaries/Map_Sky.html">MapSky Documentation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="GalacticBinaries/Map_Sky.html#introduction-and-context">Introduction and Context</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Map_Sky.html#purpose-and-scope">Purpose and Scope</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Map_Sky.html#key-concepts">Key Concepts</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Map_Sky.html#workflow-overview">Workflow Overview</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="GalacticBinaries/Map_Sky.html#input-data-structure">Input Data Structure</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Map_Sky.html#structure">Structure</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Map_Sky.html#example-data">Example Data</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="GalacticBinaries/Map_Sky.html#output-data-structure">Output Data Structure</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Map_Sky.html#id1">Structure</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Map_Sky.html#example-directory-structure">Example Directory Structure</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="GalacticBinaries/Map_Sky.html#functions">Functions</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Map_Sky.html#init">__init__</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Map_Sky.html#set-cmap">set_cmap</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Map_Sky.html#filter-data">filter_data</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Map_Sky.html#calculate-amplitude">calculate_amplitude</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Map_Sky.html#ellipse-amplitude">ellipse_amplitude</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Map_Sky.html#convert-ecliptic-to-galactic">convert_ecliptic_to_galactic</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Map_Sky.html#generate-amplitude-map">generate_amplitude_map</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="GalacticBinaries/Map_Sky.html#main-script-for-mapsky">Main Script for MapSky</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Map_Sky.html#introduction">Introduction</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Map_Sky.html#id2">Workflow Overview</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Map_Sky.html#directory-structure">Directory Structure</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="GalacticBinaries/Map_Sky.html#main-script-details">Main Script Details</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Map_Sky.html#purpose">Purpose</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Map_Sky.html#key-components">Key Components</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Map_Sky.html#script">Script</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Map_Sky.html#explanations">Explanations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Map_Sky.html#results">Results</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="GalacticBinaries/Prior.html">Prior Module Documentation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="GalacticBinaries/Prior.html#introduction-and-context">Introduction and Context</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Prior.html#purpose-and-scope">Purpose and Scope</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Prior.html#key-concepts">Key Concepts</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Prior.html#workflow-overview">Workflow Overview</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="GalacticBinaries/Prior.html#input-data-structure">Input Data Structure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="GalacticBinaries/Prior.html#output-data-structure">Output Data Structure</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Prior.html#structure">Structure</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Prior.html#output-files">Output Files</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="GalacticBinaries/Prior.html#prior-class">Prior Class</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Prior.html#overview">Overview</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Prior.html#methods">Methods</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="GalacticBinaries/Prior.html#workflow-and-usage">Workflow and Usage</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Prior.html#introduction">Introduction</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Prior.html#step-by-step-workflow">Step-by-Step Workflow</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Prior.html#example-workflow">Example Workflow</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="GalacticBinaries/Prior.html#main-script-main-prior-py">Main Script: main_prior.py</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Prior.html#id2">Overview</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Prior.html#description">Description</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Prior.html#detailed-explanation">Detailed Explanation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Prior.html#usage-example">Usage Example</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="GalacticBinaries/Normal_Test.html">Normal_Test Documentation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="GalacticBinaries/Normal_Test.html#introduction">Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="GalacticBinaries/Normal_Test.html#statistical-tests">Statistical Tests</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Normal_Test.html#shapiro-wilk-test">Shapiro-Wilk Test</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Normal_Test.html#kolmogorov-smirnov-test">Kolmogorov-Smirnov Test</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Normal_Test.html#agostino-pearson-test">Agostino-Pearson Test</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="GalacticBinaries/Normal_Test.html#tests-explained">Tests Explained</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Normal_Test.html#id1">Shapiro-Wilk Test</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Normal_Test.html#id2">Kolmogorov-Smirnov Test</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Normal_Test.html#id3">Agostino-Pearson Test</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="GalacticBinaries/Normal_Test.html#purpose-and-scope">Purpose and Scope</a></li>
+<li class="toctree-l2"><a class="reference internal" href="GalacticBinaries/Normal_Test.html#key-concepts">Key Concepts</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Normal_Test.html#statistical-normality">Statistical Normality</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Normal_Test.html#statistical-tests-implemented">Statistical Tests Implemented</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="GalacticBinaries/Normal_Test.html#workflow-overview">Workflow Overview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="GalacticBinaries/Normal_Test.html#input-data-structure">Input Data Structure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="GalacticBinaries/Normal_Test.html#output-data-structure">Output Data Structure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="GalacticBinaries/Normal_Test.html#classes-and-methods">Classes and Methods</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Normal_Test.html#normaltestprocessor-class">NormalTestProcessor Class</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="GalacticBinaries/Normal_Test.html#functions">Functions</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Normal_Test.html#init">__init__</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Normal_Test.html#colorsub">colorsub</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Normal_Test.html#nametogb">nametogb</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Normal_Test.html#nametocat">nametocat</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Normal_Test.html#load-submission-data">load_submission_data</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Normal_Test.html#process-injection-data">process_injection_data</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Normal_Test.html#create-aei-catalog">_create_aei_catalog</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Normal_Test.html#create-submission-catalog">_create_submission_catalog</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Normal_Test.html#shapiro-wilk">shapiro_wilk</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Normal_Test.html#shapiro-wilk-aei">shapiro_wilk_aei</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Normal_Test.html#agostino-pearson">agostino_pearson</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Normal_Test.html#agostino-pearson-aei">agostino_pearson_aei</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Normal_Test.html#kolmogorov-smirnov">kolmogorov_smirnov</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Normal_Test.html#kolmogorov-smirnov-aei">kolmogorov_smirnov_aei</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Normal_Test.html#process-submission">process_submission</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Normal_Test.html#data-set-stat">data_set_stat</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Normal_Test.html#posteriors">posteriors</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Normal_Test.html#traces">traces</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Normal_Test.html#plot-posteriors">plot_posteriors</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Normal_Test.html#paramsposterior">paramsposterior</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Normal_Test.html#paramsposterior-withhtmlplot">paramsposterior_withhtmlplot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Normal_Test.html#params-trace">params_trace</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Normal_Test.html#params-trace-withhtmlplot">params_trace_withhtmlplot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Normal_Test.html#plot-mean-over-std">plot_mean_over_std</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Normal_Test.html#plot-shapiro-test">plot_shapiro_test</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Normal_Test.html#plot-shapiro-with-snr">plot_shapiro_with_snr</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Normal_Test.html#plot-shapiro-above-threshold">plot_shapiro_above_threshold</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Normal_Test.html#plot-shapiro-above-threshold-with-snr">plot_shapiro_above_threshold_with_snr</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Normal_Test.html#plot-shapiro-params-above-threshold">plot_shapiro_params_above_threshold</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Normal_Test.html#plot-mean-over-std-see-previous-with-same-name">plot_mean_over_std [see previous with same name ?]</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Normal_Test.html#plot-kolmogorov-smirnov">plot_kolmogorov_smirnov</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Normal_Test.html#plot-agostino-pearson">plot_agostino_pearson</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Normal_Test.html#plot-kolmogorov-with-snr">plot_kolmogorov_with_snr</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Normal_Test.html#plot-kolmogorov-above-threshold">plot_kolmogorov_above_threshold</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Normal_Test.html#plot-kolmogorov-params-above-threshold">plot_kolmogorov_params_above_threshold</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Normal_Test.html#plot-agostino-with-snr">plot_agostino_with_snr</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Normal_Test.html#plot-agostino-pvalues">plot_agostino_pvalues</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Normal_Test.html#plot-agostino-with-params">plot_agostino_with_params</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Normal_Test.html#plot-agostino-snr">plot_agostino_snr</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Normal_Test.html#id4">plot_agostino_with_snr</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Normal_Test.html#id5">data_set_stat</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Normal_Test.html#id6">paramsposterior</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Normal_Test.html#id7">paramsposterior_withhtmlplot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Normal_Test.html#id8">params_trace</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Normal_Test.html#id9">params_trace_withhtmlplot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Normal_Test.html#plot-traces">plot_traces</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="GalacticBinaries/Normal_Test.html#main-script-description">Main Script Description</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Normal_Test.html#initialization">Initialization</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Normal_Test.html#loading-and-processing-submissions">Loading and Processing Submissions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Normal_Test.html#processing-injection-data">Processing Injection Data</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Normal_Test.html#generating-visualizations">Generating Visualizations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Normal_Test.html#analyzing-statistical-tests">Analyzing Statistical Tests</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Normal_Test.html#highlighting-candidate-reliability">Highlighting Candidate Reliability</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="GalacticBinaries/Normal_Test.html#classes-interactions-and-dependencies">Classes interactions and dependencies</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Normal_Test.html#main-classes-and-interactions">Main Classes and interactions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Normal_Test.html#dependencies-between-functions">Dependencies Between Functions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Normal_Test.html#logical-flow">Logical Flow</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="GalacticBinaries/Visualization.html">Visualization Documentation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="GalacticBinaries/Visualization.html#introduction-and-context">Introduction and Context</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Visualization.html#purpose-and-scope">Purpose and Scope</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Visualization.html#key-concepts">Key Concepts</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Visualization.html#workflow-overview">Workflow Overview</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="GalacticBinaries/Visualization.html#input-data-structure">Input Data Structure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="GalacticBinaries/Visualization.html#output-data-structure">Output Data Structure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="GalacticBinaries/Visualization.html#visualization-process">Visualization Process</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Visualization.html#data-loading">Data Loading</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Visualization.html#plot-generation">Plot Generation</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="GalacticBinaries/Visualization.html#visualizer-class">Visualizer Class</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Visualization.html#init">__init__</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Visualization.html#colorsub">colorsub</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Visualization.html#load-injected-data">load_injected_data</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Visualization.html#load-injection-reduce">load_injection_reduce</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Visualization.html#load-vgb-catalog">load_vgb_catalog</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Visualization.html#calculate-fdot-bounds">calculate_fdot_bounds</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Visualization.html#amp-snr">Amp_SNR</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Visualization.html#plot-fdot-vs-frequency">plot_fdot_vs_frequency</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Visualization.html#plot-symlog-fdot-vs-frequency">plot_symlog_fdot_vs_frequency</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Visualization.html#plot-fdot-with-vgb">plot_fdot_with_vgb</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Visualization.html#plot-amplitude-vs-frequency">plot_amplitude_vs_frequency</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Visualization.html#plot-amplitude-with-vgb">plot_amplitude_with_VGB</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Visualization.html#plot-beta-vs-frequency">plot_beta_vs_frequency</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Visualization.html#plot-beta-with-vgb">plot_beta_with_VGB</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Visualization.html#plot-lambda-vs-frequency">plot_lambda_vs_frequency</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Visualization.html#plot-lambda-with-vgb">plot_lambda_with_VGB</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Visualization.html#plot-psi-vs-frequency">plot_psi_vs_frequency</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Visualization.html#plot-psi-with-vgb">plot_psi_with_VGB</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Visualization.html#plot-phi-vs-frequency">plot_phi_vs_frequency</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Visualization.html#plot-phi-with-vgb">plot_phi_with_VGB</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Visualization.html#plot-histogram-mass-chirp">plot_histogram_mass_chirp</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Visualization.html#plot-comparison-histograms">plot_comparison_histograms</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Visualization.html#plot-snr-vs-frequency">plot_snr_vs_frequency</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Visualization.html#plot-amplitude-recoveries">plot_amplitude_recoveries</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Visualization.html#plot-snr-levels">plot_snr_levels</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Visualization.html#plot-snr-scatter">plot_snr_scatter</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Visualization.html#plot-snr-overlap">plot_snr_overlap</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Visualization.html#plot-snr-overlap-histograms">plot_snr_overlap_histograms</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Visualization.html#plot-fdoubledot-vs-frequency">plot_fdoubledot_vs_frequency</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Visualization.html#plot-fdoubledot-vs-fdot">plot_fdoubledot_vs_fdot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Visualization.html#id1">plot_fdot_vs_frequency</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Visualization.html#construct-individual-sources">construct_individual_sources</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Visualization.html#create-injection-source">create_injection_source</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Visualization.html#id2">plot_snr_levels</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Visualization.html#id3">plot_snr_scatter</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Visualization.html#id4">plot_snr_overlap</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Visualization.html#id5">plot_snr_overlap_histograms</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Visualization.html#hc-approx">hc_approx</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Visualization.html#mchirp">MChirp</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Visualization.html#dl">Dl</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="GalacticBinaries/Visualization.html#main-script-main-visualization-py">Main Script: main_visualization.py</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Visualization.html#overview">Overview</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Visualization.html#workflow">Workflow</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Visualization.html#importing-required-libraries">Importing Required Libraries</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Visualization.html#setting-up-directories">Setting Up Directories</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Visualization.html#initializing-the-visualizer">Initializing the Visualizer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Visualization.html#loading-injected-data-and-vgb-catalog">Loading Injected Data and VGB Catalog</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Visualization.html#initializing-gbeval-instances">Initializing GBEval Instances</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Visualization.html#testing-team-color-assignments">Testing Team Color Assignments</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Visualization.html#computing-chirp-mass-for-each-team">Computing Chirp Mass for Each Team</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Visualization.html#computing-frequency-derivative-bounds">Computing Frequency Derivative Bounds</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Visualization.html#defining-frequency-array">Defining Frequency Array</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Visualization.html#computing-amplitude-bounds">Computing Amplitude Bounds</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Visualization.html#generating-spatial-parameter-bounds">Generating Spatial Parameter Bounds</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Visualization.html#defining-beta-ecliptic-latitude-bounds">Defining ‘Beta’ (Ecliptic Latitude) Bounds</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Visualization.html#defining-ecliptic-longitude-bounds">Defining λ (Ecliptic Longitude) Bounds</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Visualization.html#defining-inclination-bounds">Defining ψ (Inclination) Bounds</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Visualization.html#defining-initial-phase-bounds">Defining φ (Initial Phase) Bounds</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="GalacticBinaries/Visualization.html#generating-scatter-plots">Generating Scatter Plots</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Visualization.html#plotting-fdot-vs-frequency">Plotting <cite>fdot</cite> vs Frequency</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Visualization.html#adding-vgb-sources-to-fdot-plot">Adding VGB Sources to <cite>fdot</cite> Plot</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="GalacticBinaries/Visualization.html#generating-histograms">Generating Histograms</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Visualization.html#plotting-chirp-mass-distribution">Plotting Chirp Mass Distribution</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="GalacticBinaries/Visualization.html#interactive-plots-with-bokeh">Interactive Plots with Bokeh</a></li>
+<li class="toctree-l2"><a class="reference internal" href="GalacticBinaries/Visualization.html#generating-final-visualizations">Generating Final Visualizations</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Visualization.html#id6">Plotting <cite>fdot</cite> vs Frequency</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Visualization.html#id7">Adding VGB Sources to <cite>fdot</cite> Plot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Visualization.html#plotting-amplitude-vs-frequency">Plotting Amplitude vs Frequency</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Visualization.html#adding-vgb-sources-to-amplitude-plot">Adding VGB Sources to Amplitude Plot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Visualization.html#plotting-beta-ecliptic-latitude-vs-frequency">Plotting Beta (Ecliptic Latitude) vs Frequency</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Visualization.html#adding-vgb-sources-to-beta-plot">Adding VGB Sources to Beta Plot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Visualization.html#plotting-ecliptic-longitude-vs-frequency">Plotting λ (Ecliptic Longitude) vs Frequency</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Visualization.html#adding-vgb-sources-to-plot">Adding VGB Sources to λ Plot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Visualization.html#plotting-inclination-vs-frequency">Plotting ψ (Inclination) vs Frequency</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Visualization.html#id8">Adding VGB Sources to ψ Plot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Visualization.html#plotting-initial-phase-vs-frequency">Plotting φ (Initial Phase) vs Frequency</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Visualization.html#id9">Adding VGB Sources to φ Plot</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="GalacticBinaries/Visualization.html#id10">Generating Histograms</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Visualization.html#comparing-detected-vs-injected-data">Comparing Detected vs Injected Data</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="GalacticBinaries/Visualization.html#generating-interactive-bokeh-plots">Generating Interactive Bokeh Plots</a></li>
+<li class="toctree-l2"><a class="reference internal" href="GalacticBinaries/Visualization.html#computing-maximum-overlap-per-team">Computing Maximum Overlap Per Team</a></li>
+<li class="toctree-l2"><a class="reference internal" href="GalacticBinaries/Visualization.html#final-snr-and-scatter-plot-analysis">Final SNR and Scatter Plot Analysis</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Visualization.html#id11">Generating Scatter Plots</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="GalacticBinaries/Visualization.html#overlap-analysis">Overlap Analysis</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Visualization.html#computing-overlap-thresholds">Computing Overlap Thresholds</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Visualization.html#generating-overlap-histograms">Generating Overlap Histograms</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="GalacticBinaries/Convergence.html">Convergence Analysis Documentation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="GalacticBinaries/Convergence.html#introduction">Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="GalacticBinaries/Convergence.html#convergence-py">Convergence.py</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Convergence.html#key-components">Key Components</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="GalacticBinaries/Convergence.html#main-convergence-py">main_convergence.py</a></li>
+<li class="toctree-l2"><a class="reference internal" href="GalacticBinaries/Convergence.html#structure">Structure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="GalacticBinaries/Convergence.html#convergenceanalysis-class">ConvergenceAnalysis Class</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Convergence.html#attributes">Attributes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Convergence.html#methods">Methods</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="GalacticBinaries/Convergence.html#main-convergence-py-workflow">main_convergence.py Workflow</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Convergence.html#process-aei-data">process_aei_data</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Convergence.html#detect-changepoints-with-threshold">detect_changepoints_with_threshold</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Convergence.html#check-consecutive-group">check_consecutive_group</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Convergence.html#plot-with-threshold">plot_with_threshold</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Convergence.html#plot-issues">plot_issues</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Convergence.html#plot-issues-rate">plot_issues_rate</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Convergence.html#file-outputs">File Outputs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Convergence.html#additional-notes">Additional Notes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Convergence.html#load-team-data">load_team_data</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Convergence.html#process-team-data">process_team_data</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Convergence.html#id1">process_aei_data</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Convergence.html#id2">detect_changepoints_with_threshold</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Convergence.html#id7">check_consecutive_group</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Convergence.html#nametogb">nametogb</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Convergence.html#nametoteamname">nametoTeamname</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Convergence.html#nametocat">nametocat</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Convergence.html#stack-hist">stack_hist</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Convergence.html#interpol">interpol</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Convergence.html#check-overlap">check_overlap</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Convergence.html#rescalex">rescaleX</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Convergence.html#split-list">split_list</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Convergence.html#calculate-team-issues">calculate_team_issues</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Convergence.html#detect-changepoints-with-adaptive-threshold">detect_changepoints_with_adaptive_threshold</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Convergence.html#id56">plot_with_threshold</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Convergence.html#id61">plot_issues</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Convergence.html#id66">plot_issues_rate</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Convergence.html#moving-average">moving_average</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Convergence.html#moving-variance">moving_variance</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Convergence.html#id79">detect_changepoints_with_adaptive_threshold</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Convergence.html#id84">calculate_team_issues</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Convergence.html#plot-distribution-issues">plot_distribution_issues</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Convergence.html#set-window-size">set_window_size</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Convergence.html#set-nb-std">set_Nb_std</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Convergence.html#process-jumps">process_jumps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Convergence.html#calculate-jumps-issues">calculate_jumps_issues</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Convergence.html#process-aei-jumps">process_aei_jumps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Convergence.html#plot-jumps">plot_jumps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Convergence.html#plot-jumps-rate">plot_jumps_rate</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Convergence.html#process-team-jumps">process_team_jumps</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="GalacticBinaries/Posterior.html">Posterior Analysis Documentation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="GalacticBinaries/Posterior.html#introduction">Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="GalacticBinaries/Posterior.html#posterior-py">Posterior.py</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Posterior.html#key-components">Key Components</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="GalacticBinaries/Posterior.html#structure">Structure</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Posterior.html#attributes">Attributes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Posterior.html#id1">Key Components</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Posterior.html#convert-to-array">convert_to_array</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Posterior.html#build-dataset">build_dataset</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Posterior.html#apply-mask-after-removal">apply_mask_after_removal</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Posterior.html#plot-with-variations">plot_with_variations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Posterior.html#steps-in-the-script">Steps in the script:</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Posterior.html#execution-example">Execution Example</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Posterior.html#file-outputs">File Outputs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Posterior.html#id9">Steps in the script:</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Posterior.html#id10">Execution Example</a></li>
+<li class="toctree-l3"><a class="reference internal" href="GalacticBinaries/Posterior.html#id11">File Outputs</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</div>
+<section id="massivebinariesblackholes">
+<h3>MassiveBinariesBlackHoles<a class="headerlink" href="#massivebinariesblackholes" title="Link to this heading"></a></h3>
+<div class="toctree-wrapper compound">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="MassiveBinariesBlackHoles/visualization_mbhb.html">VisualizationMBHB Module</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="MassiveBinariesBlackHoles/visualization_mbhb.html#classes">Classes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="MassiveBinariesBlackHoles/visualization_mbhb.html#method-details">Method Details</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="MassiveBinariesBlackHoles/Run_fusion_MBHB.html">RunFusion Module</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="MassiveBinariesBlackHoles/Run_fusion_MBHB.html#classes">Classes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="MassiveBinariesBlackHoles/Run_fusion_MBHB.html#methods">Methods</a></li>
+<li class="toctree-l2"><a class="reference internal" href="MassiveBinariesBlackHoles/Run_fusion_MBHB.html#main-script">Main Script</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="MassiveBinariesBlackHoles/mbhb_catalog_handler.html">MBHBCatalogHandler</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="MassiveBinariesBlackHoles/mbhb_catalog_handler.html#class-overview">Class Overview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="MassiveBinariesBlackHoles/mbhb_catalog_handler.html#class-methods">Class Methods</a></li>
+<li class="toctree-l2"><a class="reference internal" href="MassiveBinariesBlackHoles/mbhb_catalog_handler.html#main-block">Main Block</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="MassiveBinariesBlackHoles/mbhbCatalogFusion.html">MBHB Catalog Processor</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="MassiveBinariesBlackHoles/mbhbCatalogFusion.html#overview">Overview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="MassiveBinariesBlackHoles/mbhbCatalogFusion.html#classes">Classes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="MassiveBinariesBlackHoles/mbhbCatalogFusion.html#usage">Usage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="MassiveBinariesBlackHoles/mbhbCatalogFusion.html#classes-and-methods">Classes and Methods</a></li>
+<li class="toctree-l2"><a class="reference internal" href="MassiveBinariesBlackHoles/mbhbCatalogFusion.html#initialization">Initialization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="MassiveBinariesBlackHoles/mbhbCatalogFusion.html#methods">Methods</a></li>
+<li class="toctree-l2"><a class="reference internal" href="MassiveBinariesBlackHoles/mbhbCatalogFusion.html#main-script">Main Script</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="MassiveBinariesBlackHoles/mbhbeval.html">MBHB Evaluation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="MassiveBinariesBlackHoles/mbhbeval.html#overview">Overview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="MassiveBinariesBlackHoles/mbhbeval.html#functions">Functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="MassiveBinariesBlackHoles/mbhbeval.html#classes-and-methods">Classes and Methods</a></li>
+<li class="toctree-l2"><a class="reference internal" href="MassiveBinariesBlackHoles/mbhbeval.html#methods">Methods</a></li>
+<li class="toctree-l2"><a class="reference internal" href="MassiveBinariesBlackHoles/mbhbeval.html#class-mbhbeval">Class : MBHBEval</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</section>
+</section>
+</section>
+<section id="indices-and-tables">
+<h1>Indices and tables<a class="headerlink" href="#indices-and-tables" title="Link to this heading"></a></h1>
+<ul class="simple">
+<li><p><a class="reference internal" href="genindex.html"><span class="std std-ref">Index</span></a></p></li>
+<li><p><a class="reference internal" href="py-modindex.html"><span class="std std-ref">Module Index</span></a></p></li>
+<li><p><a class="reference internal" href="search.html"><span class="std std-ref">Search Page</span></a></p></li>
+</ul>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="GalacticBinaries/Check_VGB.html" class="btn btn-neutral float-right" title="CheckVBFusion Class Documentation" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2024, Guillaume Boileau.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

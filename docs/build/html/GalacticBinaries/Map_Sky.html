@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MapSky Documentation &mdash; CATpyLISA 0.1.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=19f00094" />
+
+  
+  <!--[if lt IE 9]>
+    <script src="../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script src="../_static/jquery.js?v=5d32c60e"></script>
+        <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+        <script src="../_static/documentation_options.js?v=01f34227"></script>
+        <script src="../_static/doctools.js?v=9bcbadda"></script>
+        <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Prior Module Documentation" href="Prior.html" />
+    <link rel="prev" title="GMM Documentation" href="GMM.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            CATpyLISA
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="Check_VGB.html">CheckVBFusion Class Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Check_VGB.html#main-script-workflow">Main Script Workflow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="compute_overlap_statistics.html">Compute Overlap Statistics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Sangria_Analysis.html">Sangria Analysis Module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Sangria_Analysis.html#spectral-and-noise-analysis">Spectral and Noise Analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Main_Sangria_Analysis.html">Main Script for Sangria Analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gbeval.html">gbeval Module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Sky_map.html">Sky_map</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Generate_sky_map.html">Generate_sky_map</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Fusion.html">Fusion.py and main_fusion.py</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Fusion_VGB.html">Fusion_VGB</a></li>
+<li class="toctree-l1"><a class="reference internal" href="GMM.html">GMM Documentation</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">MapSky Documentation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#introduction-and-context">Introduction and Context</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#purpose-and-scope">Purpose and Scope</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#key-concepts">Key Concepts</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#workflow-overview">Workflow Overview</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#input-data-structure">Input Data Structure</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#structure">Structure</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#example-data">Example Data</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#output-data-structure">Output Data Structure</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id1">Structure</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#example-directory-structure">Example Directory Structure</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#functions">Functions</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#init">__init__</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#set-cmap">set_cmap</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#filter-data">filter_data</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#calculate-amplitude">calculate_amplitude</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#ellipse-amplitude">ellipse_amplitude</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#convert-ecliptic-to-galactic">convert_ecliptic_to_galactic</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#generate-amplitude-map">generate_amplitude_map</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#main-script-for-mapsky">Main Script for MapSky</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#introduction">Introduction</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id2">Workflow Overview</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#directory-structure">Directory Structure</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#main-script-details">Main Script Details</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#purpose">Purpose</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#key-components">Key Components</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#script">Script</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#explanations">Explanations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#results">Results</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="Prior.html">Prior Module Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Normal_Test.html">Normal_Test Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Visualization.html">Visualization Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Convergence.html">Convergence Analysis Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Posterior.html">Posterior Analysis Documentation</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../MassiveBinariesBlackHoles/visualization_mbhb.html">VisualizationMBHB Module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../MassiveBinariesBlackHoles/Run_fusion_MBHB.html">RunFusion Module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../MassiveBinariesBlackHoles/mbhb_catalog_handler.html">MBHBCatalogHandler</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../MassiveBinariesBlackHoles/mbhbCatalogFusion.html">MBHB Catalog Processor</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../MassiveBinariesBlackHoles/mbhbeval.html">MBHB Evaluation</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">CATpyLISA</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">MapSky Documentation</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/GalacticBinaries/Map_Sky.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="mapsky-documentation">
+<h1>MapSky Documentation<a class="headerlink" href="#mapsky-documentation" title="Link to this heading"></a></h1>
+<section id="introduction-and-context">
+<h2>Introduction and Context<a class="headerlink" href="#introduction-and-context" title="Link to this heading"></a></h2>
+<p>The <strong>MapSky</strong> class is a utility designed to process and visualize sky maps of astrophysical data. It provides functionalities for filtering, analyzing, and mapping ecliptic and galactic coordinate data with amplitude distributions.</p>
+<section id="purpose-and-scope">
+<h3>Purpose and Scope<a class="headerlink" href="#purpose-and-scope" title="Link to this heading"></a></h3>
+<p>The <strong>MapSky</strong> class is used to:
+- Filter and process astrophysical data based on ecliptic coordinates and amplitude errors.
+- Generate visualizations of sky maps, including ellipses representing sources and amplitude-based coloring.
+- Convert ecliptic coordinates to galactic coordinates, supporting optional error propagation.</p>
+</section>
+<section id="key-concepts">
+<h3>Key Concepts<a class="headerlink" href="#key-concepts" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p><strong>Ecliptic Coordinates</strong>: The positions of celestial objects defined in the plane of Earth’s orbit around the Sun.</p></li>
+<li><p><strong>Galactic Coordinates</strong>: A celestial coordinate system based on the plane of the Milky Way galaxy.</p></li>
+<li><p><strong>Amplitude Maps</strong>: Visual representations of astrophysical data where amplitude values determine color intensity.</p></li>
+</ul>
+</section>
+<section id="workflow-overview">
+<h3>Workflow Overview<a class="headerlink" href="#workflow-overview" title="Link to this heading"></a></h3>
+<p>The workflow involves the following steps:</p>
+<ul class="simple">
+<li><p><strong>Input Data</strong>:</p>
+<ul>
+<li><p>Arrays of amplitude values, ecliptic coordinates, and associated errors.</p></li>
+<li><p>Configuration parameters like the working directory and colormap.</p></li>
+</ul>
+</li>
+<li><p><strong>Processing</strong>:</p>
+<ul>
+<li><p>Filtering and sorting data based on error thresholds.</p></li>
+<li><p>Generating visualizations with ellipses for each data point.</p></li>
+<li><p>Converting ecliptic coordinates to galactic coordinates.</p></li>
+</ul>
+</li>
+<li><p><strong>Output Data</strong>:</p>
+<ul>
+<li><p>PNG files visualizing amplitude distributions.</p></li>
+<li><p>Processed data arrays for further analysis.</p></li>
+</ul>
+</li>
+</ul>
+</section>
+</section>
+<section id="input-data-structure">
+<h2>Input Data Structure<a class="headerlink" href="#input-data-structure" title="Link to this heading"></a></h2>
+<p>The input data includes numerical arrays for amplitudes, ecliptic coordinates, and errors.</p>
+<section id="structure">
+<h3>Structure<a class="headerlink" href="#structure" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p><strong>Amplitudes</strong>: Numerical values representing signal strengths.</p></li>
+<li><p><strong>Coordinates</strong>: Ecliptic latitude and longitude values in radians.</p></li>
+<li><p><strong>Errors</strong>: Associated latitude and longitude error values.</p></li>
+</ul>
+</section>
+<section id="example-data">
+<h3>Example Data<a class="headerlink" href="#example-data" title="Link to this heading"></a></h3>
+<p>Input data arrays are structured as follows:</p>
+<ul class="simple">
+<li><p><cite>amp</cite>: Amplitude values.</p></li>
+<li><p><cite>ecl_lat</cite>, <cite>ecl_lon</cite>: Ecliptic latitude and longitude values.</p></li>
+<li><p><cite>ecl_lat_err</cite>, <cite>ecl_lon_err</cite>: Latitude and longitude errors.</p></li>
+</ul>
+</section>
+</section>
+<section id="output-data-structure">
+<h2>Output Data Structure<a class="headerlink" href="#output-data-structure" title="Link to this heading"></a></h2>
+<p>The class generates visualizations and processed data for astrophysical analysis.</p>
+<section id="id1">
+<h3>Structure<a class="headerlink" href="#id1" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p><strong>Visualizations</strong>: PNG files representing amplitude distributions in ecliptic coordinates.</p></li>
+<li><p><strong>Processed Data</strong>: Filtered arrays of amplitudes, coordinates, and errors.</p></li>
+</ul>
+</section>
+<section id="example-directory-structure">
+<h3>Example Directory Structure<a class="headerlink" href="#example-directory-structure" title="Link to this heading"></a></h3>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>MapSky_Results/
+├── Figures/
+│   ├── APC_gw_amplitude_map.png
+│   ├── ETH_gw_amplitude_map.png
+│   ├── AEI_gw_amplitude_map.png
+│   ├── GEE_gw_amplitude_map.png
+│   └── USA_gw_amplitude_map.png
+├── Processed_Data/
+│   ├── APC_processed_data.npy
+│   ├── ETH_processed_data.npy
+│   ├── AEI_processed_data.npy
+│   ├── GEE_processed_data.npy
+│   └── USA_processed_data.npy
+└── Logs/
+    └── processing_log.txt
+</pre></div>
+</div>
+</section>
+</section>
+<section id="functions">
+<h2>Functions<a class="headerlink" href="#functions" title="Link to this heading"></a></h2>
+<section id="init">
+<h3>__init__<a class="headerlink" href="#init" title="Link to this heading"></a></h3>
+<p>Initializes the <cite>MapSky</cite> class with configuration parameters.</p>
+<ul>
+<li><p><strong>Parameters</strong>:
+- <cite>workdir</cite> (str): Path to the working directory.
+- <cite>src_folder</cite> (str): Path to the output folder for saving figures.
+- <cite>cmap</cite> (str): Colormap for visualizing amplitude data.</p></li>
+<li><p><strong>Purpose</strong>:
+Configures the environment for processing sky maps.</p></li>
+<li><p><strong>Example</strong>:
+.. code-block:: python</p>
+<blockquote>
+<div><p>map_sky = MapSky(“/workdir”, “/output_folder”, “viridis”)</p>
+</div></blockquote>
+</li>
+</ul>
+</section>
+<section id="set-cmap">
+<h3>set_cmap<a class="headerlink" href="#set-cmap" title="Link to this heading"></a></h3>
+<p>Updates the colormap used for visualizing amplitude data.</p>
+<ul>
+<li><p><strong>Parameters</strong>:
+- <cite>cmap</cite> (str): Name of the new colormap to use for visualizations.</p></li>
+<li><p><strong>Purpose</strong>:
+Allows dynamic updates to the colormap during runtime, enabling flexibility in visualization styles.</p></li>
+<li><p><strong>Returns</strong>:
+None.</p></li>
+<li><p><strong>Example</strong>:
+.. code-block:: python</p>
+<blockquote>
+<div><p>map_sky.set_cmap(“plasma”)
+# Output: “Cmap updated to plasma”</p>
+</div></blockquote>
+</li>
+</ul>
+</section>
+<section id="filter-data">
+<h3>filter_data<a class="headerlink" href="#filter-data" title="Link to this heading"></a></h3>
+<p>Filters and sorts data arrays based on ecliptic latitude errors.</p>
+<ul>
+<li><p><strong>Parameters</strong>:
+- <cite>amp</cite> (np.ndarray): Amplitude values.
+- <cite>ecl_lat</cite> (np.ndarray): Ecliptic latitude values.
+- <cite>ecl_lat_err</cite> (np.ndarray): Ecliptic latitude errors.
+- <cite>ecl_lon</cite> (np.ndarray): Ecliptic longitude values.
+- <cite>ecl_lon_err</cite> (np.ndarray): Ecliptic longitude errors.</p></li>
+<li><p><strong>Returns</strong>:
+- <cite>dict</cite>: Filtered and sorted data arrays.</p></li>
+<li><p><strong>Example</strong>:
+.. code-block:: python</p>
+<blockquote>
+<div><p>filtered_data = map_sky.filter_data(amp, ecl_lat, ecl_lat_err, ecl_lon, ecl_lon_err)</p>
+</div></blockquote>
+</li>
+</ul>
+</section>
+<section id="calculate-amplitude">
+<h3>calculate_amplitude<a class="headerlink" href="#calculate-amplitude" title="Link to this heading"></a></h3>
+<p>Calculates adjusted amplitude values for a Gaussian-like distribution.</p>
+<ul>
+<li><p><strong>Parameters</strong>:
+- <cite>amp</cite> (float): Amplitude value.
+- <cite>x</cite>, <cite>y</cite> (float): Point coordinates.
+- <cite>x_center</cite>, <cite>y_center</cite> (float): Center coordinates.
+- <cite>a</cite>, <cite>b</cite> (float): Widths of the distribution along the x and y axes.</p></li>
+<li><p><strong>Returns</strong>:
+- <cite>float</cite>: Adjusted amplitude value.</p></li>
+<li><p><strong>Example</strong>:
+.. code-block:: python</p>
+<blockquote>
+<div><p>adjusted_amp = map_sky.calculate_amplitude(amp, x, y, x_center, y_center, a, b)</p>
+</div></blockquote>
+</li>
+</ul>
+</section>
+<section id="ellipse-amplitude">
+<h3>ellipse_amplitude<a class="headerlink" href="#ellipse-amplitude" title="Link to this heading"></a></h3>
+<p>Calculates amplitude values within an elliptical Gaussian distribution.</p>
+<ul>
+<li><p><strong>Parameters</strong>:
+- <cite>amp</cite> (float): Amplitude value.
+- <cite>x</cite>, <cite>y</cite> (float): Point coordinates.
+- <cite>x_center</cite>, <cite>y_center</cite> (float): Center coordinates.
+- <cite>a</cite>, <cite>b</cite> (float): Widths of the ellipse.</p></li>
+<li><p><strong>Returns</strong>:
+- <cite>float</cite>: Amplitude value within the ellipse.</p></li>
+<li><p><strong>Example</strong>:
+.. code-block:: python</p>
+<blockquote>
+<div><p>ellipse_amp = map_sky.ellipse_amplitude(amp, x, y, x_center, y_center, a, b)</p>
+</div></blockquote>
+</li>
+</ul>
+</section>
+<section id="convert-ecliptic-to-galactic">
+<h3>convert_ecliptic_to_galactic<a class="headerlink" href="#convert-ecliptic-to-galactic" title="Link to this heading"></a></h3>
+<p>Converts ecliptic coordinates (longitude and latitude) to galactic coordinates. Optionally, errors on ecliptic coordinates can also be provided, and these will be propagated to the galactic coordinate system.</p>
+<ul>
+<li><p><strong>Parameters</strong>:</p>
+<ul class="simple">
+<li><p><cite>ecl_lon</cite> (np.ndarray): Ecliptic longitudes in radians.</p></li>
+<li><p><cite>ecl_lat</cite> (np.ndarray): Ecliptic latitudes in radians.</p></li>
+<li><p><cite>ecl_lon_err</cite> (np.ndarray, optional): Errors on ecliptic longitudes in radians. Defaults to <cite>None</cite>.</p></li>
+<li><p><cite>ecl_lat_err</cite> (np.ndarray, optional): Errors on ecliptic latitudes in radians. Defaults to <cite>None</cite>.</p></li>
+</ul>
+</li>
+<li><p><strong>Returns</strong>:</p>
+<ul class="simple">
+<li><p><cite>dict</cite>:
+- <cite>gal_lon</cite> (np.ndarray): Galactic longitudes in degrees.
+- <cite>gal_lat</cite> (np.ndarray): Galactic latitudes in degrees.
+- <cite>gal_lon_err</cite> (np.ndarray): Propagated errors on galactic longitudes in degrees, or <cite>None</cite> if no errors are provided.
+- <cite>gal_lat_err</cite> (np.ndarray): Propagated errors on galactic latitudes in degrees, or <cite>None</cite> if no errors are provided.</p></li>
+</ul>
+</li>
+<li><p><strong>Purpose</strong>:
+Converts ecliptic coordinate data into galactic coordinates, which are often more relevant for astrophysical analyses. The method ensures that all coordinate transformations are performed consistently and can include error propagation if the input errors are provided.</p></li>
+<li><p><strong>Example</strong>:
+.. code-block:: python</p>
+<blockquote>
+<div><p>ecl_lon = np.array([0.1, 0.2, 0.3])
+ecl_lat = np.array([0.4, 0.5, 0.6])
+ecl_lon_err = np.array([0.01, 0.02, 0.03])
+ecl_lat_err = np.array([0.04, 0.05, 0.06])</p>
+<p>galactic_data = map_sky.convert_ecliptic_to_galactic(ecl_lon, ecl_lat, ecl_lon_err, ecl_lat_err)</p>
+<p>print(galactic_data[“gal_lon”])
+print(galactic_data[“gal_lat”])</p>
+</div></blockquote>
+</li>
+</ul>
+</section>
+<section id="generate-amplitude-map">
+<h3>generate_amplitude_map<a class="headerlink" href="#generate-amplitude-map" title="Link to this heading"></a></h3>
+<p>Generates amplitude maps visualizing the distribution of astrophysical sources in ecliptic coordinates. Each source is represented as an ellipse, with the size determined by the errors in longitude and latitude, and the color corresponding to the amplitude.</p>
+<ul>
+<li><p><strong>Parameters</strong>:
+- <cite>amp</cite> (np.ndarray): Amplitude values for the sources.
+- <cite>ecl_lat</cite> (np.ndarray): Ecliptic latitude values for the sources.
+- <cite>ecl_lon</cite> (np.ndarray): Ecliptic longitude values for the sources.
+- <cite>ecl_lat_err</cite> (np.ndarray): Errors on ecliptic latitudes.
+- <cite>ecl_lon_err</cite> (np.ndarray): Errors on ecliptic longitudes.
+- <cite>file_suffix</cite> (str): Suffix to append to the output filename.</p></li>
+<li><p><strong>Returns</strong>:
+None. The generated amplitude map is saved as a PNG file in the specified output folder.</p></li>
+<li><p><strong>Purpose</strong>:
+This method creates a visual representation of the amplitude data. It plots each source as an ellipse whose size corresponds to the errors on the coordinates, and whose color reflects the logarithm of the amplitude. The visualization aids in understanding the spatial distribution of astrophysical sources.</p></li>
+<li><p><strong>Details</strong>:
+- The colormap is dynamically set using the class attribute <cite>self.cmap</cite>.
+- The method normalizes the amplitude values to a logarithmic scale for consistent visualization.
+- The alpha transparency of the ellipses is adjusted using a scaling factor based on the total number of sources.</p></li>
+<li><p><strong>Example</strong>:
+.. code-block:: python</p>
+<blockquote>
+<div><p>amp = np.array([1.0, 2.0, 3.0])
+ecl_lat = np.array([0.1, 0.2, 0.3])
+ecl_lon = np.array([0.4, 0.5, 0.6])
+ecl_lat_err = np.array([0.01, 0.02, 0.03])
+ecl_lon_err = np.array([0.02, 0.03, 0.04])</p>
+<p>map_sky.generate_amplitude_map(amp, ecl_lat, ecl_lon, ecl_lat_err, ecl_lon_err, “example_map”)</p>
+</div></blockquote>
+</li>
+</ul>
+</section>
+</section>
+<section id="main-script-for-mapsky">
+<h2>Main Script for MapSky<a class="headerlink" href="#main-script-for-mapsky" title="Link to this heading"></a></h2>
+<section id="introduction">
+<h3>Introduction<a class="headerlink" href="#introduction" title="Link to this heading"></a></h3>
+<p>The main script is the entry point for using the <strong>MapSky</strong> class. It orchestrates the processing and visualization of astrophysical data. The script is responsible for:
+- Configuring the working environment, including input/output directories and visualization settings.
+- Loading data from both <cite>GBEval</cite> instances and external files (e.g., <cite>.csv</cite>).
+- Applying the functionalities provided by <strong>MapSky</strong> to process and visualize data.
+- Saving amplitude maps as <cite>.png</cite> files for further analysis.</p>
+</section>
+<section id="id2">
+<h3>Workflow Overview<a class="headerlink" href="#id2" title="Link to this heading"></a></h3>
+<p>The workflow consists of the following steps:</p>
+<ul>
+<li><p><strong>Define Configuration</strong>:
+- Specify the working directory, output folder, and default colormap.</p></li>
+<li><p><strong>Load Data</strong>:
+- Load amplitude data, ecliptic coordinates, and associated errors from:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p><cite>GBEval</cite> instances for submissions like <cite>apc-l2it</cite> and <cite>Gee-moo</cite>.</p></li>
+<li><p>External <cite>.csv</cite> files for other sources (e.g., <cite>ETH</cite>, <cite>AEI</cite>).</p></li>
+</ul>
+</div></blockquote>
+</li>
+<li><p><strong>Process Data</strong>:
+- Filter and sort the data based on latitude errors.
+- Generate amplitude maps using the <cite>generate_amplitude_map</cite> method.</p></li>
+<li><p><strong>Save Results</strong>:
+- Save the processed maps to the specified output folder.</p></li>
+</ul>
+</section>
+<section id="directory-structure">
+<h3>Directory Structure<a class="headerlink" href="#directory-structure" title="Link to this heading"></a></h3>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>MapSky_Project/
+├── main_map_sky.py
+├── Map_Sky.py
+├── Data/
+│   ├── ETH_full.csv
+│   ├── USA_full.csv
+│   ├── AEI_full.csv
+│   └── GEE_full.csv
+└── Results/
+    ├── Figures/
+    │   ├── APC_gw_amplitude_map.png
+    │   ├── ETH_gw_amplitude_map.png
+    │   ├── AEI_gw_amplitude_map.png
+    │   ├── GEE_gw_amplitude_map.png
+    │   └── USA_gw_amplitude_map.png
+</pre></div>
+</div>
+</section>
+</section>
+<section id="main-script-details">
+<h2>Main Script Details<a class="headerlink" href="#main-script-details" title="Link to this heading"></a></h2>
+<section id="purpose">
+<h3>Purpose<a class="headerlink" href="#purpose" title="Link to this heading"></a></h3>
+<p>The script demonstrates the use of the <strong>MapSky</strong> class to process and visualize amplitude data. It ensures that the full pipeline—from data loading to map generation—is executed efficiently.</p>
+</section>
+<section id="key-components">
+<h3>Key Components<a class="headerlink" href="#key-components" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p><strong>Configuration</strong>:
+Sets the working directory, output folder, and colormap.</p></li>
+<li><p><strong>Data Loading</strong>:
+Handles submissions (<cite>apc-l2it</cite>, <cite>Gee-moo</cite>) via <cite>GBEval</cite> and loads additional datasets from <cite>.csv</cite> files.</p></li>
+<li><p><strong>Visualization</strong>:
+Uses <cite>generate_amplitude_map</cite> to create PNG files representing amplitude distributions.</p></li>
+</ul>
+</section>
+<section id="script">
+<h3>Script<a class="headerlink" href="#script" title="Link to this heading"></a></h3>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">gbeval</span><span class="w"> </span><span class="kn">import</span> <span class="n">GBEval</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">Map_Sky</span><span class="w"> </span><span class="kn">import</span> <span class="n">MapSky</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">&quot;__main__&quot;</span><span class="p">:</span>
+    <span class="n">workdir</span> <span class="o">=</span> <span class="s2">&quot;/home/gboileau/Documents/Postdoc/Data&quot;</span>
+    <span class="n">src_folder</span> <span class="o">=</span> <span class="n">workdir</span> <span class="o">+</span> <span class="s2">&quot;/Figures/Map_err/&quot;</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">src_folder</span><span class="p">):</span>
+        <span class="n">os</span><span class="o">.</span><span class="n">makedirs</span><span class="p">(</span><span class="n">src_folder</span><span class="p">)</span>
+
+    <span class="n">cmap</span> <span class="o">=</span> <span class="s2">&quot;viridis&quot;</span>
+
+    <span class="n">submissions</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;apc-l2it&quot;</span><span class="p">,</span> <span class="s2">&quot;Gee-moo&quot;</span><span class="p">,</span> <span class="s2">&quot;eth&quot;</span><span class="p">,</span> <span class="s2">&quot;msfc-montana&quot;</span><span class="p">,</span> <span class="s2">&quot;erebor&quot;</span><span class="p">]</span>
+    <span class="n">files</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;APC_full.csv&quot;</span><span class="p">,</span> <span class="s2">&quot;GEE_full.csv&quot;</span><span class="p">,</span> <span class="s2">&quot;ETH_full.csv&quot;</span><span class="p">,</span> <span class="s2">&quot;USA_full.csv&quot;</span><span class="p">,</span> <span class="s2">&quot;AEI_full.csv&quot;</span><span class="p">]</span>
+
+    <span class="n">map_sky</span> <span class="o">=</span> <span class="n">MapSky</span><span class="p">(</span><span class="n">workdir</span><span class="p">,</span> <span class="n">src_folder</span><span class="p">,</span> <span class="n">cmap</span><span class="p">)</span>
+
+    <span class="n">gb_data</span> <span class="o">=</span> <span class="p">{</span><span class="n">name</span><span class="p">:</span> <span class="n">GBEval</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">workdir</span><span class="p">,</span> <span class="n">submitted_noise</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">submissions</span><span class="p">[:</span><span class="mi">2</span><span class="p">]}</span>
+    <span class="n">csv_data</span> <span class="o">=</span> <span class="p">{</span><span class="n">name</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">workdir</span><span class="si">}</span><span class="s2">/DATA_error_from_posterior/</span><span class="si">{</span><span class="n">file</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span> <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">file</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">submissions</span><span class="p">[</span><span class="mi">2</span><span class="p">:],</span> <span class="n">files</span><span class="p">[</span><span class="mi">2</span><span class="p">:])}</span>
+
+    <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">gb_eval</span> <span class="ow">in</span> <span class="n">gb_data</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+        <span class="n">gb_eval</span><span class="o">.</span><span class="n">load_from_workspace</span><span class="p">()</span>
+        <span class="n">data</span> <span class="o">=</span> <span class="p">{</span>
+            <span class="s2">&quot;amp&quot;</span><span class="p">:</span> <span class="n">gb_eval</span><span class="o">.</span><span class="n">sub_cat</span><span class="p">[</span><span class="s2">&quot;Amplitude&quot;</span><span class="p">],</span>
+            <span class="s2">&quot;ecl_lat&quot;</span><span class="p">:</span> <span class="n">gb_eval</span><span class="o">.</span><span class="n">sub_cat</span><span class="p">[</span><span class="s2">&quot;EclipticLatitude&quot;</span><span class="p">],</span>
+            <span class="s2">&quot;ecl_lon&quot;</span><span class="p">:</span> <span class="n">gb_eval</span><span class="o">.</span><span class="n">sub_cat</span><span class="p">[</span><span class="s2">&quot;EclipticLongitude&quot;</span><span class="p">],</span>
+            <span class="s2">&quot;ecl_lat_err&quot;</span><span class="p">:</span> <span class="n">gb_eval</span><span class="o">.</span><span class="n">sub_cat</span><span class="p">[</span><span class="s2">&quot;EclipticLatitude_error&quot;</span><span class="p">],</span>
+            <span class="s2">&quot;ecl_lon_err&quot;</span><span class="p">:</span> <span class="n">gb_eval</span><span class="o">.</span><span class="n">sub_cat</span><span class="p">[</span><span class="s2">&quot;EclipticLongitude_error&quot;</span><span class="p">]</span>
+        <span class="p">}</span>
+        <span class="n">map_sky</span><span class="o">.</span><span class="n">generate_amplitude_map</span><span class="p">(</span>
+            <span class="n">amp</span><span class="o">=</span><span class="n">data</span><span class="p">[</span><span class="s2">&quot;amp&quot;</span><span class="p">],</span>
+            <span class="n">ecl_lat</span><span class="o">=</span><span class="n">data</span><span class="p">[</span><span class="s2">&quot;ecl_lat&quot;</span><span class="p">],</span>
+            <span class="n">ecl_lon</span><span class="o">=</span><span class="n">data</span><span class="p">[</span><span class="s2">&quot;ecl_lon&quot;</span><span class="p">],</span>
+            <span class="n">ecl_lat_err</span><span class="o">=</span><span class="n">data</span><span class="p">[</span><span class="s2">&quot;ecl_lat_err&quot;</span><span class="p">],</span>
+            <span class="n">ecl_lon_err</span><span class="o">=</span><span class="n">data</span><span class="p">[</span><span class="s2">&quot;ecl_lon_err&quot;</span><span class="p">],</span>
+            <span class="n">file_suffix</span><span class="o">=</span><span class="n">name</span>
+        <span class="p">)</span>
+
+    <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">csv_data</span> <span class="ow">in</span> <span class="n">csv_data</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+        <span class="n">data</span> <span class="o">=</span> <span class="p">{</span>
+            <span class="s2">&quot;amp&quot;</span><span class="p">:</span> <span class="n">csv_data</span><span class="p">[</span><span class="s2">&quot;Amplitude&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">(),</span>
+            <span class="s2">&quot;ecl_lat&quot;</span><span class="p">:</span> <span class="n">csv_data</span><span class="p">[</span><span class="s2">&quot;Latitude&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">(),</span>
+            <span class="s2">&quot;ecl_lon&quot;</span><span class="p">:</span> <span class="n">csv_data</span><span class="p">[</span><span class="s2">&quot;Longitude&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">(),</span>
+            <span class="s2">&quot;ecl_lat_err&quot;</span><span class="p">:</span> <span class="n">csv_data</span><span class="p">[</span><span class="s2">&quot;Latitude_error&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">(),</span>
+            <span class="s2">&quot;ecl_lon_err&quot;</span><span class="p">:</span> <span class="n">csv_data</span><span class="p">[</span><span class="s2">&quot;Longitude_error&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span>
+        <span class="p">}</span>
+        <span class="n">map_sky</span><span class="o">.</span><span class="n">generate_amplitude_map</span><span class="p">(</span>
+            <span class="n">amp</span><span class="o">=</span><span class="n">data</span><span class="p">[</span><span class="s2">&quot;amp&quot;</span><span class="p">],</span>
+            <span class="n">ecl_lat</span><span class="o">=</span><span class="n">data</span><span class="p">[</span><span class="s2">&quot;ecl_lat&quot;</span><span class="p">],</span>
+            <span class="n">ecl_lon</span><span class="o">=</span><span class="n">data</span><span class="p">[</span><span class="s2">&quot;ecl_lon&quot;</span><span class="p">],</span>
+            <span class="n">ecl_lat_err</span><span class="o">=</span><span class="n">data</span><span class="p">[</span><span class="s2">&quot;ecl_lat_err&quot;</span><span class="p">],</span>
+            <span class="n">ecl_lon_err</span><span class="o">=</span><span class="n">data</span><span class="p">[</span><span class="s2">&quot;ecl_lon_err&quot;</span><span class="p">],</span>
+            <span class="n">file_suffix</span><span class="o">=</span><span class="n">name</span>
+        <span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="explanations">
+<h3>Explanations<a class="headerlink" href="#explanations" title="Link to this heading"></a></h3>
+<p>The working directory and output folder are defined, and the colormap <cite>viridis</cite> is specified for visualizations. Amplitude data, ecliptic coordinates, and associated errors are loaded from two sources:</p>
+<ul class="simple">
+<li><p><cite>GBEval</cite> instances process <cite>apc-l2it</cite> for example.</p></li>
+<li><p>External <cite>.csv</cite> files provide data for all submissions <cite>APC</cite>, <cite>GEE</cite>, <cite>ETH</cite>, <cite>USA</cite>, and <cite>AEI</cite>.</p></li>
+</ul>
+<p>For each dataset, the <cite>generate_amplitude_map</cite> method of <strong>MapSky</strong> is called to create PNG files representing amplitude distributions.</p>
+</section>
+<section id="results">
+<h3>Results<a class="headerlink" href="#results" title="Link to this heading"></a></h3>
+<p>After execution, the following output files are created:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Results/Figures/
+├── APC_gw_amplitude_map.png
+├── ETH_gw_amplitude_map.png
+├── AEI_gw_amplitude_map.png
+├── GEE_gw_amplitude_map.png
+└── USA_gw_amplitude_map.png
+</pre></div>
+</div>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="GMM.html" class="btn btn-neutral float-left" title="GMM Documentation" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="Prior.html" class="btn btn-neutral float-right" title="Prior Module Documentation" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2024, Guillaume Boileau.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>
