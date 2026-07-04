@@ -1,0 +1,14 @@
+# Ignore the Data directory
+Data/
+/linked_data/*
+config.yaml
+__pycache__/
+config.yaml
+*.pyc
+/MassiveBinariesBlackHoles/__pycache__/
+/GalacticBinaries/__pycache__
+.ipynb_checkpoints
+/MassiveBinariesBlackHoles/.ipynb_checkpoints
+/GalacticBinaries/.ipynb_checkpoints
+.virtual_documents
+data
