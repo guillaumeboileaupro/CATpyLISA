@@ -1,0 +1,30 @@
+stages:
+  - deploy
+
+variables:
+  GIT_STRATEGY: fetch
+
+pages:
+  stage: deploy
+  script:
+    - mv docs/build/html public
+  artifacts:
+    paths:
+      - public
+  rules:
+    - if: $CI_COMMIT_BRANCH == "main"
+
+sync-wiki:
+  stage: deploy
+  script:
+    - git clone "https://oauth2:${CI_JOB_TOKEN}@<gitlab-url>/<username>/<project>.wiki.git" wiki
+    - cp -R docs/* wiki/
+    - cd wiki
+    - git config --global user.name "GitLab CI"
+    - git config --global user.email "ci@example.com"
+    - git add .
+    - git commit -m "Update Wiki from docs/"
+    - git push origin main
+  rules:
+    - if: $CI_COMMIT_BRANCH == "main"
+
