@@ -1,0 +1,3 @@
+# Agent instructions
+
+Read TODO.md, dev_plan.md and skills before changes. Work on a normal branch, one agent per PR; no worktrees or forced pushes. Do not change visibility until the release gate is documented and approved. Do not expose institutional data, credentials, private dependencies or restricted notebook outputs. Preserve authorship and scientific methods. Establish numerical regression baselines before refactoring; document units, seeds, tolerances and provenance. Never claim tests ran without logs. Use the scientific-validation and public-release skills. Keep TODO.md updated with evidence. No AI attribution in commits or PRs.
