@@ -11,7 +11,7 @@ All items remain open until evidence is recorded. Keep repository private until 
 | CAT-05 | Isolate lisabeta_release behind optional adapter | Core works without private access | Done 2026-12-23 (code): MBHB waveforms behind MassiveBinariesBlackHoles/mbhb_waveforms.py; works without lisabeta, bit-identical with it; install scripts pending CAT-09; see docs/release/cat-05-optional-lisabeta.md |
 | CAT-06 | Capture scientific regression baselines | Reference fixtures, tolerances, provenance | Synthetic baselines captured 2026-12-23 (6 cases, seeds, tolerances, manifest; 33 tests pass on main after merges): docs/release/cat-06-baselines.md. Real-data baselines pending LDC data; 5 existing defects recorded, not fixed |
 | CAT-07 | Remove tracked generated build copies after comparison | No unique source lost | Done 2026-12-23: build/ and docs/build/ removed (253 files) after blob comparison with both histories; nothing unique lost; see docs/release/cat-07-generated-copies.md |
-| CAT-08 | Refactor into src/catpylisa | Import compatibility and regression tests | Open |
+| CAT-08 | Refactor into src/catpylisa | Import compatibility and regression tests | Done 2026-12-23: src/catpylisa/{gb,mbhb}, legacy import aliases, 51 tests pass incl. unchanged CAT-06 baselines; see docs/release/cat-08-src-layout.md |
 | CAT-09 | Modernize pyproject packaging | Clean wheel and sdist installation, no install side effects | Open |
 | CAT-10 | Audit and lock dependencies | Supported Python matrix and vulnerability report | Open |
 | CAT-11 | Externalize HPC paths and credentials | Local synthetic workflow without institutional access | Open |

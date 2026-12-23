@@ -28,7 +28,24 @@ class AppConfig:
 
 
 def _default_project_root() -> Path:
-    return Path(__file__).resolve().parent.parent
+    """Project root of a source checkout (``<root>/src/catpylisa/config.py``).
+
+    Before the move to ``src/`` this was ``Path(__file__).parent.parent``,
+    i.e. the same directory. For an installed package there is no project
+    root, so the current working directory is used.
+    """
+    candidate = Path(__file__).resolve().parents[2]
+    if (candidate / "pyproject.toml").is_file():
+        return candidate
+    return Path.cwd()
+
+
+def legacy_config_file() -> Path:
+    """``config.yaml`` read at import time by the scientific modules.
+
+    Same file as before the ``src/`` move: ``<project root>/config.yaml``.
+    """
+    return _default_project_root() / DEFAULT_CONFIG_FILENAME
 
 
 def resolve_config_path(config_path: str | os.PathLike[str] | None = None) -> Path:

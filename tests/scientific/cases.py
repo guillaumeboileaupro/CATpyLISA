@@ -30,8 +30,7 @@ from typing import Callable, Dict, Iterator
 import numpy as np
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
-GB_DIR = REPO_ROOT / "GalacticBinaries"
-MBHB_DIR = REPO_ROOT / "MassiveBinariesBlackHoles"
+SRC_DIR = REPO_ROOT / "src"
 BASELINE_DIR = Path(__file__).resolve().parent / "baselines"
 
 Arrays = Dict[str, np.ndarray]
@@ -45,7 +44,7 @@ GB_PARAMS = ["Frequency", "Amplitude", "fdot", "lon", "lat", "iota", "phi", "Pol
 
 @contextlib.contextmanager
 def analysis_environment() -> Iterator[None]:
-    """Make the legacy flat modules importable.
+    """Make ``catpylisa`` importable from the source tree.
 
     The legacy modules read ``<repo>/config.yaml`` at import time. When it is
     absent, a temporary one pointing ``workdir`` to an empty temporary folder is
@@ -53,9 +52,8 @@ def analysis_environment() -> Iterator[None]:
     ``config.yaml`` is never modified.
     """
     os.environ.setdefault("MPLBACKEND", "Agg")
-    for path in (str(GB_DIR), str(MBHB_DIR)):
-        if path not in sys.path:
-            sys.path.insert(0, path)
+    if str(SRC_DIR) not in sys.path:
+        sys.path.insert(0, str(SRC_DIR))
     config = REPO_ROOT / "config.yaml"
     created = False
     with tempfile.TemporaryDirectory(prefix="catpylisa-baseline-") as workdir:
@@ -128,7 +126,7 @@ def _bare(cls):
 
 
 def _fastgb_evaluator():
-    from gbeval import GBEval
+    from catpylisa.gb.gbeval import GBEval
     from ldc.waveform.fastGB import FastGB
 
     gb = _bare(GBEval)
@@ -150,7 +148,7 @@ def case_gb_fusion() -> Arrays:
     ``delatedmultiple`` on the written CSV, plus the interval helpers.
     """
     import pandas as pd
-    from Fusion import FusionProcessor
+    from catpylisa.gb.Fusion import FusionProcessor
 
     rng = np.random.default_rng(20261223)
     cat1 = synthetic_gb_catalog(rng, 10)
@@ -190,7 +188,7 @@ def case_gb_fusion() -> Arrays:
 
 def gb_compare_catalogs_unused() -> None:
     """``FusionProcessor.compare_catalogs`` (no caller in the code base) on a matching pair."""
-    from Fusion import FusionProcessor
+    from catpylisa.gb.Fusion import FusionProcessor
 
     rng = np.random.default_rng(3)
     cat = synthetic_gb_catalog(rng, 2)
@@ -249,7 +247,7 @@ def case_gb_match() -> Arrays:
 
 def case_mbhb_fusion() -> Arrays:
     """MBHB catalogue fusion arithmetic (``mbhbCatalogFusion.MBHBCatalogProcessor``)."""
-    from mbhbCatalogFusion import MBHBCatalogProcessor as P
+    from catpylisa.mbhb.mbhbCatalogFusion import MBHBCatalogProcessor as P
 
     rng = np.random.default_rng(20261226)
     m1 = 10 ** rng.uniform(5.0, 7.0, 20)
@@ -284,7 +282,7 @@ def case_gmm() -> Arrays:
     ``GaussianMixture`` is created without ``random_state`` in the code under
     test, so the global numpy seed is fixed before the call.
     """
-    from GMM import GMManalyse
+    from catpylisa.gb.GMM import GMManalyse
 
     rng = np.random.default_rng(20261227)
     data = np.concatenate([rng.normal(-1.0, 0.3, 400), rng.normal(1.5, 0.5, 600)])
@@ -306,7 +304,7 @@ def case_gmm() -> Arrays:
 
 def case_normality() -> Arrays:
     """Shapiro-Wilk, D'Agostino-Pearson and Kolmogorov-Smirnov statistics on posteriors."""
-    from Normal_Test import NormalTestProcessor
+    from catpylisa.gb.Normal_Test import NormalTestProcessor
 
     rng = np.random.default_rng(20261228)
     params = ["Frequency", "Amplitude", "FrequencyDerivative", "EclipticLatitude",
@@ -325,8 +323,8 @@ def case_normality() -> Arrays:
 
 def vfastgb_overlap() -> float:
     """Overlap through the VFastGB branch used for teams eth, Gee-moo and apc-l2it."""
-    import gbeval
-    from gbeval import GBEval
+    from catpylisa.gb import gbeval
+    from catpylisa.gb.gbeval import GBEval
     from ldc.waveform.fastGB import get_default_orbits
     from ldc.waveform.fastGB.fastgb_wrapper import VFastGB
 

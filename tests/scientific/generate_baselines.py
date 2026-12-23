@@ -57,7 +57,7 @@ def main() -> int:
         print("References already exist; pass --force to regenerate them deliberately.", file=sys.stderr)
         return 1
 
-    code_paths = ["GalacticBinaries", "MassiveBinariesBlackHoles"]
+    code_paths = ["src/catpylisa/gb", "src/catpylisa/mbhb", "GalacticBinaries", "MassiveBinariesBlackHoles"]
     manifest = {
         "task": "CAT-06 scientific regression baselines",
         "generated_utc": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),

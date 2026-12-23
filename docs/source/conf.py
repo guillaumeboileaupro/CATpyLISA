@@ -3,7 +3,8 @@ import sys
 
 # -- Path setup --------------------------------------------------------------
 # Add the project directories to sys.path to enable Sphinx to find the modules
-sys.path.insert(0, os.path.abspath('../../'))  # Path to `lisa_l3_tools` root directory
+sys.path.insert(0, os.path.abspath('../../src'))  # catpylisa package (src/ layout)
+sys.path.insert(0, os.path.abspath('../../'))  # project root
 sys.path.insert(0, os.path.abspath('../../GalacticBinaries'))  # Path to `GalacticBinaries` folder
 sys.path.insert(0, os.path.abspath('../../MassiveBinariesBlackHoles'))  # Path to `MassiveBinariesBlackHoles` folder
 

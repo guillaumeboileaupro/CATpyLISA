@@ -28,12 +28,23 @@ docs = [
 [project.scripts]
 catpylisa = "catpylisa.cli:main"
 
+[tool.setuptools.package-dir]
+"" = "src"
+GalacticBinaries = "GalacticBinaries"
+MassiveBinariesBlackHoles = "MassiveBinariesBlackHoles"
+
 [tool.setuptools]
 include-package-data = true
-
-[tool.setuptools.packages.find]
-include = ["catpylisa*", "GalacticBinaries*", "MassiveBinariesBlackHoles*"]
+packages = [
+  "catpylisa",
+  "catpylisa.gb",
+  "catpylisa.mbhb",
+  # Compatibility aliases and legacy entry scripts (CAT-08).
+  "GalacticBinaries",
+  "MassiveBinariesBlackHoles",
+]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["src"]
 python_files = ["test_*.py"]

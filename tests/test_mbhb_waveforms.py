@@ -10,8 +10,7 @@ import pytest
 
 pytest.importorskip("ldc", reason="the MBHB waveform adapter wraps lisa-data-challenge (ldc)")
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "MassiveBinariesBlackHoles"))
-import mbhb_waveforms as mw  # noqa: E402
+from catpylisa.mbhb import mbhb_waveforms as mw  # noqa: E402
 
 
 @pytest.fixture
@@ -85,6 +84,6 @@ def test_mbhbeval_imports_without_lisabeta() -> None:
     import cases
 
     with cases.analysis_environment():
-        import mbhbeval
+        from catpylisa.mbhb import mbhbeval
 
         assert mbhbeval.fast_bhb_or_placeholder is mw.fast_bhb_or_placeholder
