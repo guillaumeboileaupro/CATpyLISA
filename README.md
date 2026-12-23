@@ -14,7 +14,7 @@
 
 ## Installation
 
-### With pip (Python 3.10)
+### With pip (Python 3.10 or 3.11; 3.11 recommended)
 
 ```bash
 git clone https://github.com/guillaumeboileaupro/CATpyLISA.git
@@ -34,6 +34,19 @@ pip install --no-deps --no-build-isolation \
     https://files.pythonhosted.org/packages/source/l/lisa-data-challenge/lisa_data_challenge-1.2.5.tar.gz \
     acor==1.1.1
 ```
+
+For a reproducible environment, install from the hashed locks instead
+(see `docs/release/cat-10-dependencies.md`):
+
+```bash
+pip install --require-hashes -r requirements/lock-py311.txt
+pip install cython "setuptools<70" wheel
+pip install --no-deps --no-build-isolation --require-hashes -r requirements/build-from-source.txt
+pip install --no-deps .
+```
+
+Only open HDF5 files from trusted sources: the pinned `tables` release can
+unpickle objects stored in a malicious `.h5` file.
 
 Installing the package runs no script and writes no file. MBHB waveforms additionally need the optional `lisabeta` package (see below); everything else works without it.
 
