@@ -1,5 +1,0 @@
-PosteriorFusion Documentation
-=============================
-
-(TBD)
-
