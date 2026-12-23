@@ -68,7 +68,7 @@ dataset; the page currently gives the LDC website.
 
 ## Evidence
 
-- Sphinx 9.0.4 build, in a scratch environment with the `docs` extra: `methods.rst` produces 0 warnings and the page renders 10 citation blocks and the equations. The other 154 warnings are pre-existing, mostly docstring formatting in the API pages; the same count appears without this change.
+- Sphinx 9.0.4 build, in a scratch environment with the `docs` extra: `methods.rst` produces 0 warnings and the page renders its 9 references and the equations. The other 154 warnings are pre-existing, mostly docstring formatting in the API pages; the same count appears without this change.
 - Python 3.11 lock environment: `68 passed`.
 - `.venv-baseline`: `67 passed, 1 skipped` (the CAT-11 import test needs sympy).
 - Scientific suite: `11 passed`. The manifest's `known_defects` equals `cases.KNOWN_DEFECTS`.
