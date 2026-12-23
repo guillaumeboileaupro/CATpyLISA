@@ -7,9 +7,9 @@ All items remain open until evidence is recorded. Keep repository private until 
 | CAT-01 | Verify ownership, institutional and contributor rights | Written authorization or documented rights | Agreement obtained per owner (2026-12-23); reference to the written agreements still to be added to docs/release/audit-cat-01-04.md |
 | CAT-02 | Scan all refs, history, LFS, artifacts for secrets | Reviewed scan; revoke exposed credentials | Scanned 2026-12-23 (regex + gitleaks, all refs): no live secret; personal paths and e-mails in history. Awaiting owner review |
 | CAT-03 | Inventory data and notebook outputs | Redistribution rights or synthetic replacement | Inventory done 2026-12-23; redistribution rights unknown for notebooks, PDFs and data files |
-| CAT-04 | Resolve MIT README vs GPLv3 LICENSE | Consistent authorized license | Decided GPLv3 (owner, 2026-12-23); README and setup.py aligned. Dependency licence compatibility pending CAT-05 |
+| CAT-04 | Resolve MIT README vs GPLv3 LICENSE | Consistent authorized license | Decided GPLv3 (owner, 2026-12-23); README and pyproject.toml (GPL-3.0-only) aligned. Dependency licence compatibility pending CAT-05 |
 | CAT-05 | Isolate lisabeta_release behind optional adapter | Core works without private access | Open |
-| CAT-06 | Capture scientific regression baselines | Reference fixtures, tolerances, provenance | Open |
+| CAT-06 | Capture scientific regression baselines | Reference fixtures, tolerances, provenance | Synthetic baselines captured 2026-12-23 (6 cases, seeds, tolerances, manifest; 33 tests pass on main after merges): docs/release/cat-06-baselines.md. Real-data baselines pending LDC data; 5 existing defects recorded, not fixed |
 | CAT-07 | Remove tracked generated build copies after comparison | No unique source lost | Open |
 | CAT-08 | Refactor into src/catpylisa | Import compatibility and regression tests | Open |
 | CAT-09 | Modernize pyproject packaging | Clean wheel and sdist installation, no install side effects | Open |
