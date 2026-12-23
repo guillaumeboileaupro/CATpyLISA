@@ -29,7 +29,7 @@
     "gb_make_match_stefan_inverted": "GBEval.make_match_stefan (not called anywhere) keeps pairs whose scaled error is ABOVE the threshold, i.e. the poor matches, because it reuses make_match's 'olap > thresh' test with a distance-like quantity.",
     "gb_compare_catalogs_keyerror": "FusionProcessor.compare_catalogs (not called anywhere) raises KeyError 'Error_Error_<param>' in _average_rows as soon as two rows match.",
     "vfastgb_overlap_typeerror": "GBEval.compute_overlap with the VFastGB generator (teams eth, Gee-moo, apc-l2it new) raises TypeError: patch_fd_tdixyz_for_fastgb wraps get_fd_tdixyz with a positional '_src' argument while compute_overlap passes 'template=' as keyword.",
-    "gmm_quartiles_unsorted": "GMManalyse.show_results takes medians of list halves by position without sorting; gmm_data passes unsorted data, so q1/q2/q3 are not quartiles of the sample.",
+    "gb_dedup_skips_large_index": "Fusion.delatedmultiple loops over row positions i and looks up i as a catalogue-2 index value, so a catalogue-2 index that is duplicated but >= the number of fused rows is never de-duplicated (found in CAT-14; affects compare_catalogs_overlap outputs whenever catalogue 2 has more entries than the fused table).",
     "gb_limits_naming": "Fusion.upperlimit returns max(mean-std) (lower edge of the intersection) and Fusion.lowerlimit returns max(mean+std) (upper edge of the union); MBHB upper_limit/lower_limit return the union edges max(mean+std)/min(mean-std). Names and semantics differ between GB and MBHB."
   },
   "cases": {
@@ -206,5 +206,9 @@
       "rtol": 1e-10,
       "atol": 1e-14
     }
+  },
+  "corrections": {
+    "2026-12-23 (CAT-14)": "Withdrawn 'gmm_quartiles_unsorted': show_results sorts its input (lst.sort() on the flattened copy) before taking medians of the halves; the stored quartiles equal Tukey's hinges of the sorted sample. Baseline arrays unchanged.",
+    "2026-12-23 (CAT-14) added": "Added 'gb_dedup_skips_large_index' (no baseline array changed; covered by test_known_defect_dedup_skips_large_index)."
   }
 }

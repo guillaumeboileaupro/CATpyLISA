@@ -168,6 +168,18 @@ def gb_compare_catalogs_unused() -> None:
     _bare(FusionProcessor).compare_catalogs(cat, cat, GB_PARAMS, 1)
 
 
+def gb_dedup_large_index(path) -> "pd.DataFrame":
+    """``FusionProcessor.delatedmultiple`` on a table whose duplicated catalogue-2 index
+    (7) is larger than the number of rows (4); a duplicated small index (1) is
+    resolved normally."""
+    import pandas as pd
+    from catpylisa.gb.Fusion import FusionProcessor
+
+    pd.DataFrame({"Index_cat_2": [1, 1, 7, 7], "Overlap_1_2": [0.5, 0.9, 0.8, 0.6]}).to_csv(path, index=False)
+    _bare(FusionProcessor).delatedmultiple(str(path), "1_2")
+    return pd.read_csv(path)
+
+
 def case_gb_overlap() -> Arrays:
     """Normalised overlap and scaled error between GB waveforms (FastGB path)."""
     rng = np.random.default_rng(20261224)
@@ -354,9 +366,11 @@ KNOWN_DEFECTS = {
         "raises TypeError: patch_fd_tdixyz_for_fastgb wraps get_fd_tdixyz with a positional "
         "'_src' argument while compute_overlap passes 'template=' as keyword."
     ),
-    "gmm_quartiles_unsorted": (
-        "GMManalyse.show_results takes medians of list halves by position without sorting; "
-        "gmm_data passes unsorted data, so q1/q2/q3 are not quartiles of the sample."
+    "gb_dedup_skips_large_index": (
+        "Fusion.delatedmultiple loops over row positions i and looks up i as a catalogue-2 index "
+        "value, so a catalogue-2 index that is duplicated but >= the number of fused rows is never "
+        "de-duplicated (found in CAT-14; affects compare_catalogs_overlap outputs whenever "
+        "catalogue 2 has more entries than the fused table)."
     ),
     "gb_limits_naming": (
         "Fusion.upperlimit returns max(mean-std) (lower edge of the intersection) and "
