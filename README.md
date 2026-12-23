@@ -302,12 +302,17 @@ The repository also includes:
 
 ### Validation commands
 
-For the structural layer introduced around the scientific scripts:
+The same checks run in GitHub Actions (`.github/workflows/ci.yml`) on every push
+and pull request: lint, notebooks without outputs, tests on Python 3.10 and 3.11,
+package build and install, documentation build, dependency audit and secret scan.
+Locally:
 
 ```bash
-python -m pytest -q tests
-python tools/clean_notebooks.py --check   # notebooks are committed without outputs
-python -m compileall src GalacticBinaries MassiveBinariesBlackHoles main.py read_config.py setup_env.py
+python -m pytest -q                        # unit, synthetic and scientific baseline tests
+pip install --require-hashes -r requirements/ci-tools.txt
+ruff check .                               # error-level lint (pyproject.toml)
+python tools/clean_notebooks.py --check    # notebooks are committed without outputs
+pip install pre-commit && pre-commit install   # same checks before each commit (gitleaks on PATH)
 ```
 
 ---

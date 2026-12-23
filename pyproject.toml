@@ -90,3 +90,26 @@ packages = [
 testpaths = ["tests"]
 pythonpath = ["src"]
 python_files = ["test_*.py"]
+
+[tool.ruff]
+target-version = "py310"
+# Notebooks: syntax is checked by tests/test_notebooks.py; their cells rely on
+# names from cells that are commented out or run out of order.
+extend-exclude = ["docs/build", ".venv*", "*.ipynb"]
+
+[tool.ruff.lint]
+# CI gate (CAT-15): errors only - syntax errors, invalid comparisons/statements
+# and undefined names. Style rules are not enforced on the legacy code.
+select = ["E9", "F63", "F7", "F82"]
+
+[tool.ruff.lint.per-file-ignores]
+# Legacy modules with known undefined names (latent NameError paths), listed in
+# docs/release/cat-15-ci.md. Remove an entry once the file is fixed; no new
+# entry without an owner decision.
+"src/catpylisa/mbhb/Run_fusion_MBHB.py" = ["F821"]
+"src/catpylisa/gb/gbeval.py" = ["F821"]
+"src/catpylisa/mbhb/mbhbeval.py" = ["F821"]
+"src/catpylisa/gb/Check_VGB.py" = ["F821"]
+"src/catpylisa/gb/Sangria_Analysis.py" = ["F821"]
+"src/catpylisa/gb/Prior.py" = ["F821"]
+"GalacticBinaries/main_visualization.py" = ["F821"]

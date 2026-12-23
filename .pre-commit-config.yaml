@@ -1,0 +1,21 @@
+# Local hooks matching the CI gates (CAT-15). Install: pip install pre-commit && pre-commit install
+repos:
+  - repo: local
+    hooks:
+      - id: ruff
+        name: ruff (errors only, pyproject.toml)
+        entry: ruff check
+        language: python
+        additional_dependencies: ["ruff==0.15.0"]
+        types_or: [python, pyi]
+      - id: notebooks-without-outputs
+        name: notebooks committed without outputs
+        entry: python tools/clean_notebooks.py --check
+        language: system
+        files: \.ipynb$
+        pass_filenames: true
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: 83d9cd684c87d95d656c1458ef04895a7f1cbd8e  # v8.30.1
+    hooks:
+      - id: gitleaks-system  # needs the gitleaks binary on PATH (same version as CI)
+        pass_filenames: false  # missing upstream for this hook id in v8.30.1

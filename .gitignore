@@ -19,3 +19,4 @@ data
 /dist/
 /docs/build/
 *.egg-info/
+.venv*/

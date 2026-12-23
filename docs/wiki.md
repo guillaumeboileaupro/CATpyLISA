@@ -303,7 +303,7 @@ For the structural layer added around the scientific scripts:
 
 ```bash
 python -m pytest -q tests
-python -m compileall catpylisa GalacticBinaries MassiveBinariesBlackHoles main.py read_config.py setup_env.py
+python -m compileall src GalacticBinaries MassiveBinariesBlackHoles main.py read_config.py setup_env.py
 ```
 
 ---
