@@ -485,7 +485,7 @@ Sets up the working directories and initializes the `FusionVGBProcessor`.
     import os
     import pandas as pd
 
-    workdir = "/home/gboileau/Documents/Postdoc/Data"
+    workdir = "/path/to/Data"
     src_folder = os.path.join(workdir, "Figures")
     fusion_folder = os.path.join(src_folder, "Mean_FusionL3_Me_Injection")
     fusion_vgb = FusionVGBProcessor(workdir, src_folder, fusion_folder)

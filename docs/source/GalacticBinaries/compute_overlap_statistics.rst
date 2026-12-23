@@ -283,7 +283,7 @@ for both "best" and "worst" sources. It also generates team-wise comparison plot
     from draw_overlap_distrib import plot_posteriors
 
     def main():
-        workdir = "/home/gboileau/Documents/Postdoc/Data"
+        workdir = "/path/to/Data"
         base_output_dir = "../Figures"
         teams = ["Gee-moo", "APC", "ETH", "AEI", "USA"]
         modes = ["best", "worst"]

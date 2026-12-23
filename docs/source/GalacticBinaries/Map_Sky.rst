@@ -335,7 +335,7 @@ Script
     import os
 
     if __name__ == "__main__":
-        workdir = "/home/gboileau/Documents/Postdoc/Data"
+        workdir = "/path/to/Data"
         src_folder = workdir + "/Figures/Map_err/"
         if not os.path.exists(src_folder):
             os.makedirs(src_folder)

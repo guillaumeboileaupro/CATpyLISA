@@ -63,7 +63,7 @@ The script begins by initializing the `SangriaAnalysis` class with the working d
 
     submissions = ["APC", "USA", "ETH", "GEE", "AEI"]
     analysis = SangriaAnalysis(
-        workdir="/home/gboileau/Documents/Postdoc/Data",
+        workdir="/path/to/Data",
         src_folder="Figure/",
         submissions=submissions
     )

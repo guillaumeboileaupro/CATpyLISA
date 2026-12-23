@@ -660,7 +660,7 @@ The script begins by defining the working directory and ensuring that the necess
 
 .. code-block:: python
 
-   workdir = "/home/gboileau/Documents/Postdoc/Data"
+   workdir = "/path/to/Data"
    SrcFolder = workdir + '/Figures/CheckVBFusion/'
    teams = ["APC", "USA", "ETH", "AEI", "GEE"]
    full_team_names = [get_full_name(team) for team in teams]
@@ -784,7 +784,7 @@ The script processes the VGB catalog and generates visualizations for sky positi
 
 .. code-block:: python
 
-   sangria_fn = '/home/gboileau/Documents/Postdoc/Data/LDC2_sangria_training_v2.h5'
+   sangria_fn = '/path/to/Data/LDC2_sangria_training_v2.h5'
    sangria_f5 = h5py.File(sangria_fn, 'r')
    group_hdf5 = sangria_f5['sky/vgb/cat/']
 

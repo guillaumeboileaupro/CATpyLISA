@@ -67,7 +67,7 @@ if __name__ == "__main__":
     N_cat = range(0,31)
     contour_save_path = f"{src_figures}/Contours_Injection"
     for team in short_team_name:
-        src_cat = f"/home/gboileau/Documents/Postdoc/Test_GB_Eval_Maude/Figure/Compared_plots/Mean_FusionL3_Me_Injection/1STD/Without_thresh_{team}_INJ/Data/Fre_Amp_fdo_lat_lon_iot_{team_mapping[team]}_Injection.csv"
+        src_cat = f"{workdir}/Test_GB_Eval_Maude/Figure/Compared_plots/Mean_FusionL3_Me_Injection/1STD/Without_thresh_{team}_INJ/Data/Fre_Amp_fdo_lat_lon_iot_{team_mapping[team]}_Injection.csv"
         for ncat in N_cat:
             visualizer.plot_confidence_contours_injection(team_mapping[team], ncat, src_cat, contour_save_path)
 

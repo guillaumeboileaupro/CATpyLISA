@@ -284,10 +284,10 @@ __main__
         python visualization_mbhb.py
         ```
         """
-        workdir = "/home/gboileau/Documents/Postdoc/Data"
+        workdir = "/path/to/Data"
         src_apc_data = "APC_L2IT_noise_MBHBs/Noise_MBHBs"
-        sangria_file = "/home/gboileau/Documents/Postdoc/Data/LDC2_sangria_training_v2.h5"
-        output_dir = "/home/gboileau/Documents/Postdoc/Data/Figures"
+        sangria_file = "/path/to/Data/LDC2_sangria_training_v2.h5"
+        output_dir = "/path/to/Data/Figures"
 
         viz = VisualizationMBHB(workdir, src_apc_data, sangria_file)
 
