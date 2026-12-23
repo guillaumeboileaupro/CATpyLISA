@@ -1,38 +1,28 @@
 stages:
-  - build
-  - deploy
+  - test
+  - docs
+
+variables:
+  PIP_DISABLE_PIP_VERSION_CHECK: "1"
+  PYTHONDONTWRITEBYTECODE: "1"
+
+before_script:
+  - python --version
+  - pip install -e .[dev,docs]
+
+unit-tests:
+  stage: test
+  image: python:3.11
+  script:
+    - python -m pytest -q
+    - python -m compileall catpylisa GalacticBinaries MassiveBinariesBlackHoles main.py read_config.py setup_env.py
 
 build-docs:
-  stage: build
-  image: python:3.8
-  before_script:
-    - pip install sphinx sphinx_rtd_theme
+  stage: docs
+  image: python:3.11
   script:
-    - cd docs
-    - make html
+    - sphinx-build -b html docs/source docs/build/html
   artifacts:
     paths:
       - docs/build/html
     expire_in: 1 week
-
-pages:
-  stage: deploy
-  script:
-    - mv docs/build/html public
-  artifacts:
-    paths:
-      - public
-    only:
-      - main
-
-sync-wiki:
-  stage: deploy
-  script:
-    - git clone https://<gitlab-url>/<username>/<project>.wiki.git wiki
-    - cp -R docs/* wiki/
-    - cd wiki
-    - git add .
-    - git commit -m "Update Wiki from docs/"
-    - git push origin main
-  only:
-    - main

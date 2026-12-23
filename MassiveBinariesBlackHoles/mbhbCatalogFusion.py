@@ -249,33 +249,52 @@ class MBHBCatalogProcessor:
         else:
             snr = np.mean([input_cat1['SNR'], input_cat2['SNR']])
 
-        combined_catalog = {
-            'Deltat': np.mean([input_cat1['Deltat'], input_cat2['Deltat']]),
-            'dist': np.mean([input_cat1['dist'], input_cat2['dist']]),
-            'inc': np.mean([input_cat1['inc'], input_cat2['inc']]),
-            'beta': np.mean([input_cat1['beta'], input_cat2['beta']]),
-            'lambda': np.mean([input_cat1['lambda'], input_cat2['lambda']]),
-            'phi': np.mean([input_cat1['phi'], input_cat2['phi']]),
-            'psi': np.mean([input_cat1['psi'], input_cat2['psi']]),
-            'm1': np.mean([input_cat1['m1'], input_cat2['m1']]),
-            'm2': np.mean([input_cat1['m2'], input_cat2['m2']]),
-            'chi1': np.mean([input_cat1['chi1'], input_cat2['chi1']]),
-            'chi2': np.mean([input_cat1['chi2'], input_cat2['chi2']]),
-            'Error_Deltat': self.combine_errors(input_cat1['Error_Deltat'], input_cat2['Error_Deltat']),
-            'Error_dist': self.combine_errors(input_cat1['Error_dist'], input_cat2['Error_dist']),
-            'Error_inc': self.combine_errors(input_cat1['Error_inc'], input_cat2['Error_inc']),
-            'Error_beta': self.combine_errors(input_cat1['Error_beta'], input_cat2['Error_beta']),
-            'Error_lambda': self.combine_errors(input_cat1['Error_lambda'], input_cat2['Error_lambda']),
-            'Error_phi': self.combine_errors(input_cat1['Error_phi'], input_cat2['Error_phi']),
-            'Error_psi': self.combine_errors(input_cat1['Error_psi'], input_cat2['Error_psi']),
-            'Error_m1': self.combine_errors(input_cat1['Error_m1'], input_cat2['Error_m1']),
-            'Error_m2': self.combine_errors(input_cat1['Error_m2'], input_cat2['Error_m2']),
-            'Error_chi1': self.combine_errors(input_cat1['Error_chi1'], input_cat2['Error_chi1']),
-            'Error_chi2': self.combine_errors(input_cat1['Error_chi2'], input_cat2['Error_chi2']),
-        }
+        combined_catalog = {'Deltat': np.mean([input_cat1['Deltat'], input_cat2['Deltat']]),
+                            'dist': np.mean([input_cat1['dist'], input_cat2['dist']]),
+                            'inc': np.mean([input_cat1['inc'], input_cat2['inc']]),
+                            'beta': np.mean([input_cat1['beta'], input_cat2['beta']]),
+                            'lambda': np.mean([input_cat1['lambda'], input_cat2['lambda']]),
+                            'phi': np.mean([input_cat1['phi'], input_cat2['phi']]),
+                            'psi': np.mean([input_cat1['psi'], input_cat2['psi']]),
+                            'm1': np.mean([input_cat1['m1'], input_cat2['m1']]),
+                            'm2': np.mean([input_cat1['m2'], input_cat2['m2']]),
+                            'chi1': np.mean([input_cat1['chi1'], input_cat2['chi1']]),
+                            'chi2': np.mean([input_cat1['chi2'], input_cat2['chi2']]),
+                            'Error_Deltat': self.combine_errors(input_cat1['Error_Deltat'], input_cat2['Error_Deltat']),
+                            'Error_dist': self.combine_errors(input_cat1['Error_dist'], input_cat2['Error_dist']),
+                            'Error_inc': self.combine_errors(input_cat1['Error_inc'], input_cat2['Error_inc']),
+                            'Error_beta': self.combine_errors(input_cat1['Error_beta'], input_cat2['Error_beta']),
+                            'Error_lambda': self.combine_errors(input_cat1['Error_lambda'], input_cat2['Error_lambda']),
+                            'Error_phi': self.combine_errors(input_cat1['Error_phi'], input_cat2['Error_phi']),
+                            'Error_psi': self.combine_errors(input_cat1['Error_psi'], input_cat2['Error_psi']),
+                            'Error_m1': self.combine_errors(input_cat1['Error_m1'], input_cat2['Error_m1']),
+                            'Error_m2': self.combine_errors(input_cat1['Error_m2'], input_cat2['Error_m2']),
+                            'Error_chi1': self.combine_errors(input_cat1['Error_chi1'], input_cat2['Error_chi1']),
+                            'Error_chi2': self.combine_errors(input_cat1['Error_chi2'], input_cat2['Error_chi2']),}
 
         return combined_catalog
 
+    def get_error_value(self, df, std_name, alt_name):
+        """
+        Return the appropriate error array from the catalog fields.
+    
+        Parameters
+        ----------
+        df : recarray or DataFrame
+            Catalog containing the parameter errors.
+        std_name : str
+            Field name in old-style catalogs.
+        alt_name : str
+            Field name in new-style catalogs.
+    
+        Returns
+        -------
+        array
+            The selected error array.
+        """
+        if std_name in df.dtype.names:
+            return df[std_name]
+        return df[alt_name]
 
     def process_single_mbhb(self, mbhb, name):
         """
@@ -331,76 +350,71 @@ class MBHBCatalogProcessor:
             index = npz_file['index']
         else:
             Deltat = Cat['Deltat']
-            Deltat_err = df['Std_CoalescenceTime']
+            Deltat_err = self.get_error_value(df, 'Std_CoalescenceTime', 'coalescence_time_error')
             dist = Cat['dist']
-            dist_err = df['Std_Distance']
+            dist_err = self.get_error_value(df, 'Std_Distance', 'distance_error')
             beta = Cat['beta']
-            beta_err = df['Std_EclipticLatitude']
+            beta_err = self.get_error_value(df, 'Std_EclipticLatitude', 'ecliptic_latitude_error')
             lambda_ = Cat['lambda']
-            lambda_err = df['Std_EclipticLongitude']
+            lambda_err = self.get_error_value(df, 'Std_EclipticLongitude', 'ecliptic_longitude_error')
             inc = Cat['inc']
-            inc_err = df['Std_Inclination']
+            inc_err = self.get_error_value(df, 'Std_Inclination', 'inclination_error')
             m1 = Cat['m1']
-            m1_err = df['Std_Mass1']
+            m1_err = self.get_error_value(df, 'Std_Mass1', 'mass_1_error')
             m2 = Cat['m2']
-            m2_err = df['Std_Mass2']
+            m2_err = self.get_error_value(df, 'Std_Mass2', 'mass_2_error')
             phi = Cat['phi']
-            phi_err = df['Std_PhaseAtCoalescence']
+            phi_err = self.get_error_value(df, 'Std_PhaseAtCoalescence', 'phase_at_coalescence_error')
             psi = Cat['psi']
-            psi_err = df['Std_Polarization']
+            psi_err = self.get_error_value(df, 'Std_Polarization', 'polarization_error')
             chi1 = Cat['chi1']
-            chi1_err = df['Std_ProjectedSpin1']
+            chi1_err = self.get_error_value(df, 'Std_ProjectedSpin1', 'projected_spin_1_error')
             chi2 = Cat['chi2']
-            chi2_err = df['Std_ProjectedSpin2']
+            chi2_err = self.get_error_value(df, 'Std_ProjectedSpin2', 'projected_spin_2_error')
             snr = Cat['snr']
             index = Cat['index']
-
-        catalogue = [
-            {
-                'Deltat': Deltat[i],
-                'Error_Deltat': Deltat_err[i],
-                'dist': dist[i],
-                'Error_dist': dist_err[i],
-                'beta': beta[i],
-                'Error_beta': beta_err[i],
-                'lambda': lambda_[i],
-                'Error_lambda': lambda_err[i],
-                'inc': inc[i],
-                'Error_inc': inc_err[i],
-                'm1': m1[i],
-                'Error_m1': m1_err[i],
-                'm2': m2[i],
-                'Error_m2': m2_err[i],
-                'phi': phi[i],
-                'Error_phi': phi_err[i],
-                'psi': psi[i],
-                'Error_psi': psi_err[i],
-                'chi1': chi1[i],
-                'Error_chi1': chi1_err[i],
-                'chi2': chi2[i],
-                'Error_chi2': chi2_err[i],
-                'SNR': snr[i],
-                'index': index[i]
-            }
-            for i in range(len(index))
-        ]
-
+    
+        catalogue = [{'Deltat': Deltat[i],
+                      'Error_Deltat': Deltat_err[i],
+                      'dist': dist[i],
+                      'Error_dist': dist_err[i],
+                      'beta': beta[i],
+                      'Error_beta': beta_err[i],
+                      'lambda': lambda_[i],
+                      'Error_lambda': lambda_err[i],
+                      'inc': inc[i],
+                      'Error_inc': inc_err[i],
+                      'm1': m1[i],
+                      'Error_m1': m1_err[i],
+                      'm2': m2[i],
+                      'Error_m2': m2_err[i],
+                      'phi': phi[i],
+                      'Error_phi': phi_err[i],
+                      'psi': psi[i],
+                      'Error_psi': psi_err[i],
+                      'chi1': chi1[i],
+                      'Error_chi1': chi1_err[i],
+                      'chi2': chi2[i],
+                      'Error_chi2': chi2_err[i],
+                      'SNR': snr[i],
+                      'index': index[i]} for i in range(len(index))]
+    
         df_catalogue = pd.DataFrame(catalogue)
         df_catalogue.to_csv(file_path, index=False)
-
+    
         return catalogue
 
     def process_injection_mbhb(self, mbhb):
         """
         Processes and returns the MBHB injection dataset as a list of dictionaries.
-
+    
         Parameters:
         ----------
         savedata : str
             Path where the processed MBHB injection file will be saved.
         mbhb : object
             MBHB instance containing the dataset.
-
+    
         Returns:
         --------
         catalogue : list of dict
@@ -408,11 +422,10 @@ class MBHBCatalogProcessor:
         """
         output_dir = os.path.join(self.workdir, "DATA_error_from_posterior")
         os.makedirs(output_dir, exist_ok=True)
-
+    
         Cat_INJ = mbhb.inj_cat
-        print(mbhb.inj_cat.columns)
         file_path = os.path.join(output_dir, "INJ_MBHB.csv")
-
+    
         if os.path.exists(file_path):
             npz_file = pd.read_csv(file_path)
             Deltat = npz_file['Deltat']
@@ -426,51 +439,69 @@ class MBHBCatalogProcessor:
             psi = npz_file['psi']
             chi1 = npz_file['chi1']
             chi2 = npz_file['chi2']
+            Deltat_err = npz_file['Error_Deltat']
+            dist_err = npz_file['Error_dist']
+            beta_err = npz_file['Error_beta']
+            lambda_err = npz_file['Error_lambda']
+            inc_err = npz_file['Error_inc']
+            m1_err = npz_file['Error_m1']
+            m2_err = npz_file['Error_m2']
+            phi_err = npz_file['Error_phi']
+            psi_err = npz_file['Error_psi']
+            chi1_err = npz_file['Error_chi1']
+            chi2_err = npz_file['Error_chi2']
+            snr = npz_file['SNR']
         else:
-            Deltat = Cat_INJ['CoalescenceTime']
-            dist = Cat_INJ['Distance']
-            beta = Cat_INJ['EclipticLatitude']
-            lambda_ = Cat_INJ['EclipticLongitude']
-            inc = Cat_INJ['InitialPolarAngleL']
-            m1 = Cat_INJ['Mass1']
-            m2 = Cat_INJ['Mass2']
-            phi = Cat_INJ['PhaseAtCoalescence']
-            psi = Cat_INJ['InitialAzimuthalAngleL']
-            chi1 = Cat_INJ['Spin1'] * np.cos(Cat_INJ['PolarAngleOfSpin1'])
-            chi2 = Cat_INJ['Spin2'] * np.cos(Cat_INJ['PolarAngleOfSpin2'])
-
-        catalogue = [
-            {
-                'Deltat': Deltat[i],
-                'dist': dist[i],
-                'beta': beta[i],
-                'lambda': lambda_[i],
-                'inc': inc[i],
-                'm1': m1[i],
-                'm2': m2[i],
-                'phi': phi[i],
-                'psi': psi[i],
-                'chi1': chi1[i],
-                'chi2': chi2[i],
-                'Error_Deltat': 0,
-                'Error_dist': 0,
-                'Error_beta': 0,
-                'Error_lambda': 0,
-                'Error_inc': 0,
-                'Error_m1': 0,
-                'Error_m2': 0,
-                'Error_phi': 0,
-                'Error_psi': 0,
-                'Error_chi1': 0,
-                'Error_chi2': 0,
-                'SNR': 10000
-            }
-            for i in range(len(Deltat))
-        ]
-
+            Deltat = Cat_INJ['Deltat']
+            dist = Cat_INJ['dist']
+            beta = Cat_INJ['beta']
+            lambda_ = Cat_INJ['lambda']
+            inc = np.zeros(len(Cat_INJ))
+            m1 = Cat_INJ['m1']
+            m2 = Cat_INJ['m2']
+            phi = Cat_INJ['phi']
+            psi = np.zeros(len(Cat_INJ))
+            chi1 = Cat_INJ['chi1']
+            chi2 = Cat_INJ['chi2']
+            Deltat_err = self.get_error_value(Cat_INJ, 'Std_Deltat', 'coalescence_time_error')
+            dist_err = self.get_error_value(Cat_INJ, 'Std_dist', 'distance_error')
+            beta_err = self.get_error_value(Cat_INJ, 'Std_beta', 'ecliptic_latitude_error')
+            lambda_err = self.get_error_value(Cat_INJ, 'Std_lambda', 'ecliptic_longitude_error')
+            inc_err = np.zeros(len(Cat_INJ))
+            m1_err = self.get_error_value(Cat_INJ, 'Std_m1', 'mass_1_error')
+            m2_err = self.get_error_value(Cat_INJ, 'Std_m2', 'mass_2_error')
+            phi_err = self.get_error_value(Cat_INJ, 'Std_phi', 'phase_at_coalescence_error')
+            psi_err = np.zeros(len(Cat_INJ))
+            chi1_err = self.get_error_value(Cat_INJ, 'Std_chi1', 'projected_spin_1_error')
+            chi2_err = self.get_error_value(Cat_INJ, 'Std_chi2', 'projected_spin_2_error')
+            snr = np.full(len(Cat_INJ), 10000)
+    
+        catalogue = [{'Deltat': Deltat[i],
+                      'dist': dist[i],
+                      'beta': beta[i],
+                      'lambda': lambda_[i],
+                      'inc': inc[i],
+                      'm1': m1[i],
+                      'm2': m2[i],
+                      'phi': phi[i],
+                      'psi': psi[i],
+                      'chi1': chi1[i],
+                      'chi2': chi2[i],
+                      'Error_Deltat': Deltat_err[i],
+                      'Error_dist': dist_err[i],
+                      'Error_beta': beta_err[i],
+                      'Error_lambda': lambda_err[i],
+                      'Error_inc': inc_err[i],
+                      'Error_m1': m1_err[i],
+                      'Error_m2': m2_err[i],
+                      'Error_phi': phi_err[i],
+                      'Error_psi': psi_err[i],
+                      'Error_chi1': chi1_err[i],
+                      'Error_chi2': chi2_err[i],
+                      'SNR': snr[i]} for i in range(len(Deltat))]
         df_catalogue = pd.DataFrame(catalogue)
         df_catalogue.to_csv(file_path, index=False)
-
+    
         return catalogue
     
     def S2forINJ(self, index):

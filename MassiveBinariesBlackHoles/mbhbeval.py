@@ -11,6 +11,7 @@ import pickle
 import yaml
 import ldc.io.hdf5 as hdfio
 
+from scipy.interpolate import interp1d
 from ldc.waveform.imrphenomD import pyIMRPhenomD
 from ldc.lisa.noise import AnalyticNoise
 from ldc.common.series import XYZ2AET, TDI, FrequencySeries
@@ -118,11 +119,6 @@ def mbhb_data(sangria_fn, team, workdir):
     tdidata = TDI.load(sangria_fn, "obs/tdi")
     dt = tdidata.X.attrs["dt"]
     T = len(tdidata.t)
-    freqs = np.fft.rfftfreq(T, d=dt)
-    A_data = np.zeros(len(freqs), dtype=np.complex128)
-    E_data = np.zeros(len(freqs), dtype=np.complex128)
-    T_data = np.zeros(len(freqs), dtype=np.complex128)
-
     teamdir = os.path.join(workdir, team)
     if team=="apc-l2it":
         mbhb_param = os.path.join(teamdir, team, 'APC_L2IT-ldc2a-mbhb.yaml')
@@ -383,13 +379,107 @@ class MBHBEval:
                             'ProjectedSpin2':'Projected Spin1'
                          }
             return self.dname            
-    def get_snr(self):
+    def get_snr(self, i_s, oversample=2):
         """
-        Placeholder for computing signal-to-noise ratio (SNR).
+        Computes the signal-to-noise ratio (SNR) for a given source.
+    
+        Parameters
+        ----------
+        i_s : int
+            Index of the source in the submission catalog.
+        oversample : int, optional
+            Oversampling factor for frequency-domain calculations (default is 2).
+    
+        Returns
+        -------
+        float
+            The computed SNR value for the given source.
+        """
+        pMBHB = self.get_pMBHB(i_sub=i_s)
+        X, Y, Z = self.BHB.get_fd_tdixyz(template=pMBHB)
+        A, E, T = XYZ2AET(X, Y, Z)
+        A.attrs = X.attrs
+    
+        noise = {"A": FrequencySeries(self.noise(X.f), fs=X.f)}
+        snr = compute_tdi_snr(dict({"A": A, "E": E, "T": T}), noise, AET=True, ignore_T=True)
+        snr = np.sqrt(snr['A2'] + snr['E2'])
+        return snr  
+    
+    def convert_injcat_to_old_columns(self):
+        """
+        Converts inj_cat to old format by renaming or creating columns to match 'old' version conventions.
+    
+        Ensures compatibility for plotting functions by guaranteeing all expected columns exist.
+        """
+        if isinstance(self.inj_cat, np.recarray):
+            df = pd.DataFrame(self.inj_cat)
+        else:
+            df = self.inj_cat
+    
+        rename_map = {
+            'mass_1': 'Mass1',
+            'mass_2': 'Mass2',
+            'distance': 'Distance',
+            'coalescence_time': 'CoalescenceTime',
+            'ecliptic_latitude': 'EclipticLatitude',
+            'ecliptic_longitude': 'EclipticLongitude',
+            'inclination': 'Inclination',
+            'phase_at_coalescence': 'PhaseAtCoalescence',
+            'polarization': 'Polarization',
+            'projected_spin_1': 'Spin1',
+            'projected_spin_2': 'Spin2',
+            'dist': 'Distance',
+            'a1': 'Spin1',
+            'a2': 'Spin2'
+        }
+    
+        for old, new in rename_map.items():
+            if old in df.columns and new not in df.columns:
+                df.rename(columns={old: new}, inplace=True)
+       
+        for col in rename_map.values():
+            if col not in df.columns:
+                df[col] = np.nan
+    
+        for col in ['PolarAngleOfSpin1', 'PolarAngleOfSpin2']:
+            if col not in df.columns:
+                df[col] = 0.0
+    
+        self.inj_cat = df
+            
+    def standardize_units_and_columns(self):
+        """
+        Standardizes the columns and units of inj_cat and sub_cat to ensure consistency.
+    
+        For inj_cat:
+            - Ensures old column names are present.
+    
+        For sub_cat (APC team, version 'new' or None):
+            - Converts 'dist' from Gpc to Mpc by multiplying by 1000.
+            - Creates Mass1/Mass2 from mass_1/mass_2 if missing.
+    
+        This ensures that plots align correctly without further manual patching.
+        """
+        # Convert inj_cat to DataFrame if needed
+        if isinstance(self.inj_cat, np.recarray):
+            self.inj_cat = pd.DataFrame(self.inj_cat)
+    
+        # Convert sub_cat to DataFrame if needed
+        if isinstance(self.sub_cat, np.recarray):
+            self.sub_cat = pd.DataFrame(self.sub_cat)
+    
+        # Only for APC team version new/None
+        if self.team == 'apc-l2it' and self.version in ['new', None]:
+            if 'dist' in self.sub_cat.columns:
+                self.sub_cat['dist'] = self.sub_cat['dist'] * 1000
+    
+            # Patch Mass1 and Mass2 if missing
+            if 'Mass1' not in self.sub_cat.columns and 'mass_1' in self.sub_cat.columns:
+                self.sub_cat['Mass1'] = self.sub_cat['mass_1']
+            if 'Mass2' not in self.sub_cat.columns and 'mass_2' in self.sub_cat.columns:
+                self.sub_cat['Mass2'] = self.sub_cat['mass_2']
 
-        Currently not implemented.
-        """
-        pass           
+            
     def get_pdf(self, i_sub=None, full_chain=False):
         """
         Returns the probability density function (PDF) for a source.
@@ -410,10 +500,8 @@ class MBHBEval:
             if self.version == "old":
                 idx = list(self.sub_cat["index"]).index(i_sub)
                 csv_file = self.pdf_file[idx]
-                
                 df = pd.read_csv(csv_file)
-                df.rename(columns={ 
-                                    '# mass_1': 'mass_1',
+                df.rename(columns={'# mass_1': 'mass_1',
                                     'Spin1': 'ProjectedSpin1',
                                     'Spin2': 'ProjectedSpin2',
                                     'Tc': 'CoalescenceTime',
@@ -422,34 +510,44 @@ class MBHBEval:
                                     'EclLat': 'EclipticLatitude',  
                                     'EclLong': 'EclipticLongitude',
                                     'PhC': 'PhaseAtCoalescence',  
-                                    'Pol': 'Polarization',                                
-                                   }, inplace=True)
+                                    'Pol': 'Polarization',}, inplace=True)
                 return df
-            elif self.version in [None, "new"]:
+            if self.version in [None, "new"]:
                 h5_file_path = os.path.join(self.teamdir, 'MBHB', f"{i_sub}.h5")
                 if not os.path.exists(h5_file_path):
                     return None
                 with h5py.File(h5_file_path, 'r') as f:
                     data = f['posterior'][:]
                 df = pd.DataFrame(data)
-                columns = ['EclipticLongitude', 'EclipticLatitude', 'Inclination',
-                           'CoalescenceTime', 'Distance', 'PhaseAtCoalescence', 'Polarization',
-                           'ProjectedSpin1', 'ProjectedSpin2', 'mass_1', 'mass_2', 'loglik', 'logprio']
                 df.rename(columns={'projected_spin_1': 'ProjectedSpin1',
                                    'projected_spin_2': 'ProjectedSpin2',
-                                    'coalescence_time': 'CoalescenceTime',
-                                    'distance': 'Distance',
-                                    'inclination': 'Inclination',
-                                    'ecliptic_latitude': 'EclipticLatitude',  
-                                    'ecliptic_longitude': 'EclipticLongitude',
-                                    'phase_at_coalescence': 'PhaseAtCoalescence',  
-                                    'polarization': 'Polarization'}, inplace=True)           
+                                   'coalescence_time': 'CoalescenceTime',
+                                   'distance': 'Distance',
+                                   'inclination': 'Inclination',
+                                   'ecliptic_latitude': 'EclipticLatitude',  
+                                   'ecliptic_longitude': 'EclipticLongitude',
+                                   'phase_at_coalescence': 'PhaseAtCoalescence',  
+                                   'polarization': 'Polarization'}, inplace=True)
+                if 'mass_1' in df.columns:
+                    df.rename(columns={'mass_1': 'Mass1'}, inplace=True)
+                if 'mass_2' in df.columns:
+                    df.rename(columns={'mass_2': 'Mass2'}, inplace=True)
+            
+                columns = ['EclipticLongitude', 'EclipticLatitude', 'Inclination',
+                           'CoalescenceTime', 'Distance', 'PhaseAtCoalescence', 'Polarization',
+                           'ProjectedSpin1', 'ProjectedSpin2', 'Mass1', 'Mass2', 'loglik', 'logprio']
+            
                 ldc_chain = np.rec.fromarrays([df[c].to_numpy() for c in columns], names=columns)
                 return ldc_chain
-     
+                 
 
         if self.team=='msfc-montana':
-            idx = list(self.sub_cat['source number']).index(i_sub)
+            if 'index' in self.sub_cat.dtype.names:
+                idx = list(self.sub_cat['index']).index(i_sub)
+            else:
+                print(f"[INFO] 'index' not found in sub_cat dtype.names. Using i_sub as order index.")
+                idx = i_sub
+
             record = self.sub_cat["record"][i_sub]
             mbh_samples_attr = self.mbh_catalog.get_attr_source_samples(record)
             mbh_samples = self.mbh_catalog.get_source_samples(record, mbh_samples_attr)
@@ -484,7 +582,7 @@ class MBHBEval:
                 filename = os.path.join(self.teamdir, "erebor_training_catalogs_v1.0.4_mbh_main_chain_file.h5")
                 if not os.path.exists(filename):
                     raise FileNotFoundError(f"Chain file not found: {filename}")
-                groupname = f"/EREBOR_MBH_2024_4_20_{i_sub:04d}_chain"
+                groupname = f"/EREBOR_MBH_2024_4_20_{i_sub + 1:04d}_chain"
                 df = pd.read_hdf(filename, key=groupname)
                 renames = {'Spin 1': 'a1',
                            'Spin 2': 'a2',
@@ -497,7 +595,8 @@ class MBHBEval:
                            'Polarization': 'psi',
                            'Merger Phase': 'phi'}
                 df = df.rename(columns=renames)
-                df['phi_ref'] = (-df['phi']) % (2 * np.pi)
+                df['phi_ref'] = ((-df['phi']) % (2 * np.pi)) / 2
+
                 if full_chain:
                     return df
                 columns_data = ['a1', 'a2', 'm1', 'm2', 'dL', 't_ref', 'beta', 'lambda', 'psi', 'phi_ref']
@@ -564,6 +663,7 @@ class MBHBEval:
             Mean = np.array(Mean)
             Mediane = np.array(Mediane)
             Std = np.array(Std)
+            df_filtered = df_filtered.copy()
             for i, col in enumerate(Colomns_stats_to_add):
                 df_filtered[f'Mean_{col}'] = Mean[:, i]
                 df_filtered[f'Median_{col}'] = Mediane[:, i]
@@ -592,8 +692,6 @@ class MBHBEval:
                                    'projected_spin_2_upper_conf', 'mass_1_upper_conf',
                                    'mass_2_upper_conf']]#cat          
 
-        
-        
         if self.team=="apc-l2it":
             if self.version == "old":
                 yml_solution = os.path.join(self.workdir,  "APC_L2IT-ldc2a-mbhb.yaml")
@@ -648,6 +746,7 @@ class MBHBEval:
                     df = pd.DataFrame(f["MBHB"]["detection"][:])
                 df["record"] = df.index
                 df["index"] = np.arange(len(df))
+                
                 columns_tech = ['solution_id', 'source_id', 'quality_flags', 
                                 'pt_temperature', 'posterior', 'loglik', 'logprio', 
                                 'loglik_error', 'logprio_error', 'loglik_lower_conf', 
@@ -677,7 +776,9 @@ class MBHBEval:
             self.mbh_catalog = catalogs.get_last_catalog()
             T = self.mbh_catalog.get_dataset("detections")
             dname = self.Dname()
-            dname["evidence"] = 'evidence'           
+            dname["evidence"] = 'evidence' 
+            if 'index' not in T.columns:
+                T['index'] = np.arange(len(T))
             T['Inclination'] = np.array([np.arccos(T['cos inclination'][i]) for i in range(len(T))])
             T['record'] = T.index
             T['Luminosity Distance']*=1000
@@ -701,6 +802,7 @@ class MBHBEval:
                 T['Median_'+NameT[i]] = np.asarray(Median).T[i]
                 T['Std_'+NameT[i]] = np.asarray(Std).T[i]
             return T, T[['Log Likelihood', 'Index 2', 'A noise', 'E noise', 'chain file', 'source number', 'Observation Time']]
+        
         if self.team == 'erebor':
             if self.version == "old":        
                 erebor_folder = 'team_erebor_LDC_submission_Sangria/team_erebor_submission_folder'
@@ -724,6 +826,30 @@ class MBHBEval:
                 if not os.path.exists(h5_file):
                     raise FileNotFoundError(f"Submission catalog file not found: {h5_file}")
                 df = pd.read_hdf(h5_file, key="detections")
+                param_map = {'t_ref': 'Std_CoalescenceTime',
+                             'dL': 'Std_Distance',
+                             'beta': 'Std_EclipticLatitude',
+                             'lambda': 'Std_EclipticLongitude',
+                             'inclination': 'Std_Inclination',
+                             'phi_ref': 'Std_PhaseAtCoalescence',
+                             'psi': 'Std_Polarization',
+                             'a1': 'Std_ProjectedSpin1',
+                             'a2': 'Std_ProjectedSpin2',
+                             'm1': 'Std_Mass1',
+                             'm2': 'Std_Mass2'}
+                
+                for param_std in param_map.values():
+                    df[param_std] = 0.0
+                
+                with pd.HDFStore(h5_file, mode='r') as store:
+                    for param_chain, param_std in param_map.items():
+                        for i in range(len(df)):
+                            key = f"/EREBOR_MBH_2024_4_20_{i:04d}_chain"
+                            if key in store:
+                                chain_df = store[key]
+                                if param_chain in chain_df.columns:
+                                    df.at[i, param_std] = chain_df[param_chain].std()
+
                 df.rename(columns={'Mass 1': 'm1',
                                    'Mass 2': 'm2',
                                    'Spin 1': 'a1',
@@ -734,22 +860,40 @@ class MBHBEval:
                                    'Ecliptic Latitude': 'beta',
                                    'Luminosity Distance': 'dL',
                                    'Merger Phase': 'phi_ref'}, inplace=True)
+                
                 df["inclination"] = np.arccos(df["cos inclination"])
                 df["index"] = np.arange(len(df))
-                columns_data = ['a1', 'a2', 'm1', 'm2', 'dL', 't_ref',
-                                'beta', 'lambda', 'psi', 'phi_ref',
-                                'inclination', 'index']
+                df['phi'] = ((-df['phi_ref']) % (2 * np.pi)) / 2
+                df['chi1'] = df['a1']
+                df['chi2'] = df['a2']
+                df['dist'] = df['dL']
+                df['Deltat'] = df['t_ref']
+                df['inc'] = df['inclination']
+                df['phi'] = ((-df['phi_ref']) % (2 * np.pi)) / 2
+                columns_data = ['m1', 'Std_Mass1',
+                                'm2', 'Std_Mass2',
+                                'a1', 'Std_ProjectedSpin1',
+                                'a2', 'Std_ProjectedSpin2',
+                                'dL', 'Std_Distance',
+                                't_ref', 'Std_CoalescenceTime',
+                                'beta', 'Std_EclipticLatitude',
+                                'lambda', 'Std_EclipticLongitude',
+                                'inclination', 'Std_Inclination',
+                                'phi_ref', 'Std_PhaseAtCoalescence',
+                                'psi', 'Std_Polarization',
+                                'index']
+                columns_data += ['chi1', 'chi2', 'dist', 'Deltat', 'inc', 'phi']
                 columns_tech = ['ln total mass', 'Mass Ratio', 'cos inclination',
                                 'Ecliptic Longitude (L-frame)', 'sin ecliptic latitude (L-Frame)',
                                 'Polarization (L-frame)', 'Total Mass', 'Ecliptic Latitude (L-Frame)',
                                 'Barycenter Merge Time', 'cos ecliptic colatitude',
                                 'chain file', 'Parent', 'Log Likelihood']
+                
                 cat = np.rec.fromarrays([df[c].to_numpy() for c in df.columns],
                                         names=df.columns.to_list())
-                return cat[columns_data], cat[columns_tech]
 
-                
-                        
+                return cat[columns_data], cat[columns_tech]
+                   
     def df_to_catinj(self):
         """
         Converts the injection catalog to a structured array format for further analysis.
@@ -781,7 +925,52 @@ class MBHBEval:
         names = list(df.columns)
         cat = np.rec.fromarrays([df[name].values for name in names], names=names)
         return cat
-        
+
+    def df_to_catinj(self):
+        """
+        Converts the injection catalog to a structured array format for further analysis.
+    
+        Converts key parameters from the injection catalog into a standardized format 
+        including renaming columns and adjusting units where necessary. Posterior chains 
+        are used to compute Std_XXX columns if available.
+    
+        Returns:
+        -------
+        np.recarray
+            A structured array containing injection data with standardized column names.
+        """
+        df = self.inj_cat
+        df['chi1'] = df['Spin1']*np.cos(df['PolarAngleOfSpin1'])
+        df['chi2'] = df['Spin2']*np.cos(df['PolarAngleOfSpin2'])
+        Name = ['EclipticLatitude', 'EclipticLongitude', 'chi1', 'chi2', 'Mass1', 'Mass2', 'CoalescenceTime', 'PhaseAtCoalescence', 'Distance']
+        df = df[Name]
+        df.rename(columns={'CoalescenceTime':'Deltat',
+                           'Distance':'dist',
+                           'EclipticLatitude': 'beta',  
+                           'EclipticLongitude': 'lambda',
+                           'Mass1': 'm1',
+                           'Mass2': 'm2',
+                           'PhaseAtCoalescence': 'phi'}, inplace=True)
+    
+        param_list = ['m1', 'm2', 'dist', 'Deltat', 'phi', 'beta', 'lambda', 'chi1', 'chi2']
+        try:
+            for p in param_list:
+                std = []
+                for i in range(len(df)):
+                    chain = self.get_pdf(i, loadinj=True)
+                    if p in chain.columns:
+                        std.append(chain[p].std())
+                    else:
+                        std.append(0.0)
+                df[f'Std_{p}'] = std
+        except Exception:
+            pass
+    
+        names = list(df.columns)
+        cat = np.rec.fromarrays([df[name].values for name in names], names=names)
+        return cat
+
+
     def df_to_catsub(self):
         """
         Converts the submission catalog to a structured array format for analysis.
@@ -794,6 +983,7 @@ class MBHBEval:
         np.recarray
             A structured array containing submission data with standardized column names.
         """
+        print("Available sub_cat fields:", self.sub_cat.dtype.names)
         if self.team=='apc-l2it':
             if self.version == "old":
                 df = self.sub_cat
@@ -870,20 +1060,24 @@ class MBHBEval:
                 cat = np.rec.fromarrays([df[name].values for name in names], names=names)
                 return cat 
             if self.version in [None, "new"]:
-                df = self.sub_cat.copy()
-                df = pd.DataFrame(df)  # assure que c’est un DataFrame
-                df = df[['m1', 'm2', 'a1', 'a2', 'dL', 'phi_ref', 'inclination', 'lambda', 'beta', 'psi', 't_ref', 'index', 'snr']]
-                df = df.rename(columns={
-                    't_ref': 'Deltat',
-                    'dL': 'dist',
-                    'inclination': 'inc',
-                    'phi_ref': 'phi',
-                    'a1': 'chi1',
-                    'a2': 'chi2'
-                })
-                names = list(df.columns)
-                cat = np.rec.fromarrays([df[name].values for name in names], names=names)
+                df = pd.DataFrame(self.sub_cat)
+                renaming = {'a1': 'chi1',
+                            'a2': 'chi2',
+                            'dL': 'dist',
+                            'phi_ref': 'phi',
+                            'inclination': 'inc',
+                            't_ref': 'Deltat' }
+                for old, new in renaming.items():
+                    if old in df.columns:
+                        df.rename(columns={old: new}, inplace=True)
+        
+                final_names = ['m1', 'm2', 'chi1', 'chi2', 'dist', 'phi', 'inc',
+                               'lambda', 'beta', 'psi', 'Deltat', 'index', 'snr']
+                present = [k for k in final_names if k in df.columns]
+                df = df[present]
+                cat = np.rec.fromarrays([df[k].values for k in present], names=present)
                 return cat
+
         if self.team == "Gee-moo":
             df = self.sub_cat
             Name = ['ecliptic_longitude', 'ecliptic_latitude', 'inclination',
@@ -905,6 +1099,8 @@ class MBHBEval:
             names = list(df.columns)
             cat = np.rec.fromarrays([df[name].values for name in names], names=names)
             return cat  
+
+    
     def apc_l2it_noise_model(self, pars, frqs, option="A", arm_len=2.5e9, fband=None, log_amp=False):
         """
         Compute the PSD model for the APC-L2IT noise configuration using 7 parameters.
@@ -1156,17 +1352,17 @@ class MBHBEval:
                     return pMBHB
                 elif self.version in [None, "new"]:
                     Sub_cat_index = self.sub_cat[i_sub]
-                    pMBHB = dict({'beta': Sub_cat_index['ecliptic_latitude'],
-                                  'lambda': Sub_cat_index['ecliptic_longitude'],
-                                  'chi1': Sub_cat_index['projected_spin_1'],
-                                  'chi2': Sub_cat_index['projected_spin_2'],
-                                  'm1': Sub_cat_index['mass_1'],
-                                  'm2': Sub_cat_index['mass_2'],
-                                  'Deltat': Sub_cat_index['coalescence_time'],
-                                  'phi': Sub_cat_index['phase_at_coalescence'],
-                                  'dist': Sub_cat_index['distance'],
-                                  'psi': Sub_cat_index['polarization'],
-                                  'inc': Sub_cat_index['inclination']})
+                    pMBHB = dict({'beta': Sub_cat_index['beta'],
+                                  'lambda': Sub_cat_index['lambda'],
+                                  'chi1': Sub_cat_index['chi1'],
+                                  'chi2': Sub_cat_index['chi2'],
+                                  'm1': Sub_cat_index['m1'],
+                                  'm2': Sub_cat_index['m2'],
+                                  'Deltat': Sub_cat_index['Deltat'],
+                                  'phi': Sub_cat_index['phi'],
+                                  'dist': Sub_cat_index['dist'],
+                                  'psi': Sub_cat_index['psi'],
+                                  'inc': Sub_cat_index['inc']})
                     return pMBHB
 
                 return pMBHB
@@ -1217,19 +1413,17 @@ class MBHBEval:
                     return pMBHB
                 if self.version in [None, "new"]:
                     Sub_cat_index = self.sub_cat[i_sub]
-                    phi = Sub_cat_index['phi_ref']
-                    phi = (-phi) % (2 * np.pi)
                     pMBHB = dict({'beta': Sub_cat_index['beta'],
                                   'lambda': Sub_cat_index['lambda'],
-                                  'chi1': Sub_cat_index['a1'],
-                                  'chi2': Sub_cat_index['a2'],
+                                  'chi1': Sub_cat_index['chi1'],
+                                  'chi2': Sub_cat_index['chi2'],
                                   'm1': Sub_cat_index['m1'],
                                   'm2': Sub_cat_index['m2'],
-                                  'Deltat': Sub_cat_index['t_ref'],
-                                  'phi': phi,
-                                  'dist': Sub_cat_index['dL'],
+                                  'Deltat': Sub_cat_index['Deltat'],
+                                  'phi': Sub_cat_index['phi'],
+                                  'dist': Sub_cat_index['dist'],
                                   'psi': Sub_cat_index['psi'],
-                                  'inc': Sub_cat_index['inclination']})
+                                  'inc': Sub_cat_index['inc']})
                     return pMBHB
         else:
             s_index = i_sub
@@ -1320,6 +1514,48 @@ class MBHBEval:
         if returnAE:
             return olap, A1, E1, A2, E2
         return olap
+
+    def compute_overlap_fixed(self, s1, s2, A1=None, E1=None,):
+        """
+        Compute the overlap between a reference waveform (A1, E1) generated from source s1
+        and a second source s2. If the frequency grids differ, A2 and E2 are interpolated
+        onto the grid of A1 to ensure consistency.
+    
+        Parameters
+        ----------
+        s1 : dict
+            Source parameters used to generate A1 and E1 (reference).
+        s2 : dict
+            Target source to compare against.
+        A1 : FrequencySeries
+            Reference A channel (already computed for s1).
+        E1 : FrequencySeries
+            Reference E channel (already computed for s1).
+    
+        Returns
+        -------
+        float
+            The normalized overlap between the two waveforms.
+        """   
+        if A1 is None:
+            A1,E1,T1 = XYZ2AET(*self.BHB.get_fd_tdixyz(template=s1))
+        A2, E2, _ = XYZ2AET(*self.BHB.get_fd_tdixyz(template=s2))
+    
+        def interpolate_to(fs_source, fs_target):
+            interpolator = interp1d(fs_source.f, fs_source.values, bounds_error=False, fill_value=0)
+            return FrequencySeries(interpolator(fs_target.f), fs=fs_target.f)
+    
+        if len(A1.f) != len(A2.f) or not np.allclose(A1.f, A2.f, rtol=1e-12, atol=1e-20):
+            A2 = interpolate_to(A2, A1)
+            E2 = interpolate_to(E2, E1)
+    
+        SA = np.mean(self.noise(A1.f))
+        n1 = np.sum((np.abs(A1.values) ** 2 + np.abs(E1.values) ** 2) / SA)
+        n2 = np.sum((np.abs(A2.values) ** 2 + np.abs(E2.values) ** 2) / SA)
+        inner = np.sum(np.real(A1.values * np.conj(A2.values)) + np.real(E1.values * np.conj(E2.values))) / SA
+        return np.abs(inner) / np.sqrt(n1 * n2)
+        
+        
 
     def compute_scaled_error(self, s1, s2, oversample=2, A1=None, E1=None, returnAE=False):
         """
@@ -1477,6 +1713,9 @@ class MBHBEval:
         Adds the computed signal-to-noise ratio (SNR) for each source in the submission catalog.
     
         Computes the SNR for all sources in the submission catalog and appends it as a new column.
+        Only if the 'snr' column is not already present.
+
+
     
         Parameters:
         ----------
@@ -1487,12 +1726,17 @@ class MBHBEval:
         self.sub_cat : recarray
             Adds a field 'snr' containing the SNR values for each source.
         """
+        if "snr" in self.sub_cat.dtype.names:
+            print("→ 'snr' already present in sub_cat — skipping recomputation.")
+            return
+    
+        print("→ Computing SNR for all sources in submission catalog.")
         snrl = np.zeros(len(self.sub_cat))
         for i in tqdm(range(len(self.sub_cat))):
             snrl[i] = self.compute_snr(i)
-
-        self.sub_cat = recf.append_fields(self.sub_cat, 'snr', snrl, usemask=False)
     
+        self.sub_cat = recf.append_fields(self.sub_cat, 'snr', snrl, usemask=False)    
+        
     def get_lowmatch(self, thresh=0.9):
         """
         Identifies sources in the submission catalog with multiple matches 
@@ -1686,13 +1930,16 @@ class MBHBEval:
             d = pickle.load(open(fn, "rb"))
             self.match = d["match"]
             self.sub_cat_df = self.sub_cat
-            self.inj_cat_df = self.inj_cat 
-            #self.add_submission_snr()           
-            #self.sub_cat = d["sub_cat"]
-            #self.inj_cat = d["inj_cat"]
+            self.inj_cat_df = self.inj_cat           
+            self.sub_cat = d["sub_cat"]
+            self.inj_cat = d["inj_cat"]
+            if "snr" not in self.sub_cat.dtype.names:
+                print("→ 'snr' missing in workspace — computing and appending.")
+                self.add_submission_snr()
+                self.save_workspace()
+
         else:
             match = self.make_match()
-            
             self.match = match
             self.add_submission_snr()   
             self.save_workspace() 

@@ -12,7 +12,6 @@
 - **Massive Black Hole Binary Analysis:** Specialized functions for analyzing massive black hole binaries.
 - **Extensibility:** Modular design for easy integration of additional functionality.
 
-
 ---
 
 ## Documentation Access
@@ -80,7 +79,6 @@ https://gitlab.oca.eu/gboileau/lisa_l3_tools/-/wikis/Home
 
 ---
 
-
 ## Installation
 
 To install the package, follow these steps:
@@ -125,6 +123,7 @@ mbhbCatalogFusion.MBHBProcessor
 ldc.io.hdf5
 warnings
 ```
+
 ### Installation Steps
 
 1. Clone the repository:
@@ -223,6 +222,60 @@ Execute visualizations:
 python -m MassiveBinariesBlackHoles
 ```
 
+### 3. Unified Main Entrypoint
+
+The repository now also provides a documented top-level entrypoint for config handling, workflow dispatch, preflight checks, and workdir audits.
+
+Basic commands:
+
+```bash
+python main.py config show
+python main.py workflow
+python main.py run --list
+python main.py doctor
+```
+
+Concrete workflow examples:
+
+```bash
+python main.py run gb-fusion
+python main.py run gb-fusion-vgb
+python main.py run gb-visualization
+python main.py run gb-check-vgb
+python main.py run mbhb-catalog
+python main.py run mbhb-fusion
+python main.py run mbhb-visualization
+```
+
+Readable aliases are also available:
+
+```bash
+python main.py run production-gb-fusion
+python main.py run production-mbhb-fusion
+```
+
+Preflight mode:
+
+```bash
+python main.py run gb-fusion --preflight-only
+python main.py run mbhb-fusion --preflight-only
+```
+
+The preflight layer now distinguishes between `required` and `optional` prerequisites.
+Only missing `required` inputs block execution.
+
+Global audit:
+
+```bash
+python main.py doctor
+python main.py doctor --target gb-fusion
+python main.py doctor --fix
+```
+
+`doctor --fix` only creates missing non-destructive directories. It does not generate missing CSV or HDF5 data inputs.
+
+The legacy scientific scripts remain in place under `GalacticBinaries/main_*.py` and `MassiveBinariesBlackHoles/main_*.py`.
+
 ---
 
 ## Development
@@ -252,6 +305,15 @@ python -m MassiveBinariesBlackHoles
    git push origin <feature-branch>
    ```
 
+### Validation
+
+For the structural layer added around the scientific scripts:
+
+```bash
+python -m pytest -q tests
+python -m compileall catpylisa GalacticBinaries MassiveBinariesBlackHoles main.py read_config.py setup_env.py
+```
+
 ---
 
 ## Contribution Guidelines
@@ -266,5 +328,3 @@ python -m MassiveBinariesBlackHoles
 ## License
 
 This project is licensed under the **GNU GENERAL PUBLIC LICENSE Version 3, 29 June 2007**.
-
-

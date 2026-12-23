@@ -68,7 +68,7 @@ class VisualizationMBHB:
     sangria_file : str
         Path to the Sangria data file.
     """
-    def __init__(self, workdir, src_apc_data, sangria_file, figures_src, close):
+    def __init__(self, workdir, src_apc_data, sangria_file, figures_src, close, version = None):
         """
         Initializes the VisualizationMBHB class.
 
@@ -108,6 +108,7 @@ class VisualizationMBHB:
         L : float
             Arm length of LISA in meters.
         """
+        self.version = version
         self.close = close
         self.c = c.value
         self.G = G.value
@@ -136,11 +137,18 @@ class VisualizationMBHB:
         Initializes MBHB evaluation objects and assigns their submission catalogs
         to respective attributes for further processing.
         """
-        
-        self.mbhb_apc = MBHBEval('apc-l2it', self.workdir + self.src_apc_data, submitted_noise=True)
-        self.mbhb_apc.load_from_workspace()
-        self.Data_APC = pd.read_csv(os.path.join(self.workdir, 'DATA_error_from_posterior', 'APC_MBHB.csv'))
-        
+        if self.version in ['old']:
+            self.mbhb_apc = MBHBEval('apc-l2it', self.workdir + self.src_apc_data, submitted_noise=True, version='old')
+            self.mbhb_apc.load_from_workspace()
+            self.Data_APC = pd.read_csv(os.path.join(self.workdir, 'DATA_error_from_posterior', 'APC_MBHB_old.csv'))
+        elif self.version in ['new', None]:
+            self.mbhb_apc = MBHBEval('apc-l2it', self.workdir, submitted_noise=True, version=self.version)
+            self.mbhb_apc.load_from_workspace()
+            self.Data_APC = pd.read_csv(os.path.join(self.workdir, 'DATA_error_from_posterior', 'APC_MBHB.csv'))
+            self.mbhb_apc.convert_injcat_to_old_columns()
+            self.mbhb_apc.standardize_units_and_columns()
+
+    
         self.mbhb_usa = MBHBEval('msfc-montana', self.workdir, submitted_noise=True)
         self.mbhb_usa.load_from_workspace()
         self.Data_USA = pd.read_csv(os.path.join(self.workdir, 'DATA_error_from_posterior', 'USA_MBHB.csv'))
@@ -315,26 +323,59 @@ class VisualizationMBHB:
             Processed data including sorted catalogs, indices, and derived values.
         """
         if team == "APC":
+            
             inj_cat = self.mbhb_apc.inj_cat
             sub_cat = self.mbhb_apc.sub_cat
             data_cat = self.Data_APC
-            keys = {"inj": ['Mass1', 'Mass2', 'Spin1', 'Spin2', 'CoalescenceTime', 'Distance', 'InitialAzimuthalAngleL', 'EclipticLatitude', 'EclipticLongitude', 'InitialPolarAngleL', 'PhaseAtCoalescence'],
-                    "post": ['# Mass1', 'Mass2', 'ProjectedSpin1', 'ProjectedSpin2', 'CoalescenceTime', 'Distance', 'Inclination', 'EclipticLatitude', 'EclipticLongitude', 'Polarization', 'PhaseAtCoalescence'],
+            if self.version == 'old':
+                keys = {"inj": ['Mass1', 'Mass2', 'Spin1', 'Spin2', 'CoalescenceTime', 'Distance', 'InitialAzimuthalAngleL', 'EclipticLatitude', 'EclipticLongitude', 'InitialPolarAngleL', 'PhaseAtCoalescence'],
+                        "post": ['# Mass1', 'Mass2', 'ProjectedSpin1', 'ProjectedSpin2', 'CoalescenceTime', 'Distance', 'Inclination', 'EclipticLatitude', 'EclipticLongitude', 'Polarization', 'PhaseAtCoalescence'],
+                        "data_cat": ['Deltat', 'dist', 'beta', 'lambda', 'inc', 'm1', 'm2', 'phi', 'psi', 'chi1', 'chi2', 'SNR']}
+            elif self.version in ['new', None]:
+                keys = {"inj": ['Mass1', 'Mass2', 'Spin1', 'Spin2', 'CoalescenceTime', 'Distance', 'InitialAzimuthalAngleL', 'EclipticLatitude', 'EclipticLongitude', 'InitialPolarAngleL', 'PhaseAtCoalescence'],
+                        "post": ['Mass1', 'Mass2', 'ProjectedSpin1', 'ProjectedSpin2', 'CoalescenceTime', 'Distance', 'Inclination', 'EclipticLatitude', 'EclipticLongitude', 'Polarization', 'PhaseAtCoalescence'],
+                        "data_cat": ['Deltat', 'dist', 'beta', 'lambda', 'inc', 'm1', 'm2', 'phi', 'psi', 'chi1', 'chi2', 'SNR']}
+                if 'CoalescenceTime' not in sub_cat.columns and 'Deltat' in sub_cat.columns:
+                    if 'CoalescenceTime' in keys['inj']:
+                        index_inj = keys['inj'].index('CoalescenceTime')
+                        keys['inj'][index_inj] = 'Deltat'
+                    if 'CoalescenceTime' in keys['post']:
+                        index_post = keys['post'].index('CoalescenceTime')
+                        keys['post'][index_post] = 'Deltat'
+                                
+
+            
+            #keys = {"inj": ['Mass1', 'Mass2', 'Spin1', 'Spin2', 'CoalescenceTime', 'Distance', 'InitialAzimuthalAngleL', 'EclipticLatitude', 'EclipticLongitude', 'InitialPolarAngleL', 'PhaseAtCoalescence'],
+                    #"post": ['# Mass1', 'Mass2', 'ProjectedSpin1', 'ProjectedSpin2', 'CoalescenceTime', 'Distance', 'Inclination', 'EclipticLatitude', 'EclipticLongitude', 'Polarization', 'PhaseAtCoalescence'],
                     
-                    "data_cat": ['Deltat', 'dist', 'beta', 'lambda', 'inc', 'm1', 'm2', 'phi', 'psi', 'chi1', 'chi2', 'SNR']}
+                    #"data_cat": ['Deltat', 'dist', 'beta', 'lambda', 'inc', 'm1', 'm2', 'phi', 'psi', 'chi1', 'chi2', 'SNR']}
             conversions = [1, 1, 1, 1, 1, 1e-3, 1, 1, 1, 1, 1, 1]
-            conversions_data_cat = {'Deltat': 1/self.Tobs,
-                                    'dist': 1e-3, 
-                                    'beta': 1, 
-                                    'lambda': 1, 
-                                    'inc': 1, 
-                                    'm1': 1, 
-                                    'm2': 1, 
-                                    'phi': 1, 
-                                    'psi': 1, 
-                                    'chi1': 1, 
-                                    'chi2': 1, 
-                                    'SNR': 1}
+            if self.version == 'old': 
+                conversions_data_cat = {'Deltat': 1/self.Tobs,
+                                        'dist': 1e-3, 
+                                        'beta': 1, 
+                                        'lambda': 1, 
+                                        'inc': 1, 
+                                        'm1': 1, 
+                                        'm2': 1, 
+                                        'phi': 1, 
+                                        'psi': 1, 
+                                        'chi1': 1, 
+                                        'chi2': 1, 
+                                        'SNR': 1}
+            elif self.version in ['new', None]: 
+                conversions_data_cat = {'Deltat': 1/self.Tobs,
+                                        'dist': 1, 
+                                        'beta': 1, 
+                                        'lambda': 1, 
+                                        'inc': 1, 
+                                        'm1': 1, 
+                                        'm2': 1, 
+                                        'phi': 1, 
+                                        'psi': 1, 
+                                        'chi1': 1, 
+                                        'chi2': 1, 
+                                        'SNR': 1}                
             sort_key = 'Deltat'
             #sort_key = 'CoalescenceTime'
 
@@ -369,7 +410,7 @@ class VisualizationMBHB:
                     "data_cat": ['Deltat', 'dist', 'beta', 'lambda', 'inc', 'm1', 'm2', 'phi', 'psi', 'chi1', 'chi2', 'SNR']}
             conversions = [1, 1, 1, 1, 1, 1 / (3.086e16 * 1e9), 1, 1, 1, 1, 1, 1]
             conversions_data_cat = {'Deltat': 1/self.Tobs,
-                        'dist': 1e-3, 
+                        'dist': 1,#e-3, 
                         'beta': 1, 
                         'lambda': 1, 
                         'inc': 1, 
@@ -413,7 +454,10 @@ class VisualizationMBHB:
                 data_cat[key] *= factor
             if f"Error_{key}" in data_cat.columns:
                 data_cat[f"Error_{key}"] *= factor
-            
+        if isinstance(sub_cat, np.recarray):
+            sub_cat = pd.DataFrame(sub_cat) 
+        if isinstance(inj_cat, np.recarray):
+            inj_cat = pd.DataFrame(inj_cat)            
         if sort_key in sub_cat.columns:
             sorted_inj = inj_cat.sort_values(by=sort_key).reset_index(drop=True) if sort_key in inj_cat.columns else inj_cat
             sorted_cat = sub_cat.sort_values(by=sort_key).reset_index(drop=True)
@@ -461,8 +505,8 @@ class VisualizationMBHB:
                           "PhaseAtCoalescence": sorted_data['phi'],
                           "Std_PhaseAtCoalescence": sorted_data['Error_phi']}
         return sorted_inj, sorted_cat, sorted_data, conversions, new_indices, new_index, keys, derived_values
-
-
+    
+    
     def plot_chirp_mass_team(self, derived_values, team):
         """
         Generates Chirp Mass plots for a specific team.
@@ -1141,7 +1185,7 @@ class VisualizationMBHB:
            
             Keys = self.get_Keys(team)
             Keys_Sub, Keys_Post, Keys_Inj = Keys['Sub'], Keys['Post'], Keys['Inj']
-
+            
             indices_sorted_sub = sorted(range(len(sub_cat)), key=lambda x: sub_cat[Keys_Sub[4]].iloc[x])
             indices_sorted_inj = sorted(range(len(inj_cat)), key=lambda x: inj_cat[Keys_Inj[4]].iloc[x])
 
@@ -1683,6 +1727,8 @@ class VisualizationMBHB:
             inj_m2 = sorted_data["m2"].iloc[i]
             inj_chi1 = sorted_data["chi1"].iloc[i]
             inj_chi2 = sorted_data["chi2"].iloc[i]
+            if self.version in ['new', None] and keymap["Post"][0] == '# Mass1':
+                keymap["Post"][0] = 'Mass1'
 
             post_m1 = post[keymap["Post"][0]]
             post_m2 = post[keymap["Post"][1]]

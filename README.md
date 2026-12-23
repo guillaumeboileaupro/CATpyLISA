@@ -76,6 +76,105 @@ To install CATpyLISA, follow these steps:
 
    Then open and run the notebooks using the `catpylisa` kernel.
 
+## Main Entrypoint And Workflow
+
+The repository now also exposes a unified project-level entrypoint through `main.py`.
+This does not replace the scientific scripts or notebooks; it adds a documented control layer on top of them.
+
+### Main entrypoint
+
+```bash
+python main.py config show
+python main.py workflow
+python main.py run --list
+python main.py doctor
+```
+
+### Configuration
+
+The active runtime configuration is still based on `config.yaml`.
+A minimal example is:
+
+```yaml
+project_root: /path/to/lisa_l3_tools
+workdir: /path/to/data
+```
+
+You can create or overwrite it with:
+
+```bash
+python main.py config init --project-root /path/to/lisa_l3_tools --workdir /path/to/data --force
+```
+
+Supported environment overrides:
+
+- `CATPYLISA_CONFIG`
+- `CATPYLISA_WORKDIR`
+- `CATpyLISA_BASEDIR`
+
+### Concrete workflow commands
+
+Examples of concrete workflow targets now wired into the CLI:
+
+```bash
+python main.py run gb-fusion
+python main.py run gb-fusion-vgb
+python main.py run gb-visualization
+python main.py run gb-check-vgb
+python main.py run mbhb-catalog
+python main.py run mbhb-fusion
+python main.py run mbhb-visualization
+```
+
+Readable aliases are also available:
+
+```bash
+python main.py run production-gb-fusion
+python main.py run production-mbhb-fusion
+python main.py run galactic-fusion
+```
+
+### Preflight checks
+
+Heavy workflows can validate their expected inputs before execution:
+
+```bash
+python main.py run gb-fusion --preflight-only
+python main.py run mbhb-fusion --preflight-only
+```
+
+The preflight layer now distinguishes between:
+
+- `required` inputs: missing items block execution
+- `optional` inputs: missing items are reported but do not block execution
+
+### Global audit
+
+You can audit the active `workdir` with:
+
+```bash
+python main.py doctor
+python main.py doctor --target gb-fusion
+python main.py doctor --fix
+python main.py doctor --explain gb-fusion
+```
+
+`doctor --fix` only creates missing non-destructive directories declared by the workflow rules.
+It does not create missing scientific data files such as CSV or HDF5 inputs.
+`doctor --explain <target>` prints the classified prerequisites and the reason for that classification.
+It also accepts workflow aliases such as `production-gb-fusion`.
+
+### Legacy compatibility
+
+Historic commands remain available:
+
+```bash
+python -m GalacticBinaries
+python -m MassiveBinariesBlackHoles
+```
+
+These compatibility entrypoints now expose the active workflow summary without removing the legacy scientific scripts under `GalacticBinaries/main_*.py` and `MassiveBinariesBlackHoles/main_*.py`.
+
 ## Access to submission Data
 
 All submission data submitted or generated for the user `boileaug` is stored on the TREX server under the following directory:
@@ -97,8 +196,6 @@ Please refer to the following official documentation pages:
 
 Users must ensure that the proxy configuration is correctly established before attempting to access the HPC server resources.
 
-
-
 ## Documentation Access
 
 The project documentation is available in HTML format and can be generated locally. Follow the steps below to access it based on your operating system.
@@ -109,6 +206,12 @@ The project documentation is available in HTML format and can be generated local
 
    ```bash
    cd docs
+   ```
+
+2. Build the documentation:
+
+   ```bash
+   make html
    ```
 
    The documentation HTML files are located in the `build/html/` directory.
@@ -156,15 +259,33 @@ If the documentation is hosted online (e.g., GitLab Pages or Read the Docs), you
 https://gitlab.oca.eu/gboileau/lisa_l3_tools/-/wikis/Home
 ```
 
+### Additional workflow references
+
+The repository also includes:
+
+- `WORKFLOW.md`
+- `WORKFLOW_PREREQUISITES.md`
+- `docs/source/workflow.rst`
+- `docs/source/prerequisites.rst`
+- `wiki.md`
+- `docs/wiki.md`
+
+### Validation commands
+
+For the structural layer introduced around the scientific scripts:
+
+```bash
+python -m pytest -q tests
+python -m compileall catpylisa GalacticBinaries MassiveBinariesBlackHoles main.py read_config.py setup_env.py
+```
+
 ---
 
 For additional details or troubleshooting, please refer to the `CONTRIBUTING.md` file or contact the repository maintainers.
 
-
 ## License
 
 This project is licensed under the MIT License.
-
 
 ## Add your files
 

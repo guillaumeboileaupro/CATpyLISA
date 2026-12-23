@@ -1,28 +1,31 @@
-import yaml
-import os
+from pathlib import Path
 
-CONFIG_FILE = os.path.join(os.path.dirname(__file__), "config.yaml")
+from catpylisa.config import AppConfig, resolve_config_path, save_config
 
-def setup_project():
-    """
-    Detects the current project directory and asks the user for the workdir path.
-    Updates the configuration file accordingly.
-    """
-    project_path = os.path.dirname(os.path.abspath(__file__))
-    
+
+CONFIG_FILE = resolve_config_path()
+
+
+def setup_project() -> None:
+    project_path = Path(__file__).resolve().parent
+
     print("Please enter the path where your data (WORKDIR) is stored.")
     workdir_path = input("WORKDIR path (default is inside the project): ").strip()
 
     if not workdir_path:
-        workdir_path = os.path.join(project_path, "data")
+        workdir = project_path / "data"
+    else:
+        workdir = Path(workdir_path).expanduser().resolve()
 
-    config = {
-        "project_root": project_path,
-        "workdir": workdir_path    }
+    config = AppConfig(
+        project_root=project_path,
+        workdir=workdir,
+        config_path=CONFIG_FILE,
+    )
+    save_config(config)
 
-    with open(CONFIG_FILE, "w", encoding="utf-8") as file:
-        yaml.dump(config, file)
+    print(f"Configuration updated:\n - Config file: {CONFIG_FILE}\n - Project root: {project_path}\n - Workdir: {workdir}")
 
-    print(f"Configuration updated: \n - Project root: {project_path} \n - Workdir: {workdir_path}")
 
-setup_project()
+if __name__ == "__main__":
+    setup_project()

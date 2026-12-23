@@ -1,14 +1,11 @@
 from gbeval import GBEval
 from residual import ResidualAnalyzer
 import os
-import yaml
+from catpylisa.config import load_config
 from ldc.common.series import FrequencySeries
 
-config_file = os.path.join(os.path.dirname(__file__), "..", "config.yaml")
-with open(config_file, "r", encoding="utf-8") as file:
-    config = yaml.safe_load(file)
-
-workdir = config.get("workdir")
+APP_CONFIG = load_config()
+workdir = str(APP_CONFIG.workdir)
 sangria = os.path.join(workdir, "LDC2_sangria_training_v2.h5")
 residual_figure_folder = os.path.join(workdir, "Figures", "Residual")
 os.makedirs(residual_figure_folder, exist_ok=True)

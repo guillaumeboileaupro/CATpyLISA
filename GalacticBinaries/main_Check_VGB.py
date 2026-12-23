@@ -3,16 +3,13 @@ from Sky_map import get_full_name
 from gbeval import GBEval
 import pandas as pd
 import os 
-import yaml
 import h5py
+from catpylisa.config import load_config
+from catpylisa.scientific_config import parse_bool, parse_lines, workflow_overrides
 
-CONFIG_FILE = os.path.join(os.path.dirname(__file__), "..", "config.yaml")
-with open(CONFIG_FILE, "r", encoding="utf-8") as file:
-    config = yaml.safe_load(file)
-WORKDIR = config.get("workdir")
-PROJECT_ROOT = config.get("project_root")
-if not WORKDIR:
-    raise ValueError("WORKDIR is not defined in config.yaml")
+APP_CONFIG = load_config()
+WORKDIR = str(APP_CONFIG.workdir)
+PROJECT_ROOT = str(APP_CONFIG.project_root)
 
 custom_error_data = [5.245322425425597e-23, 3.160691124108175e-23, 1.842267292830303e-23,
                      7.671337040998922e-24, 7.735919387656336e-23, 9.105412884757315e-24,
@@ -49,6 +46,7 @@ def main():
     generate reports, compare performance, and create visualizations.
     """
     print("Starting the script...")
+    overrides = workflow_overrides("gb-check-vgb")
 
     print("Defining paths and initializing variables.")
     workdir = WORKDIR
@@ -63,7 +61,7 @@ def main():
     else:
         print(f"Directory already exists: {SrcFolder}")
 
-    teams = ["APC", "USA", "ETH", "AEI", "GEE"]
+    teams = parse_lines((overrides.get("teams") or "").replace(",", "\n")) or ["APC", "USA", "ETH", "AEI", "GEE"]
     full_team_names = [get_full_name(team) for team in teams]
 
     gb_apc = GBEval('apc-l2it', workdir, submitted_noise=True)
@@ -89,8 +87,8 @@ def main():
     fusion_checker = CheckVBFusion(workdir, SrcFolder, GB_dict, df_dict, full_team_names)
 
     dfVGB = fusion_checker.load_vgb_data()
-    cases = ["f_A", "f"]
-    Only_cases = ["Only_SNR", "Only"]
+    cases = parse_lines((overrides.get("comparison_cases") or "").replace(",", "\n")) or ["f_A", "f"]
+    only_cases = parse_lines((overrides.get("only_cases") or "").replace(",", "\n")) or ["Only_SNR", "Only"]
 
     for team in full_team_names:
         short_team_name = fusion_checker.long_to_short(team) if fusion_checker.long_to_short(team) else team
@@ -118,7 +116,7 @@ def main():
         print("All teams processed successfully.")
         """
     
-        for case in ["f_A", "f"]:
+        for case in cases:
             file_path = file_mapping[case]
             if os.path.exists(file_path):
                 cat_data = pd.read_csv(file_path)
@@ -129,7 +127,7 @@ def main():
                     name_data = fusion_checker.get_Name_Cat(cat_data)#, dfVGB["Frequency"], dfVGB["Name"])
                     fusion_checker.processed_data[short_team_name][case] = {"cat": cat_data, "name": name_data}
 
-        for Only_case in ["Only_SNR", "Only"]:
+        for Only_case in only_cases:
             file_path = Only_mapping[Only_case]
             if os.path.exists(file_path):
                 cat_data = pd.read_csv(file_path)
@@ -153,53 +151,50 @@ def main():
     for team in full_team_names:
         output_file = f"{src_vgb_comparison}/vgb_comparison_{team}.png"
         fusion_checker.plot_vgb_for_submission(team, dfVGB, output_file)
- 
+
         data_set_name = f"{team}_Statistics"
         print(f"Extracting statistics for {team}...")
         df_stats = fusion_checker.data_set_stat(team, data_set_name)
         output_file = f"{src_vgb_comparison}/stats_{team}.csv"
         df_stats.to_csv(output_file, index=False)
         print(f"Statistics for {team} saved to {output_file}.")
-  
-    for team1 in ['APC', 'USA', 'ETH', 'GEE', 'AEI']:
-        for team2 in ['VGB', 'INJ']:
-            Name1 = fusion_checker.nametoTeamname(team1)
-            Name2 = fusion_checker.nametoTeamname(team2)
-            gb1 = fusion_checker.nametogb(team1)
-            gb2 = fusion_checker.nametogb(team2)
-            cat1 = fusion_checker.nametocat(team1)
-            cat2 = fusion_checker.nametocat(team2)
-            Namevgb = f"VGB_{team1}_Comparison"
 
-            save_path = f"{SrcFolder}/{team1}_vs_{team2}_{Namevgb}_posterior.png"
-            fusion_checker.plot_posteriors_VGB(0, gb1, cat1, team1, 0, gb1, cat2, team2, Namevgb, savefolders=save_path)
+    if parse_bool(overrides.get("run_team_vs_vgb_posteriors"), True):
+        for team1 in teams:
+            for team2 in ['VGB', 'INJ']:
+                gb1 = fusion_checker.nametogb(team1)
+                cat1 = fusion_checker.nametocat(team1)
+                cat2 = fusion_checker.nametocat(team2)
+                Namevgb = f"VGB_{team1}_Comparison"
 
-    for team1 in ['APC', 'USA', 'ETH', 'GEE', 'AEI']:
-        for team2 in ['VGB', 'INJ']:
-            Name1 = fusion_checker.nametoTeamname(team1)
-            Name2 = fusion_checker.nametoTeamname(team2)
-            gb1 = fusion_checker.nametogb(team1)
-            gb2 = fusion_checker.nametogb(team2)
-            cat1 = fusion_checker.nametocat(team1)
-            cat2 = fusion_checker.nametocat(team2)
-            Namevgb = f"VGB_{team1}_Comparison"
+                save_path = f"{SrcFolder}/{team1}_vs_{team2}_{Namevgb}_posterior.png"
+                fusion_checker.plot_posteriors_VGB(0, gb1, cat1, team1, 0, gb1, cat2, team2, Namevgb, savefolders=save_path)
 
-            save_path = f"{SrcFolder}/{team1}_vs_{team2}_{Namevgb}_chains.png"
-            fusion_checker.plot_chains_VGB(0, gb1, cat1, team1, 0, gb1, cat2, team2, Namevgb, savefolders=save_path)
+    if parse_bool(overrides.get("run_team_vs_vgb_chains"), True):
+        for team1 in teams:
+            for team2 in ['VGB', 'INJ']:
+                gb1 = fusion_checker.nametogb(team1)
+                cat1 = fusion_checker.nametocat(team1)
+                cat2 = fusion_checker.nametocat(team2)
+                Namevgb = f"VGB_{team1}_Comparison"
+
+                save_path = f"{SrcFolder}/{team1}_vs_{team2}_{Namevgb}_chains.png"
+                fusion_checker.plot_chains_VGB(0, gb1, cat1, team1, 0, gb1, cat2, team2, Namevgb, savefolders=save_path)
 
    
     print("Comparing performances between APC and ETH...")
     src_Match_VGB_Subs = f"{SrcFolder}/Match_VGB_Subs"
     if not os.path.exists(src_Match_VGB_Subs):
         os.makedirs(src_Match_VGB_Subs)
-    for team1 in teams:
-        for team2 in teams:
-            if team1 != team2:
-                comparison_output = f"{src_Match_VGB_Subs}/comparison_{team1}_{team2}.png"
-                fusion_checker.plot_team_comparison(team1, team2, comparison_output)
+    if parse_bool(overrides.get("run_team_comparisons"), True):
+        for team1 in teams:
+            for team2 in teams:
+                if team1 != team2:
+                    comparison_output = f"{src_Match_VGB_Subs}/comparison_{team1}_{team2}.png"
+                    fusion_checker.plot_team_comparison(team1, team2, comparison_output)
 
 
-    sangria_fn = '/home/gboileau/Documents/Postdoc/Data/LDC2_sangria_training_v2.h5'
+    sangria_fn = os.path.join(workdir, "LDC2_sangria_training_v2.h5")
     sangria_f5 = h5py.File(sangria_fn, 'r')
     group_hdf5 = sangria_f5['sky/vgb/cat/']
     
@@ -214,11 +209,12 @@ def main():
     if not os.path.exists(src_sky_map):
         os.makedirs(src_sky_map)
         
-    print("Plotting sky position errors...")    
-    global_sky_output_file = f"{src_sky_map}/sky_position_errors.png"
-    fusion_checker.plot_global_sky_position_errors(global_sky_output_file)
-    global_sky_output_file = f"{src_sky_map}/sky_position_ellipse_errors.png"
-    fusion_checker.plot_all_sky_positions_with_ellipses(global_sky_output_file)
+    if parse_bool(overrides.get("run_sky_maps"), True):
+        print("Plotting sky position errors...")
+        global_sky_output_file = f"{src_sky_map}/sky_position_errors.png"
+        fusion_checker.plot_global_sky_position_errors(global_sky_output_file)
+        global_sky_output_file = f"{src_sky_map}/sky_position_ellipse_errors.png"
+        fusion_checker.plot_all_sky_positions_with_ellipses(global_sky_output_file)
 
     for team_name in teams:
         team_output_file = f"{src_sky_map}/sky_position_{team_name}.png"

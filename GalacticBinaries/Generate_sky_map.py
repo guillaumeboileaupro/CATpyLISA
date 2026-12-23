@@ -1,15 +1,11 @@
 import os
 from Sky_map import SkyMap
 from compute_overlap_statistics import OverlapEvaluator
-import yaml
+from catpylisa.config import load_config
 
-CONFIG_FILE = os.path.join(os.path.dirname(__file__), "..", "config.yaml")
-with open(CONFIG_FILE, "r", encoding="utf-8") as file:
-    config = yaml.safe_load(file)
-WORKDIR = config.get("workdir")
-PROJECT_ROOT = config.get("project_root")
-if not WORKDIR:
-    raise ValueError("WORKDIR is not defined in config.yaml")
+APP_CONFIG = load_config()
+WORKDIR = str(APP_CONFIG.workdir)
+PROJECT_ROOT = str(APP_CONFIG.project_root)
 
 def load_and_process_datasets(workdir, teams):
     """
@@ -122,7 +118,7 @@ if __name__ == '__main__':
     """
     Main script to initialize the SkyMap instance, process datasets for each team, and generate all required plots.
     """
-    workdir = "/home/gboileau/Documents/Postdoc/Data"
+    workdir = WORKDIR
     
     
     teams = ['apc-l2it', 'msfc-montana', 'erebor', 'eth']#, 'Gee-moo'
@@ -150,5 +146,4 @@ if __name__ == '__main__':
     sky_map.plot_injection_xz_histograms(datasets_injfull, os.path.join(os.path.join(workdir, 'Figures'), 'XZ_injfull.png'))
     sky_map.plot_injection_yz_histograms(datasets_injfull, os.path.join(os.path.join(workdir, 'Figures'), 'YZ_injfull.png'))
     
-
 

@@ -1,25 +1,21 @@
 import os
 import yaml
+from catpylisa.config import load_config
 import numpy as np
 import pandas as pd
 from mbhbCatalogFusion import MBHBCatalogProcessor
 from mbhbeval import MBHBEval
 import logging
+from catpylisa.scientific_config import parse_float, parse_int_list, parse_lines, parse_param_sets, workflow_overrides
 logging.getLogger("matplotlib").setLevel(logging.ERROR)
 
-CONFIG_FILE = os.path.join(os.path.dirname(__file__), "..", "config.yaml")
+APP_CONFIG = load_config()
+WORKDIR = str(APP_CONFIG.workdir)
+PROJECT_ROOT = str(APP_CONFIG.project_root)
 
-with open(CONFIG_FILE, "r", encoding="utf-8") as file:
-    config = yaml.safe_load(file)
-
-WORKDIR = config.get("workdir")
-PROJECT_ROOT = config.get("project_root")
-
-if not WORKDIR:
-    raise ValueError("WORKDIR is not defined in config.yaml")
-
-Nb_std = [1, 2, 3, 5]
-Folders = ['APC_USA', 'APC_AEI', 'APC_INJ', 'AEI_INJ', 'USA_AEI', 'USA_INJ', 'GEE_INJ', 'GEE_APC', 'GEE_USA', 'GEE_AEI']
+overrides = workflow_overrides("mbhb-fusion")
+Nb_std = parse_int_list(overrides.get("nstd_values"), [1, 2, 3, 5])
+Folders = parse_lines(overrides.get("folder_pairs")) or ['APC_USA', 'APC_AEI', 'APC_INJ', 'AEI_INJ', 'USA_AEI', 'USA_INJ', 'GEE_INJ', 'GEE_APC', 'GEE_USA', 'GEE_AEI']
 SubFolder = ['Data', 'Error', 'Overlap', 'Figure', 'VSparams']
 src_apc_data = "/apc-l2it/APC_L2IT_noise_MBHBs/Noise_MBHBs/"
 mbhb_apc = MBHBEval('apc-l2it', WORKDIR+src_apc_data, submitted_noise=True)
@@ -31,44 +27,55 @@ mbhb_aei.load_from_workspace()
 mbhb_gee = MBHBEval('Gee-moo', WORKDIR, submitted_noise=True)
 mbhb_gee.load_from_workspace()
 
-Names = [[mbhb_apc.team, mbhb_usa.team], 
-         [mbhb_apc.team, mbhb_aei.team], 
-         [mbhb_apc.team, 'Injection'],
-         [mbhb_aei.team, 'Injection'], 
-         [mbhb_usa.team, mbhb_aei.team], 
-         [mbhb_usa.team, 'Injection'],
-         [mbhb_gee.team, 'Injection'], 
-         [mbhb_gee.team, mbhb_apc.team], 
-         [mbhb_gee.team, mbhb_usa.team], 
-         [mbhb_gee.team, mbhb_aei.team]]
+mbhb_lookup = {
+    "APC": mbhb_apc,
+    "USA": mbhb_usa,
+    "AEI": mbhb_aei,
+    "GEE": mbhb_gee,
+    "Injection": mbhb_apc,
+}
 
-MBHB = [[mbhb_apc, mbhb_usa], 
-        [mbhb_apc, mbhb_aei], 
-        [mbhb_apc, mbhb_apc], 
-        [mbhb_aei, mbhb_aei], 
-        [mbhb_usa, mbhb_aei], 
-        [mbhb_usa, mbhb_usa], 
-        [mbhb_gee, mbhb_gee], 
-        [mbhb_gee, mbhb_apc], 
-        [mbhb_gee, mbhb_usa], 
-        [mbhb_gee, mbhb_aei]] 
+name_pair_lines = parse_lines(overrides.get("name_pairs")) or [
+    "APC,USA",
+    "APC,AEI",
+    "APC,Injection",
+    "AEI,Injection",
+    "USA,AEI",
+    "USA,Injection",
+    "GEE,Injection",
+    "GEE,APC",
+    "GEE,USA",
+    "GEE,AEI",
+]
+Names = []
+MBHB = []
+for pair in name_pair_lines:
+    labels = [item.strip() for item in pair.split(",") if item.strip()]
+    if len(labels) != 2:
+        continue
+    left, right = labels
+    Names.append([mbhb_lookup[left].team if left != "Injection" else "Injection", mbhb_lookup[right].team if right != "Injection" else "Injection"])
+    MBHB.append([mbhb_lookup[left], mbhb_lookup[right]])
 
-Params_sets = [['Deltat'], 
-               ['Deltat', 'dist'],
-               ['Deltat', 'beta'],
-               ['Deltat', 'lambda'],                               
-               ['Deltat', 'beta', 'lambda'],
-               ['Deltat', 'm1'], 
-               ['Deltat', 'm2'],  
-               ['Deltat', 'm1', 'm2'],                 
-               ['Deltat', 'chi1'], 
-               ['Deltat', 'chi2'],      
-               ['Deltat', 'chi1','chi2'], 
-               ['Deltat', 'beta', 'lambda', 'm1', 'm2'],
-               ['Deltat', 'beta', 'lambda', 'chi1', 'chi2'], 
-               ['Deltat', 'beta', 'lambda', 'm1', 'm2', 'chi1', 'chi2'],   
-               ['Deltat', 'dist', 'beta', 'lambda', 'm1', 'm2', 'chi1', 'chi2'],
-               ['Deltat', 'm1', 'm2', 'chi1', 'chi2'],]
+Params_sets = parse_param_sets(
+    overrides.get("param_sets"),
+    [['Deltat'],
+     ['Deltat', 'dist'],
+     ['Deltat', 'beta'],
+     ['Deltat', 'lambda'],
+     ['Deltat', 'beta', 'lambda'],
+     ['Deltat', 'm1'],
+     ['Deltat', 'm2'],
+     ['Deltat', 'm1', 'm2'],
+     ['Deltat', 'chi1'],
+     ['Deltat', 'chi2'],
+     ['Deltat', 'chi1','chi2'],
+     ['Deltat', 'beta', 'lambda', 'm1', 'm2'],
+     ['Deltat', 'beta', 'lambda', 'chi1', 'chi2'],
+     ['Deltat', 'beta', 'lambda', 'm1', 'm2', 'chi1', 'chi2'],
+     ['Deltat', 'dist', 'beta', 'lambda', 'm1', 'm2', 'chi1', 'chi2'],
+     ['Deltat', 'm1', 'm2', 'chi1', 'chi2']]
+)
                
 
 if __name__ == "__main__":
@@ -93,6 +100,26 @@ if __name__ == "__main__":
                  [Catalogue_GEE, Catalogue_APC],
                  [Catalogue_GEE, Catalogue_USA],
                  [Catalogue_GEE, Catalogue_AEI]]
+    catalogue_lookup = {
+        "APC": Catalogue_APC,
+        "USA": Catalogue_USA,
+        "AEI": Catalogue_AEI,
+        "GEE": Catalogue_GEE,
+        "Injection": Catalogue_INJ,
+    }
+    Catalogue = []
+    for pair in name_pair_lines:
+        labels = [item.strip() for item in pair.split(",") if item.strip()]
+        if len(labels) != 2:
+            continue
+        Catalogue.append([catalogue_lookup[labels[0]], catalogue_lookup[labels[1]]])
+
+    if not (len(Folders) == len(Names) == len(MBHB) == len(Catalogue)):
+        raise ValueError("mbhb-fusion override mismatch: folder_pairs and name_pairs must define the same number of pairs.")
+
+    day1_params = [item.strip() for item in (overrides.get("day1_params") or "Deltat").split(",") if item.strip()]
+    day1_snr_threshold = parse_float(overrides.get("day1_snr_threshold"), 8.0)
+    overlap_threshold = parse_float(overrides.get("overlap_threshold"), -0.1)
 
 
     for nstd in Nb_std:
@@ -122,12 +149,12 @@ if __name__ == "__main__":
     Day1_value_SNR = np.zeros(len(Folders))
 
     for l in range(len(Folders)):
-        save_string = '_'.join([param[:3] for param in ['Deltat']]) + '_' + Names[l][0] + '_' + Names[l][1]
+        save_string = '_'.join([param[:3] for param in day1_params]) + '_' + Names[l][0] + '_' + Names[l][1]
         srcload = os.path.join(WORKDIR, "Figures/FusionMBHB", "1Day", Folders[l], "Data", f"{save_string}.csv")
-        print("1Day :", Folders[l], ":", "Deltat")
+        print("1Day :", Folders[l], ":", day1_params)
 
         if not os.path.exists(srcload):
-            processor.compare_catalogs_overlap_day(Catalogue[l][0], Names[l][0], MBHB[l][0], Catalogue[l][1], Names[l][1], MBHB[l][1],['Deltat'], Folders[l], os.path.join(WORKDIR, "Figures/FusionMBHB"), snr_thresh=0, thresh=0)
+            processor.compare_catalogs_overlap_day(Catalogue[l][0], Names[l][0], MBHB[l][0], Catalogue[l][1], Names[l][1], MBHB[l][1], day1_params, Folders[l], os.path.join(WORKDIR, "Figures/FusionMBHB"), snr_thresh=0, thresh=0)
         else:
             #processor.delatedmultiple(srcload, "1_2")
             srcsave = os.path.join(WORKDIR, "Figures/FusionMBHB", "1Day", Folders[l])
@@ -136,12 +163,12 @@ if __name__ == "__main__":
             Day1_value[l] = len(Cat_1_2)
 
     for l in range(len(Folders)):
-        save_string = "SNR_" + '_'.join([param[:3] for param in ['Deltat']]) + '_' + Names[l][0] + '_' + Names[l][1]
+        save_string = "SNR_" + '_'.join([param[:3] for param in day1_params]) + '_' + Names[l][0] + '_' + Names[l][1]
         srcload = os.path.join(WORKDIR, "Figures/FusionMBHB", "1Day", Folders[l], "Data", f"{save_string}.csv")
-        print("1Day :", Folders[l], ":", "Deltat")
+        print("1Day :", Folders[l], ":", day1_params)
 
         if not os.path.exists(srcload):
-            processor.compare_catalogs_overlap_day(Catalogue[l][0], Names[l][0], MBHB[l][0], Catalogue[l][1], Names[l][1], MBHB[l][1], ['Deltat'], Folders[l], os.path.join(WORKDIR, "Figures/FusionMBHB"), snr_thresh=8, thresh=0)
+            processor.compare_catalogs_overlap_day(Catalogue[l][0], Names[l][0], MBHB[l][0], Catalogue[l][1], Names[l][1], MBHB[l][1], day1_params, Folders[l], os.path.join(WORKDIR, "Figures/FusionMBHB"), snr_thresh=day1_snr_threshold, thresh=0)
         else:
             #processor.delatedmultiple(srcload, "1_2")
             srcsave = os.path.join(WORKDIR, "Figures/FusionMBHB", "1Day", Folders[l])
@@ -163,7 +190,7 @@ if __name__ == "__main__":
                 
                 if not os.path.exists(srcload):
                     print('N_STD =', nstd, Folders[l], '; :', Params_sets[m], '                            ', end="\r")
-                    processor.compare_catalogs_overlap(Catalogue[l][0], Names[l][0], MBHB[l][0], Catalogue[l][1], Names[l][1], MBHB[l][1], Params_sets[m], nstd, Folders[l], os.path.join(WORKDIR, "Figures/FusionMBHB"), thresh=-0.1)
+                    processor.compare_catalogs_overlap(Catalogue[l][0], Names[l][0], MBHB[l][0], Catalogue[l][1], Names[l][1], MBHB[l][1], Params_sets[m], nstd, Folders[l], os.path.join(WORKDIR, "Figures/FusionMBHB"), thresh=overlap_threshold)
                 else:
                     #processor.delatedmultiple(srcload, '1_2')
                     Cat_1_2 = pd.read_csv(srcload)

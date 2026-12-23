@@ -216,8 +216,7 @@ def get_tdi_repr_from_fastgb(fgb, _src, **kwargs):
         "Amplitude": _src["Amplitude"],
         "EclipticLatitude": _src["EclipticLatitude"],
         "EclipticLongitude": _src["EclipticLongitude"],
-        "Polarization": _src["Polarization"],
-        "Inclination": _src["Inclination"],
+        "Polarization": _src["Polarization"],        "Inclination": _src["Inclination"],
         "InitialPhase": _src["InitialPhase"]
     }
     X, Y, Z, kmin = fgb.get_fd_tdixyz(template=template, **kwargs)
@@ -356,7 +355,7 @@ class GBEval:
             self.get_tdi_repr = lambda _src: self.GB.get_fd_tdixyz(_src)
         else:
             self.GB = FastGB(delta_t=dt, T=1/df)
-
+        self.sangria_fn=sangria_fn
         self._initialized = True
 
     def get_label(self):
@@ -499,7 +498,7 @@ class GBEval:
                                         'ecliptic_latitude': 'EclipticLatitude', 
                                         'inclination': 'Inclination'}, inplace=True)
             return df_filtered
-
+        """
         if self.team=='msfc-montana':
             record = self.sub_cat["record"][i_sub]
             if i_sub < self.ucb_catalog.get_dataset("detections").shape[0]:
@@ -511,11 +510,36 @@ class GBEval:
             
             pdf = ucb_samples.to_records(index=False)
             new_names = list(pdf.dtype.names).copy()
+            print(dname)
             for n in dname.keys():
                 if n in new_names:
                     i = new_names.index(n)
                     new_names[i] = dname[n]
             pdf.dtype.names = new_names
+            return pdf
+        """
+        if self.team == 'msfc-montana':
+            record = self.sub_cat["record"][i_sub]
+            if i_sub < self.ucb_catalog.get_dataset("detections").shape[0]:
+                ucb_samples_attr = self.ucb_catalog.get_attr_source_samples(record)
+                ucb_samples = self.ucb_catalog.get_source_samples(record, ucb_samples_attr)
+            else:
+                ucb_samples_attr = self.vgb_catalog.get_attr_source_samples(record)
+                ucb_samples = self.vgb_catalog.get_source_samples(record, ucb_samples_attr)
+
+            pdf = ucb_samples.to_records(index=False)
+            new_names = list(pdf.dtype.names)
+            for n in dname.keys():
+                if n in new_names:
+                    i = new_names.index(n)
+                    new_names[i] = dname[n]
+            pdf.dtype.names = new_names
+
+            required = ['Frequency','Amplitude','FrequencyDerivative','EclipticLongitude','InitialPhase','Polarization','EclipticLatitude','Inclination']
+            for r in required:
+                if r not in pdf.dtype.names:
+                    raise ValueError("Missing parameter " + r + " in msfc-montana chain after mapping")
+
             return pdf
 
         if self.team =='erebor':

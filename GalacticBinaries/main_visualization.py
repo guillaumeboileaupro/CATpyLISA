@@ -4,18 +4,16 @@ import numpy as np
 from numpy import log10 as l10
 import os
 from numpy import pi
-import yaml 
+import yaml
+from catpylisa.config import load_config
+from catpylisa.scientific_config import parse_bool, parse_lines, workflow_overrides
 import sys
 import pandas as pd
 from tqdm import tqdm
 
-CONFIG_FILE = os.path.join(os.path.dirname(__file__), "..", "config.yaml")
-with open(CONFIG_FILE, "r", encoding="utf-8") as file:
-    config = yaml.safe_load(file)
-WORKDIR = config.get("workdir")
-PROJECT_ROOT = config.get("project_root")
-if not WORKDIR:
-    raise ValueError("WORKDIR is not defined in config.yaml")
+APP_CONFIG = load_config()
+WORKDIR = str(APP_CONFIG.workdir)
+PROJECT_ROOT = str(APP_CONFIG.project_root)
 print(f"Project root: {PROJECT_ROOT}")
 print(f"Workdir: {WORKDIR}")
 
@@ -26,6 +24,7 @@ team_mapping = {"APC": "apc-l2it",
                 "GEE": "Gee-moo"}
 
 if __name__ == "__main__":
+    overrides = workflow_overrides("gb-visualization")
 
     workdir = WORKDIR
     src_data = f"{workdir}/DATA_error_from_posterior"
@@ -42,13 +41,17 @@ if __name__ == "__main__":
     vgb_catalog = visualizer.vgb_catalog
 
     print("Initializing GBEval instances...")
-    gb_apc = GBEval('apc-l2it', workdir, submitted_noise=True)
-    gb_usa = GBEval('msfc-montana', workdir, submitted_noise=True)
-    gb_eth = GBEval('eth', workdir, submitted_noise=True)
-    gb_aei = GBEval('erebor', workdir, submitted_noise=True)
-    gb_gee = GBEval('Gee-moo', workdir, submitted_noise=True)
+    submitted_noise = parse_bool(overrides.get("submitted_noise"), True)
+    requested_teams = parse_lines((overrides.get("active_teams") or "").replace(",", "\n")) or ["APC", "USA", "ETH", "AEI"]
+    gb_lookup = {
+        "APC": GBEval('apc-l2it', workdir, submitted_noise=submitted_noise),
+        "USA": GBEval('msfc-montana', workdir, submitted_noise=submitted_noise),
+        "ETH": GBEval('eth', workdir, submitted_noise=submitted_noise),
+        "AEI": GBEval('erebor', workdir, submitted_noise=submitted_noise),
+        "GEE": GBEval('Gee-moo', workdir, submitted_noise=submitted_noise),
+    }
 
-    GBs = [gb_apc, gb_usa, gb_eth, gb_aei]#, gb_gee]
+    GBs = [gb_lookup[team] for team in requested_teams if team in gb_lookup]
     #visualizer.plot_comparison_histograms_injection(GBs, close=True)
     #short_team_name = ['USA']#['APC', 'USA', 'ETH', 'AEI', 'GEE']
     """
@@ -77,7 +80,11 @@ if __name__ == "__main__":
     """ 
 
     #visualizer.plot_cdf_survival_by_submission(GBs, snr_thresholds=[6, 8, 10])
-    visualizer.plot_completeness_vs_snr(GBs, close=False)
+    if parse_bool(overrides.get("run_completeness"), True):
+        visualizer.plot_completeness_vs_snr(
+            GBs,
+            close=parse_bool(overrides.get("plot_completeness_close"), False),
+        )
     #visualizer.plot_nsigma_histograms(GBs, output_folder="NSigma_Histograms", thresh=0.9, close=True)
 
 

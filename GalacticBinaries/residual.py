@@ -2,6 +2,8 @@ import os, yaml, numpy as np, matplotlib.pyplot as plt, scipy.signal
 import h5py
 from tqdm import tqdm
 import corner
+from ldc.waveform.fastGB import FastGB
+from ldc.waveform.fastGB import get_default_orbits
 from ldc.common.series import XYZ2AET, TDI, FrequencySeries
 from ldc.lisa import noise
 from gbeval import GBEval
@@ -215,6 +217,57 @@ class ResidualAnalyzer:
         return {"residual": residual_psd,
                 "frequencies": self.f_raw,
                 "noise": gb.noise(self.frequencies),
+                "galaxy": galaxy_psd,
+                "raw": self.raw_psd,
+                "raw_T": self.raw_T_psd}
+        
+    def get_injection_residual_psd(self, gb):
+        """
+        Compute the residual PSD using:
+        - The waveform from APC-L2IT old with explicit FastGB call (T computed as in GBEval)
+        - The noise model from APC-L2IT new (analytical 7 parameters inline)
+    
+        Parameters
+        ----------
+        gb : GBEval
+            GBEval object initialized for APC-L2IT old, used for FastGB parameters and noise_pars.npy path.
+    
+        Returns
+        -------
+        dict
+            Dictionary with PSDs of the residual, the injected galaxy, the noise model, and frequency array.
+        """
+    
+        mbhb_tdi = TDI.load(self.sangria_path, "sky/mbhb/tdi")
+        mbhb_tdi.XYZ2AET()
+        mbhb_tdi = TDI(dict(zip(mbhb_tdi.keys(),
+                                [mbhb_tdi[k].ts.fft(win=window, margin=1e6, kap=4e-6)
+                                 for k in mbhb_tdi.keys()])))
+        mbhb_td = FrequencySeries(mbhb_tdi.A.values, fs=mbhb_tdi.A.f.values, name="A").ts.ifft(dt=self.dt)
+    
+        T = len(mbhb_td)
+        freqs = np.fft.rfftfreq(T, d=self.dt)
+        A_data = np.zeros(len(freqs), dtype=np.complex128)
+    
+        for s in tqdm(gb.inj_cat, desc="APC-L2IT old waveform + APC-L2IT new noise"):
+            A, E = gb.get_AE(s, oversample=2)
+            kmin = A.attrs["kmin"]
+            A_data[kmin:kmin + len(A.values)] += A.values
+    
+        galaxy_td = FrequencySeries(A_data, fs=freqs, name="A").ts.ifft(dt=self.dt)
+        model_td = galaxy_td + mbhb_td
+    
+        raw_td = FrequencySeries(self.raw_data.A.values, fs=self.raw_data.f.values, name="A").ts.ifft(dt=self.dt)
+        residual_td = raw_td - model_td
+    
+        _, residual_psd = scipy.signal.welch(residual_td, fs=1.0 / self.dt, window="hann", nperseg=256 * 256)
+        _, galaxy_psd = scipy.signal.welch(galaxy_td, fs=1.0 / self.dt, window="hann", nperseg=256 * 256)
+    
+        noise_psd = gb.apc_l2it_noise_model(self.f_raw, option="A")
+    
+        return {"residual": residual_psd,
+                "frequencies": self.f_raw,
+                "noise": noise_psd,
                 "galaxy": galaxy_psd,
                 "raw": self.raw_psd,
                 "raw_T": self.raw_T_psd}

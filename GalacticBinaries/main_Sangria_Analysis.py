@@ -3,14 +3,11 @@ import numpy as np
 import pandas as pd
 import os 
 import yaml
-
-CONFIG_FILE = os.path.join(os.path.dirname(__file__), "..", "config.yaml")
-with open(CONFIG_FILE, "r", encoding="utf-8") as file:
-    config = yaml.safe_load(file)
-WORKDIR = config.get("workdir")
-PROJECT_ROOT = config.get("project_root")
-if not WORKDIR:
-    raise ValueError("WORKDIR is not defined in config.yaml")
+from catpylisa.config import load_config
+from catpylisa.scientific_config import parse_int, parse_lines, workflow_overrides
+APP_CONFIG = load_config()
+WORKDIR = str(APP_CONFIG.workdir)
+PROJECT_ROOT = str(APP_CONFIG.project_root)
 
 team_mapping = {"APC": "apc-l2it",
                 "USA": "msfc-montana",
@@ -35,6 +32,7 @@ def main():
     5. Generate additional visualizations for SNR and sky positions.
     """
     
+    overrides = workflow_overrides("gb-sangria-analysis")
     workdir = WORKDIR
     load_data_folder = workdir + "/DATA_error_from_posterior/"
     submissions = ["APC", "USA", "ETH", "GEE", "AEI"]
@@ -52,7 +50,11 @@ def main():
 
     vgb_catalog = analysis.generate_vgb_catalog(hdf5_file, vgb_catalog_csv)
     igb_catalog = analysis.generate_igb_catalog(hdf5_file, igb_catalog_csv)
-    dgb_catalog = analysis.generate_dgb_catalog(hdf5_file, dgb_catalog_csv, snr_threshold=7)
+    dgb_catalog = analysis.generate_dgb_catalog(
+        hdf5_file,
+        dgb_catalog_csv,
+        snr_threshold=parse_int(overrides.get("dgb_snr_threshold"), 7),
+    )
     
     team_plot_file = src_folder + "/team_submissions.png"
     freq_amp_plot_file = src_folder + "/frequencies_amplitudes.png"
@@ -74,7 +76,7 @@ def main():
     all_sources_fit_file = src_folder + "/FIT_symlog_f_fdot.png"
     os.makedirs(os.path.dirname(all_sources_fit_file), exist_ok=True)
 
-    exclusions_vgb = ["4U1820-30", "ESCet", "ZTFj2243"]
+    exclusions_vgb = parse_lines(overrides.get("vgb_exclusions")) or ["4U1820-30", "ESCet", "ZTFj2243"]
 
     analysis.fit_and_plot_power_law_vgb(fre_vgb=fre_vgb, fdot_vgb=fdot_vgb, names_vgb=names_vgb, exclusions=exclusions_vgb, output_path=vgb_fit_file)
     analysis.fit_and_plot_power_law_igb(fre_igb=fre_igb, fdot_igb=fdot_igb, output_path=igb_fit_file)    

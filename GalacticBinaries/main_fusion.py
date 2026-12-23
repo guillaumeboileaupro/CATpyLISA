@@ -4,14 +4,11 @@ import os
 import pandas as pd
 import numpy as np
 import yaml
-
-CONFIG_FILE = os.path.join(os.path.dirname(__file__), "..", "config.yaml")
-with open(CONFIG_FILE, "r", encoding="utf-8") as file:
-    config = yaml.safe_load(file)
-WORKDIR = config.get("workdir")
-PROJECT_ROOT = config.get("project_root")
-if not WORKDIR:
-    raise ValueError("WORKDIR is not defined in config.yaml")
+from catpylisa.config import load_config
+from catpylisa.scientific_config import parse_float, parse_int_list, parse_lines, parse_param_sets, workflow_overrides
+APP_CONFIG = load_config()
+WORKDIR = str(APP_CONFIG.workdir)
+PROJECT_ROOT = str(APP_CONFIG.project_root)
 print(f"Project root: {PROJECT_ROOT}")
 print(f"Workdir: {WORKDIR}")
 
@@ -54,91 +51,57 @@ if __name__ == "__main__":
     catalogue_INJ = fusion.load_catalog_injection("Full_SNR_reduce.csv", gb_aei)
     """
     
-    Nb_std = [5, 3, 2, 1]
+    overrides = workflow_overrides("gb-fusion")
+
+    Nb_std = parse_int_list(overrides.get("nstd_values"), [5, 3, 2, 1])
     for nstd in Nb_std:   
         path = f"{Fusion_Folder}/{nstd}STD"
         if not os.path.exists(path):
             os.makedirs(path)
     
-    Params_sets = [['Frequency'], 
-                   ['Frequency', 'Amplitude'],
-                   #['Frequency', 'lat', 'lon'],
-                   #['Frequency', 'Amplitude', 'fdot', 'lat', 'lon', 'iota'],
-                   #['Frequency', 'phi'],
-                   #['Frequency', 'Pol'],
-                   #['Frequency', 'Amplitude', 'fdot', 'lat', 'lon', 'iota', 'phi'],
-                   #['Frequency', 'Amplitude', 'fdot', 'lat', 'lon', 'iota', 'phi', 'Pol']
-                   ]
+    Params_sets = parse_param_sets(
+        overrides.get("std_param_sets"),
+        [['Frequency'], ['Frequency', 'Amplitude']],
+    )
     
-    Folders = ['AEI_USA',
-               'AEI_ETH',
-               'AEI_INJ',
-               #'AEI_APC',
-               #'APC_USA',
-               #'APC_ETH',
-               #'APC_INJ',
-               #'ETH_INJ',
-               #'USA_ETH',
-               #'USA_INJ',
-               #'GEE_INJ',
-               #'GEE_APC',
-               #'GEE_USA',
-               #'GEE_ETH',
-               #'GEE_AEI'
-               ]
+    Folders = parse_lines(overrides.get("folder_pairs")) or ['AEI_USA', 'AEI_ETH', 'AEI_INJ']
             
-    Names = [[gb_aei.team, gb_usa.team], 
-             [gb_aei.team, gb_eth.team],
-             [gb_aei.team, 'Injection'],
-             #[gb_aei.team, gb_apc.team],
-             #[gb_apc.team, gb_usa.team], 
-             #[gb_apc.team, gb_eth.team],
-             #[gb_apc.team, 'Injection'],
-             #[gb_eth.team, 'Injection'],
-             #[gb_usa.team, gb_eth.team],
-             #[gb_usa.team, 'Injection'],
-             #[gb_gee.team, 'Injection'],
-             #[gb_gee.team, gb_apc.team],
-             #[gb_gee.team, gb_usa.team],
-             #[gb_gee.team, gb_eth.team],
-             #[gb_gee.team, gb_aei.team]
-             ]
+    gb_lookup = {
+        "APC": gb_apc,
+        "USA": gb_usa,
+        "ETH": gb_eth,
+        "AEI": gb_aei,
+        "GEE": gb_gee,
+        "Injection": gb_aei,
+    }
+    catalogue_lookup = {
+        "APC": catalogue_APC,
+        "USA": catalogue_USA,
+        "ETH": catalogue_ETH,
+        "AEI": catalogue_AEI,
+        "GEE": catalogue_GEE,
+        "Injection": catalogue_INJ,
+    }
+    team_name_pairs = parse_lines(overrides.get("name_pairs")) or ["AEI,USA", "AEI,ETH", "AEI,Injection"]
+    Names = []
+    GB = []
+    Catalogue = []
+    for pair in team_name_pairs:
+        labels = [item.strip() for item in pair.split(",") if item.strip()]
+        if len(labels) != 2:
+            continue
+        left, right = labels
+        Names.append([gb_lookup[left].team if left != "Injection" else "Injection", gb_lookup[right].team if right != "Injection" else "Injection"])
+        GB.append([gb_lookup[left], gb_lookup[right]])
+        Catalogue.append([catalogue_lookup[left], catalogue_lookup[right]])
 
-    GB = [[gb_aei, gb_usa],
-          [gb_aei, gb_eth],
-          [gb_aei, gb_aei],
-          #[gb_aei, gb_apc],
-          #[gb_apc, gb_usa],
-          #[gb_apc, gb_eth],
-          #[gb_apc, gb_apc],
-          #[gb_eth, gb_eth],
-          #[gb_usa, gb_eth],
-          #[gb_usa, gb_usa],
-          #[gb_gee, gb_gee],
-          #[gb_gee, gb_apc],
-          #[gb_gee, gb_usa],
-          #[gb_gee, gb_eth],
-          #[gb_gee, gb_aei]
-          ]
-
-    Catalogue = [[catalogue_AEI, catalogue_USA],
-                 [catalogue_AEI, catalogue_ETH],
-                 [catalogue_AEI, catalogue_INJ],
-                 #[catalogue_AEI, catalogue_APC],
-                 #[catalogue_APC, catalogue_USA],
-                 #[catalogue_APC, catalogue_ETH],
-                 #[catalogue_APC, catalogue_INJ],
-                 #[catalogue_ETH, catalogue_INJ],
-                 #[catalogue_USA, catalogue_ETH],
-                 #[catalogue_USA, catalogue_INJ],
-                 #[catalogue_GEE, catalogue_INJ],
-                 #[catalogue_GEE, catalogue_APC],
-                 #[catalogue_GEE, catalogue_USA],
-                 #[catalogue_GEE, catalogue_ETH],
-                 #[catalogue_GEE, catalogue_AEI]
-                 ]
+    if not (len(Folders) == len(Names) == len(GB) == len(Catalogue)):
+        raise ValueError("gb-fusion override mismatch: folder_pairs and name_pairs must define the same number of pairs.")
 
     SubFolder = ['Data', 'Error', 'Overlap', 'Figure', 'VSparams']    
+    only_params = [item.strip() for item in (overrides.get("only_params") or "Frequency").split(",") if item.strip()]
+    only_snr_threshold = parse_float(overrides.get("only_snr_threshold"), 8.0)
+    overlap_threshold = parse_float(overrides.get("overlap_threshold"), 0.0)
 
     for nstd in Nb_std:         
         for folder in Folders:
@@ -159,11 +122,11 @@ if __name__ == "__main__":
     Only_value_SNR = np.zeros((len(Names)))
 
     for l in range(len(Folders)):
-        save_string = '_'.join([params[:3] for params in ['Frequency']]) + '_' + Names[l][0] + '_' + Names[l][1]
+        save_string = '_'.join([params[:3] for params in only_params]) + '_' + Names[l][0] + '_' + Names[l][1]
         srcload = f"{Fusion_Folder}/Only/{Folders[l]}/Data/{save_string}.csv"
         srcsave = f"{Fusion_Folder}/Only/{Folders[l]}"
         figure_path = f"{srcsave}/Figure/{save_string}.png"
-        print('Processing:', Folders[l], ' - Parameter:', 'Frequency')
+        print('Processing:', Folders[l], ' - Parameter:', only_params)
         print(srcload)
         run_compare = not os.path.exists(srcload)
 
@@ -171,7 +134,7 @@ if __name__ == "__main__":
             fusion.compare_catalogs_overlap_Only(
                 Catalogue[l][0], Names[l][0], GB[l][0],
                 Catalogue[l][1], Names[l][1], GB[l][1],
-                ['Frequency'], Folders[l], snrthresh=0, thresh=0
+                only_params, Folders[l], snrthresh=0, thresh=overlap_threshold
             )
     
             fusion.delatedmultiple(srcload, '1_2')
@@ -184,12 +147,12 @@ if __name__ == "__main__":
         Only_value[l] = len(Cat_1_2)
 
     for l in range(len(Folders)):
-        save_string = 'SNR_' + '_'.join([params[:3] for params in ['Frequency']]) + '_' + Names[l][0] + '_' + Names[l][1]
+        save_string = 'SNR_' + '_'.join([params[:3] for params in only_params]) + '_' + Names[l][0] + '_' + Names[l][1]
         srcload = f"{Fusion_Folder}/Only/{Folders[l]}/Data/{save_string}.csv"
         srcsave = f"{Fusion_Folder}/Only/{Folders[l]}"
         figure_path = f"{srcsave}/Figure/{save_string}.png"
 
-        print('Processing with SNR threshold:', Folders[l], ' - Parameter:', 'Frequency')
+        print('Processing with SNR threshold:', Folders[l], ' - Parameter:', only_params)
 
         run_compare = not os.path.exists(srcload)
 
@@ -197,7 +160,7 @@ if __name__ == "__main__":
             fusion.compare_catalogs_overlap_Only(
                 Catalogue[l][0], Names[l][0], GB[l][0],
                 Catalogue[l][1], Names[l][1], GB[l][1],
-                ['Frequency'], Folders[l], snrthresh=8, thresh=0
+                only_params, Folders[l], snrthresh=only_snr_threshold, thresh=overlap_threshold
             )
             fusion.delatedmultiple(srcload, '1_2')
 

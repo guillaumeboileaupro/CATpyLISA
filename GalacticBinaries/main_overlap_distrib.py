@@ -3,14 +3,10 @@ import numpy as np
 from tqdm import tqdm
 from compute_overlap_statistics import OverlapEvaluator
 import yaml
-
-CONFIG_FILE = os.path.join(os.path.dirname(__file__), "..", "config.yaml")
-with open(CONFIG_FILE, "r", encoding="utf-8") as file:
-    config = yaml.safe_load(file)
-WORKDIR = config.get("workdir")
-PROJECT_ROOT = config.get("project_root")
-if not WORKDIR:
-    raise ValueError("WORKDIR is not defined in config.yaml")
+from catpylisa.config import load_config
+APP_CONFIG = load_config()
+WORKDIR = str(APP_CONFIG.workdir)
+PROJECT_ROOT = str(APP_CONFIG.project_root)
 
 team_mapping = {'APC': 'apc-l2it',
                 'USA': 'msfc-montana', 

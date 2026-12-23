@@ -6,14 +6,11 @@ import os
 from matplotlib import rc, rcParams
 import logging
 import yaml
-
-CONFIG_FILE = os.path.join(os.path.dirname(__file__), "..", "config.yaml")
-with open(CONFIG_FILE, "r", encoding="utf-8") as file:
-    config = yaml.safe_load(file)
-WORKDIR = config.get("workdir")
-PROJECT_ROOT = config.get("project_root")
-if not WORKDIR:
-    raise ValueError("WORKDIR is not defined in config.yaml")
+from catpylisa.config import load_config
+from catpylisa.scientific_config import parse_float, parse_int, workflow_overrides
+APP_CONFIG = load_config()
+WORKDIR = str(APP_CONFIG.workdir)
+PROJECT_ROOT = str(APP_CONFIG.project_root)
 
 rc('text', usetex=True)
 rc('font', family='serif', serif=['Computer Modern Roman'])
@@ -27,7 +24,13 @@ def generate_data():
 
 if __name__ == "__main__":
     workdir = WORKDIR
-    analysis = ConvergenceAnalysis(workdir, Nb_std=5, Npart=5, window_size=30)
+    overrides = workflow_overrides("gb-convergence")
+    analysis = ConvergenceAnalysis(
+        workdir,
+        Nb_std=parse_int(overrides.get("initial_nb_std"), 5),
+        Npart=parse_int(overrides.get("initial_npart"), 5),
+        window_size=parse_int(overrides.get("initial_window_size"), 30),
+    )
 
     save_path = workdir + "/Figures/Issue "
 
@@ -41,9 +44,9 @@ if __name__ == "__main__":
     else:
         print(f"Directory already exists: {save_path}")
 
-    analysis.set_window_size(50)
-    analysis.set_Nb_std(3)
-    analysis.set_Npart(10)
+    analysis.set_window_size(parse_int(overrides.get("analysis_window_size"), 50))
+    analysis.set_Nb_std(parse_int(overrides.get("analysis_nb_std"), 3))
+    analysis.set_Npart(parse_int(overrides.get("analysis_npart"), 10))
     
     trace, data, posteriors = generate_data()
     
@@ -89,7 +92,7 @@ if __name__ == "__main__":
     moving_cov = analysis.moving_covariance(data)
     #print("Moving Covariance:", moving_cov)
 
-    is_converged = analysis.check_convergence(posteriors, threshold=0.1)
+    is_converged = analysis.check_convergence(posteriors, threshold=parse_float(overrides.get("convergence_threshold"), 0.1))
     #print("Convergence Status:", is_converged)
 
     moving_std_dev = analysis.moving_std(trace)
