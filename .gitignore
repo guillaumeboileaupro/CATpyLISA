@@ -12,3 +12,4 @@ config.yaml
 /GalacticBinaries/.ipynb_checkpoints
 .virtual_documents
 data
+.venv-baseline/

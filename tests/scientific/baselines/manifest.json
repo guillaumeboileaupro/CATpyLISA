@@ -1,0 +1,210 @@
+{
+  "task": "CAT-06 scientific regression baselines",
+  "generated_utc": "2026-12-23T10:58:54+00:00",
+  "code_commit": "f7f091e06340a51119fdab13edcd7fe1d01842ca",
+  "code_dirty": false,
+  "python": "3.10.18",
+  "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.35",
+  "packages": {
+    "numpy": "1.26.4",
+    "scipy": "1.10.1",
+    "pandas": "1.5.2",
+    "scikit-learn": "1.3.2",
+    "matplotlib": "3.6.3",
+    "astropy": "5.2.1",
+    "h5py": "3.10.0",
+    "lisa-data-challenge": "1.2.4",
+    "fastgb": "0.0.1",
+    "lisacattools": "1.1.1",
+    "lisaconstants": "1.3.4",
+    "lisaorbits": "2.3"
+  },
+  "fastgb_config": {
+    "delta_t_s": 15.0,
+    "T_s": 31557600.0,
+    "noise": "ldc AnalyticNoise sangria, wd=1"
+  },
+  "units": "Deterministic scientific regression cases for CATpyLISA (CAT-06).\n\nEach case builds seeded synthetic inputs, calls the existing analysis code\nunchanged and returns a flat mapping of numpy arrays. ``generate_baselines.py``\nstores these arrays as reference fixtures; ``test_scientific_baselines.py``\nrecomputes them and compares against the stored references.\n\nNo real LDC data is used. Units follow the conventions of the code under test:\n\n* Galactic binaries (GB): ``Frequency`` in Hz, ``fdot``/``FrequencyDerivative``\n  in Hz/s, ``Amplitude`` dimensionless strain, ecliptic ``lon``/``lat``,\n  ``iota``, ``phi``, ``Pol`` in radians, ``SNR`` dimensionless.\n* Massive black hole binaries (MBHB): ``m1``/``m2`` in solar masses; the other\n  parameters are only averaged or combined, so their units do not affect the\n  result.\n* Waveforms: FastGB with ``delta_t`` = 15 s and ``T`` = 365.25 days (synthetic\n  choice, not the Sangria values) and the analytic \"sangria\" noise PSD used by\n  ``GBEval.load_noise(submitted_noise=False)``.\n",
+  "known_defects": {
+    "gb_make_match_stefan_inverted": "GBEval.make_match_stefan (not called anywhere) keeps pairs whose scaled error is ABOVE the threshold, i.e. the poor matches, because it reuses make_match's 'olap > thresh' test with a distance-like quantity.",
+    "gb_compare_catalogs_keyerror": "FusionProcessor.compare_catalogs (not called anywhere) raises KeyError 'Error_Error_<param>' in _average_rows as soon as two rows match.",
+    "vfastgb_overlap_typeerror": "GBEval.compute_overlap with the VFastGB generator (teams eth, Gee-moo, apc-l2it new) raises TypeError: patch_fd_tdixyz_for_fastgb wraps get_fd_tdixyz with a positional '_src' argument while compute_overlap passes 'template=' as keyword.",
+    "gmm_quartiles_unsorted": "GMManalyse.show_results takes medians of list halves by position without sorting; gmm_data passes unsorted data, so q1/q2/q3 are not quartiles of the sample.",
+    "gb_limits_naming": "Fusion.upperlimit returns max(mean-std) (lower edge of the intersection) and Fusion.lowerlimit returns max(mean+std) (upper edge of the union); MBHB upper_limit/lower_limit return the union edges max(mean+std)/min(mean-std). Names and semantics differ between GB and MBHB."
+  },
+  "cases": {
+    "gb_fusion": {
+      "description": "GB catalogue fusion: interval matching, overlap selection and de-duplication.",
+      "file": "gb_fusion.npz",
+      "sha256": "01a80e83752150fc904e6715217a4d1e4023094974b9295a3026a9a65f16927b",
+      "arrays": {
+        "fusion_nb1_columns": [
+          36
+        ],
+        "fusion_nb1_values": [
+          7,
+          36
+        ],
+        "dedup_nb1_values": [
+          6,
+          36
+        ],
+        "fusion_nb3_columns": [
+          36
+        ],
+        "fusion_nb3_values": [
+          7,
+          36
+        ],
+        "dedup_nb3_values": [
+          6,
+          36
+        ],
+        "interval_overlap": [
+          50
+        ],
+        "std12": [
+          50
+        ],
+        "duplicates_keys": [
+          2
+        ],
+        "duplicates_idx": [
+          2,
+          3
+        ]
+      },
+      "rtol": 1e-12,
+      "atol": 0.0
+    },
+    "gb_overlap": {
+      "description": "Normalised overlap and scaled error between GB waveforms (FastGB path).",
+      "file": "gb_overlap.npz",
+      "sha256": "3e65bbf7c98e529fbd2b247b9a15372a1b585a3d75fbf486f392c184ce97b134",
+      "arrays": {
+        "shift_names": [
+          5
+        ],
+        "overlap": [
+          6,
+          5
+        ],
+        "scaled_error": [
+          6,
+          5
+        ],
+        "noise_psd_at_grid": [
+          25
+        ]
+      },
+      "rtol": 1e-09,
+      "atol": 1e-14
+    },
+    "gb_match": {
+      "description": "Injection/submission matching (``GBEval.make_match``), FastGB path.",
+      "file": "gb_match.npz",
+      "sha256": "6fc946933b2b2c8634ea1748a4f34f0a3acd85fd116b988b867a125cde490673",
+      "arrays": {
+        "match_pairs": [
+          4,
+          3
+        ],
+        "match_stefan_pairs": [
+          4,
+          3
+        ]
+      },
+      "rtol": 1e-09,
+      "atol": 1e-14
+    },
+    "mbhb_fusion": {
+      "description": "MBHB catalogue fusion arithmetic (``mbhbCatalogFusion.MBHBCatalogProcessor``).",
+      "file": "mbhb_fusion.npz",
+      "sha256": "5c44119ba566484f349710293e261dd18eccab58be81d23504dc86d998d35b2e",
+      "arrays": {
+        "chirp_mass": [
+          20
+        ],
+        "combine_errors": [
+          20
+        ],
+        "upper_limit": [
+          20
+        ],
+        "lower_limit": [
+          20
+        ],
+        "interval_overlap": [
+          20
+        ],
+        "combined_keys": [
+          22
+        ],
+        "combined_values": [
+          3,
+          22
+        ]
+      },
+      "rtol": 1e-12,
+      "atol": 0.0
+    },
+    "gmm": {
+      "description": "Gaussian-mixture model selection by BIC (``GMM.GMManalyse.gmm_data``).",
+      "file": "gmm.npz",
+      "sha256": "475141fb9bdb34dd4beedafeab317c540eba350b90722f41b80bc61b240ff45d",
+      "arrays": {
+        "n_components": [],
+        "means": [
+          2
+        ],
+        "weights": [
+          2
+        ],
+        "covariances": [
+          2
+        ],
+        "pdf": [
+          1000
+        ],
+        "quartiles": [
+          3
+        ],
+        "transform_amplitude": [
+          2
+        ],
+        "transform_fdot": [
+          2
+        ]
+      },
+      "rtol": 1e-06,
+      "atol": 1e-10
+    },
+    "normality": {
+      "description": "Shapiro-Wilk, D'Agostino-Pearson and Kolmogorov-Smirnov statistics on posteriors.",
+      "file": "normality.npz",
+      "sha256": "0764592812bead180aa58e5814b0c7ae0c2549e1c306bce38cc3a01bdc482814",
+      "arrays": {
+        "shapiro_stat": [
+          8
+        ],
+        "shapiro_pvalue": [
+          8
+        ],
+        "agostino_stat": [
+          8
+        ],
+        "agostino_pvalue": [
+          8
+        ],
+        "kolmogorov_stat": [
+          8
+        ],
+        "kolmogorov_pvalue": [
+          8
+        ]
+      },
+      "rtol": 1e-10,
+      "atol": 1e-14
+    }
+  }
+}
