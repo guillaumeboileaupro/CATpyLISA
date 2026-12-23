@@ -17,7 +17,7 @@ All items remain open until evidence is recorded. Keep repository private until 
 | CAT-11 | Externalize HPC paths and credentials | Local synthetic workflow without institutional access | Done: --config/CATPYLISA_CONFIG reach all modules, token flow/HPC/TREX/personal paths removed, guard test; notebooks left to CAT-13. Owner: revoke the GitLab token found in old install script (docs/release/cat-11-local-config.md) |
 | CAT-12 | Generate synthetic catalogues | Seeded fixtures and documented units | Done: catpylisa.synthetic + `main.py synthetic` (GB/MBHB, LDC layouts, units, manifest); CAT-06 baselines bit-identical; 7 tests; team posterior files deliberately not faked (docs/release/cat-12-synthetic-catalogues.md) |
 | CAT-13 | Clean notebooks | No restricted outputs; reproducible execution | Outputs stripped (20 notebooks, 248 MB → 0.45 MB, sources identical), tools/clean_notebooks.py --check, config via CATPYLISA_CONFIG, 1 SyntaxError fixed, 4 tests. Execution end to end not shown: needs LDC/team data (CAT-03) |
-| CAT-14 | Document mathematics and methods | Equations, units, assumptions, citations | Open |
+| CAT-14 | Document mathematics and methods | Equations, units, assumptions, citations | Done: docs/source/methods.rst (formulas from code, units, assumptions, 9 references, builds without warning). Withdrew wrong CAT-06 GMM defect; new defect gb_dedup_skips_large_index recorded with test (not fixed, owner decision) |
 | CAT-15 | Add GitHub CI and security checks | Green tests, lint, dependency and secret scans | Open |
 | CAT-16 | Create branding | Approved logo, banner, accurate badges | Open |
 | CAT-17 | Build Sphinx documentation | Clean build | Open |

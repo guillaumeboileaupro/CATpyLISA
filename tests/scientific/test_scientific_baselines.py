@@ -68,3 +68,10 @@ def test_known_defect_unused_compare_catalogs_raises() -> None:
     """Records current behaviour (see KNOWN_DEFECTS); update only with an approved fix."""
     with pytest.raises(KeyError):
         cases.gb_compare_catalogs_unused()
+
+
+def test_known_defect_dedup_skips_large_index(tmp_path) -> None:
+    """Records current behaviour (see KNOWN_DEFECTS); update only with an approved fix."""
+    out = cases.gb_dedup_large_index(tmp_path / "fused.csv")
+    assert list(out["Index_cat_2"]) == [1, 7, 7]  # index 1 resolved, index 7 kept twice
+    assert list(out["Overlap_1_2"]) == [0.9, 0.8, 0.6]

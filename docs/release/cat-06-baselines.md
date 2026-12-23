@@ -46,10 +46,10 @@ The legacy modules read `<repo>/config.yaml` at import time. The harness writes 
 
 ## Known defects recorded as-is
 
-These defects are listed in `KNOWN_DEFECTS` and in the manifest. Two of them have tests that assert the current failure. They were **not fixed**: each fix changes scientific behaviour and needs an owner decision and a deliberate baseline update.
+The remaining defects are listed in `KNOWN_DEFECTS` and in the manifest. Two of them have tests that assert the current failure. They were **not fixed**: each fix changes scientific behaviour and needs an owner decision and a deliberate baseline update.
 
 1. **VFastGB path broken.** `GBEval.compute_overlap` raises `TypeError` for teams `eth`, `Gee-moo` and `apc-l2it` (new). The cause: `patch_fd_tdixyz_for_fastgb` takes a positional `_src` argument, while callers pass `template=`. `make_match` is affected the same way.
-2. **GMM quartiles.** `GMManalyse.show_results` takes medians of the list halves without sorting the data first. The reported q1/q2/q3 are therefore not sample quartiles.
+2. ~~**GMM quartiles.**~~ *Withdrawn on 2026-12-23 (CAT-14).* `show_results` does sort its input (`lst.sort()` on the flattened copy). The stored q1/q2/q3 equal the medians of the lower half, the whole sample and the upper half of the sorted data (Tukey's hinges), which was checked against the baseline. This was a misreading during CAT-06; nothing needs fixing.
 3. **GB/MBHB limit naming.** `Fusion.upperlimit` returns max(mean−σ) and `lowerlimit` returns max(mean+σ). The MBHB `upper_limit` and `lower_limit` return max(mean+σ) and min(mean−σ). The same names have different meanings.
 4. **`Fusion.compare_catalogs`** has no caller and raises `KeyError 'Error_Error_<param>'` on any match.
 5. **`GBEval.make_match_stefan`** has no caller and keeps pairs whose scaled error is *above* the threshold, so it selects the poor matches.

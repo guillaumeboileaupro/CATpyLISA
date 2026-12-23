@@ -86,6 +86,7 @@ CATpyLISA
    :maxdepth: 2
 
    workflow
+   methods
    ui_user_guide
    prerequisites
    GalacticBinaries/__init__
