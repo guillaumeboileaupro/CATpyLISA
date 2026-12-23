@@ -15,7 +15,7 @@ All items remain open until evidence is recorded. Keep repository private until 
 | CAT-09 | Modernize pyproject packaging | Clean wheel and sdist installation, no install side effects | Done 2026-12-23: pyproject-only (setup.py removed), SPDX licence, science extra with tested bounds (scipy<1.12); wheel and sdist install outside the tree without side effects; baselines pass on installed package; see docs/release/cat-09-packaging.md |
 | CAT-10 | Audit and lock dependencies | Supported Python matrix and vulnerability report | Done: hashed locks for 3.10/3.11 (51 passed each), 3.12 unsupported, pip-audit 4 findings on 3.11 (tables HDF5 = real, trusted files only); owner decisions listed in docs/release/cat-10-dependencies.md |
 | CAT-11 | Externalize HPC paths and credentials | Local synthetic workflow without institutional access | Done: --config/CATPYLISA_CONFIG reach all modules, token flow/HPC/TREX/personal paths removed, guard test; notebooks left to CAT-13. Owner: revoke the GitLab token found in old install script (docs/release/cat-11-local-config.md) |
-| CAT-12 | Generate synthetic catalogues | Seeded fixtures and documented units | Open |
+| CAT-12 | Generate synthetic catalogues | Seeded fixtures and documented units | Done: catpylisa.synthetic + `main.py synthetic` (GB/MBHB, LDC layouts, units, manifest); CAT-06 baselines bit-identical; 7 tests; team posterior files deliberately not faked (docs/release/cat-12-synthetic-catalogues.md) |
 | CAT-13 | Clean notebooks | No restricted outputs; reproducible execution | Open |
 | CAT-14 | Document mathematics and methods | Equations, units, assumptions, citations | Open |
 | CAT-15 | Add GitHub CI and security checks | Green tests, lint, dependency and secret scans | Open |

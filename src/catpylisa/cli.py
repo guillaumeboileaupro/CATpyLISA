@@ -288,6 +288,14 @@ def _build_parser() -> argparse.ArgumentParser:
     ui_parser.add_argument("--host", default="127.0.0.1", help="Host interface to bind")
     ui_parser.add_argument("--port", type=int, default=8765, help="Port to bind")
 
+    synthetic_parser = subparsers.add_parser(
+        "synthetic", help="Write seeded synthetic GB/MBHB catalogues (no LDC or team data)"
+    )
+    synthetic_parser.add_argument("output", help="Directory to write (used as a workdir)")
+    synthetic_parser.add_argument("--seed", type=int, default=20261229, help="Random seed (default: 20261229)")
+    synthetic_parser.add_argument("--n-gb", type=int, default=200, help="Number of galactic binaries")
+    synthetic_parser.add_argument("--n-mbhb", type=int, default=15, help="Number of MBHBs")
+
     doctor_parser = subparsers.add_parser("doctor", help="Audit the active workdir against workflow prerequisites")
     doctor_parser.add_argument(
         "--target",
@@ -469,6 +477,17 @@ def _run_preflight(config: AppConfig, target: str) -> int:
     return 0
 
 
+def cmd_synthetic(args: argparse.Namespace) -> int:
+    from .synthetic import write_synthetic_workdir
+
+    manifest = write_synthetic_workdir(args.output, seed=args.seed, n_gb=args.n_gb, n_mbhb=args.n_mbhb)
+    print(f"Synthetic catalogues written to {Path(args.output).resolve()} (seed {manifest['seed']}):")
+    for rel, rows in manifest["files"].items():
+        print(f"- {rel}: {rows} rows")
+    print("- synthetic/MANIFEST.json: seed, sizes and units")
+    return 0
+
+
 def cmd_doctor(args: argparse.Namespace) -> int:
     if args.explain:
         return _describe_target(args.explain)
@@ -628,6 +647,8 @@ def main(argv: list[str] | None = None) -> int:
         return cmd_ui(args)
     if args.command == "doctor":
         return cmd_doctor(args)
+    if args.command == "synthetic":
+        return cmd_synthetic(args)
     if args.command == "run":
         return cmd_run(args)
 
