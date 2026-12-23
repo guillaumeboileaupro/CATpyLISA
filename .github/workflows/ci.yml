@@ -1,0 +1,174 @@
+# CI and security checks (CAT-15). See docs/release/cat-15-ci.md.
+#
+# Every action is pinned to a full commit SHA (tag in the comment) and every
+# pip install runs in hash-checking mode from requirements/*.txt.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "17 4 * * 1"  # weekly: full-history secret scan and fresh advisories
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  PIP_DISABLE_PIP_VERSION_CHECK: "1"
+  PYTHONDONTWRITEBYTECODE: "1"
+  MPLBACKEND: Agg
+
+jobs:
+  lint:
+    name: Lint and notebook hygiene
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version: "3.11"
+      - run: python -m pip install --require-hashes -r requirements/ci-tools.txt
+      - name: Ruff (errors only, configured in pyproject.toml)
+        run: ruff check .
+      - name: Notebooks committed without outputs
+        run: python tools/clean_notebooks.py --check
+
+  test:
+    name: Tests (Python ${{ matrix.python }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - python: "3.10"
+            lock: py310
+          - python: "3.11"
+            lock: py311
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version: ${{ matrix.python }}
+      - name: System libraries for ldc
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends libgsl-dev libfftw3-dev
+      - name: Locked dependencies
+        run: python -m pip install --require-hashes -r requirements/lock-${{ matrix.lock }}.txt
+      - name: ldc and acor from source
+        run: |
+          python -m pip install --require-hashes -r requirements/build-tools.txt
+          python -m pip install --no-deps --no-build-isolation --require-hashes -r requirements/build-from-source.txt
+      # The package itself is not installed here: pytest imports it from src/
+      # (pyproject: pythonpath). Installation is tested by the build job.
+      - name: Tests (unit, compatibility, synthetic, scientific baselines)
+        run: python -m pytest -q -rs
+
+  build:
+    name: Build and install distributions
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version: "3.11"
+      - run: python -m pip install --require-hashes -r requirements/ci-tools.txt
+      - name: sdist and wheel (build backend from the hashed tool lock)
+        run: python -m build --no-isolation
+      - name: Install the wheel in a clean environment and run the CLI
+        run: |
+          python -m venv /tmp/wheel-env
+          /tmp/wheel-env/bin/pip install --require-hashes -r requirements/runtime.txt
+          /tmp/wheel-env/bin/pip install --no-deps dist/*.whl
+          mkdir /tmp/cli && cd /tmp/cli
+          /tmp/wheel-env/bin/catpylisa --help > /dev/null
+          /tmp/wheel-env/bin/catpylisa --config /tmp/cli/config.yaml config init
+          /tmp/wheel-env/bin/catpylisa --config /tmp/cli/config.yaml workflow
+
+  docs:
+    name: Documentation
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version: "3.11"
+      - run: python -m pip install --require-hashes -r requirements/docs.txt
+      # Not -W yet: the API pages carry pre-existing docstring warnings (CAT-14).
+      - run: python -m sphinx -b html -q docs/source docs/build/html
+
+  dependency-audit:
+    name: Dependency audit
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version: "3.11"
+      - run: python -m pip install --require-hashes -r requirements/ci-tools.txt
+      # Accepted advisories, assessed in docs/release/cat-10-dependencies.md and
+      # cat-15-ci.md. All four are blocked by pins of lisacattools 1.1.1.
+      #   astropy  PYSEC-2026-1199  to_dot_graph is never called
+      #   bokeh    PYSEC-2026-1223  Bokeh server is never run (static HTML only)
+      #   pillow   CVE-2026-137940  ImageMath is never used; no fix released
+      #   tables   CVE-2026-134019  only open trusted HDF5 files; no fix released
+      # Any other advisory fails the job.
+      - name: pip-audit (Python 3.11 lock, supported)
+        run: >
+          pip-audit --disable-pip --require-hashes --progress-spinner off
+          -r requirements/lock-py311.txt
+          --ignore-vuln PYSEC-2026-1199 --ignore-vuln PYSEC-2026-1223
+          --ignore-vuln CVE-2026-137940 --ignore-vuln CVE-2026-134019
+      - name: pip-audit (Python 3.10 lock, report only - fixes need Python 3.11)
+        continue-on-error: true
+        run: pip-audit --disable-pip --require-hashes --progress-spinner off -r requirements/lock-py310.txt
+
+  secrets:
+    name: Secret scan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Install gitleaks 8.30.1 (checksum verified)
+        run: |
+          curl -sSfL -o /tmp/gitleaks.tar.gz \
+            https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz
+          echo "551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb  /tmp/gitleaks.tar.gz" | sha256sum -c -
+          tar -xzf /tmp/gitleaks.tar.gz -C /tmp gitleaks
+      - name: Working tree
+        run: /tmp/gitleaks dir . --redact --no-banner --max-target-megabytes 5
+      - name: Commits of this push or pull request
+        if: github.event_name == 'push' || github.event_name == 'pull_request'
+        env:
+          BASE: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          if [ -z "$BASE" ] || [ "$BASE" = "0000000000000000000000000000000000000000" ]; then
+            /tmp/gitleaks git . --redact --no-banner --max-target-megabytes 5
+          else
+            /tmp/gitleaks git . --redact --no-banner --max-target-megabytes 5 --log-opts="$BASE..HEAD"
+          fi
+      - name: Full history (weekly and manual runs)
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        run: /tmp/gitleaks git . --redact --no-banner --max-target-megabytes 5 --log-opts="--all"

@@ -25,9 +25,12 @@ import os
 import sys
 import tempfile
 from pathlib import Path
-from typing import Callable, Dict, Iterator
+from typing import TYPE_CHECKING, Callable, Dict, Iterator
 
 import numpy as np
+
+if TYPE_CHECKING:  # annotations only; pandas is imported lazily by the cases
+    import pandas as pd
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 SRC_DIR = REPO_ROOT / "src"
