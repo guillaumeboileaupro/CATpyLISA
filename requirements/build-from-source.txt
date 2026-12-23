@@ -1,0 +1,7 @@
+# Dependencies that pip cannot resolve from pyproject.toml (see README, CAT-09/CAT-10).
+# Install AFTER a lock file, with numpy already present:
+#   pip install cython "setuptools<70" wheel
+#   pip install --no-deps --no-build-isolation --require-hashes -r requirements/build-from-source.txt
+# lisa-data-challenge (import name ldc): PyPI sdists declare version 0.0.0, so it is pinned by URL and hash.
+lisa-data-challenge @ https://files.pythonhosted.org/packages/81/37/87c480288635cc95088deeaa2cf5dd4d1cd45602b1b318ee5a663865e36a/lisa_data_challenge-1.2.5.tar.gz#sha256=8bc5d6d258cdd54481cf83b482e53d663caf352bacf926310e130c01bcb7d8b0
+acor==1.1.1 --hash=sha256:4c647d30326004cfcfbcf630e97586ce574954e36bebf75b657d33d5d79e94e3
