@@ -13,3 +13,9 @@ config.yaml
 .virtual_documents
 data
 .venv-baseline/
+
+# Generated build outputs (CAT-07)
+/build/
+/dist/
+/docs/build/
+*.egg-info/

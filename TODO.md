@@ -10,7 +10,7 @@ All items remain open until evidence is recorded. Keep repository private until 
 | CAT-04 | Resolve MIT README vs GPLv3 LICENSE | Consistent authorized license | Decided GPLv3 (owner, 2026-12-23); README and pyproject.toml (GPL-3.0-only) aligned. Dependency licence compatibility pending CAT-05 |
 | CAT-05 | Isolate lisabeta_release behind optional adapter | Core works without private access | Open |
 | CAT-06 | Capture scientific regression baselines | Reference fixtures, tolerances, provenance | Synthetic baselines captured 2026-12-23 (6 cases, seeds, tolerances, manifest; 33 tests pass on main after merges): docs/release/cat-06-baselines.md. Real-data baselines pending LDC data; 5 existing defects recorded, not fixed |
-| CAT-07 | Remove tracked generated build copies after comparison | No unique source lost | Open |
+| CAT-07 | Remove tracked generated build copies after comparison | No unique source lost | Done 2026-12-23: build/ and docs/build/ removed (253 files) after blob comparison with both histories; nothing unique lost; see docs/release/cat-07-generated-copies.md |
 | CAT-08 | Refactor into src/catpylisa | Import compatibility and regression tests | Open |
 | CAT-09 | Modernize pyproject packaging | Clean wheel and sdist installation, no install side effects | Open |
 | CAT-10 | Audit and lock dependencies | Supported Python matrix and vulnerability report | Open |
