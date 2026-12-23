@@ -215,6 +215,14 @@ required:
   LISA Data Challenge;
 - team submissions are not public and must be obtained from their authors.
 
+Without any real data, a seeded synthetic workdir (GB and MBHB injection
+tables in the LDC layout, two synthetic recovered GB catalogues, units in
+`synthetic/MANIFEST.json`) can be generated with:
+
+```bash
+python main.py synthetic /tmp/catpylisa-synthetic --seed 20261229
+```
+
 To link an existing local data directory into the project without copying or
 committing it:
 

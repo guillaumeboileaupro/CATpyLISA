@@ -71,53 +71,26 @@ def analysis_environment() -> Iterator[None]:
 # Synthetic inputs
 # --------------------------------------------------------------------------
 
-def synthetic_gb_catalog(rng: np.random.Generator, n: int) -> "pd.DataFrame":
-    import pandas as pd
+# The generators live in ``catpylisa.synthetic`` (CAT-12); these names are
+# kept so that the cases and the stored baselines stay unchanged.
 
-    data = {
-        "Frequency": rng.uniform(1e-3, 1e-2, n),
-        "Amplitude": 10 ** rng.uniform(-23.0, -21.0, n),
-        "fdot": 10 ** rng.uniform(-18.0, -15.0, n),
-        "lon": rng.uniform(0.0, 2 * np.pi, n),
-        "lat": np.arcsin(rng.uniform(-1.0, 1.0, n)),
-        "iota": np.arccos(rng.uniform(-1.0, 1.0, n)),
-        "phi": rng.uniform(0.0, 2 * np.pi, n),
-        "Pol": rng.uniform(0.0, np.pi, n),
-    }
-    # 1-sigma errors of the order of LDC Sangria posteriors.
-    data["Error_Frequency"] = rng.uniform(0.5e-9, 2e-9, n)
-    data["Error_Amplitude"] = data["Amplitude"] * rng.uniform(0.05, 0.2, n)
-    data["Error_fdot"] = data["fdot"] * rng.uniform(0.2, 0.8, n)
-    for p in ("lon", "lat", "iota", "phi", "Pol"):
-        data[f"Error_{p}"] = rng.uniform(0.02, 0.2, n)
-    data["SNR"] = rng.uniform(7.0, 100.0, n)
-    return pd.DataFrame(data)
+def synthetic_gb_catalog(rng: np.random.Generator, n: int) -> "pd.DataFrame":
+    from catpylisa.synthetic import gb_catalogue
+
+    return gb_catalogue(rng, n)
 
 
 def perturbed_catalog(rng: np.random.Generator, cat, n_keep: int, scale: float):
     """Copy of the first ``n_keep`` rows, shifted by ``scale`` times the errors."""
-    out = cat.iloc[:n_keep].copy().reset_index(drop=True)
-    for p in GB_PARAMS:
-        out[p] = out[p] + scale * out[f"Error_{p}"] * rng.standard_normal(n_keep)
-        out[f"Error_{p}"] = out[f"Error_{p}"] * rng.uniform(0.8, 1.2, n_keep)
-    out["SNR"] = out["SNR"] * rng.uniform(0.9, 1.1, n_keep)
-    return out
+    from catpylisa.synthetic import perturbed_gb_catalogue
+
+    return perturbed_gb_catalogue(rng, cat, n_keep, scale)
 
 
 def synthetic_gb_sources(rng: np.random.Generator, n: int) -> list:
-    return [
-        {
-            "Frequency": float(rng.uniform(1e-3, 8e-3)),
-            "FrequencyDerivative": float(10 ** rng.uniform(-18.0, -16.0)),
-            "Amplitude": float(10 ** rng.uniform(-23.0, -21.5)),
-            "EclipticLatitude": float(np.arcsin(rng.uniform(-1.0, 1.0))),
-            "EclipticLongitude": float(rng.uniform(0.0, 2 * np.pi)),
-            "Polarization": float(rng.uniform(0.0, np.pi)),
-            "Inclination": float(np.arccos(rng.uniform(-1.0, 1.0))),
-            "InitialPhase": float(rng.uniform(0.0, 2 * np.pi)),
-        }
-        for _ in range(n)
-    ]
+    from catpylisa.synthetic import gb_sources
+
+    return gb_sources(rng, n)
 
 
 def _bare(cls):
