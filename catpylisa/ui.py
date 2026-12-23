@@ -489,28 +489,35 @@ def render_ui_page(
           <title>CATpyLISA User Interface</title>
   <style>
     :root {{
-      --bg: #f7f1e6;
-      --surface: rgba(255,250,242,0.92);
+      --bg: #f4f7fb;
+      --surface: rgba(255,255,255,0.92);
       --surface-strong: #ffffff;
-      --text: #261818;
-      --muted: #6d5850;
-      --border: rgba(74,44,33,0.12);
-      --accent: #b24a2f;
-      --accent-2: #d9a441;
-      --danger: #9b2c2c;
-      --success: #406343;
-      --shadow: 0 24px 60px rgba(74,44,33,0.14);
+      --text: #0f172a;
+      --muted: #475569;
+      --border: rgba(15,23,42,0.12);
+      --accent: #1d4ed8;
+      --accent-2: #7c3aed;
+      --danger: #dc2626;
+      --success: #15803d;
+      --component-instrumental: #111827;
+      --component-dgb: #15803d;
+      --component-vgb: #2563eb;
+      --component-igb: #dc2626;
+      --component-mbhb: #7c3aed;
+      --component-noise: #b45309;
+      --shadow: 0 24px 60px rgba(15,23,42,0.12);
       --radius: 24px;
     }}
     * {{ box-sizing: border-box; }}
     body {{
       margin: 0;
-      font-family: "Segoe UI", "Helvetica Neue", sans-serif;
+      font-family: "Avenir Next", "Segoe UI", "Helvetica Neue", sans-serif;
       color: var(--text);
       background:
-        radial-gradient(circle at top left, rgba(178,74,47,0.10), transparent 24%),
-        radial-gradient(circle at right top, rgba(217,164,65,0.14), transparent 22%),
-        linear-gradient(180deg, #fbfaf6 0%, var(--bg) 100%);
+        radial-gradient(circle at top left, rgba(37,99,235,0.12), transparent 22%),
+        radial-gradient(circle at right top, rgba(124,58,237,0.10), transparent 20%),
+        radial-gradient(circle at 80% 20%, rgba(21,128,61,0.08), transparent 18%),
+        linear-gradient(180deg, #f8fbff 0%, var(--bg) 100%);
     }}
     .page {{
       width: min(1280px, calc(100vw - 32px));
@@ -524,7 +531,7 @@ def render_ui_page(
       color: white;
       background:
         radial-gradient(circle at 18% 22%, rgba(255,255,255,0.18), transparent 24%),
-        linear-gradient(135deg, #5a2d22 0%, #b24a2f 56%, #d9a441 100%);
+        linear-gradient(135deg, var(--component-instrumental) 0%, var(--component-vgb) 42%, var(--component-mbhb) 70%, var(--component-dgb) 100%);
       box-shadow: var(--shadow);
     }}
     .hero h1 {{
@@ -606,6 +613,10 @@ def render_ui_page(
       background: rgba(255,255,255,0.95);
       color: var(--text);
       font: inherit;
+    }}
+    select[multiple] {{
+      min-height: 156px;
+      padding: 10px;
     }}
     .actions {{
       display: flex;
@@ -828,7 +839,7 @@ def render_ui_page(
     .tag {{
       padding: 6px 10px;
       border-radius: 999px;
-      background: rgba(178,74,47,0.10);
+      background: rgba(37,99,235,0.10);
       color: var(--text);
       font-size: 0.78rem;
       font-weight: 700;
@@ -854,8 +865,8 @@ def render_ui_page(
       cursor: pointer;
     }}
     .explorer-card.active {{
-      border-color: rgba(178,74,47,0.42);
-      box-shadow: 0 10px 24px rgba(178,74,47,0.12);
+      border-color: rgba(37,99,235,0.42);
+      box-shadow: 0 10px 24px rgba(37,99,235,0.14);
     }}
     .explorer-card img {{
       width: 100%;
@@ -1311,7 +1322,8 @@ def _build_explorer_payload(explorer) -> list[dict[str, Any]]:
             "workflows": list(asset.workflow_targets),
             "teams": list(asset.teams),
             "parameters": list(asset.parameter_tags),
-            "search": f"{asset.path} {asset.category} {asset.domain} {' '.join(asset.workflow_targets)} {' '.join(asset.teams)} {' '.join(asset.parameter_tags)}".lower(),
+            "components": list(asset.component_tags),
+            "search": f"{asset.path} {asset.category} {asset.domain} {' '.join(asset.workflow_targets)} {' '.join(asset.teams)} {' '.join(asset.parameter_tags)} {' '.join(asset.component_tags)}".lower(),
             "url": f"/files?path={quote(str(asset.path))}",
             "preview_kind": preview["kind"] if preview else "meta",
             "preview_content": preview.get("content", "") if preview else "",
@@ -1335,6 +1347,10 @@ def _render_science_explorer_panel(
     team_options = _render_filter_options(options["teams"], "", "all teams")
     category_options = _render_filter_options(options["categories"], "", "all categories")
     parameter_options = _render_filter_options(options["parameters"], "", "all parameters")
+    component_options = "".join(
+        f'<option value="{escape(value)}">{escape(value)}</option>'
+        for value in options["components"]
+    )
     explorer_payload = _build_explorer_payload(explorer)
     payload_json = json.dumps(explorer_payload).replace("</", "<\\/")
     filter_state_json = json.dumps(
@@ -1344,6 +1360,7 @@ def _render_science_explorer_panel(
             "team": "",
             "category": "",
             "parameter": "",
+            "components": [],
             "query": "",
         }
     )
@@ -1377,6 +1394,11 @@ def _render_science_explorer_panel(
           <div class="field">
             <label for="explore_parameter">Scientific parameter</label>
             <select id="explore_parameter">{parameter_options}</select>
+          </div>
+          <div class="field">
+            <label for="explore_components">Plot components</label>
+            <select id="explore_components" multiple size="6">{component_options}</select>
+            <div class="field-help">Select one or several components. The explorer keeps results that match at least one selected component.</div>
           </div>
           <div class="field">
             <label for="explore_query">Path contains</label>
@@ -1424,41 +1446,56 @@ def _render_science_explorer_panel(
           team: document.getElementById("explore_team"),
           category: document.getElementById("explore_category"),
           parameter: document.getElementById("explore_parameter"),
+          components: document.getElementById("explore_components"),
           query: document.getElementById("explore_query"),
         }};
         Object.entries(defaults).forEach(([key, value]) => {{
-          if (controls[key] && value) controls[key].value = value;
+          if (!controls[key]) return;
+          if (key === "components" && Array.isArray(value)) {{
+            Array.from(controls.components.options).forEach((option) => {{
+              option.selected = value.includes(option.value);
+            }});
+            return;
+          }}
+          if (value) controls[key].value = value;
         }});
         const resultsNode = document.getElementById("explorer-results");
         const countNode = document.getElementById("explorer-count");
         const previewNode = document.getElementById("explorer-preview");
         const badgeNode = document.getElementById("preview-badge");
-        let selectedPath = "";
+        let selectedPaths = [];
+
+        function selectedComponents() {{
+          return Array.from(controls.components.selectedOptions).map((option) => option.value);
+        }}
 
         function matches(item) {{
           const query = controls.query.value.trim().toLowerCase();
+          const components = selectedComponents();
           if (controls.workflow.value && !item.workflows.includes(controls.workflow.value)) return false;
           if (controls.domain.value && item.domain !== controls.domain.value) return false;
           if (controls.team.value && !item.teams.includes(controls.team.value)) return false;
           if (controls.category.value && item.category !== controls.category.value) return false;
           if (controls.parameter.value && !item.parameters.includes(controls.parameter.value)) return false;
+          if (components.length && !components.some((component) => item.components.includes(component))) return false;
           if (query && !item.search.includes(query)) return false;
           return true;
         }}
 
-        function renderPreview(item) {{
-          if (!item) {{
-            badgeNode.textContent = "none";
-            previewNode.innerHTML = '<div class="doc-callout">Choose a filtered result to preview its scientific content.</div>';
-            return;
-          }}
-          badgeNode.textContent = item.category;
+        function buildPreviewBody(item) {{
+          const tags = [item.domain, ...item.teams, ...item.parameters, ...item.components]
+            .filter(Boolean)
+            .slice(0, 8)
+            .map((tag) => `<span class="tag">${{tag}}</span>`)
+            .join("");
           const meta = `
             <div><strong>Path</strong><br><code>${{item.path}}</code></div>
             <div><strong>Workflow tags</strong><br>${{item.workflows.join(", ") || "unmapped"}}</div>
             <div><strong>Teams</strong><br>${{item.teams.join(", ") || "none"}}</div>
             <div><strong>Parameters</strong><br>${{item.parameters.join(", ") || "none"}}</div>
+            <div><strong>Components</strong><br>${{item.components.join(", ") || "none"}}</div>
             <div><strong>Open file</strong><br><a href="${{item.url}}" target="_blank">Open source file</a></div>
+            <div class="tag-row">${{tags}}</div>
           `;
           let body = "";
           if (item.preview_kind === "image") {{
@@ -1470,25 +1507,36 @@ def _render_science_explorer_panel(
           }} else {{
             body = `<pre>${{item.preview_content || "Preview unavailable."}}</pre>`;
           }}
-          previewNode.innerHTML = `<div class="meta">${{meta}}</div>${{body}}`;
+          return `<section class="result-card"><div class="panel-head"><h2 style="font-size:1rem;">${{item.name}}</h2><span class="badge">${{item.category}}</span></div><div class="meta">${{meta}}</div>${{body}}</section>`;
+        }}
+
+        function renderPreview(items) {{
+          if (!items.length) {{
+            badgeNode.textContent = "none";
+            previewNode.innerHTML = '<div class="doc-callout">Choose a filtered result to preview its scientific content.</div>';
+            return;
+          }}
+          badgeNode.textContent = items.length === 1 ? items[0].category : `${{items.length}} selected`;
+          previewNode.innerHTML = items.map(buildPreviewBody).join("");
         }}
 
         function renderCards() {{
           const filtered = data.filter(matches);
           countNode.textContent = `${{filtered.length}} match${{filtered.length === 1 ? "" : "es"}}`;
           if (!filtered.length) {{
-            selectedPath = "";
+            selectedPaths = [];
             resultsNode.innerHTML = '<div class="doc-callout">No result for the current filters.</div>';
-            renderPreview(null);
+            renderPreview([]);
             return;
           }}
-          if (!filtered.some((item) => item.path === selectedPath)) {{
-            selectedPath = filtered[0].path;
+          selectedPaths = selectedPaths.filter((path) => filtered.some((item) => item.path === path));
+          if (!selectedPaths.length) {{
+            selectedPaths = [filtered[0].path];
           }}
           resultsNode.innerHTML = filtered.slice(0, 18).map((item) => {{
-            const active = item.path === selectedPath ? " active" : "";
-            const tags = [item.domain, ...item.teams.slice(0, 2), ...item.parameters.slice(0, 2)].filter(Boolean)
-              .slice(0, 4)
+            const active = selectedPaths.includes(item.path) ? " active" : "";
+            const tags = [item.domain, ...item.teams.slice(0, 2), ...item.parameters.slice(0, 2), ...item.components.slice(0, 2)].filter(Boolean)
+              .slice(0, 5)
               .map((tag) => `<span class="tag">${{tag}}</span>`).join("");
             const thumb = item.preview_kind === "image" ? `<img src="${{item.url}}" alt="${{item.name}}">` : "";
             return `<div class="explorer-card${{active}}" data-path="${{item.path}}">
@@ -1500,11 +1548,19 @@ def _render_science_explorer_panel(
           }}).join("");
           resultsNode.querySelectorAll(".explorer-card").forEach((node) => {{
             node.addEventListener("click", () => {{
-              selectedPath = node.dataset.path;
+              const path = node.dataset.path;
+              if (selectedPaths.includes(path)) {{
+                selectedPaths = selectedPaths.filter((value) => value !== path);
+              }} else {{
+                selectedPaths = [...selectedPaths, path];
+              }}
+              if (!selectedPaths.length && filtered.length) {{
+                selectedPaths = [filtered[0].path];
+              }}
               renderCards();
             }});
           }});
-          renderPreview(filtered.find((item) => item.path === selectedPath) || filtered[0]);
+          renderPreview(filtered.filter((item) => selectedPaths.includes(item.path)));
         }}
 
         Object.values(controls).forEach((node) => node.addEventListener("input", renderCards));

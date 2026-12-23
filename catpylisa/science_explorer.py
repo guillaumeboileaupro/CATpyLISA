@@ -22,6 +22,22 @@ TEAM_TAGS = (
     "MBHB",
 )
 
+COMPONENT_TAGS = (
+    "Instrumental",
+    "Input Noise",
+    "Noise Model",
+    "Galaxy",
+    "Residual",
+    "DGB",
+    "VGB",
+    "IGB",
+    "MBHB",
+    "X",
+    "A",
+    "E",
+    "T",
+)
+
 PARAMETER_TAGS = (
     "Frequency",
     "Amplitude",
@@ -89,6 +105,7 @@ class ScientificAsset:
     workflow_targets: tuple[str, ...]
     teams: tuple[str, ...]
     parameter_tags: tuple[str, ...]
+    component_tags: tuple[str, ...]
 
 
 @dataclass(frozen=True)
@@ -145,12 +162,14 @@ def build_filter_options(explorer: ScienceExplorer) -> dict[str, list[str]]:
     teams = sorted({team for asset in explorer.assets for team in asset.teams if team})
     categories = sorted({asset.category for asset in explorer.assets if asset.category})
     parameters = sorted({tag for asset in explorer.assets for tag in asset.parameter_tags if tag})
+    components = sorted({tag for asset in explorer.assets for tag in asset.component_tags if tag})
     return {
         "domains": domains,
         "workflows": workflows,
         "teams": teams,
         "categories": categories,
         "parameters": parameters,
+        "components": components,
     }
 
 
@@ -210,6 +229,7 @@ def _discover_assets(project_root: Path, workdir: Path) -> list[ScientificAsset]
                     workflow_targets=_infer_workflows(resolved),
                     teams=_infer_teams(resolved),
                     parameter_tags=_infer_parameters(resolved),
+                    component_tags=_infer_components(resolved),
                 )
             )
     assets.sort(key=lambda item: str(item.path).lower())
@@ -269,6 +289,15 @@ def _infer_teams(path: Path) -> tuple[str, ...]:
 def _infer_parameters(path: Path) -> tuple[str, ...]:
     name = str(path)
     return tuple(tag for tag in PARAMETER_TAGS if tag.lower() in name.lower())
+
+
+def _infer_components(path: Path) -> tuple[str, ...]:
+    name = str(path)
+    tags: list[str] = []
+    for tag in COMPONENT_TAGS:
+        if tag.lower() in name.lower():
+            tags.append(tag)
+    return tuple(tags)
 
 
 def _discover_parameter_docs(project_root: Path) -> dict[str, ScientificParameterDoc]:

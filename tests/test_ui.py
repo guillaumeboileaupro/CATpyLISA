@@ -185,6 +185,39 @@ def test_ui_explorer_filters_and_previews_csv(tmp_path: Path) -> None:
     assert "Frequency" in html
     assert "Assignments detected in the workflow source" in html
     assert "Fusion_analysis_notebook.ipynb" in html
+    assert "Plot components" in html
+
+
+def test_ui_explorer_renders_component_multiselect(tmp_path: Path) -> None:
+    config_path = tmp_path / "config.yaml"
+    project_root = tmp_path / "project"
+    workdir = tmp_path / "workdir"
+    (project_root / "GalacticBinaries").mkdir(parents=True)
+    component_plot = workdir / "Figures" / "Residual" / "DGB_VGB_MBHb_plot.png"
+    component_plot.parent.mkdir(parents=True)
+    component_plot.write_bytes(b"png")
+
+    config, result = execute_ui_action(
+        {
+            "action": "save-config",
+            "config_path": str(config_path),
+            "project_root": str(project_root),
+            "workdir": str(workdir),
+        }
+    )
+
+    html = render_ui_page(
+        config,
+        result,
+        {"page": "explore", "run_target": "gb-fusion"},
+        host="127.0.0.1",
+        port=8765,
+    )
+    assert 'id="explore_components"' in html
+    assert 'multiple size="6"' in html
+    assert ">DGB<" in html
+    assert ">VGB<" in html
+    assert ">MBHB<" in html
 
 
 def test_ui_submission_deposit_creates_manifest_and_copies_files(tmp_path: Path) -> None:
