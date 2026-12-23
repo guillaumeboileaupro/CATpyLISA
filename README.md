@@ -14,7 +14,32 @@
 
 ## Installation
 
-To install CATpyLISA, follow these steps:
+### With pip (Python 3.10)
+
+```bash
+git clone https://github.com/guillaumeboileaupro/CATpyLISA.git
+cd CATpyLISA
+python -m venv .venv && source .venv/bin/activate
+
+# Package, configuration and CLI (only needs PyYAML)
+pip install .
+
+# Scientific modules (catpylisa.gb, catpylisa.mbhb)
+pip install ".[science]"
+# Two dependencies cannot be resolved by pip and are installed explicitly:
+# - lisa-data-challenge (ldc): its PyPI source archives declare version 0.0.0;
+# - acor: needs numpy at build time.
+pip install cython "setuptools<70" wheel
+pip install --no-deps --no-build-isolation \
+    https://files.pythonhosted.org/packages/source/l/lisa-data-challenge/lisa_data_challenge-1.2.5.tar.gz \
+    acor==1.1.1
+```
+
+Installing the package runs no script and writes no file. MBHB waveforms additionally need the optional `lisabeta` package (see below); everything else works without it.
+
+### With the legacy conda script
+
+To install CATpyLISA with the historical script, follow these steps:
 
 1. Clone the repository:
 
