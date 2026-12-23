@@ -163,7 +163,7 @@ For additional details or troubleshooting, please refer to the `CONTRIBUTING.md`
 
 ## License
 
-This project is licensed under the MIT License.
+This project is licensed under the GNU General Public License v3.0 (GPLv3). See [LICENSE](LICENSE).
 
 
 ## Add your files
