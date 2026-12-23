@@ -4,7 +4,7 @@ All items remain open until evidence is recorded. Keep repository private until 
 
 | ID | Task | Acceptance evidence | Status |
 |---|---|---|---|
-| CAT-01 | Verify ownership, institutional and contributor rights | Written authorization or documented rights | Blocked: owner. History is a single-author re-import of a GitLab project; at least 4 other contributors. See docs/release/audit-cat-01-04.md |
+| CAT-01 | Verify ownership, institutional and contributor rights | Written authorization or documented rights | Agreement obtained per owner (2026-12-23); reference to the written agreements still to be added to docs/release/audit-cat-01-04.md |
 | CAT-02 | Scan all refs, history, LFS, artifacts for secrets | Reviewed scan; revoke exposed credentials | Scanned 2026-12-23 (regex + gitleaks, all refs): no live secret; personal paths and e-mails in history. Awaiting owner review |
 | CAT-03 | Inventory data and notebook outputs | Redistribution rights or synthetic replacement | Inventory done 2026-12-23; redistribution rights unknown for notebooks, PDFs and data files |
 | CAT-04 | Resolve MIT README vs GPLv3 LICENSE | Consistent authorized license | Decided GPLv3 (owner, 2026-12-23); README and setup.py aligned. Dependency licence compatibility pending CAT-05 |

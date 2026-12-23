@@ -15,7 +15,7 @@ Status: **release blocked**. Nothing in this audit was changed in the code, the 
 | Dedicated scanner | `gitleaks git --log-opts=--all --redact --max-target-megabytes 5` (Docker image `zricethezav/gitleaks:latest`) | all refs; blobs over 5 MB skipped (covered by the notebook scan above) |
 | Licence | `LICENSE`, `README.md`, `setup.py` classifiers | `main` |
 
-## CAT-01 Ownership and contributor rights: open, owner action required
+## CAT-01 Ownership and contributor rights: agreement obtained, reference pending
 
 Findings:
 
@@ -23,7 +23,9 @@ Findings:
 - Branch names (`develop_christophe`, `develop_david`, `play_with_notebooks_david`, `sandbox_script_martin`, `sartirana/refactor`), home directories of four other users found in source history and an e-mail address at another laboratory show that **at least four other people contributed code** to the imported branches.
 - The project was developed in an institutional context (LISA, LDC Sangria data, CNES TREX demonstration, institutional HPC paths).
 
-Needed before closing: written agreement from each contributor (or proof their contributions are not in the released files) and the employer's or consortium's authorisation to publish under the chosen licence. Evidence to store: links or references to those agreements in this file.
+Owner statement, 2026-12-23: the agreement of the contributors and the institution has been obtained. To close the item, add here where the written agreements are kept (date, form, who agreed), without copying personal data.
+
+Originally needed: written agreement from each contributor (or proof their contributions are not in the released files) and the employer's or consortium's authorisation to publish under the chosen licence. Evidence to store: links or references to those agreements in this file.
 
 ## CAT-02 Secrets in refs, history, LFS and artifacts: no live secret found, review pending
 
