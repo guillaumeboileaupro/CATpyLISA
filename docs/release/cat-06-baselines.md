@@ -33,7 +33,7 @@ Physical checks that do not depend on stored values: self-overlap = 1, self scal
 
 - Regeneration with `--force` produced arrays identical to the first generation (all 6 files, `np.array_equal`).
 - Mutation check: multiplying `STD12` by (1 + 1e-9) is detected in 5 fusion arrays; multiplying `compute_overlap` by (1 + 1e-7) is detected.
-- The 23 pre-existing tests (`tests/test_cli.py`, `test_config.py`, `test_ui.py`) still pass in the same run.
+- The 32 tests are the 22 pre-existing ones (`tests/test_cli.py`, `test_config.py`, `test_ui.py`) plus 10 scientific ones (6 parametrised reference comparisons, manifest check, physical sanity check, 2 known-defect checks); all pass in the same run.
 
 ## Environment
 
