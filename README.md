@@ -50,7 +50,7 @@ To install CATpyLISA, follow these steps:
          4. Copy the generated token (it starts with `glpat-...`).
       - The script then uses this token to install `lisabeta_release` directly from the private repository.
       - If no access is available, the user must request it by contacting Sylvain Marsat (sylvain.marsat@irap.omp.eu).
-      - Without the `lisabeta_release` module, it will be impossible to compute gravitational waveforms for massive black hole binaries (MHBH).
+      - `lisabeta` is optional. Without it, CATpyLISA still loads catalogues, runs the fusion arithmetic and plots catalogue parameters; only MBHB waveforms, SNRs and overlaps raise a `WaveformBackendUnavailable` error that explains what is missing (see `MassiveBinariesBlackHoles/mbhb_waveforms.py`).
 
    6. Execute the local initialization script `initialize_project.sh` if it is present, to finalize the environment setup.
    7. Verify the installation of all necessary Python modules by importing them one by one.
@@ -60,7 +60,7 @@ To install CATpyLISA, follow these steps:
       - The available Jupyter notebooks (`*.ipynb` files) in the repository can then be opened using the `catpylisa` kernel.
 
 5. After completion, the CATpyLISA environment is fully installed, all dependencies are configured, and the system is ready to use the provided notebooks.  
-   If `lisabeta_release` was not installed, calculations involving massive black hole binaries (MHBH) will not be possible.
+   If `lisabeta_release` was not installed, everything except MBHB waveform, SNR and overlap computations remains available.
 
 6. After installation, manually activate the CATpyLISA environment with:
 
