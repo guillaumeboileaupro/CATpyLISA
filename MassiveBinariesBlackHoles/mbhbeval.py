@@ -18,7 +18,7 @@ from ldc.common.series import XYZ2AET, TDI, FrequencySeries
 from ldc.common.tools import compute_tdi_snr
 from ldc.common.tools import window
 from ldc.waveform.fastGB import FastGB
-from ldc.waveform.lisabeta import FastBHB
+from mbhb_waveforms import fast_bhb_or_placeholder, make_fast_bhb, rename_as_lisabeta
 from lisacattools.catalog import GWCatalogs, GWCatalogType
 from scipy.interpolate import InterpolatedUnivariateSpline as spline
 from tqdm import tqdm
@@ -123,7 +123,7 @@ def mbhb_data(sangria_fn, team, workdir):
     if team=="apc-l2it":
         mbhb_param = os.path.join(teamdir, team, 'APC_L2IT-ldc2a-mbhb.yaml')
         L = yaml.load(open(mbhb_param, "r"), yaml.Loader)
-        phenomD = FastBHB(approx="IMRPhenomD", T=T, delta_t=dt, bbh_type='mbhb')
+        phenomD = make_fast_bhb(approx="IMRPhenomD", T=T, delta_t=dt, bbh_type='mbhb')
         for k in L.keys():
             if k[0:3]=='src':
                 param = L[k][0]
@@ -240,7 +240,7 @@ class MBHBEval:
         self.tmax = tdi_ts["X"].t[-1].values+self.dt
         #df = 1/len(tdidata.t)/dt
         self.tdi_fs = TDI(dict([(k,tdi_ts[k].ts.fft(win=window)) for k in ["X", "Y", "Z"]]))
-        self.BHB = FastBHB(bbh_type="mbhb")#, delta_t=dt, T=1/df)
+        self.BHB = fast_bhb_or_placeholder(bbh_type="mbhb")#, delta_t=dt, T=1/df)
         #self.pyIMRPhenomD = pyIMRPhenomD(htilde =0)        
     def Dname(self):
         """
@@ -1429,8 +1429,7 @@ class MBHBEval:
             s_index = i_sub
             mbhb, units= hdfio.load_array(self.sangria_fn, name="sky/mbhb/cat")
             pMBHB = dict(zip(mbhb.dtype.names, mbhb[s_index]))
-            FBH = FastBHB("MBHB", T=self.tmax, delta_t=self.dt, approx="IMRPhenomD")
-            pMBHB = FBH.rename_as_lisabeta(pMBHB)
+            pMBHB = rename_as_lisabeta(pMBHB, bbh_type="MBHB")
             return pMBHB 
     def pMBHB_to_src(self, i_sub):
         """
