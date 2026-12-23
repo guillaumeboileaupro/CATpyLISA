@@ -663,7 +663,7 @@ The script begins by setting up the working environment:
 Example code:
 .. code-block:: python
 
-    workdir = "/home/gboileau/Documents/Postdoc/Data"
+    workdir = "/path/to/Data"
     load_data_folder = workdir + "/DATA_error_from_posterior/"
     strGMM_base = workdir + "/GMM/"
     gb_apc = GBEval('apc-l2it', workdir, submitted_noise=True)

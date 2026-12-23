@@ -69,14 +69,6 @@ The project documentation is available in HTML format and can be generated local
 2. Alternatively, you can open the file in a specific browser:
    - Right-click the file, select "Open with", and choose your preferred browser.
 
-### Online Documentation (if hosted)
-
-If the documentation is hosted online (e.g., GitLab Pages or Read the Docs), you can access it at:
-
-```
-https://gitlab.oca.eu/gboileau/lisa_l3_tools/-/wikis/Home
-```
-
 ---
 
 ## Installation

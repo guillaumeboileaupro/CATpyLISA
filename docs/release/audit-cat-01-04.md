@@ -33,6 +33,7 @@ Findings:
 
 - No private key, cloud key, GitHub/GitLab/Slack token or hard-coded password matched in any ref.
 - Credentials in URLs: `pip install git+https://<user>:<secret>@gitlab.in2p3.fr/.../lisabeta_release.git` in `.gitlab-ci.yml` and `install_catpylisa.sh` (several branches). The secret part is a CI variable, not a literal value; the user part is a literal user name. The private repository URL is itself information about a restricted dependency (see CAT-05).
+- **Correction (2026-12-23, found during CAT-11):** the classification above missed one line. A *commented* line of `install_catpylisa.sh` (line 91 before CAT-11) holds `pip install git+https://<value>@gitlab.in2p3.fr/.../lisabeta_release.git` where `<value>` is a 20-character literal with the shape of a legacy GitLab personal access token, not a user name. It is present in 11 commits on the GitHub remote (first import 2026-07-04). The value is not reproduced here. gitleaks did not flag it. **Owner action: revoke that token on gitlab.in2p3.fr** (or confirm it is already expired). The line is removed from the tree in CAT-11; the history keeps it, which is acceptable only because the public release is a fresh repository.
 - A placeholder `https://<user>:<token>@<gitlab-url>/...wiki.git` in `.gitlab-ci.yml`; placeholder only.
 - Token/password matches in notebooks are all inside base64-encoded output images (false positives).
 - LFS: `.gitattributes` declares five `linked_data/*.h5|*.npy` patterns, but no branch contains an LFS pointer or object. The LDC data files are not in the repository.

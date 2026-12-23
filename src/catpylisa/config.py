@@ -43,9 +43,13 @@ def _default_project_root() -> Path:
 def legacy_config_file() -> Path:
     """``config.yaml`` read at import time by the scientific modules.
 
-    Same file as before the ``src/`` move: ``<project root>/config.yaml``.
+    Resolved like every other configuration path (``CATPYLISA_CONFIG``, then
+    ``CATpyLISA_BASEDIR``, then ``<project root>/config.yaml``), so that
+    ``main.py --config FILE run ...`` and the environment variables also reach
+    the scientific modules. Without those variables this is the same file as
+    before: ``<project root>/config.yaml``.
     """
-    return _default_project_root() / DEFAULT_CONFIG_FILENAME
+    return resolve_config_path()
 
 
 def resolve_config_path(config_path: str | os.PathLike[str] | None = None) -> Path:

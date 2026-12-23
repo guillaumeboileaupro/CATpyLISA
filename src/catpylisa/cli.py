@@ -2,12 +2,15 @@ from __future__ import annotations
 
 import argparse
 from dataclasses import dataclass
+from contextlib import contextmanager
 from importlib import import_module
+import os
 from pathlib import Path
 import runpy
 import sys
+from typing import Iterator
 
-from .config import AppConfig, load_config, resolve_config_path, save_config
+from .config import ENV_CONFIG_PATH, AppConfig, load_config, resolve_config_path, save_config
 from .scientific_config import temporary_workflow_overrides
 from .workflow import workflow_summary
 from .workflow_catalog import WORKFLOW_DOCS
@@ -525,7 +528,34 @@ def cmd_doctor(args: argparse.Namespace) -> int:
     return 0
 
 
+@contextmanager
+def _config_for_workflows(config_path: str | None) -> Iterator[None]:
+    """Expose ``--config`` to the scientific modules through ``CATPYLISA_CONFIG``.
+
+    The workflow scripts and the modules they import resolve their
+    configuration themselves; without this, ``--config`` only reached the
+    preflight checks.
+    """
+    if not config_path:
+        yield
+        return
+    previous = os.environ.get(ENV_CONFIG_PATH)
+    os.environ[ENV_CONFIG_PATH] = str(resolve_config_path(config_path))
+    try:
+        yield
+    finally:
+        if previous is None:
+            os.environ.pop(ENV_CONFIG_PATH, None)
+        else:
+            os.environ[ENV_CONFIG_PATH] = previous
+
+
 def cmd_run(args: argparse.Namespace) -> int:
+    with _config_for_workflows(getattr(args, "config", None)):
+        return _cmd_run(args)
+
+
+def _cmd_run(args: argparse.Namespace) -> int:
     if args.list:
         for name in sorted([*LEGACY_RUNNERS, *LEGACY_SCRIPTS, *RUN_ALIASES]):
             print(name)

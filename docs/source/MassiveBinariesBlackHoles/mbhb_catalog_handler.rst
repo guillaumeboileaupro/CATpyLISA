@@ -256,8 +256,8 @@ The `__main__` block demonstrates how to use the `MBHBCatalogHandler` class to m
         new_binaries : list of dict
             Example new binaries to add to the injection catalog.
         """
-        workdir = "/home/gboileau/Documents/Postdoc/Data"
-        savedata_path = "/home/gboileau/Documents/Postdoc/MBHB_sangria/"
+        workdir = "/path/to/Data"
+        savedata_path = "/path/to/MBHB_sangria/"
 
         handler = MBHBCatalogHandler(workdir, savedata_path)
 

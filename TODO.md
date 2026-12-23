@@ -5,7 +5,7 @@ All items remain open until evidence is recorded. Keep repository private until 
 | ID | Task | Acceptance evidence | Status |
 |---|---|---|---|
 | CAT-01 | Verify ownership, institutional and contributor rights | Written authorization or documented rights | Closed 2026-12-23: written agreements obtained, kept by the owner outside the repository (not in git, not accessible to agents); see docs/release/audit-cat-01-04.md |
-| CAT-02 | Scan all refs, history, LFS, artifacts for secrets | Reviewed scan; revoke exposed credentials | Scanned 2026-12-23 (regex + gitleaks, all refs): no live secret; personal paths and e-mails in history. Awaiting owner review |
+| CAT-02 | Scan all refs, history, LFS, artifacts for secrets | Reviewed scan; revoke exposed credentials | Correction (CAT-11): one probable GitLab token in a commented line of install_catpylisa.sh, owner must revoke. Scanned 2026-12-23 (regex + gitleaks, all refs): no live secret; personal paths and e-mails in history. Awaiting owner review |
 | CAT-03 | Inventory data and notebook outputs | Redistribution rights or synthetic replacement | Inventory done 2026-12-23; redistribution rights unknown for notebooks, PDFs and data files |
 | CAT-04 | Resolve MIT README vs GPLv3 LICENSE | Consistent authorized license | Decided GPLv3 (owner, 2026-12-23); README and pyproject.toml (GPL-3.0-only) aligned. Dependency licences checked 2026-12-23: all GPLv3-compatible, lisabeta optional and not redistributed |
 | CAT-05 | Isolate lisabeta_release behind optional adapter | Core works without private access | Done 2026-12-23 (code): MBHB waveforms behind MassiveBinariesBlackHoles/mbhb_waveforms.py; works without lisabeta, bit-identical with it; install scripts pending CAT-09; see docs/release/cat-05-optional-lisabeta.md |
@@ -14,7 +14,7 @@ All items remain open until evidence is recorded. Keep repository private until 
 | CAT-08 | Refactor into src/catpylisa | Import compatibility and regression tests | Done 2026-12-23: src/catpylisa/{gb,mbhb}, legacy import aliases, 51 tests pass incl. unchanged CAT-06 baselines; see docs/release/cat-08-src-layout.md |
 | CAT-09 | Modernize pyproject packaging | Clean wheel and sdist installation, no install side effects | Done 2026-12-23: pyproject-only (setup.py removed), SPDX licence, science extra with tested bounds (scipy<1.12); wheel and sdist install outside the tree without side effects; baselines pass on installed package; see docs/release/cat-09-packaging.md |
 | CAT-10 | Audit and lock dependencies | Supported Python matrix and vulnerability report | Done: hashed locks for 3.10/3.11 (51 passed each), 3.12 unsupported, pip-audit 4 findings on 3.11 (tables HDF5 = real, trusted files only); owner decisions listed in docs/release/cat-10-dependencies.md |
-| CAT-11 | Externalize HPC paths and credentials | Local synthetic workflow without institutional access | Open |
+| CAT-11 | Externalize HPC paths and credentials | Local synthetic workflow without institutional access | Done: --config/CATPYLISA_CONFIG reach all modules, token flow/HPC/TREX/personal paths removed, guard test; notebooks left to CAT-13. Owner: revoke the GitLab token found in old install script (docs/release/cat-11-local-config.md) |
 | CAT-12 | Generate synthetic catalogues | Seeded fixtures and documented units | Open |
 | CAT-13 | Clean notebooks | No restricted outputs; reproducible execution | Open |
 | CAT-14 | Document mathematics and methods | Equations, units, assumptions, citations | Open |

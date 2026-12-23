@@ -968,7 +968,7 @@ The script defines the **working directories** for input data and output figures
 
   .. code-block:: python
 
-    workdir = "/home/gboileau/Documents/Postdoc/Data"
+    workdir = "/path/to/Data"
     src_data = f"{workdir}/DATA_error_from_posterior"
     src_figures = f"{workdir}/Figures/Vizualisation"
 

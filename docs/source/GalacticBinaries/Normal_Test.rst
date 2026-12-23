@@ -1255,7 +1255,7 @@ The working directory, source folder for results and plots, and the folder for l
 
 .. code-block:: python
 
-    workdir = "/home/gboileau/Documents/Postdoc/Data"
+    workdir = "/path/to/Data"
     src_folder = f"{workdir}/Figures/Normal"
     load_data_folder = f"{workdir}/DATA_error_from_posterior/"
     if not os.path.exists(src_folder): os.makedirs(src_folder)

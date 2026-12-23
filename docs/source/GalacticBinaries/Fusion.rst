@@ -991,7 +991,7 @@ The script starts by setting up directories and initializing objects for each te
     from gbeval import GBEval
     import os
 
-    workdir = "/home/gboileau/Documents/Postdoc/Data"
+    workdir = "/path/to/Data"
     src_folder = f"{workdir}/Figures"
     fusion_folder = f"{src_folder}/Mean_FusionL3_Me_Injection"
     fusion = FusionProcessor(workdir, src_folder, fusion_folder)
