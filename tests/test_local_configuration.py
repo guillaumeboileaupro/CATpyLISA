@@ -72,9 +72,9 @@ FORBIDDEN = {
     "institutional storage": re.compile(r"/work/LISA"),
     "credential in URL": re.compile(r"https?://[^\s/:@\"'<>]+(:[^\s/@\"'<>]+)?@[\w.-]+"),
 }
-# Notebook outputs are cleaned in CAT-13; release reports quote the findings.
+# Release reports quote the findings (notebooks are covered since CAT-13).
 EXEMPT_PREFIXES = ("docs/release/",)
-EXEMPT_SUFFIXES = (".ipynb", ".npz", ".png", ".svg", ".pdf", ".h5", ".npy")
+EXEMPT_SUFFIXES = (".npz", ".png", ".svg", ".pdf", ".h5", ".npy")
 
 
 def _tracked_text_files() -> list[Path]:

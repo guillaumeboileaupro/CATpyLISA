@@ -306,6 +306,7 @@ For the structural layer introduced around the scientific scripts:
 
 ```bash
 python -m pytest -q tests
+python tools/clean_notebooks.py --check   # notebooks are committed without outputs
 python -m compileall src GalacticBinaries MassiveBinariesBlackHoles main.py read_config.py setup_env.py
 ```
 
