@@ -2,8 +2,10 @@
 
 ## Approved
 
-`assets/logo.svg` is the master. It is a vector reconstruction of the original
-CATpyLISA logo, committed by the owner on 2026-12-23 (`4d7288a`).
+`assets/logo.svg` is the master: the **original CATpyLISA logo**, embedded
+unchanged as a raster image in an SVG wrapper. The owner restored it on
+2026-12-23 (`87f54e1`, "Restore original CATpyLISA logo without graphical
+changes"). It replaces the earlier vector reconstruction (`4d7288a`).
 
 It is used by the README header and the Sphinx sidebar (`html_logo`).
 Every other asset must be derived from this file, never redrawn.
@@ -21,12 +23,12 @@ Palette, taken from the logo:
 Type: Arial / Helvetica, regular weight. Style: flat strokes, round caps, no
 gradients or shadows.
 
-Size: the full logo, with its wordmark, is legible from about 120 px wide. Below
+Size (checked on the vector reconstruction, to recheck on the original): the full logo, with its wordmark, is legible from about 120 px wide. Below
 that the wordmark blurs; use the mark alone (proposal B) once it is approved.
 
 ## Proposals awaiting approval
 
-These are not used anywhere yet. `tests/test_branding.py` fails if the README
+These are not used anywhere yet. **Both were derived from the vector reconstruction (`4d7288a`), which the owner has since replaced with the original logo**: if approved, they should be redone from the original artwork or kept as vector companions by explicit decision. `tests/test_branding.py` fails if the README
 or the Sphinx configuration references `proposals/`.
 
 | File | What | Derived how |
