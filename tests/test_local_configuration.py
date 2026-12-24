@@ -54,7 +54,8 @@ def test_scientific_module_reads_local_config(tmp_path):
     workdir = tmp_path / "work"
     config = _write_config(tmp_path / "local.yaml", workdir)
     env = {**os.environ, ENV_CONFIG_PATH: str(config), "MPLBACKEND": "Agg"}
-    env["PYTHONPATH"] = os.pathsep.join(filter(None, [str(REPO_ROOT / "src"), env.get("PYTHONPATH")]))
+    if os.environ.get("CATPYLISA_TEST_INSTALLED") != "1":  # CAT-18: else use the installed package
+        env["PYTHONPATH"] = os.pathsep.join(filter(None, [str(REPO_ROOT / "src"), env.get("PYTHONPATH")]))
     code = "import catpylisa.gb.Prior as m; print(m.WORKDIR)"
     result = subprocess.run(
         [sys.executable, "-c", code], cwd=tmp_path, env=env, capture_output=True, text=True, timeout=300

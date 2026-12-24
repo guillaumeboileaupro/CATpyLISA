@@ -97,6 +97,48 @@ jobs:
           /tmp/wheel-env/bin/catpylisa --help > /dev/null
           /tmp/wheel-env/bin/catpylisa --config /tmp/cli/config.yaml config init
           /tmp/wheel-env/bin/catpylisa --config /tmp/cli/config.yaml workflow
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: dist
+          path: dist/
+          retention-days: 7
+
+  installed:
+    name: Installed distribution (full stack, outside the source tree)
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version: "3.11"
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333  # v8.0.2
+        with:
+          name: dist
+          path: /tmp/dist
+      - name: System libraries for ldc
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends libgsl-dev libfftw3-dev
+      - name: Locked stack, ldc/acor, then the built wheel
+        run: |
+          python -m pip install --require-hashes -r requirements/lock-py311.txt
+          python -m pip install --require-hashes -r requirements/build-tools.txt
+          python -m pip install --no-deps --no-build-isolation --require-hashes -r requirements/build-from-source.txt
+          python -m pip install --no-deps /tmp/dist/*.whl
+      - name: CLI and synthetic workflow from an empty directory
+        run: |
+          mkdir /tmp/run && cd /tmp/run
+          catpylisa --config /tmp/run/config.yaml config init
+          catpylisa synthetic /tmp/run/work --seed 1 --n-gb 50 --n-mbhb 5
+          catpylisa --config /tmp/run/config.yaml workflow
+      - name: Full test suite from the unpacked sdist, against the installed package
+        env:
+          CATPYLISA_TEST_INSTALLED: "1"
+        run: |
+          mkdir /tmp/sdist && tar -xzf /tmp/dist/*.tar.gz -C /tmp/sdist --strip-components 1
+          cd /tmp/sdist && pytest -q -rs -p no:cacheprovider -o pythonpath=
 
   docs:
     name: Documentation

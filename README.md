@@ -322,6 +322,13 @@ python tools/clean_notebooks.py --check    # notebooks are committed without out
 pip install pre-commit && pre-commit install   # same checks before each commit (gitleaks on PATH)
 ```
 
+To test an installed distribution instead of `src/` (as the CI `installed` job
+does), unpack the sdist, install the wheel and run, from the unpacked sdist:
+
+```bash
+CATPYLISA_TEST_INSTALLED=1 pytest -q -o pythonpath=
+```
+
 ---
 
 For additional details or troubleshooting, please refer to the `CONTRIBUTING.md` file or contact the repository maintainers.

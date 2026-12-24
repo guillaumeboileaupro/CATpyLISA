@@ -1,0 +1,9 @@
+# Source distribution contents beyond the packages (CAT-18): the full test
+# suite with its scientific baselines, the dependency locks and the files the
+# tests read, so that the suite runs from an unpacked sdist.
+graft tests
+graft requirements
+include tools/clean_notebooks.py
+include assets/logo.svg
+include LICENSE README.md
+global-exclude __pycache__ *.py[cod] .ipynb_checkpoints
