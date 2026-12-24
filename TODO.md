@@ -1,5 +1,9 @@
 # CATpyLISA - Public release checklist
 
+## Remaining work estimate - 2026-12-24
+
+Estimated remaining active work: **5-8 h** (see [development plan](dev_plan.md#remaining-work-estimate---2026-12-24)). Existing CAT-01 to CAT-20 acceptance criteria remain authoritative; document evidence and resolve the outstanding rights, data and scientific-baseline questions before publication. No task is marked complete by this estimate.
+
 All items remain open until evidence is recorded. Keep repository private until release gate passes.
 
 | ID | Task | Acceptance evidence | Status |
