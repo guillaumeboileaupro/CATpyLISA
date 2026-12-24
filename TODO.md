@@ -19,7 +19,7 @@ All items remain open until evidence is recorded. Keep repository private until 
 | CAT-13 | Clean notebooks | No restricted outputs; reproducible execution | Outputs stripped (20 notebooks, 248 MB → 0.45 MB, sources identical), tools/clean_notebooks.py --check, config via CATPYLISA_CONFIG, 1 SyntaxError fixed, 4 tests. Execution end to end not shown: needs LDC/team data (CAT-03) |
 | CAT-14 | Document mathematics and methods | Equations, units, assumptions, citations | Done: docs/source/methods.rst (formulas from code, units, assumptions, 9 references, builds without warning). Withdrew wrong CAT-06 GMM defect; new defect gb_dedup_skips_large_index recorded with test (not fixed, owner decision) |
 | CAT-15 | Add GitHub CI and security checks | Green tests, lint, dependency and secret scans | Workflow written (SHA-pinned, read-only, hashed installs): lint, tests 3.10/3.11, build, docs, pip-audit, gitleaks; all jobs replayed locally green (68 passed on 3.10 and 3.11); pre-commit hooks pass. Pending: first run on GitHub after push (owner) |
-| CAT-16 | Create branding | Approved logo, banner, accurate badges | Open |
+| CAT-16 | Create branding | Approved logo, banner, accurate badges | Logo (owner-approved) in README and Sphinx; license/Python badges tested against pyproject; banner A and icon B proposals await owner approval (docs/branding/) |
 | CAT-17 | Build Sphinx documentation | Clean build | Open |
 | CAT-18 | Qualify distribution | Install and run outside source tree | Open |
 | CAT-19 | Produce release qualification report | All blockers closed with evidence | Open |
