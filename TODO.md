@@ -20,7 +20,7 @@ All items remain open until evidence is recorded. Keep repository private until 
 | CAT-14 | Document mathematics and methods | Equations, units, assumptions, citations | Done: docs/source/methods.rst (formulas from code, units, assumptions, 9 references, builds without warning). Withdrew wrong CAT-06 GMM defect; new defect gb_dedup_skips_large_index recorded with test (not fixed, owner decision) |
 | CAT-15 | Add GitHub CI and security checks | Green tests, lint, dependency and secret scans | Workflow written (SHA-pinned, read-only, hashed installs): lint, tests 3.10/3.11, build, docs, pip-audit, gitleaks; all jobs replayed locally green (68 passed on 3.10 and 3.11); pre-commit hooks pass. Pending: first run on GitHub after push (owner) |
 | CAT-16 | Create branding | Approved logo, banner, accurate badges | Logo (owner-approved) in README and Sphinx; license/Python badges tested against pyproject; banner A and icon B proposals await owner approval (docs/branding/) |
-| CAT-17 | Build Sphinx documentation | Clean build | Open |
+| CAT-17 | Build Sphinx documentation | Clean build | Done: strict build (-W) 0 warnings on Sphinx 8.1.3 and 9.0.4 (was 155 problems); API pages render via autodoc mocks; CI docs job strict; no rendered word lost (docs/release/cat-17-sphinx.md) |
 | CAT-18 | Qualify distribution | Install and run outside source tree | Open |
 | CAT-19 | Produce release qualification report | All blockers closed with evidence | Open |
 | CAT-20 | Change visibility and update portfolio | Owner approval after release gate | Open |

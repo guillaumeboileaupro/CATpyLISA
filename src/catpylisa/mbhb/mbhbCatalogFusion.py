@@ -26,7 +26,7 @@ class MBHBCatalogProcessor:
     """
     A class for processing and analyzing Massive Black Hole Binary (MBHB) catalogs.
 
-    Attributes:
+    Attributes
     ----------
     workdir : str
         Directory where processing takes place.
@@ -47,7 +47,7 @@ class MBHBCatalogProcessor:
         """
         Initializes the MBHBCatalogProcessor with directory and configuration settings.
 
-        Parameters:
+        Parameters
         ----------
         workdir : str
             Working directory for processing.
@@ -81,7 +81,7 @@ class MBHBCatalogProcessor:
         """
         Sets the scale for parameter error plots to linear x-axis and logarithmic y-axis.
 
-        Parameters:
+        Parameters
         ----------
         params : list
             Parameters to be plotted.
@@ -94,7 +94,7 @@ class MBHBCatalogProcessor:
         """
         Adjusts the scale for parameter plots based on parameter types.
 
-        Parameters:
+        Parameters
         ----------
         params : list
             List of parameters to determine the scale.
@@ -111,14 +111,14 @@ class MBHBCatalogProcessor:
         """
         Checks if two intervals overlap.
 
-        Parameters:
+        Parameters
         ----------
         interval1 : tuple
             (Center, Error) for the first interval.
         interval2 : tuple
             (Center, Error) for the second interval.
 
-        Returns:
+        Returns
         -------
         bool
             True if intervals overlap, False otherwise.
@@ -132,12 +132,12 @@ class MBHBCatalogProcessor:
         """
         Identifies duplicate elements in a list.
 
-        Parameters:
+        Parameters
         ----------
         lst : list
             List to check for duplicates.
 
-        Returns:
+        Returns
         -------
         dict
             Dictionary where keys are duplicate elements and values are their indices.
@@ -156,14 +156,14 @@ class MBHBCatalogProcessor:
         """
         Calculates the chirp mass of a binary system.
 
-        Parameters:
+        Parameters
         ----------
         M1 : float
             Mass of the first object (in solar masses).
         M2 : float
             Mass of the second object (in solar masses).
 
-        Returns:
+        Returns
         -------
         float
             Chirp mass.
@@ -175,14 +175,14 @@ class MBHBCatalogProcessor:
         """
         Combines errors from two standard deviations using the root mean square method.
 
-        Parameters:
+        Parameters
         ----------
         std1 : float
             First standard deviation.
         std2 : float
             Second standard deviation.
 
-        Returns:
+        Returns
         -------
         float
             Combined standard deviation.
@@ -194,14 +194,14 @@ class MBHBCatalogProcessor:
         """
         Calculates the upper limit between two distributions.
 
-        Parameters:
+        Parameters
         ----------
         mean1, mean2 : float
             Means of the distributions.
         std1, std2 : float
             Standard deviations of the distributions.
 
-        Returns:
+        Returns
         -------
         float
             Upper limit value.
@@ -213,14 +213,14 @@ class MBHBCatalogProcessor:
         """
         Calculates the lower limit between two distributions.
 
-        Parameters:
+        Parameters
         ----------
         mean1, mean2 : float
             Means of the distributions.
         std1, std2 : float
             Standard deviations of the distributions.
 
-        Returns:
+        Returns
         -------
         float
             Lower limit value.
@@ -231,7 +231,7 @@ class MBHBCatalogProcessor:
         """
         Combines two catalogs by calculating the mean and standard deviation for each parameter.
 
-        Parameters:
+        Parameters
         ----------
         input_cat1 : dict
             First catalog as a dictionary.
@@ -240,7 +240,7 @@ class MBHBCatalogProcessor:
         injection : bool, optional
             Whether the catalog involves injection data (default is False).
 
-        Returns:
+        Returns
         -------
         dict
             Combined catalog with means and standard deviations for parameters.
@@ -301,7 +301,7 @@ class MBHBCatalogProcessor:
         """
         Processes and returns a single MBHB catalog as a list of dictionaries.
 
-        Parameters:
+        Parameters
         ----------
         savedata : str
             Path where the processed MBHB file will be saved.
@@ -310,8 +310,8 @@ class MBHBCatalogProcessor:
         name : str
             Name of the MBHB dataset (e.g., "APC", "USA").
 
-        Returns:
-        --------
+        Returns
+        -------
         catalogue : list of dict
             Processed MBHB catalog.
         """
@@ -409,15 +409,15 @@ class MBHBCatalogProcessor:
         """
         Processes and returns the MBHB injection dataset as a list of dictionaries.
     
-        Parameters:
+        Parameters
         ----------
         savedata : str
             Path where the processed MBHB injection file will be saved.
         mbhb : object
             MBHB instance containing the dataset.
     
-        Returns:
-        --------
+        Returns
+        -------
         catalogue : list of dict
             Processed MBHB injection dataset.
         """
@@ -509,13 +509,13 @@ class MBHBCatalogProcessor:
         """
         Extracts specific parameters from the injection dataset for a given index.
 
-        Parameters:
+        Parameters
         ----------
         index : int
             Index of the entry to extract.
 
-        Returns:
-        --------
+        Returns
+        -------
         Dic : dict
             Dictionary containing selected parameters for the given index.
         """
@@ -536,15 +536,15 @@ class MBHBCatalogProcessor:
         """
         Extracts specific parameters from a general MBHB catalog for a given index.
 
-        Parameters:
+        Parameters
         ----------
         Cat : dict
             MBHB catalog from which to extract data.
         index : int
             Index of the entry to extract.
 
-        Returns:
-        --------
+        Returns
+        -------
         Dic : dict
             Dictionary containing selected parameters for the given index.
         """
@@ -565,13 +565,13 @@ class MBHBCatalogProcessor:
         """
         Identifies duplicate values in a list and returns their indices.
 
-        Parameters:
+        Parameters
         ----------
         lst : list
             A list of values to check for duplicates.
 
-        Returns:
-        --------
+        Returns
+        -------
         duplicates : dict
             A dictionary where keys are duplicate values and values are lists of their indices.
         """
@@ -589,15 +589,15 @@ class MBHBCatalogProcessor:
         """
         Removes duplicate entries based on their index and overlap values.
 
-        Parameters:
+        Parameters
         ----------
         srcload : str
             Path to the CSV file to be processed.
         levelFusion : str
             Fusion level ('1_2' or '12_3').
 
-        Returns:
-        --------
+        Returns
+        -------
         None
             The modified CSV is saved back to the original path.
         """
@@ -638,7 +638,7 @@ class MBHBCatalogProcessor:
         """
         Removes duplicate entries from a catalog based on overlap levels.
 
-        Parameters:
+        Parameters
         ----------
         src_load : str
             Path to the source catalog.
@@ -675,7 +675,7 @@ class MBHBCatalogProcessor:
         """
         Plots the overlaps between two catalogs and their combined catalog.
 
-        Parameters:
+        Parameters
         ----------
         save_path : str
             Path to save the plot.
@@ -712,7 +712,7 @@ class MBHBCatalogProcessor:
         """
         Creates plots for the comparison of two catalogs (1 and 2).
 
-        Parameters:
+        Parameters
         ----------
         srcsave : str
             Path to save the plot.
@@ -820,7 +820,7 @@ class MBHBCatalogProcessor:
         """
         Updates overlaps and indices in the combined catalog (12 and 3).
 
-        Parameters:
+        Parameters
         ----------
         src_catalogue_12 : str
             Path to the combined catalog (12).
@@ -843,7 +843,7 @@ class MBHBCatalogProcessor:
         """
         Creates plots for the comparison of combined catalogs (12 and 3).
 
-        Parameters:
+        Parameters
         ----------
         srcsave : str
             Path to save the plot.
@@ -953,7 +953,7 @@ class MBHBCatalogProcessor:
         """
         Compares two catalogs and identifies overlaps based on parameter thresholds.
 
-        Parameters:
+        Parameters
         ----------
         catalogue_1 : list
             First catalog as a list of dictionaries.
@@ -1041,7 +1041,7 @@ class MBHBCatalogProcessor:
         """
         Compares two catalogs over a single day, identifying overlaps based on specific parameters.
 
-        Parameters:
+        Parameters
         ----------
         catalogue_1 : list
             First catalog as a list of dictionaries.
@@ -1121,7 +1121,7 @@ class MBHBCatalogProcessor:
         """
         Compares catalogs and computes overlaps for Day-level combination.
 
-        Parameters:
+        Parameters
         ----------
         name_1 : str
             Name of the first team.
@@ -1146,8 +1146,8 @@ class MBHBCatalogProcessor:
         thresh : float, optional
             Overlap threshold (default is 0.1).
 
-        Returns:
-        --------
+        Returns
+        -------
         None
             The processed catalog is saved as a CSV file.
         """
@@ -1217,7 +1217,7 @@ class MBHBCatalogProcessor:
         """
         Compares two catalogs and identifies overlaps based on parameter thresholds.
 
-        Parameters:
+        Parameters
         ----------
         catalogue_1 : list
             First catalog as a list of dictionaries.
@@ -1304,7 +1304,7 @@ class MBHBCatalogProcessor:
         """
         Compares and combines three catalogs by computing overlaps.
 
-        Parameters:
+        Parameters
         ----------
         name_1 : str
             Name of the first catalog.
@@ -1331,8 +1331,8 @@ class MBHBCatalogProcessor:
         thresh : float, optional
             Overlap threshold (default is 0.1).
 
-        Returns:
-        --------
+        Returns
+        -------
         None
             The processed catalog is saved as a CSV file.
         """
@@ -1411,7 +1411,7 @@ class MBHBCatalogProcessor:
         """
         Compares two catalogs over a single day, identifying overlaps based on specific parameters.
 
-        Parameters:
+        Parameters
         ----------
         catalogue_1 : list
             First catalog as a list of dictionaries.
@@ -1434,8 +1434,8 @@ class MBHBCatalogProcessor:
         thresh : float, optional
             Overlap threshold (default is 0.1).
 
-        Returns:
-        --------
+        Returns
+        -------
         None
             The processed catalog is saved as a CSV file.
         """    
@@ -1502,7 +1502,7 @@ class MBHBCatalogProcessor:
         """
         Generates and saves the plot for the number of candidates per overlap.
 
-        Parameters:
+        Parameters
         ----------
         Nb_binaries : ndarray
             Array containing the number of binary candidates for each case.
@@ -1550,7 +1550,7 @@ class MBHBCatalogProcessor:
         """
         Generates and saves the plot for the relative recovery rate.
 
-        Parameters:
+        Parameters
         ----------
         Nb_binaries : ndarray
             Array containing the number of binary candidates for each case.
@@ -1602,7 +1602,7 @@ class MBHBCatalogProcessor:
         """
         Generates and saves the plot for the number of candidates in three-catalog comparisons.
 
-        Parameters:
+        Parameters
         ----------
         Nb_binaries_3SUB : ndarray
             Array containing the number of binary candidates for each case.
@@ -1649,7 +1649,7 @@ class MBHBCatalogProcessor:
         """
         Generates and saves the plot for the relative recovery rate in three-catalog comparisons.
 
-        Parameters:
+        Parameters
         ----------
         Nb_binaries_3SUB : ndarray
             Array containing the number of binary candidates for each case.
@@ -1698,7 +1698,7 @@ class MBHBCatalogProcessor:
         """
         Generates and saves the plot for the number of candidates in three-catalog injection comparisons.
 
-        Parameters:
+        Parameters
         ----------
         Nb_binaries_3SUB_INJ : ndarray
             Array containing the number of binary candidates for each case.
@@ -1745,7 +1745,7 @@ class MBHBCatalogProcessor:
         """
         Generates and saves the plot for the relative recovery rate in three-catalog injection comparisons.
 
-        Parameters:
+        Parameters
         ----------
         Nb_binaries_3SUB_INJ : ndarray
             Array containing the number of binary candidates for each case.

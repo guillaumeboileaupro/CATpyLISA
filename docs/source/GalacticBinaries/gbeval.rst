@@ -125,6 +125,7 @@ GBEval
             Computes the overlap between two signals.
         ...
         """
+
 **load_submission**
 
 .. code-block:: python
@@ -293,6 +294,7 @@ GBEval
         np.recarray
             Subset of the catalog corresponding to partial detections.
         """
+
 **GBEval.get_lowmatch**
 
 .. code-block:: python

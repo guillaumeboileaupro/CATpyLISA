@@ -283,14 +283,14 @@ class GBEval:
         """
         Create a new instance or retrieve it from the cache if it already exists.
 
-        Parameters:
+        Parameters
         ----------
         team : str
             Name of the team being evaluated.
         workdir : str
             Working directory path.
 
-        Returns:
+        Returns
         -------
         GBEval
             A new or cached instance of GBEval for the specified team.
@@ -379,12 +379,12 @@ class GBEval:
         """
         Retrieve the plotting color for a given team name.
 
-        Parameters:
+        Parameters
         ----------
         namesub : str
             Team name or identifier.
 
-        Returns:
+        Returns
         -------
         str
             Corresponding color code.

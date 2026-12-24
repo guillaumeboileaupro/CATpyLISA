@@ -242,22 +242,22 @@ class MBHBCatalogHandler:
         """
         Loads the injection catalog from a file, or initializes an empty catalog if the file does not exist.
 
-        Behavior:
-        ---------
+        Behavior
+        --------
         - If the file exists, it reads the injection catalog from a CSV file into a pandas DataFrame.
         - If the file does not exist, it initializes an empty DataFrame with predefined columns.
 
-        Parameters:
+        Parameters
         ----------
         None
 
-        Returns:
+        Returns
         -------
         None
             The method updates `self.injection_catalog` with the loaded or initialized catalog.
 
-        Notes:
-        ------
+        Notes
+        -----
         The predefined columns include parameters, their errors, and the SNR (Signal-to-Noise Ratio).
         """
         csv_path = os.path.join(self.savedata_path, 'Data/INJ_MBHB.csv')
@@ -270,21 +270,21 @@ class MBHBCatalogHandler:
         """
         Saves the current injection catalog to a file.
 
-        Behavior:
-        ---------
+        Behavior
+        --------
         - Writes the DataFrame stored in `self.injection_catalog` to a CSV file.
 
-        Parameters:
+        Parameters
         ----------
         None
 
-        Returns:
+        Returns
         -------
         None
             Saves the catalog to a CSV file named `INJ_MBHB.csv`.
 
-        Notes:
-        ------
+        Notes
+        -----
         The CSV file is saved in the `Data` subdirectory under the `savedata_path`.
         """
         csv_path = os.path.join(self.savedata_path, 'Data/INJ_MBHB.csv')

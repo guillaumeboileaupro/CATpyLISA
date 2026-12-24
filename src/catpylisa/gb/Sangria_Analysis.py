@@ -36,7 +36,7 @@ class SangriaAnalysis:
         Initialize the SangriaAnalysis class with constants, working directories,
         and team submissions.
 
-        Parameters:
+        Parameters
         ----------
         workdir : str
             Path to the working directory containing input files.
@@ -66,12 +66,12 @@ class SangriaAnalysis:
         """
         Load Galactic Binary evaluation data for the provided submissions.
 
-        Returns:
+        Returns
         -------
         list
             A list of initialized GBEval objects corresponding to the submissions.
 
-        Details:
+        Details
         -------
         For each submission in the list, the method retrieves the associated
         color dynamically using GBEval's `colorsub` method instead of 
@@ -90,7 +90,7 @@ class SangriaAnalysis:
         """
         Plot the submissions for each team along with astrophysical sources (DGB, IGB, VGB).
 
-        Parameters:
+        Parameters
         ----------
         df_vgb : pd.DataFrame
             DataFrame containing VGB sources with 'Frequency' and 'Amplitude'.
@@ -101,7 +101,7 @@ class SangriaAnalysis:
         output_file : str
             Path to save the output figure.
 
-        Returns:
+        Returns
         -------
         None
         """
@@ -149,7 +149,7 @@ class SangriaAnalysis:
         The first subplot (0,0) displays the injected sources (IGB, DGB, VGB).
         The remaining five subplots (0,1), (0,2), (1,0), (1,1), (1,2) contain submissions.
 
-        Parameters:
+        Parameters
         ----------
         igb_data : pd.DataFrame
             DataFrame containing injected IGB sources.
@@ -160,7 +160,7 @@ class SangriaAnalysis:
         src_file : str
             Path where the figure will be saved.
 
-        Returns:
+        Returns
         -------
         None
         """
@@ -203,7 +203,7 @@ class SangriaAnalysis:
         """
         Retrieve and display the colors associated with each submission.
 
-        Returns:
+        Returns
         -------
         dict
             Dictionary where keys are submission names and values are their associated colors.
@@ -215,14 +215,14 @@ class SangriaAnalysis:
         """
         Extract and process VGB data from an HDF5 file to generate a catalog.
 
-        Parameters:
+        Parameters
         ----------
         hdf5_file : str
             Path to the input HDF5 file containing VGB data.
         output_csv : str
             Path to save the generated catalog as a CSV file.
 
-        Returns:
+        Returns
         -------
         pd.DataFrame
             Catalog of VGB data with calculated properties and errors.
@@ -306,12 +306,12 @@ class SangriaAnalysis:
         """
         Calculate the period errors for specific Verification Galactic Binaries.
 
-        Parameters:
+        Parameters
         ----------
         names : list
             List of source names.
 
-        Returns:
+        Returns
         -------
         tuple
             Periods and their respective errors.
@@ -337,7 +337,7 @@ class SangriaAnalysis:
         """
         Plot frequency vs amplitude for Verification GB sources with team submissions.
 
-        Parameters:
+        Parameters
         ----------
         GB : list
             List of Galactic Binary team submissions with their data.
@@ -360,7 +360,7 @@ class SangriaAnalysis:
         output_file : str
             Name of the output file.
 
-        Returns:
+        Returns
         -------
         None
         """
@@ -398,7 +398,7 @@ class SangriaAnalysis:
         """
         Plot the submissions for each team along with astrophysical sources (DGB, IGB, VGB).
 
-        Parameters:
+        Parameters
         ----------
         df_vgb : pd.DataFrame
             DataFrame containing VGB sources with 'Frequency' and 'Amplitude'.
@@ -409,7 +409,7 @@ class SangriaAnalysis:
         output_file : str
             Path to save the output figure.
 
-        Returns:
+        Returns
         -------
         None
         """
@@ -460,7 +460,7 @@ class SangriaAnalysis:
         The first subplot (0,0) displays the injected sources (IGB, DGB, VGB).
         The remaining five subplots (0,1), (0,2), (1,0), (1,1), (1,2) contain submissions.
 
-        Parameters:
+        Parameters
         ----------
         igb_data : pd.DataFrame
             DataFrame containing injected IGB sources.
@@ -471,7 +471,7 @@ class SangriaAnalysis:
         src_file : str
             Path where the figure will be saved.
 
-        Returns:
+        Returns
         -------
         None
         """
@@ -516,7 +516,7 @@ class SangriaAnalysis:
         """
         Plot frequencies vs. amplitudes for DGB, IGB, and VGB sources along with noise curves.
 
-        Parameters:
+        Parameters
         ----------
         df_vgb : pd.DataFrame
             DataFrame containing VGB sources.
@@ -527,7 +527,7 @@ class SangriaAnalysis:
         output_file : str
             Path where the figure will be saved.
 
-        Returns:
+        Returns
         -------
         None
         """
@@ -569,14 +569,14 @@ class SangriaAnalysis:
         """
         Extract and process IGB data from an HDF5 file to generate a catalog with an SNR filter.
 
-        Parameters:
+        Parameters
         ----------
         hdf5_file : str
             Path to the input HDF5 file containing IGB data.
         output_csv : str
             Path to save the generated catalog as a CSV file.
 
-        Returns:
+        Returns
         -------
         pd.DataFrame
             Filtered catalog of IGB data with calculated SNR.
@@ -628,7 +628,7 @@ class SangriaAnalysis:
         """
         Extract and process DGB data from an HDF5 file to generate a catalog with a SNR filter.
 
-        Parameters:
+        Parameters
         ----------
         hdf5_file : str
             Path to the input HDF5 file containing DGB data.
@@ -639,7 +639,7 @@ class SangriaAnalysis:
         density_plot_path : str, optional
             Path to save the density scatter plot of galactic coordinates (default: None).
 
-        Returns:
+        Returns
         -------
         pd.DataFrame
             Filtered catalog of DGB data with calculated SNR.
@@ -705,7 +705,7 @@ class SangriaAnalysis:
         """
         Plot frequency vs amplitude for all sources (DGB, IGB, VGB) and submissions.
 
-        Parameters:
+        Parameters
         ----------
         GB : list
             List of team submissions (e.g., APC, USA, ETH) with their data.
@@ -726,7 +726,7 @@ class SangriaAnalysis:
         output_path : str
             Path to save the generated plot.
 
-        Returns:
+        Returns
         -------
         None
         """
@@ -760,7 +760,7 @@ class SangriaAnalysis:
         """
         Plot frequency vs strain for all sources (DGB, IGB, VGB) and submissions.
 
-        Parameters:
+        Parameters
         ----------
         GB : list
             List of team submissions (e.g., APC, USA, ETH) with their data.
@@ -785,7 +785,7 @@ class SangriaAnalysis:
         output_path : str
             Path to save the generated plot.
 
-        Returns:
+        Returns
         -------
         None
         """
@@ -820,7 +820,7 @@ class SangriaAnalysis:
         """
         Plot frequency vs strain with color-coded SNR values.
 
-        Parameters:
+        Parameters
         ----------
         GB : list
             List of team submissions (e.g., APC, USA, ETH) with their data.
@@ -837,7 +837,7 @@ class SangriaAnalysis:
         output_path : str
             Path to save the generated plot.
 
-        Returns:
+        Returns
         -------
         None
         """
@@ -867,7 +867,7 @@ class SangriaAnalysis:
         """
         Generate a density scatter plot for galactic coordinates.
 
-        Parameters:
+        Parameters
         ----------
         longitude : np.ndarray
             Galactic longitude values in radians.
@@ -876,7 +876,7 @@ class SangriaAnalysis:
         output_path : str
             Path to save the generated density plot.
 
-        Returns:
+        Returns
         -------
         None
         """
@@ -906,12 +906,12 @@ class SangriaAnalysis:
         """
         Compute the confusion noise spectral density.
 
-        Parameters:
+        Parameters
         ----------
         f : float or np.ndarray
             Frequency in Hz.
 
-        Returns:
+        Returns
         -------
         float or np.ndarray
             Confusion noise spectral density.
@@ -922,12 +922,12 @@ class SangriaAnalysis:
         """
         Compute position and acceleration noise components.
 
-        Parameters:
+        Parameters
         ----------
         f : float or np.ndarray
             Frequency in Hz.
 
-        Returns:
+        Returns
         -------
         tuple
             Tuple containing position noise (P_OMS) and acceleration noise (P_acc).
@@ -940,12 +940,12 @@ class SangriaAnalysis:
         """
         Compute the total instrumental noise spectral density.
 
-        Parameters:
+        Parameters
         ----------
         f : float or np.ndarray
             Frequency in Hz.
 
-        Returns:
+        Returns
         -------
         float or np.ndarray
             Total noise spectral density.
@@ -957,12 +957,12 @@ class SangriaAnalysis:
         """
         Compute the spectral density Sx(f).
 
-        Parameters:
+        Parameters
         ----------
         f : float or np.ndarray
             Frequency in Hz.
 
-        Returns:
+        Returns
         -------
         float or np.ndarray
             Spectral density Sx(f).
@@ -975,12 +975,12 @@ class SangriaAnalysis:
         """
         Compute the acceleration noise spectral density.
 
-        Parameters:
+        Parameters
         ----------
         f : float or np.ndarray
             Frequency in Hz.
 
-        Returns:
+        Returns
         -------
         float or np.ndarray
             Acceleration noise spectral density.
@@ -991,12 +991,12 @@ class SangriaAnalysis:
         """
         Compute the position noise spectral density.
 
-        Parameters:
+        Parameters
         ----------
         f : float or np.ndarray
             Frequency in Hz.
 
-        Returns:
+        Returns
         -------
         float or np.ndarray
             Position noise spectral density.
@@ -1007,12 +1007,12 @@ class SangriaAnalysis:
         """
         Compute the modulation function W(f).
 
-        Parameters:
+        Parameters
         ----------
         f : float or np.ndarray
             Frequency in Hz.
 
-        Returns:
+        Returns
         -------
         float or np.ndarray
             Modulation function W(f).
@@ -1023,7 +1023,7 @@ class SangriaAnalysis:
         """
         Approximate the characteristic strain hc.
 
-        Parameters:
+        Parameters
         ----------
         A : float
             Amplitude of the signal.
@@ -1034,7 +1034,7 @@ class SangriaAnalysis:
         f0 : float
             Central frequency in Hz.
 
-        Returns:
+        Returns
         -------
         float
             Approximation of hc.
@@ -1045,7 +1045,7 @@ class SangriaAnalysis:
         """
         Compute the squared SNR with respect to time, phase, and inclination.
 
-        Parameters:
+        Parameters
         ----------
         A : float
             Amplitude of the signal.
@@ -1054,7 +1054,7 @@ class SangriaAnalysis:
         Sn : float
             Noise spectral density.
 
-        Returns:
+        Returns
         -------
         float
             Squared SNR with respect to time, phase, and inclination.
@@ -1067,7 +1067,7 @@ class SangriaAnalysis:
         """
         Compute the squared SNR with respect to time, phase, and inclination.
 
-        Parameters:
+        Parameters
         ----------
         A : float
             Amplitude of the signal.
@@ -1076,7 +1076,7 @@ class SangriaAnalysis:
         Sn : float
             Noise spectral density.
 
-        Returns:
+        Returns
         -------
         float
             Squared SNR with respect to time, phase, and inclination.
@@ -1089,14 +1089,14 @@ class SangriaAnalysis:
         """
         Compute the squared SNR with respect to time, phase, inclination, and polarization.
 
-        Parameters:
+        Parameters
         ----------
         A : float
             Amplitude of the signal.
         Sn : float
             Noise spectral density.
 
-        Returns:
+        Returns
         -------
         float
             Squared SNR with respect to all variables.
@@ -1107,7 +1107,7 @@ class SangriaAnalysis:
         """
         Compute the LISA strain spectral density.
 
-        Parameters:
+        Parameters
         ----------
         f : float or np.ndarray
             Frequency in Hz.
@@ -1124,7 +1124,7 @@ class SangriaAnalysis:
         fk : float
             Frequency threshold.
 
-        Returns:
+        Returns
         -------
         float or np.ndarray
             LISA strain spectral density.
@@ -1139,17 +1139,17 @@ class SangriaAnalysis:
         """
         Compute the spectral density SX(f).
 
-        Parameters:
+        Parameters
         ----------
         f : float or np.ndarray
             Frequency in Hz.
 
-        Returns:
+        Returns
         -------
         float or np.ndarray
             Spectral density SX(f).
 
-        Details:
+        Details
         -------
         Combines contributions from position noise (Ss) and acceleration noise (Sa).
         """
@@ -1159,17 +1159,17 @@ class SangriaAnalysis:
         """
         Compute the cross-spectral density SXY(f).
 
-        Parameters:
+        Parameters
         ----------
         f : float or np.ndarray
             Frequency in Hz.
 
-        Returns:
+        Returns
         -------
         float or np.ndarray
             Cross-spectral density SXY(f).
 
-        Details:
+        Details
         -------
         Accounts for interference effects reducing the effective spectral power.
         """
@@ -1179,17 +1179,17 @@ class SangriaAnalysis:
         """
         Compute the noise amplitude NA(f).
 
-        Parameters:
+        Parameters
         ----------
         f : float or np.ndarray
             Frequency in Hz.
 
-        Returns:
+        Returns
         -------
         float or np.ndarray
             Noise amplitude NA(f).
 
-        Details:
+        Details
         -------
         Subtracts the cross-spectral term SXY from SX to calculate effective noise.
         """
@@ -1199,17 +1199,17 @@ class SangriaAnalysis:
         """
         Compute the ratio RA(f).
 
-        Parameters:
+        Parameters
         ----------
         f : float or np.ndarray
             Frequency in Hz.
 
-        Returns:
+        Returns
         -------
         float or np.ndarray
             Ratio RA(f).
 
-        Details:
+        Details
         -------
         Normalizes noise contributions using modulation factors derived from W(f).
         """
@@ -1219,17 +1219,17 @@ class SangriaAnalysis:
         """
         Compute the amplitude spectral density SA(f).
 
-        Parameters:
+        Parameters
         ----------
         f : float or np.ndarray
             Frequency in Hz.
 
-        Returns:
+        Returns
         -------
         float or np.ndarray
             Amplitude spectral density SA(f).
 
-        Details:
+        Details
         -------
         Represents the square root of the effective noise amplitude normalized by RA.
         """
@@ -1239,12 +1239,12 @@ class SangriaAnalysis:
         """
         Compute the total noise spectral density NT(f).
 
-        Parameters:
+        Parameters
         ----------
         f : float or np.ndarray
             Frequency in Hz.
 
-        Returns:
+        Returns
         -------
         float or np.ndarray
             Total noise spectral density NT(f).
@@ -1255,17 +1255,17 @@ class SangriaAnalysis:
         """
         Compute the ratio RT(f).
 
-        Parameters:
+        Parameters
         ----------
         f : float or np.ndarray
             Frequency in Hz.
 
-        Returns:
+        Returns
         -------
         float or np.ndarray
             Ratio RT(f).
 
-        Details:
+        Details
         -------
         RT is a frequency-dependent normalization factor accounting for higher-order
         frequency contributions.
@@ -1276,17 +1276,17 @@ class SangriaAnalysis:
         """
         Compute the amplitude spectral density ST(f).
 
-        Parameters:
+        Parameters
         ----------
         f : float or np.ndarray
             Frequency in Hz.
 
-        Returns:
+        Returns
         -------
         float or np.ndarray
             Amplitude spectral density ST(f).
 
-        Details:
+        Details
         -------
         ST represents the square root of the total noise density normalized by RT.
         """
@@ -1296,19 +1296,19 @@ class SangriaAnalysis:
         """
         Compute the signal-to-noise ratio (SNR) for a given amplitude and frequency.
 
-        Parameters:
+        Parameters
         ----------
         Amp : float
             Signal amplitude.
         f0 : float
             Central frequency in Hz.
 
-        Returns:
+        Returns
         -------
         float
             Signal-to-noise ratio (SNR).
 
-        Details:
+        Details
         -------
         Combines amplitude, observation time, and noise spectral density
         to compute the SNR.
@@ -1319,7 +1319,7 @@ class SangriaAnalysis:
         """
         Compute the squared SNR with respect to time and phase.
 
-        Parameters:
+        Parameters
         ----------
         A : float
             Amplitude of the signal.
@@ -1330,7 +1330,7 @@ class SangriaAnalysis:
         Sn : float
             Noise spectral density.
 
-        Returns:
+        Returns
         -------
         float
             Squared SNR with respect to time and phase.
@@ -1344,7 +1344,7 @@ class SangriaAnalysis:
         """
         Compute a power-law model for the given data.
 
-        Parameters:
+        Parameters
         ----------
         x : float or np.ndarray
             Input data (e.g., frequencies).
@@ -1353,7 +1353,7 @@ class SangriaAnalysis:
         alpha : float
             Power-law exponent.
 
-        Returns:
+        Returns
         -------
         float or np.ndarray
             Computed power-law values.
@@ -1364,14 +1364,14 @@ class SangriaAnalysis:
         """
         Compute the partial derivative of the power-law model with respect to A.
 
-        Parameters:
+        Parameters
         ----------
         alpha : float
             Power-law exponent.
         x : float or np.ndarray
             Input data (e.g., frequencies).
 
-        Returns:
+        Returns
         -------
         float or np.ndarray
             Partial derivative with respect to A.
@@ -1382,7 +1382,7 @@ class SangriaAnalysis:
         """
         Compute the partial derivative of the power-law model with respect to alpha.
 
-        Parameters:
+        Parameters
         ----------
         A : float
             Amplitude coefficient.
@@ -1391,7 +1391,7 @@ class SangriaAnalysis:
         x : float or np.ndarray
             Input data (e.g., frequencies).
 
-        Returns:
+        Returns
         -------
         float or np.ndarray
             Partial derivative with respect to alpha.
@@ -1402,7 +1402,7 @@ class SangriaAnalysis:
         """
         Fit a power-law model to the data and compute uncertainties.
 
-        Parameters:
+        Parameters
         ----------
         x_data : np.ndarray
             Input x values (e.g., frequencies).
@@ -1413,7 +1413,7 @@ class SangriaAnalysis:
         p0 : tuple, optional
             Initial guess for the power-law parameters (default: (1e-7, 11/3)).
 
-        Returns:
+        Returns
         -------
         dict
             Fitted parameters, uncertainties, and plotting data.
@@ -1437,7 +1437,7 @@ class SangriaAnalysis:
         """
         Fit a power-law model to VGB data, compute uncertainties, and plot the results.
 
-        Parameters:
+        Parameters
         ----------
         fre_vgb : np.ndarray
             Frequencies for VGB sources.
@@ -1450,7 +1450,7 @@ class SangriaAnalysis:
         output_path : str
             Path to save the plot.
 
-        Returns:
+        Returns
         -------
         None
         """
@@ -1497,7 +1497,7 @@ class SangriaAnalysis:
         """
         Fit a power-law model to IGB data, compute uncertainties, and plot the results.
 
-        Parameters:
+        Parameters
         ----------
         fre_igb : np.ndarray
             Frequencies for IGB sources.
@@ -1506,7 +1506,7 @@ class SangriaAnalysis:
         output_path : str
             Path to save the plot.
 
-        Returns:
+        Returns
         -------
         None
         """
@@ -1575,7 +1575,7 @@ class SangriaAnalysis:
         """
         Fit a power-law model to DGB data, compute uncertainties, and plot the results.
 
-        Parameters:
+        Parameters
         ----------
         fre_dgb : np.ndarray
             Frequencies for DGB sources.
@@ -1584,7 +1584,7 @@ class SangriaAnalysis:
         output_path : str
             Path to save the plot.
 
-        Returns:
+        Returns
         -------
         None
         """
@@ -1623,7 +1623,7 @@ class SangriaAnalysis:
         """
         Fit power-law models to all sources (DGB, IGB, VGB) and plot the results.
 
-        Parameters:
+        Parameters
         ----------
         fre_dgb : np.ndarray
             Frequencies for DGB sources.
@@ -1642,7 +1642,7 @@ class SangriaAnalysis:
         output_path : str
             Path to save the plot.
 
-        Returns:
+        Returns
         -------
         None
         """
@@ -1737,7 +1737,7 @@ class SangriaAnalysis:
         """
         Plot characteristic strain vs frequency for team submissions and Verification GB.
 
-        Parameters:
+        Parameters
         ----------
         Fre_vgb : np.ndarray
             Frequencies for Verification GB sources.
@@ -1754,7 +1754,7 @@ class SangriaAnalysis:
         output_file : str
             Name of the output file.
 
-        Returns:
+        Returns
         -------
         None
         """
@@ -1788,7 +1788,7 @@ class SangriaAnalysis:
         """
         Plot SNR vs frequency for team submissions and Verification GB.
 
-        Parameters:
+        Parameters
         ----------
         Fre_vgb : np.ndarray
             Frequencies for Verification GB sources.
@@ -1801,7 +1801,7 @@ class SangriaAnalysis:
         output_file : str
             Name of the output file.
 
-        Returns:
+        Returns
         -------
         None
         """
@@ -1830,7 +1830,7 @@ class SangriaAnalysis:
         """
         Plot SNR vs frequency for team submissions and Verification GB by source type.
 
-        Parameters:
+        Parameters
         ----------
         Fre_vgb : np.ndarray
             Frequencies for Verification GB sources.
@@ -1849,7 +1849,7 @@ class SangriaAnalysis:
         output_file : str
             Name of the output file.
 
-        Returns:
+        Returns
         -------
         None
         """
@@ -1888,7 +1888,7 @@ class SangriaAnalysis:
         """
         Plot sky positions (Longitude vs Latitude) for team submissions and Verification GB by source type.
 
-        Parameters:
+        Parameters
         ----------
         Lon_vgb : np.ndarray
             Longitudes for Verification GB sources in radians.
@@ -1905,7 +1905,7 @@ class SangriaAnalysis:
         output_file : str
             Name of the output file.
 
-        Returns:
+        Returns
         -------
         None
         """
@@ -1941,7 +1941,7 @@ class SangriaAnalysis:
         """
         Plot Frequency vs Frequency Derivative for team submissions and Verification GB.
 
-        Parameters:
+        Parameters
         ----------
         Fre_vgb : np.ndarray
             Frequencies for Verification GB sources.
@@ -1960,7 +1960,7 @@ class SangriaAnalysis:
         output_file : str
             Name of the output file.
 
-        Returns:
+        Returns
         -------
         None
         """
@@ -1999,7 +1999,7 @@ class SangriaAnalysis:
         """
         Plot sky positions of Galactic Binaries (GB) teams and Verification GB sources.
 
-        Parameters:
+        Parameters
         ----------
         Lon_dgb : np.ndarray
             Ecliptic longitudes for DGB sources.
@@ -2022,7 +2022,7 @@ class SangriaAnalysis:
         output_file : str
             Path to save the plot.
 
-        Returns:
+        Returns
         -------
         None
         """
@@ -2063,7 +2063,7 @@ class SangriaAnalysis:
         """
         Plot sky positions of IGB and VGB sources along with GB team submissions.
 
-        Parameters:
+        Parameters
         ----------
         Lon_igb : np.ndarray
             Ecliptic longitudes for IGB sources.
@@ -2082,7 +2082,7 @@ class SangriaAnalysis:
         output_file : str
             Path to save the plot.
 
-        Returns:
+        Returns
         -------
         None
         """
@@ -2123,7 +2123,7 @@ class SangriaAnalysis:
         """
         Plot SNR vs Frequency for different GB teams and injected sources.
 
-        Parameters:
+        Parameters
         ----------
         Fre_dgb : np.ndarray
             Frequencies for DGB sources.
@@ -2146,7 +2146,7 @@ class SangriaAnalysis:
         output_file : str
             Path to save the plot.
 
-        Returns:
+        Returns
         -------
         None
         """
@@ -2185,7 +2185,7 @@ class SangriaAnalysis:
         """
         Plot SNR vs Characteristic Strain for different GB teams and injected sources.
 
-        Parameters:
+        Parameters
         ----------
         df_vgb : pd.DataFrame
             DataFrame containing VGB sources.
@@ -2202,7 +2202,7 @@ class SangriaAnalysis:
         output_file : str
             Path to save the plot.
 
-        Returns:
+        Returns
         -------
         None
         """
@@ -2245,7 +2245,7 @@ class SangriaAnalysis:
         """
         Plot frequency derivative vs frequency for different GB teams and injected sources.
 
-        Parameters:
+        Parameters
         ----------
         df_vgb : pd.DataFrame
             DataFrame containing VGB sources.
@@ -2258,7 +2258,7 @@ class SangriaAnalysis:
         output_file : str
             Path to save the plot.
 
-        Returns:
+        Returns
         -------
         None
         """

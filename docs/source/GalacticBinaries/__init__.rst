@@ -20,7 +20,7 @@ Functions
 Classes
 ~~~~~~~
 
-.. autoclass:: gbeval.GBEval
+.. autoclass:: catpylisa.gb.gbeval.GBEval
     :members:
     :undoc-members:
     :inherited-members:

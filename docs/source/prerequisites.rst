@@ -52,17 +52,17 @@ Galactic Binaries
 Massive Black Hole Binaries
 ---------------------------
 
-+----------------------+-----------------------------------------------+----------+--------------------------------------------------------------------+
-| Workflow             | Required                                      | Optional | Justification                                                      |
-+======================+===============================================+==========+====================================================================+
-| ``mbhb-catalog``     | ``DATA_error_from_posterior/``                | none     | ``main_mbhb_catalog.py`` writes generated catalog products there   |
-+----------------------+-----------------------------------------------+----------+--------------------------------------------------------------------+
-| ``mbhb-fusion``      | ``Figures/``                                  | none     | ``main_mbhb_fusion.py`` creates its own ``FusionMBHB`` tree and    |
-|                      |                                               |          | does not read ``LDC2_sangria_training_v2.h5`` directly             |
-+----------------------+-----------------------------------------------+----------+--------------------------------------------------------------------+
-| ``mbhb-visualization`` | ``Figures/``, ``LDC2_sangria_training_v2.h5`` | none   | ``main_visualization_mbhb.py`` instantiates ``VisualizationMBHB``  |
-|                      |                                               |          | with the Sangria file and a figures directory                      |
-+----------------------+-----------------------------------------------+----------+--------------------------------------------------------------------+
++------------------------+-----------------------------------------------+----------+-------------------------------------------------------------------+
+| Workflow               | Required                                      | Optional | Justification                                                     |
++========================+===============================================+==========+===================================================================+
+| ``mbhb-catalog``       | ``DATA_error_from_posterior/``                | none     | ``main_mbhb_catalog.py`` writes generated catalog products there  |
++------------------------+-----------------------------------------------+----------+-------------------------------------------------------------------+
+| ``mbhb-fusion``        | ``Figures/``                                  | none     | ``main_mbhb_fusion.py`` creates its own ``FusionMBHB`` tree and   |
+|                        |                                               |          | does not read ``LDC2_sangria_training_v2.h5`` directly            |
++------------------------+-----------------------------------------------+----------+-------------------------------------------------------------------+
+| ``mbhb-visualization`` | ``Figures/``, ``LDC2_sangria_training_v2.h5`` | none     | ``main_visualization_mbhb.py`` instantiates ``VisualizationMBHB`` |
+|                        |                                               |          | with the Sangria file and a figures directory                     |
++------------------------+-----------------------------------------------+----------+-------------------------------------------------------------------+
 
 Notes
 -----

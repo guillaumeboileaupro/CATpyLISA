@@ -8,7 +8,7 @@ This module provides tools for processing and analyzing Massive Black Hole Binar
 Classes
 -------
 
-.. autoclass:: MBHBCatalogProcessor
+.. autoclass:: catpylisa.mbhb.mbhbCatalogFusion.MBHBCatalogProcessor
    :members:
    :undoc-members:
    :show-inheritance:
@@ -49,9 +49,11 @@ Classes and Methods
 
 MBHBCatalogProcessor
 ~~~~~~~~~~~~~~~~~~~~~
-.. autoclass:: MBHBCatalogProcessor
+
+.. autoclass:: catpylisa.mbhb.mbhbCatalogFusion.MBHBCatalogProcessor
    :members:
    :special-members: __init__
+   :no-index:
 
 Initialization
 --------------
@@ -69,6 +71,7 @@ The `MBHBCatalogProcessor` class is initialized as follows:
     )
 
 **Parameters**:
+
 - `workdir` (str): Directory where processing takes place.
 - `savedata` (str): Path where processed data will be saved.
 - `src_folder` (str): Folder containing source data.
@@ -82,6 +85,7 @@ scale_params
 Adjusts the scale for parameter plots based on parameter types.
 
 **Parameters**:
+
 - `params` (list): List of parameters to determine the scale.
 
 Example:
@@ -95,10 +99,12 @@ combine_errors
 Combines errors from two standard deviations using the root mean square method.
 
 **Parameters**:
+
 - `std1` (float): First standard deviation.
 - `std2` (float): Second standard deviation.
 
 **Returns**:
+
 - (float): Combined standard deviation.
 
 Example:
@@ -112,10 +118,12 @@ upper_limit
 Calculates the upper limit between two distributions.
 
 **Parameters**:
+
 - `mean1`, `std1` (float): Mean and standard deviation of the first distribution.
 - `mean2`, `std2` (float): Mean and standard deviation of the second distribution.
 
 **Returns**:
+
 - (float): Upper limit value.
 
 Example:
@@ -129,10 +137,12 @@ lower_limit
 Calculates the lower limit between two distributions.
 
 **Parameters**:
+
 - `mean1`, `std1` (float): Mean and standard deviation of the first distribution.
 - `mean2`, `std2` (float): Mean and standard deviation of the second distribution.
 
 **Returns**:
+
 - (float): Lower limit value.
 
 Example:
@@ -146,9 +156,11 @@ find_duplicates
 Identifies duplicate elements in a list.
 
 **Parameters**:
+
 - `lst` (list): List to check for duplicates.
 
 **Returns**:
+
 - (dict): Dictionary where keys are duplicate elements and values are their indices.
 
 Example:
@@ -162,6 +174,7 @@ compare_catalogs_overlap_day
 Compares two catalogs over a single day, identifying overlaps based on specific parameters.
 
 **Parameters**:
+
 - `catalogue_1`, `catalogue_2` (list): Lists of dictionaries representing the two catalogs.
 - `name_1`, `name_2` (str): Names of the two catalogs.
 - `mbhb1`, `mbhb2` (object): Evaluation objects for the catalogs.

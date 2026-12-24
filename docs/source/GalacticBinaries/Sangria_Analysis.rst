@@ -5,6 +5,7 @@ Overview
 --------
 
 The `Sangria_Analysis` module is designed to streamline the analysis and visualization of Galactic Binary data. It provides tools for:
+
 - Managing team submissions and Galactic Binary data.
 - Generating catalogs for different Galactic Binary populations.
 - Analyzing spectral properties and noise components.
@@ -15,6 +16,7 @@ This module integrates with external datasets and uses established noise models 
 
 Key Features
 ------------
+
 - **Data Management**: Load and organize team submissions.
 - **Catalog Generation**: Create structured data catalogs for VGB, IGB, and DGB sources.
 - **Spectral and Noise Analysis**: Compute noise spectral densities and characteristic strain values.
@@ -23,6 +25,7 @@ Key Features
 
 Dependencies
 ------------
+
 - `numpy`
 - `pandas`
 - `matplotlib`
@@ -46,17 +49,19 @@ The `SangriaAnalysis` class centralizes operations for Galactic Binary data proc
     analysis = SangriaAnalysis(workdir="/path/to/data", src_folder="Figures/", submissions=["APC", "ETH", "GEE"])
 
 **Parameters**:
+
 - `workdir` *(str)*: Path to the working directory containing input data and results.
 - `src_folder` *(str)*: Directory for saving plots and other outputs.
 - `submissions` *(list of str)*: List of submission names (e.g., "APC", "ETH", "USA").
 
 **Attributes**:
+
 - `teams`: A list containing data for each submission after loading.
 - `workdir`: Path to the working directory.
 - `src_folder`: Directory for saving figures and outputs.
 - `submissions`: Names of the team submissions to load.
 
----
+
 
 Data Management
 ---------------
@@ -76,9 +81,10 @@ This method reads data from the specified submissions in the `workdir` and initi
 None
 
 **Returns**:
+
 - None: Updates the `teams` attribute internally.
 
----
+
 
 Catalog Generation
 ------------------
@@ -95,10 +101,12 @@ Creates a catalog for Verification Galactic Binary (VGB) sources.
 This method reads VGB data from an HDF5 file, computes necessary parameters (e.g., SNR, frequency derivatives), and saves the catalog as a CSV file.
 
 **Parameters**:
+
 - `hdf5_file` *(str)*: Path to the HDF5 file containing VGB source data.
 - `output_csv` *(str)*: Path to save the catalog as a CSV file.
 
 **Returns**:
+
 - `pd.DataFrame`: A catalog containing VGB data with columns such as `Frequency`, `Amplitude`, `SNR`, and `Type`.
 
 **generate_igb_catalog**
@@ -113,10 +121,12 @@ Creates a catalog for Isolated Galactic Binary (IGB) sources.
 Reads IGB data from an HDF5 file and saves it as a structured catalog.
 
 **Parameters**:
+
 - `hdf5_file` *(str)*: Path to the HDF5 file containing IGB source data.
 - `output_csv` *(str)*: Path to save the catalog as a CSV file.
 
 **Returns**:
+
 - `pd.DataFrame`: A catalog containing IGB data with relevant properties.
 
 **generate_dgb_catalog**
@@ -131,11 +141,13 @@ Creates a catalog for Detached Galactic Binary (DGB) sources, applying an option
 Filters DGB sources based on a minimum SNR threshold and saves the resulting catalog.
 
 **Parameters**:
+
 - `hdf5_file` *(str)*: Path to the HDF5 file containing DGB source data.
 - `output_csv` *(str)*: Path to save the catalog as a CSV file.
 - `snr_threshold` *(float)*: Minimum SNR value for including sources in the catalog.
 
 **Returns**:
+
 - `pd.DataFrame`: A catalog containing DGB data.
 
 **plot_density_scatter**
@@ -150,21 +162,23 @@ Generates a density scatter plot for sky positions of sources.
 Plots the density of sources on the sky based on their positions.
 
 **Parameters**:
+
 - `x` *(np.ndarray)*: Array of longitudes of sources.
 - `y` *(np.ndarray)*: Array of latitudes of sources.
 - `output_file` *(str)*: Path to save the density scatter plot.
 
 **Returns**:
+
 - None
 
----
+
 
 Spectral and Noise Analysis
 ===========================
 
 This section provides details on spectral and noise-related functions, including the computation of noise spectral densities, characteristic strain, and Signal-to-Noise Ratio (SNR) for Galactic Binary sources.
 
----
+
 
 **Sc**
 
@@ -175,12 +189,14 @@ Computes the confusion noise spectral density caused by unresolved Galactic Bina
     confusion_noise = analysis.Sc(frequencies)
 
 **Parameters**:
+
 - `frequencies` *(np.ndarray)*: Array of frequencies in Hz.
 
 **Returns**:
+
 - `np.ndarray`: Spectral density values for confusion noise at each frequency.
 
----
+
 
 **noise**
 
@@ -191,12 +207,14 @@ Calculates instrumental noise components, including position noise and accelerat
     P_OMS, P_acc = analysis.noise(frequencies)
 
 **Parameters**:
+
 - `frequencies` *(np.ndarray)*: Array of frequencies in Hz.
 
 **Returns**:
+
 - `tuple`: Position noise (`P_OMS`) and acceleration noise (`P_acc`) components.
 
----
+
 
 **Sn**
 
@@ -207,12 +225,14 @@ Computes the total noise spectral density by combining all noise components.
     total_noise = analysis.Sn(frequencies)
 
 **Parameters**:
+
 - `frequencies` *(np.ndarray)*: Array of frequencies in Hz.
 
 **Returns**:
+
 - `np.ndarray`: Total noise spectral density at each frequency.
 
----
+
 
 **Sx, Sa, Ss**
 
@@ -237,12 +257,14 @@ Spectral density components for position, acceleration, and strain noise.
     strain_noise = analysis.Ss(frequencies)
 
 **Parameters**:
+
 - `frequencies` *(np.ndarray)*: Array of frequencies in Hz.
 
 **Returns**:
+
 - `np.ndarray`: Noise spectral density for the respective component.
 
----
+
 
 **SX, SXY, NA, RA, SA, NT, RT, ST**
 
@@ -277,12 +299,14 @@ Advanced noise-related spectral density functions.
     st = analysis.ST(frequencies)
 
 **Parameters**:
+
 - `frequencies` *(np.ndarray)*: Array of frequencies in Hz.
 
 **Returns**:
+
 - `np.ndarray`: Spectral density values for the respective channel or response.
 
----
+
 
 **hc_approx**
 
@@ -293,6 +317,7 @@ Approximates the characteristic strain of a source.
     hc = analysis.hc_approx(amplitude, latitude, inclination, frequency, Tobs=365.25*24*3600)
 
 **Parameters**:
+
 - `amplitude` *(float)*: Amplitude of the source signal.
 - `latitude` *(float)*: Ecliptic latitude of the source in radians.
 - `inclination` *(float)*: Inclination of the source in radians.
@@ -300,9 +325,10 @@ Approximates the characteristic strain of a source.
 - `Tobs` *(float, optional)*: Observation time in seconds. Default is one year.
 
 **Returns**:
+
 - `float`: Approximated characteristic strain value.
 
----
+
 
 Signal-to-Noise Ratio (SNR)
 ---------------------------
@@ -344,15 +370,17 @@ Combines all parameters for the most comprehensive squared SNR calculation.
     snr_t_phi_b_iota = analysis.Square_SNR_t_phi_b_iota(amplitude, noise_curve)
 
 **Parameters**:
+
 - `amplitude` *(float)*: Amplitude of the source signal.
 - `latitude` *(float)*: Ecliptic latitude in radians.
 - `inclination` *(float)*: Inclination in radians.
 - `noise_curve` *(callable)*: Function for noise spectral density.
 
 **Returns**:
+
 - `float`: Computed squared SNR value.
 
----
+
 
 **SNR_Amp**
 
@@ -363,14 +391,16 @@ Calculates the SNR for a given amplitude and noise curve.
     snr = analysis.SNR_Amp(amplitude, frequency, noise_curve)
 
 **Parameters**:
+
 - `amplitude` *(float)*: Amplitude of the source signal.
 - `frequency` *(float)*: Frequency of the source in Hz.
 - `noise_curve` *(callable)*: Function for noise spectral density.
 
 **Returns**:
+
 - `float`: Computed SNR value.
 
----
+
 
 LISA-Specific Calculations
 --------------------------
@@ -384,6 +414,7 @@ Computes the strain of a source using LISA-specific parameters.
     strain = analysis.lisastrain(frequency, amplitude, alpha, beta, kappa, gamma, fk)
 
 **Parameters**:
+
 - `frequency` *(float)*: Frequency of the source in Hz.
 - `amplitude` *(float)*: Amplitude of the source signal.
 - `alpha` *(float)*: Parameter for noise model.
@@ -393,14 +424,15 @@ Computes the strain of a source using LISA-specific parameters.
 - `fk` *(float)*: Knee frequency for the noise model.
 
 **Returns**:
+
 - `float`: Computed strain value.
 
----
+
 
 **Note**:
 All functions are optimized for processing Galactic Binary datasets and adhere to the conventions used in LISA noise modeling and astrophysical signal analysis.
 
----
+
 
 
 Model Fitting
@@ -415,11 +447,13 @@ Defines a power-law model to fit frequency and frequency derivative data.
     y = analysis.power_law(x, A, alpha)
 
 **Parameters**:
+
 - `x` *(np.ndarray)*: Array of input data.
 - `A` *(float)*: Amplitude of the power-law model.
 - `alpha` *(float)*: Exponent of the power-law model.
 
 **Returns**:
+
 - `np.ndarray`: Computed values based on the input data.
 
 **fit_power_law**
@@ -430,7 +464,7 @@ Fits a power-law model to the input data and computes uncertainties.
 
 Fits a power-law model specifically for VGB data.
 
----
+
 
 Data Visualization
 ------------------
@@ -444,6 +478,7 @@ Generates a plot of frequency vs amplitude for all sources.
     analysis.plot_frequency_amplitude(df=catalog, output_file="freq_amp.png")
 
 **Parameters**:
+
 - `df` *(pd.DataFrame)*: Catalog containing frequency and amplitude data.
 - `output_file` *(str)*: Path to save the plot.
 
@@ -459,7 +494,7 @@ Generates a plot comparing team submissions based on frequency and amplitude.
 
 Plots the sky positions of sources with different markers for each source type.
 
----
+
 
 plot_frequency_derivative
 ~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -482,6 +517,7 @@ Plots frequency versus frequency derivative for VGB sources, with markers based 
     )
 
 **Parameters**:
+
 - `GB` *(list)*: List of team submission data.
 - `Fre_vgb` *(np.ndarray)*: Frequencies of VGB sources.
 - `Fdo_vgb` *(np.ndarray)*: Frequency derivatives of VGB sources.
@@ -494,6 +530,7 @@ Plots frequency versus frequency derivative for VGB sources, with markers based 
 - `output_file` *(str)*: Path to save the plot.
 
 **Returns**:
+
 - None
 
 plot_combined_strain
@@ -516,6 +553,7 @@ Generates a plot of characteristic strain for VGB, IGB, and DGB sources combined
     )
 
 **Parameters**:
+
 - `GB` *(list)*: List of team submission data.
 - `Fre_vgb` *(np.ndarray)*: Frequencies of VGB sources.
 - `Amp_vgb` *(np.ndarray)*: Amplitudes of VGB sources.
@@ -527,6 +565,7 @@ Generates a plot of characteristic strain for VGB, IGB, and DGB sources combined
 - `output_file` *(str)*: Path to save the plot.
 
 **Returns**:
+
 - None
 
 plot_combined_sky_positions
@@ -554,6 +593,7 @@ Generates a combined plot of sky positions for VGB, IGB, and DGB sources.
     )
 
 **Parameters**:
+
 - `GB` *(list)*: List of team submission data.
 - `Lon_vgb` *(np.ndarray)*: Longitudes of VGB sources in degrees.
 - `Lat_vgb` *(np.ndarray)*: Latitudes of VGB sources in degrees.
@@ -570,6 +610,7 @@ Generates a combined plot of sky positions for VGB, IGB, and DGB sources.
 - `output_file` *(str)*: Path to save the plot.
 
 **Returns**:
+
 - None
 
 generate_combined_catalog
@@ -586,12 +627,14 @@ Generates a combined catalog for VGB, IGB, and DGB sources.
     )
 
 **Parameters**:
+
 - `vgb_catalog` *(pd.DataFrame)*: Catalog of VGB sources.
 - `igb_catalog` *(pd.DataFrame)*: Catalog of IGB sources.
 - `dgb_catalog` *(pd.DataFrame)*: Catalog of DGB sources.
 
 **Returns**:
+
 - `pd.DataFrame`: Combined catalog containing data for all sources.
 
----
+
 

@@ -12,6 +12,7 @@ This module works seamlessly with `GBEval` objects to extract, process, and vali
 
 Key Concepts
 ------------
+
 - **Astrophysical Priors**: Constraints derived from theoretical and observational knowledge to validate astrophysical data.
 - **SNR (Signal-to-Noise Ratio)**: A key metric for determining the detectability of gravitational wave signals.
 - **Frequency Derivative (fdot)**: Represents the change in frequency over time, used as an indicator of source dynamics.
@@ -34,7 +35,7 @@ The workflow for applying priors and analyzing catalogs includes the following s
 4. **Result Analysis and Visualization**:
    - Generate masks, plots, and detailed output for each team's submission.
 
----
+
 
 Input Data Structure
 ++++++++++++++++++++
@@ -67,10 +68,12 @@ Structure
 ---------
 
 - **Cleaned Catalogs**:
+
   - Contains validated entries with parameters such as frequency, amplitude, and SNR.
   - Filters applied to remove outliers and invalid data points.
 
 - **Figures**:
+
   - Scatter plots and histograms visualizing parameter distributions and recovery rates.
 
 The folder structure for outputs is organized as follows:
@@ -93,6 +96,7 @@ Output Files
     - **Path**: `Prior_Results/Data/`
     - **Format**: CSV files containing validated data for each team.
     - **Columns**:
+
         - `Frequency` (*float*): Gravitational wave frequency (Hz).
         - `Amplitude` (*float*): Signal amplitude.
         - `FreqDerivative` (*float*): Time derivative of frequency (Hz/s).
@@ -111,6 +115,7 @@ Output Files
     - **Path**: `Prior_Results/Figures/`
     - **Purpose**: Provide graphical representations of the cleaned and validated data.
     - **Types**:
+
         - **Frequency vs. SNR**: Shows the distribution of frequencies against their signal-to-noise ratios.
         - **Amplitude Distribution**: Highlights the range of amplitudes present in the catalogs.
         - **Fdot vs. Frequency**: Visualizes frequency derivatives against frequencies.
@@ -223,7 +228,7 @@ Calculates the second frequency derivative (`fdoubledot`) and noise spectrum.
       results = pr.calculate_fdoubledot_and_noise(freq, freq_derivative, gb)
       print(results["fdoubledot"])
 
----
+
 
 check_prior_fdot_bounds
 ~~~~~~~~~~~~~~~~~~~~~~~
@@ -336,7 +341,7 @@ Calculates the squared SNR with time, phi, and b dependence.
 
 **Returns**:
 
- - `array`: Squared SNR values.
+- `array`: Squared SNR values.
 
 **Example**:
   .. code-block:: python
@@ -422,6 +427,7 @@ Creates a plot of frequency derivatives (`fdot`) vs. frequency.
   - `close` (*bool*, optional): Whether to close the plot after saving. Default is `True`.
 
 - **Returns**:
+
   - None.
 
 - **Purpose**:
@@ -446,6 +452,7 @@ Generates a plot of amplitude vs. frequency for the catalog.
   - `close` (*bool*, optional): Whether to close the plot after saving. Default is `True`.
 
 - **Returns**:
+
   - None.
 
 - **Purpose**:
@@ -456,19 +463,21 @@ Generates a plot of amplitude vs. frequency for the catalog.
 
       pr.generate_amplitude_vs_frequency_plot(gb, "eth", results, close=True)
 
----
+
 
 generate_snr_vs_frequency_plot
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 Creates a plot of SNR vs. frequency for the catalog.
 
 - **Parameters**:
+
   - `gb` (*GBEval*): GBEval instance for the team.
   - `team_name` (*str*): Name of the team.
   - `results` (*dict*): Results containing SNR calculations.
   - `close` (*bool*, optional): Whether to close the plot after saving. Default is `True`.
 
 - **Returns**:
+
   - None.
 
 - **Purpose**:
@@ -479,19 +488,21 @@ Creates a plot of SNR vs. frequency for the catalog.
 
       pr.generate_snr_vs_frequency_plot(gb, "msfc-montana", results, close=True)
 
----
+
 
 generate_lambda_vs_frequency_plot
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 Generates a plot of lambda vs. frequency for the catalog.
 
 - **Parameters**:
+
   - `gb` (*GBEval*): GBEval instance for the team.
   - `team_name` (*str*): Name of the team.
   - `results` (*dict*): Results containing lambda calculations.
   - `close` (*bool*, optional): Whether to close the plot after saving. Default is `True`.
 
 - **Returns**:
+
   - None.
 
 - **Purpose**:
@@ -508,12 +519,14 @@ generate_cosiota_vs_frequency_plot
 Creates a plot of `cos(iota)` vs. frequency for the catalog.
 
 - **Parameters**:
+
   - `gb` (*GBEval*): GBEval instance for the team.
   - `team_name` (*str*): Name of the team.
   - `results` (*dict*): Results containing `cos(iota)` calculations.
   - `close` (*bool*, optional): Whether to close the plot after saving. Default is `True`.
 
 - **Returns**:
+
   - None.
 
 - **Purpose**:
@@ -537,6 +550,7 @@ Creates a plot of psi (polarization angle) vs. frequency.
   - `close` (*bool*, optional): Whether to close the plot after saving. Default is `True`.
 
 - **Returns**:
+
   - None.
 
 - **Purpose**:
@@ -549,18 +563,20 @@ Creates a plot of psi (polarization angle) vs. frequency.
       observable = pr.Observe_true(freq, amp, SNR_criteria, 7)
       print(observable)
 
----
+
 
 frequency_near
 ~~~~~~~~~~~~~~
 Checks whether a frequency is close to a target value within a specified tolerance.
 
 - **Parameters**:
+
   - `freq` (*array*): Frequency array of the sources.
   - `freq_target` (*float*): Target frequency to compare against.
   - `tolerance` (*float*, optional): Allowed deviation from the target frequency. Default is `1e-4`.
 
 - **Returns**:
+
   - `list`: Boolean mask indicating which frequencies are near the target.
 
 - **Example**:
@@ -575,10 +591,12 @@ apply_mask_after_removal
 Applies a mask to data after removing specific entries.
 
 - **Parameters**:
+
   - `data` (*pd.DataFrame*): Input catalog to apply the mask on.
   - `mask` (*array*): Boolean mask indicating which entries to retain.
 
 - **Returns**:
+
   - `pd.DataFrame`: Masked data.
 
 - **Purpose**:
@@ -596,6 +614,7 @@ check_amplitude_and_parameter_bounds
 Validates amplitudes and additional parameters (e.g., sin(beta), lambda) against their respective bounds.
 
 - **Parameters**:
+
   - `freq` (*array*): Frequency array of the sources.
   - `amplitude` (*array*): Amplitude array of the sources.
   - `inclination` (*array*): Inclination angle array in radians.
@@ -603,6 +622,7 @@ Validates amplitudes and additional parameters (e.g., sin(beta), lambda) against
   - `team_constants` (*dict*): Team-specific constants for amplitude bounds and margins.
 
 - **Returns**: `dict`: Dictionary containing:
+
     - `Amplitude_Bounds` (*dict*): Lower and upper bounds and validation masks for amplitudes.
     - `Parameter_Bounds` (*dict*): Bounds for parameters like `sin(beta)`, `lambda`, and `cos(iota)`.
     - `Combined_Mask` (*list*): Combined mask for all bounds.
@@ -622,12 +642,14 @@ generate_plots
 Generates visualizations for validated catalogs and their distributions.
 
 - **Parameters**:
+
   - `gb` (*GBEval*): GBEval instance for the team.
   - `team_name` (*str*): Name of the team.
   - `results` (*dict*): Results from prior calculations and validations.
   - `close` (*bool*, optional): Whether to close plots automatically after saving. Default is `True`.
 
 - **Returns**:
+
   - None.
 
 - **Purpose**:
@@ -643,12 +665,14 @@ generate_snr_amplitude_prior_subplot
 Generates a subplot combining SNR and amplitude prior distributions.
 
 - **Parameters**:
+
   - `gb` (*GBEval*): GBEval instance for the team.
   - `team_name` (*str*): Name of the team.
   - `results` (*dict*): Results containing SNR and amplitude prior calculations.
   - `close` (*bool*, optional): Whether to close the subplot after saving. Default is `True`.
 
 - **Returns**:
+
   - None.
 
 - **Purpose**:
@@ -665,12 +689,14 @@ generate_amplitude_prior_plots
 Creates plots for amplitude priors and distributions.
 
 - **Parameters**:
+
   - `gb` (*GBEval*): GBEval instance for the team.
   - `team_name` (*str*): Name of the team.
   - `results` (*dict*): Results containing amplitude prior calculations.
   - `close` (*bool*, optional): Whether to close the plots after saving. Default is `True`.
 
 - **Returns**:
+
   - None.
 
 - **Purpose**:
@@ -681,17 +707,19 @@ Creates plots for amplitude priors and distributions.
 
       pr.generate_amplitude_prior_plots(gb, "msfc-montana", results, close=True)
 
----
+
 
 apply_snr_criteria
 ~~~~~~~~~~~~~~~~~~
 Applies SNR thresholds to identify sources that meet the criteria.
 
 - **Parameters**:
+
   - `gb` (*GBEval*): GBEval instance containing source data.
   - `snr_threshold` (*float*): Minimum SNR required for a source to pass the criteria.
 
 - **Returns**: `dict`: Dictionary containing:
+
   - `SNR_criteria` (*list*): Boolean list indicating if SNR exceeds the threshold.
 
 - **Purpose**:
@@ -743,6 +771,7 @@ Calculates physical properties such as chirp mass and luminosity distance for as
 
 **Returns**:
   - `dict`: Dictionary containing:
+
     - `MChirp` (*array*): Chirp mass of the sources.
     - `DL` (*array*): Luminosity distance of the sources.
 
@@ -777,7 +806,7 @@ Generates all visualization outputs for a given submission.
 
       pr.generate_plots(gb, "apc-l2it", results, close=True)
 
----
+
 
 apply_prior_bounds
 ~~~~~~~~~~~~~~~~~~
@@ -790,6 +819,7 @@ Applies prior bounds to evaluate valid ranges for specific astrophysical paramet
 
 **Returns**:
   - `dict`: Contains masks and bounds for validation:
+
     - `fdot_Lowerbound` (*array*): Lower bound for frequency derivative.
     - `fdot_Upperbound` (*array*): Upper bound for frequency derivative.
     - `Mask_prior_fdot_low` (*list*): Mask for values below the lower bound.
@@ -817,6 +847,7 @@ Calculates SNR and characteristic strain (hc) for astrophysical sources.
 
 **Returns**:
   - `dict`: Contains SNR and hc calculations:
+
     - `SNR` (*array*): Signal-to-noise ratio.
     - `hc` (*array*): Characteristic strain.
 
@@ -854,6 +885,7 @@ Step-by-Step Workflow
 
 Example Workflow
 ----------------
+
 .. code-block:: python
 
     from Prior import Prior
@@ -892,6 +924,7 @@ The `main_prior.py` script is designed to orchestrate the application of priors 
 Description
 -----------
 The script performs the following tasks:
+
 - Initializes the working environment and directories.
 - Loads data catalogs for each team using `GBEval`.
 - Defines team-specific constants for prior application.
@@ -954,6 +987,7 @@ The `results_by_team` dictionary contains processed results for each submission.
     print(results_by_team)
 
 Results include:
+
 - Validation masks for frequency derivatives and amplitudes.
 - Observability criteria based on SNR thresholds.
 - Cleaned data and corresponding visualizations.

@@ -51,12 +51,12 @@ def get_full_name(abbreviation):
     """
     Retrieve the full submission name given its 3-letter abbreviation.
 
-    Parameters:
+    Parameters
     ----------
     abbreviation : str
         Abbreviation of the team (e.g., "APC", "USA").
 
-    Returns:
+    Returns
     -------
     str
         Full submission name (e.g., "apc-l2it") if the abbreviation exists;
@@ -68,7 +68,7 @@ class CheckVBFusion:
     """
     Class to analyze and verify the fusion of Verification Binaries (VB) using GBEval, OverlapEvaluator, and SangriaAnalysis.
 
-    Attributes:
+    Attributes
     ----------
     workdir : str
         Path to the working directory.
@@ -84,7 +84,7 @@ class CheckVBFusion:
         """
         Initialize the CheckVBFusion class.
 
-        Parameters:
+        Parameters
         ----------
         workdir : str
             Path to the working directory containing data files.
@@ -159,13 +159,13 @@ class CheckVBFusion:
         """
         Converts a short submission name to its corresponding long name.
 
-        Parameters:
+        Parameters
         ----------
         short_name : str
             Short submission name (e.g., "APC", "USA").
 
-        Returns:
-        --------
+        Returns
+        -------
         str
             Corresponding long submission name (e.g., "apc-l2it"), or None if not found.
         """
@@ -175,13 +175,13 @@ class CheckVBFusion:
         """
         Converts a long submission name to its corresponding short name.
 
-        Parameters:
+        Parameters
         ----------
         long_name : str
             Long submission name (e.g., "apc-l2it", "msfc-montana").
 
-        Returns:
-        --------
+        Returns
+        -------
         str
             Corresponding short submission name (e.g., "APC"), or None if not found.
         """
@@ -192,12 +192,12 @@ class CheckVBFusion:
         """
         Retrieve the GBEval object for a given team name.
 
-        Parameters:
+        Parameters
         ----------
         name : str
             Team name or identifier.
 
-        Returns:
+        Returns
         -------
         GBEval or str
             Corresponding GBEval object or 'injection'/'vgb'.
@@ -213,12 +213,12 @@ class CheckVBFusion:
         """
         Retrieve the team name for a given identifier.
 
-        Parameters:
+        Parameters
         ----------
         name : str
             Team name or identifier.
 
-        Returns:
+        Returns
         -------
         str
             Corresponding team name or 'Injection'/'vgb'.
@@ -234,12 +234,12 @@ class CheckVBFusion:
         """
         Retrieve the data catalog (DataFrame) for a given team name.
 
-        Parameters:
+        Parameters
         ----------
         name : str
             Team name or identifier.
 
-        Returns:
+        Returns
         -------
         pd.DataFrame
             Corresponding data catalog.
@@ -255,12 +255,12 @@ class CheckVBFusion:
         """
         Retrieve the catalog entry for a source by its name.
 
-        Parameters:
+        Parameters
         ----------
         name : str
             Name of the source.
 
-        Returns:
+        Returns
         -------
         dict
             Catalog entry for the source.
@@ -274,12 +274,12 @@ class CheckVBFusion:
         """
         Retrieve the plotting color for a given team name.
 
-        Parameters:
+        Parameters
         ----------
         namesub : str
             Team name or identifier.
 
-        Returns:
+        Returns
         -------
         str
             Corresponding color code.
@@ -301,7 +301,7 @@ class CheckVBFusion:
         """
         Load data for all teams using SangriaAnalysis.
 
-        Returns:
+        Returns
         -------
         None
         """
@@ -315,12 +315,12 @@ class CheckVBFusion:
         """
         Find the closest VGB names for a given catalog based on frequency matching.
 
-        Parameters:
+        Parameters
         ----------
         Cat : pandas.DataFrame
             The team catalog containing frequencies.
 
-        Returns:
+        Returns
         -------
         np.ndarray
             Array of VGB names corresponding to the closest frequencies in the given catalog.
@@ -349,7 +349,7 @@ class CheckVBFusion:
         If the file `VGB_full.csv` does not exist in the working directory, it is created
         using `generate_vgb_catalog`. Otherwise, it is loaded as a DataFrame.
 
-        Returns:
+        Returns
         -------
         pd.DataFrame
             The DataFrame containing the VGB catalog.
@@ -473,14 +473,14 @@ class CheckVBFusion:
         """
         Check if two frequency intervals overlap.
 
-        Parameters:
+        Parameters
         ----------
         interval1 : tuple
             (center frequency, error range) of the first interval.
         interval2 : tuple
             (center frequency, error range) of the second interval.
 
-        Returns:
+        Returns
         -------
         bool
             True if the intervals overlap, False otherwise.
@@ -494,7 +494,7 @@ class CheckVBFusion:
         Compare two teams and plot Frequency vs Amplitude with error bars.
         Highlight overlapping points between the two teams.
 
-        Parameters:
+        Parameters
         ----------
         team1 : str
             Name of the first team (e.g., "APC").
@@ -503,7 +503,7 @@ class CheckVBFusion:
         output_file : str
             Path to save the plot.
 
-        Returns:
+        Returns
         -------
         None
         """
@@ -561,7 +561,7 @@ class CheckVBFusion:
         """
         Generate a plot comparing Verification Galactic Binary (VGB) data for a specific team.
 
-        Parameters:
+        Parameters
         ----------
         team_name : str
             The name of the team whose data will be plotted.
@@ -570,7 +570,7 @@ class CheckVBFusion:
         output_file : str
             The file path to save the generated plot.
 
-        Raises:
+        Raises
         ------
         ValueError
             If the team data is not found in processed_data.
@@ -628,12 +628,12 @@ class CheckVBFusion:
         """
         Generate a global sky position error plot for all teams using self.processed_data.
 
-        Parameters:
+        Parameters
         ----------
         output_file : str
             Path to save the global sky position error plot.
 
-        Returns:
+        Returns
         -------
         None
         """
@@ -672,14 +672,14 @@ class CheckVBFusion:
         """
         Generate a sky position error plot for a specific team using self.processed_data.
 
-        Parameters:
+        Parameters
         ----------
         team_name : str
             Name of the team.
         output_file : str
             Path to save the team's sky position error plot.
 
-        Returns:
+        Returns
         -------
         None
         """       
@@ -714,12 +714,12 @@ class CheckVBFusion:
         """
         Generate a global sky position error plot for all teams using self.processed_data, with ellipses for error representation.
 
-        Parameters:
+        Parameters
         ----------
         output_file : str
             Path to save the global sky position error plot.
 
-        Returns:
+        Returns
         -------
         None
         """
@@ -771,14 +771,14 @@ class CheckVBFusion:
         Generate a sky position error plot for a specific team using self.processed_data.
         The positional errors are represented as ellipses.
 
-        Parameters:
+        Parameters
         ----------
         team_name : str
             Name of the team whose sky position errors will be plotted.
         output_file : str
             Path to save the team's sky position error plot.
 
-        Returns:
+        Returns
         -------
         None
         """
@@ -824,7 +824,7 @@ class CheckVBFusion:
         """
         Plot the SNR distribution for all teams.
 
-        Parameters:
+        Parameters
         ----------
         output_file : str
             Path to save the SNR distribution plot.
@@ -849,7 +849,7 @@ class CheckVBFusion:
         """
         Plot the SNR distribution for all teams.
 
-        Parameters:
+        Parameters
         ----------
         output_file : str
             Path to save the SNR distribution plot.
@@ -873,7 +873,7 @@ class CheckVBFusion:
         """
         Extract statistical metrics and p-values for a specified team and dataset.
 
-        Parameters:
+        Parameters
         ----------
         team_name : str
             The name of the team whose data will be analyzed.
@@ -882,7 +882,7 @@ class CheckVBFusion:
         case : str
             The case to use ("f_A" or "f").
 
-        Returns:
+        Returns
         -------
         pd.DataFrame
             A DataFrame containing Shapiro, Kolmogorov, and Agostino statistics
@@ -925,7 +925,7 @@ class CheckVBFusion:
         """
         Extract statistical metrics and p-values from the dataset.
 
-        Parameters:
+        Parameters
         ----------
         Cat : pd.DataFrame
             DataFrame containing statistical results.
@@ -934,7 +934,7 @@ class CheckVBFusion:
         name : str
             Name of the dataset for labeling.
 
-        Returns:
+        Returns
         -------
         pd.DataFrame
             DataFrame containing extracted statistical metrics and p-values.
@@ -963,7 +963,7 @@ class CheckVBFusion:
         """
         Generate posterior plots for Verification Galactic Binary (VGB) data, comparing two submissions or a submission with injected data.
 
-        Parameters:
+        Parameters
         ----------
         index1 : int
             Index of the first dataset (submission or injection).
@@ -986,7 +986,7 @@ class CheckVBFusion:
         savefolders : str, optional
             Path to save the generated plot. If None, a default path is used.
 
-        Returns:
+        Returns
         -------
         None
             Saves the generated plot to the specified folder.
@@ -1118,7 +1118,7 @@ class CheckVBFusion:
         """
         Generate chain plots for Verification Galactic Binary (VGB) data, comparing two submissions or a submission with injected data.
 
-        Parameters:
+        Parameters
         ----------
         index1 : int
             Index of the first dataset (submission or injection).
@@ -1141,7 +1141,7 @@ class CheckVBFusion:
         savefolders : str, optional
             Path to save the generated plot. If None, a default path is used.
 
-        Returns:
+        Returns
         -------
         None
             Saves the generated plot to the specified folder.
@@ -1253,14 +1253,14 @@ class CheckVBFusion:
         """
         Determine the indices of the nearest VB frequencies for each category.
 
-        Parameters:
+        Parameters
         ----------
         Cat : pd.DataFrame
             DataFrame containing the category data, including frequencies.
         Fre_vgb : np.ndarray
             Array of VB frequencies to compare with the category frequencies.
 
-        Returns:
+        Returns
         -------
         np.ndarray
             Array of indices representing the nearest VB frequencies for each category.
@@ -1326,7 +1326,7 @@ class CheckVBFusion:
         """
         Add error ellipses to a plot for visualizing uncertainties.
 
-        Parameters:
+        Parameters
         ----------
         ax : matplotlib.axes.Axes
             The axes object to which the ellipses will be added.
@@ -1341,7 +1341,7 @@ class CheckVBFusion:
         color : str
             Color of the ellipse edges.
 
-        Returns:
+        Returns
         -------
         None
         """
@@ -1353,7 +1353,7 @@ class CheckVBFusion:
         """
         Process data for a given submission and specific case.
 
-        Parameters:
+        Parameters
         ----------
         submission : str
             The name of the submission (e.g., 'APC', 'USA', 'ETH', 'AEI', 'GEE').
@@ -1364,7 +1364,7 @@ class CheckVBFusion:
         custom_error_data : list, optional
             Custom error data to add to the 'Error_Amplitude' column if needed.
 
-        Returns:
+        Returns
         -------
         dict
             Dictionary containing procOvelapessed data for the specified submission and case.
@@ -1425,14 +1425,14 @@ class CheckVBFusion:
         """
         Retrieve posterior parameters for a VGB source.
 
-        Parameters:
+        Parameters
         ----------
         team_name : str
             Name of the team.
         source_index : int
             Index of the source.
 
-        Returns:
+        Returns
         -------
         dict
             Posterior parameters for the source.
@@ -1443,7 +1443,7 @@ class CheckVBFusion:
         """
         Plot the relationship between frequency and amplitude for a given team.
 
-        Parameters:
+        Parameters
         ----------
         team_name : str
             Name of the team to analyze.
@@ -1467,7 +1467,7 @@ class CheckVBFusion:
         """
         Plot the relationship between frequency and frequency derivative for a given team.
 
-        Parameters:
+        Parameters
         ----------
         team_name : str
             Name of the team to analyze.
@@ -1493,14 +1493,14 @@ class CheckVBFusion:
         """
         List outlier sources with high SNR for a given team.
 
-        Parameters:
+        Parameters
         ----------
         team_name : str
             Name of the team to analyze.
         threshold : float, optional
             Threshold for identifying outliers (default is 5.0).
 
-        Returns:
+        Returns
         -------
         list
             List of source indices that have SNR greater than the threshold.
@@ -1513,7 +1513,7 @@ class CheckVBFusion:
         """
         Visualize the error ellipses for a team's submission data.
 
-        Parameters:
+        Parameters
         ----------
         team_name : str
             Name of the team to analyze.
@@ -1543,14 +1543,14 @@ class CheckVBFusion:
         """
         Calculate statistics for overlaps between injected and submitted sources for a team.
 
-        Parameters:
+        Parameters
         ----------
         team_name : str
             Name of the team.
         threshold : float, optional
             Minimum overlap threshold to consider (default is 0.9).
 
-        Returns:
+        Returns
         -------
         dict
             Statistics of overlaps including mean, median, and standard deviation.
@@ -1566,7 +1566,7 @@ class CheckVBFusion:
         """
         Plot the distribution of overlaps for a given team.
 
-        Parameters:
+        Parameters
         ----------
         team_name : str
             Name of the team.
@@ -1591,7 +1591,7 @@ class CheckVBFusion:
         """
         Plot the distribution of overlaps for a given team.
 
-        Parameters:
+        Parameters
         ----------
         team_name : str
             Name of the team.
@@ -1615,14 +1615,14 @@ class CheckVBFusion:
         """
         List partial detections for a given team.
 
-        Parameters:
+        Parameters
         ----------
         team_name : str
             Name of the team.
         threshold : float, optional
             Minimum overlap threshold to consider a detection partial (default is 0.9).
 
-        Returns:
+        Returns
         -------
         list
             Indices of sources considered as partial detections.
@@ -1635,14 +1635,14 @@ class CheckVBFusion:
         """
         Generate a sky position plot comparing VGB data and a specific team's submission.
 
-        Parameters:
+        Parameters
         ----------
         team_name : str
             The name of the team whose sky positions will be compared.
         output_file : str
             The file path to save the generated plot.
 
-        Raises:
+        Raises
         ------
         ValueError
             If the team data is not found in the loaded teams.
@@ -1687,7 +1687,7 @@ class CheckVBFusion:
         """
         Generate a plot of amplitude vs frequency for a specific submission.
 
-        Parameters:
+        Parameters
         ----------
         submission : str
             The name of the submission (e.g., 'APC', 'USA', 'ETH', 'AEI', 'GEE').
@@ -1696,7 +1696,7 @@ class CheckVBFusion:
         output_file : str
             The path to save the generated plot.
 
-        Returns:
+        Returns
         -------
         None
         """
@@ -1756,7 +1756,7 @@ class CheckVBFusion:
         """
         Generate a plot of amplitude vs frequency with error ellipses for a specific submission.
 
-        Parameters:
+        Parameters
         ----------
         submission : str
             The name of the submission (e.g., 'APC', 'USA', 'ETH', 'AEI', 'GEE').
@@ -1765,7 +1765,7 @@ class CheckVBFusion:
         output_file : str
             The path to save the generated plot.
 
-        Returns:
+        Returns
         -------
         None
         """
@@ -1829,14 +1829,14 @@ class CheckVBFusion:
         """
         Generate a sky position plot for a given submission.
 
-        Parameters:
+        Parameters
         ----------
         submission : str
             The name of the submission (e.g., 'APC', 'USA', 'ETH', 'AEI', 'GEE').
         output_file : str
             The path to save the generated plot.
 
-        Returns:
+        Returns
         -------
         None
         """
@@ -1886,7 +1886,7 @@ class CheckVBFusion:
         """
         Generate a sky position plot with error ellipses for a given submission.
 
-        Parameters:
+        Parameters
         ----------
         submission : str
             The name of the submission (e.g., 'APC', 'USA', 'ETH', 'AEI', 'GEE').
@@ -1895,7 +1895,7 @@ class CheckVBFusion:
         output_file : str
             The path to save the generated plot.
 
-        Returns:
+        Returns
         -------
         None
         """
@@ -1943,12 +1943,12 @@ class CheckVBFusion:
         """
         Identify missing detections for a given team.
 
-        Parameters:
+        Parameters
         ----------
         team_name : str
             Name of the team.
 
-        Returns:
+        Returns
         -------
         list
             List of missing detection indices.
@@ -1962,12 +1962,12 @@ class CheckVBFusion:
         """
         Analyze missing detections for a team and return relevant statistics.
 
-        Parameters:
+        Parameters
         ----------
         team_name : str
             Name of the team.
 
-        Returns:
+        Returns
         -------
         dict
             Statistics on missing detections including total count and list of missing indices.
@@ -1981,12 +1981,12 @@ class CheckVBFusion:
         """
         Analyze the Signal-to-Noise Ratio (SNR) for a given team.
 
-        Parameters:
+        Parameters
         ----------
         team_name : str
             Name of the team to analyze.
 
-        Returns:
+        Returns
         -------
         dict
             Dictionary containing the mean, median, and standard deviation of SNR.
@@ -2001,7 +2001,7 @@ class CheckVBFusion:
         """
         Generate a detailed report summarizing the team's performance.
 
-        Parameters:
+        Parameters
         ----------
         team_name : str
             Name of the team.
@@ -2033,7 +2033,7 @@ class CheckVBFusion:
         This method visualizes posterior distributions by comparing the parameter sets 
         between two teams or between a team and the reference VGB data.
 
-        Parameters:
+        Parameters
         ----------
         nstd : int
             Number of standard deviations used for filtering the dataset (e.g., 1, 2, or 3).
@@ -2046,11 +2046,11 @@ class CheckVBFusion:
         index_cat_1_2 : int
             Index of the matched VGB pair in the posterior data.
 
-        Returns:
+        Returns
         -------
         None
 
-        Workflow:
+        Workflow
         --------
         1. Retrieve the gravitational wave datasets (`gb1`, `gb2`) for the two teams.
         2. Load the corresponding posterior data file based on the parameter set and teams.
@@ -2058,16 +2058,16 @@ class CheckVBFusion:
         4. Visualize the posterior distributions using `plot_posteriors_VGB`.
         5. Print diagnostic information and open the saved plot directory in Nautilus.
 
-        File Structure:
-        ---------------
+        File Structure
+        --------------
         Posterior data is loaded from the following path:
         `SrcFolder/FusionL3/{nstd}STD/{name1}_{name2}/Data/{save_string}.csv`
 
         The resulting plot is saved to:
         `SrcFolder/FusionL3/{nstd}STD/{name1}_{name2}/MatchPosteriors/{save_string}Nb_{index_cat_1_2}.png`
 
-        Example:
-        --------
+        Example
+        -------
         >>> fusion_checker.ParamsposteriorVGB(2, 'APC', 'VGB', 0, 5)
         This will generate a posterior plot for the first parameter set with APC compared to VGB,
         considering the 2-STD filter and saving the plot for the 6th matched pair.
@@ -2146,7 +2146,7 @@ class CheckVBFusion:
         """
         Compute overlap and scalar error statistics for a given team.
 
-        Parameters:
+        Parameters
         ----------
         team_name : str
             Name of the team.
@@ -2155,7 +2155,7 @@ class CheckVBFusion:
         num_sources : int, optional
             Number of sources to analyze (default is 20).
 
-        Returns:
+        Returns
         -------
         dict
             A dictionary containing overlap and scalar error statistics.
@@ -2185,7 +2185,7 @@ class CheckVBFusion:
         """
         Generate a detailed report for a team's VB evaluation.
 
-        Parameters:
+        Parameters
         ----------
         team_name : str
             Name of the team.
@@ -2206,12 +2206,12 @@ class CheckVBFusion:
         """
         Get the index of a team in the SangriaAnalysis teams list.
 
-        Parameters:
+        Parameters
         ----------
         team_name : str
             Name of the team.
 
-        Returns:
+        Returns
         -------
         int
             Index of the team in the teams list.
@@ -2226,12 +2226,12 @@ class CheckVBFusion:
         """
         Identify missing detections for a given team.
 
-        Parameters:
+        Parameters
         ----------
         team_name : str
             Name of the team.
 
-        Returns:
+        Returns
         -------
         list
             List of missing detection indices.
@@ -2246,7 +2246,7 @@ class CheckVBFusion:
         """
         Check the overlap between two teams' submissions.
 
-        Parameters:
+        Parameters
         ----------
         team1 : str
             Name of the first team.
@@ -2255,7 +2255,7 @@ class CheckVBFusion:
         threshold : float, optional
             Overlap threshold (default is 0.9).
 
-        Returns:
+        Returns
         -------
         list
             List of overlapping sources.

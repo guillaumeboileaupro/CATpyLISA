@@ -2,7 +2,7 @@ Fusion_VGB
 ==========
 
 Introduction and Context
-+++++++++++++++++++++++
+++++++++++++++++++++++++
 
 Purpose and Scope
 +++++++++++++++++
@@ -12,6 +12,7 @@ The main goal of this framework is to compare astrophysical catalogs submitted b
 
 Key Concepts
 ++++++++++++
+
 - **Catalog**: A collection of astrophysical data containing parameters like frequency, amplitude, inclination, and others.
 - **Overlap**: The similarity between entries in two catalogs based on specified parameters (e.g., frequency, amplitude).
 - **Verification Galactic Binaries (VGB)**: A subset of binaries with known physical properties used as benchmarks.
@@ -22,16 +23,19 @@ Workflow Overview
 The framework follows a structured workflow:
 
 - **Input Data**:
+
   - Catalogs submitted by various teams (e.g., APC, USA, ETH).
   - Injected VGB catalog (ground truth).
   
 - **Processing Steps**:
+
   - Load raw catalog data into structured formats.
   - Detect overlaps between team catalogs and the injected VGB catalog.
   - Remove redundant or duplicate entries.
   - Generate visualizations to analyze overlaps and recovery rates.
 
 - **Output Data**:
+
   - Cleaned and merged catalogs saved as CSV files.
   - Visual plots illustrating parameter distributions, recovery rates, and overlaps.
 
@@ -89,21 +93,25 @@ The fusion process includes the following steps:
 
 Catalog Loading
 ---------------
+
 - Raw data is loaded from CSV or NPZ files.
 - Data is formatted into Pandas DataFrames for efficient processing.
 
 Overlap Detection
 -----------------
+
 - The framework compares entries in two catalogs based on predefined parameters.
 - Overlaps are quantified using similarity metrics.
 
 Data Cleaning
 -------------
+
 - Duplicate entries are identified and removed.
 - Cleaned data is saved to ensure consistent results.
 
 Visualization
 -------------
+
 - Scatter plots and histograms are generated to visualize overlaps and recovery rates.
 - Relative errors are plotted to assess discrepancies between catalogs.
 
@@ -115,6 +123,7 @@ __init__
 Initializes the `FusionVGBProcessor` class with working directories and configuration parameters.
 
 - **Parameters**:
+
   - `workdir` (str): Path to the working directory for data storage.
   - `src_folder` (str): Path to the directory containing source data.
   - `fusion_folder` (str): Path for saving fusion results.
@@ -123,6 +132,7 @@ Initializes the `FusionVGBProcessor` class with working directories and configur
   Sets up the environment for catalog processing, overlap detection, and result visualization.
 
 - **Returns**:
+
   - None.
 
 - **Example**:
@@ -136,6 +146,7 @@ load_catalog
 Loads an existing catalog from a CSV file or generates a new one from `GBEval` data.
 
 - **Parameters**:
+
   - `team_name` (str): Name of the team (e.g., "APC", "USA").
   - `gbeval` (GBEval): GBEval object for accessing the team’s data.
   - `filename` (str): Path to the catalog file.
@@ -144,6 +155,7 @@ Loads an existing catalog from a CSV file or generates a new one from `GBEval` d
   Ensures the availability of the team's catalog for further analysis.
 
 - **Returns**:
+
   - `DataFrame`: Loaded or newly generated catalog.
 
 - **Example**:
@@ -158,16 +170,19 @@ process_submission
 Processes a single submission and generates its catalog.
 
 **Parameters**:
+
 - ``gbeval`` (*GBEval*): The GBEval object corresponding to the submission.
 - ``submission_name`` (*str*): The name of the submission to process (e.g., "Gee-moo").
 
 **Returns**:
+
 - ``pd.DataFrame``: A DataFrame containing the processed catalog for the submission.
 
 **Description**:
 This method handles the processing of a single submission. If a precomputed catalog file for the submission exists, it is loaded from disk. Otherwise, the method extracts data from the `GBEval` object, generates a catalog with relevant parameters (e.g., frequency, amplitude, SNR), and saves it as a CSV file for future use.
 
 The processed catalog includes the following fields:
+
 - Frequency
 - Amplitude
 - Frequency Derivative (fdot)
@@ -180,6 +195,7 @@ The processed catalog includes the following fields:
 - Associated errors for each parameter
 
 **Example**:
+
 .. code-block:: python
 
     gbeval = GBEval('Gee-moo', workdir, submitted_noise=True)
@@ -195,10 +211,12 @@ _generate_catalog
 Creates a catalog from raw `GBEval` data with relevant parameters and errors.
 
 - **Parameters**:
+
   - `gbeval` (GBEval): Object containing raw data for a specific team.
   - `team_name` (str): Name of the team.
 
 - **Returns**:
+
   - `list`: List of dictionaries, each representing a catalog entry.
 
 - **Example**:
@@ -212,12 +230,14 @@ _format_catalog_vgb
 Formats raw VGB data into a structured DataFrame.
 
 - **Parameters**:
+
   - `npz_file_vgb` (DataFrame): Raw VGB data.
 
 - **Purpose**:
   Converts raw data into a standardized format for analysis.
 
 - **Returns**:
+
   - `DataFrame`: Formatted VGB catalog.
 
 - **Example**:
@@ -232,12 +252,14 @@ S2forVGB
 Retrieves specific parameters for a given entry in the VGB catalog.
 
 - **Parameters**:
+
   - `index` (int): Index of the desired entry.
 
 - **Purpose**:
   Allows quick access to a specific catalog entry.
 
 - **Returns**:
+
   - `dict`: Dictionary of parameters for the specified entry.
 
 - **Example**:
@@ -252,9 +274,11 @@ latex_from_parameter_name
 Converts a parameter name into its LaTeX representation for plots.
 
 - **Parameters**:
+
   - `params_string` (str): Parameter name.
 
 - **Returns**:
+
   - `str`: LaTeX representation of the parameter.
 
 - **Example**:
@@ -270,6 +294,7 @@ scale_params_error_rel
 Adjusts plot scales for relative error visualizations.
 
 - **Parameters**:
+
   - `params` (str): Parameter name.
 
 - **Purpose**:
@@ -281,21 +306,24 @@ scale_params
 Adjusts plot scales for parameter comparisons.
 
 - **Parameters**:
+
   - `params` (str): Parameter name.
 
 - **Purpose**:
   Normalizes parameter scales for clear comparisons.
 
----
+
 
 find_duplicates
 ---------------
 Identifies duplicate entries in a list.
 
 - **Parameters**:
+
   - `lst` (list): List of values to check.
 
 - **Returns**:
+
   - `dict`: Duplicate values with their indices.
 
 - **Example**:
@@ -304,13 +332,14 @@ Identifies duplicate entries in a list.
       duplicates = fusion_vgb.find_duplicates([1, 2, 2, 3])
       print(duplicates)
 
----
+
 
 delated_multiple
 ----------------
 Removes duplicate entries from a merged catalog.
 
 - **Parameters**:
+
   - `srcload` (str): Path to the catalog file.
   - `levelFusion` (str): Fusion level ("1_2" or "12_3").
 
@@ -322,13 +351,14 @@ Removes duplicate entries from a merged catalog.
 
       fusion_vgb.delated_multiple("path/to/catalog.csv", "1_2")
 
----
+
 
 make_plot_1_2
 -------------
 Generates visual comparisons between two catalogs.
 
 - **Parameters**:
+
   - `srcsave` (str): Directory for saving plots.
   - `catalogue_1` (list): First catalog.
   - `name_1` (str): Name of the first catalog.
@@ -342,12 +372,13 @@ Generates visual comparisons between two catalogs.
 
       fusion_vgb.make_plot_1_2("/path/to/save", cat1, "APC", cat2, "USA", merged_cat, "APC_USA")
 
----
+
 check_overlap
 -------------
 Determines if two parameter intervals overlap.
 
 - **Parameters**:
+
   - `interval1` (tuple): Center and error of the first interval (e.g., `(center1, error1)`).
   - `interval2` (tuple): Center and error of the second interval (e.g., `(center2, error2)`).
 
@@ -355,6 +386,7 @@ Determines if two parameter intervals overlap.
   Used in overlap detection to determine if two entries from different catalogs represent the same source.
 
 - **Returns**:
+
   - `bool`: True if the intervals overlap, False otherwise.
 
 - **Example**:
@@ -369,6 +401,7 @@ compare_catalogs_overlap
 Compares two catalogs and detects overlapping entries based on specified parameters.
 
 - **Parameters**:
+
   - `catalogue_1` (list): First catalog for comparison.
   - `name_1` (str): Name of the first catalog.
   - `gbeval_1` (GBEval): GBEval object containing metadata for the first catalog.
@@ -383,6 +416,7 @@ Compares two catalogs and detects overlapping entries based on specified paramet
   Detects and records overlapping entries in two catalogs, saving the results as a CSV file.
 
 - **Returns**:
+
   - None.
 
 - **Example**:
@@ -399,6 +433,7 @@ compare_catalogs_overlap_Only
 A specialized version of `compare_catalogs_overlap` for comparing VGB catalogs with additional SNR filtering.
 
 - **Parameters**:
+
   - Same as `compare_catalogs_overlap` with an additional:
   - `snrthresh` (float): Minimum Signal-to-Noise Ratio for considering entries.
 
@@ -406,6 +441,7 @@ A specialized version of `compare_catalogs_overlap` for comparing VGB catalogs w
   Filters entries based on SNR before detecting overlaps.
 
 - **Returns**:
+
   - None.
 
 - **Example**:
@@ -421,6 +457,7 @@ generate_vgb_plots
 Generates and saves multiple visualizations for VGB catalog analysis.
 
 - **Parameters**:
+
   - `Nb_binaries_vgb` (ndarray): Array containing the number of binaries detected.
   - `Only_value_vgb` (ndarray): Array of binary counts without SNR threshold.
   - `Only_value_vgb_SNR` (ndarray): Array of binary counts with SNR threshold.
@@ -433,6 +470,7 @@ Generates and saves multiple visualizations for VGB catalog analysis.
   Visualizes recovery rates and overlaps between catalogs.
 
 - **Returns**:
+
   - None.
 
 - **Example**:
@@ -458,19 +496,20 @@ The `main_fusion_vgb.py` script orchestrates the analysis of **Verification Gala
 
 Workflow
 --------
- - Initialization: Sets up the working environment, directories, and the `FusionVGBProcessor` instance.
 
- - Loading Catalogs: Reads team and VGB catalogs from CSV files and formats them into Pandas DataFrames.
+- Initialization: Sets up the working environment, directories, and the `FusionVGBProcessor` instance.
 
- - Overlap Detection: Compares team catalogs against the VGB catalog to detect overlapping entries based on specific parameters.
+- Loading Catalogs: Reads team and VGB catalogs from CSV files and formats them into Pandas DataFrames.
 
- - Data Cleaning: Removes redundant entries from merged results to ensure data consistency.
+- Overlap Detection: Compares team catalogs against the VGB catalog to detect overlapping entries based on specific parameters.
 
- - Visualization: Generates plots to visualize overlaps, parameter distributions, and recovery rates.
+- Data Cleaning: Removes redundant entries from merged results to ensure data consistency.
+
+- Visualization: Generates plots to visualize overlaps, parameter distributions, and recovery rates.
 
 
 Code Walkthrough
-+++++++++++++++
+++++++++++++++++
 
 
 Initialization

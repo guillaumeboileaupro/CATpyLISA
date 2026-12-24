@@ -76,7 +76,7 @@ def download(fn):
     """
     Downloads a file from a predefined URL and extracts it if necessary.
 
-    Parameters:
+    Parameters
     ----------
     fn : str
         The filename or directory where the file will be downloaded.
@@ -103,7 +103,7 @@ def mbhb_data(sangria_fn, team, workdir):
     """
     Loads TDI data and computes MBHB signals for a specific team.
 
-    Parameters:
+    Parameters
     ----------
     sangria_fn : str
         Path to the sangria dataset.
@@ -112,7 +112,7 @@ def mbhb_data(sangria_fn, team, workdir):
     workdir : str
         Working directory for saving results.
 
-    Returns:
+    Returns
     -------
     tuple
         A_data, E_data, and T_data arrays containing TDI data.
@@ -141,12 +141,12 @@ def mbhb_free_data(sangria_fn):
     """
     Removes MBHB signals from TDI data for noise-only analysis.
 
-    Parameters:
+    Parameters
     ----------
     sangria_fn : str
         Path to the sangria dataset.
 
-    Returns:
+    Returns
     -------
     TDI
         Modified TDI object with MBHB signals removed.
@@ -166,7 +166,7 @@ class MBHBEval:
     """
     Class to evaluate MBHB signals from submitted and reference catalogs.
 
-    Attributes:
+    Attributes
     ----------
     team : str
         Team name.
@@ -186,7 +186,7 @@ class MBHBEval:
         """
         Initializes the evaluation object for a specific team and dataset.
 
-        Parameters:
+        Parameters
         ----------
         team : str
             Team name.
@@ -247,7 +247,7 @@ class MBHBEval:
         """
         Returns the column mappings (dname) for the team's data format.
 
-        Returns:
+        Returns
         -------
         dict
             Mapping of column names to standardized names.
@@ -485,14 +485,14 @@ class MBHBEval:
         """
         Returns the probability density function (PDF) for a source.
 
-        Parameters:
+        Parameters
         ----------
         i_sub : int, optional
             Submission index.
         full_chain : bool, optional
             Whether to return the full PDF chain (default is False).
 
-        Returns:
+        Returns
         -------
         DataFrame
             PDF of the selected source.
@@ -616,12 +616,12 @@ class MBHBEval:
         """
         Loads a submission catalog or other associated data.
 
-        Parameters:
+        Parameters
         ----------
         what : str
             Type of data to load (e.g., 'catalog').
 
-        Returns:
+        Returns
         -------
         DataFrame or recarray
             Loaded submission data.
@@ -902,7 +902,7 @@ class MBHBEval:
         Converts key parameters from the injection catalog into a standardized format 
         including renaming columns and adjusting units where necessary.
 
-        Returns:
+        Returns
         -------
         np.recarray
             A structured array containing injection data with standardized column names.
@@ -935,7 +935,7 @@ class MBHBEval:
         including renaming columns and adjusting units where necessary. Posterior chains 
         are used to compute Std_XXX columns if available.
     
-        Returns:
+        Returns
         -------
         np.recarray
             A structured array containing injection data with standardized column names.
@@ -979,7 +979,7 @@ class MBHBEval:
         Standardizes the column names and units for the submission catalog 
         based on the team conventions.
 
-        Returns:
+        Returns
         -------
         np.recarray
             A structured array containing submission data with standardized column names.
@@ -1159,12 +1159,12 @@ class MBHBEval:
         """
         Loads the noise model from the submitted data or default settings.
 
-        Parameters:
+        Parameters
         ----------
         submitted_noise : bool, optional
             Whether to use the submitted noise data (default is False).
 
-        Returns:
+        Returns
         -------
         callable
             Noise model function.
@@ -1240,12 +1240,12 @@ class MBHBEval:
         """
         Loads the injection catalog from the sangria dataset.
 
-        Parameters:
+        Parameters
         ----------
         sangria_fn : str
             Path to the sangria dataset.
 
-        Returns:
+        Returns
         -------
         DataFrame
             Injection catalog.
@@ -1262,14 +1262,14 @@ class MBHBEval:
         """
         Computes the signal-to-noise ratio (SNR) for a source.
 
-        Parameters:
+        Parameters
         ----------
         s : dict
             Source parameters.
         oversample : int, optional
             Oversampling factor (default is 2).
 
-        Returns:
+        Returns
         -------
         float
             Computed SNR.
@@ -1294,12 +1294,12 @@ class MBHBEval:
         any matches between the catalogs. This allows the workspace to be 
         restored or shared later.
 
-        Parameters:
+        Parameters
         ----------
         None
 
-        Saves:
-        -------
+        Saves
+        -----
         A pickle file containing:
         - noise : callable
             Noise model function.
@@ -1322,7 +1322,7 @@ class MBHBEval:
         """
         Retrieves the MBHB parameters for a given submission or injection source.
 
-        Parameters:
+        Parameters
         ----------
         i_sub : int
             Index of the source in the catalog.
@@ -1330,7 +1330,7 @@ class MBHBEval:
             If True, retrieves parameters from the injection catalog; 
             otherwise, from the submission catalog (default is False).
 
-        Returns:
+        Returns
         -------
         dict
             A dictionary containing the source parameters (e.g., mass, spins, distance).
@@ -1439,12 +1439,12 @@ class MBHBEval:
         Computes additional parameters such as the chirp mass (`Mchirp`) and mass ratio (`q`) 
         for a source in the submission catalog.
 
-        Parameters:
+        Parameters
         ----------
         i_sub : int
             Index of the source in the submission catalog.
 
-        Returns:
+        Returns
         -------
         dict
             A dictionary containing the original and derived parameters of the source.
@@ -1470,7 +1470,7 @@ class MBHBEval:
         """
         Computes the overlap between two sources weighted by the noise model.
 
-        Parameters:
+        Parameters
         ----------
         s1, s2 : dict
             Source parameters for the two sources to compare.
@@ -1481,12 +1481,12 @@ class MBHBEval:
         returnAE : bool, optional
             If True, returns the TDI A and E data for both sources (default is False).
 
-        Returns:
+        Returns
         -------
         float
             Overlap value between the two sources.
 
-        Optional:
+        Optional
         --------
         tuple
             If `returnAE` is True, also returns the TDI A and E data for both sources.
@@ -1561,7 +1561,7 @@ class MBHBEval:
         """
         Computes the scaled error between two sources, weighted by the noise.
 
-        Parameters:
+        Parameters
         ----------
         s1, s2 : dict
             Source parameters for the two sources to compare.
@@ -1572,12 +1572,12 @@ class MBHBEval:
         returnAE : bool, optional
             If True, returns the TDI A and E data for both sources (default is False).
 
-        Returns:
+        Returns
         -------
         float
             Scaled error value between the two sources.
 
-        Optional:
+        Optional
         --------
         tuple
             If `returnAE` is True, also returns the TDI A and E data for both sources.
@@ -1610,14 +1610,14 @@ class MBHBEval:
         """
         Matches the submission catalog with the injection catalog based on overlap thresholds.
 
-        Parameters:
+        Parameters
         ----------
         thresh : float, optional
             Minimum overlap value to consider a match (default is 0.1).
         oversample : int, optional
             Oversampling factor for frequency-domain calculations (default is 2).
 
-        Returns:
+        Returns
         -------
         dict
             A dictionary where each key corresponds to an injection source index,
@@ -1643,14 +1643,14 @@ class MBHBEval:
         """
         Retrieves the TDI A and E data for a given source.
 
-        Parameters:
+        Parameters
         ----------
         i_s : int
             Index of the source in the catalog.
         oversample : int, optional
             Oversampling factor for frequency-domain calculations (default is 2).
 
-        Returns:
+        Returns
         -------
         tuple
             TDI A and E data for the given source.
@@ -1665,14 +1665,14 @@ class MBHBEval:
         """
         Computes the signal-to-noise ratio (SNR) for a given source.
 
-        Parameters:
+        Parameters
         ----------
         s : dict
             Source parameters for SNR computation.
         oversample : int, optional
             Oversampling factor for frequency-domain calculations (default is 2).
 
-        Returns:
+        Returns
         -------
         float
             The computed SNR value for the given source.
@@ -1692,11 +1692,11 @@ class MBHBEval:
 
         Computes the SNR for all sources in the submission catalog and appends it as a new column.
 
-        Parameters:
+        Parameters
         ----------
         None
 
-        Modifies:
+        Modifies
         --------
         self.sub_cat : DataFrame
             Adds a column `snr` containing the SNR values for each source.
@@ -1717,11 +1717,11 @@ class MBHBEval:
 
 
     
-        Parameters:
+        Parameters
         ----------
         None
     
-        Modifies:
+        Modifies
         --------
         self.sub_cat : recarray
             Adds a field 'snr' containing the SNR values for each source.
@@ -1742,12 +1742,12 @@ class MBHBEval:
         Identifies sources in the submission catalog with multiple matches 
         below a specified overlap threshold.
 
-        Parameters:
+        Parameters
         ----------
         thresh : float, optional
             Overlap threshold to identify low matches (default is 0.9).
 
-        Returns:
+        Returns
         -------
         dict
             A dictionary where each key is a submission index with low matches, 
@@ -1768,7 +1768,7 @@ class MBHBEval:
         Compares the submission catalog with the matches and identifies sources 
         in the submission catalog that do not match any injection source.
 
-        Returns:
+        Returns
         -------
         DataFrame
             Subset of the submission catalog containing spurious detections.
@@ -1785,7 +1785,7 @@ class MBHBEval:
 
         Partially detected sources are those with an overlap below the threshold.
 
-        Parameters:
+        Parameters
         ----------
         thresh : float, optional
             Overlap threshold to classify partial detections (default is 0.9).
@@ -1793,7 +1793,7 @@ class MBHBEval:
             If True, returns partial detections from the injection catalog; 
             otherwise, from the submission catalog (default is True).
 
-        Returns:
+        Returns
         -------
         DataFrame
             Partial detections from the selected catalog.
@@ -1815,7 +1815,7 @@ class MBHBEval:
         """
         Retrieves the maximum overlap for each source in the injection catalog.
 
-        Returns:
+        Returns
         -------
         list
             A list where each element corresponds to the maximum overlap value for a source.
@@ -1829,7 +1829,7 @@ class MBHBEval:
 
         True detections are sources with an overlap above the specified threshold.
 
-        Parameters:
+        Parameters
         ----------
         thresh : float, optional
             Overlap threshold to classify true detections (default is 0.9).
@@ -1837,7 +1837,7 @@ class MBHBEval:
             If True, returns true detections from the injection catalog; 
             otherwise, from the submission catalog (default is True).
 
-        Returns:
+        Returns
         -------
         DataFrame
             True detections from the selected catalog.
@@ -1856,14 +1856,14 @@ class MBHBEval:
 
         The best match is the source with the highest overlap above the specified threshold.
 
-        Parameters:
+        Parameters
         ----------
         thresh : float, optional
             Overlap threshold to consider a match (default is 0.9).
         return_index : bool, optional
             If True, also returns the indices of the matched sources (default is False).
 
-        Returns:
+        Returns
         -------
         tuple
             Two DataFrames containing the matched submission and injection sources.
@@ -1887,12 +1887,12 @@ class MBHBEval:
 
         Removes duplicate matches to ensure that each source is only matched once.
 
-        Parameters:
+        Parameters
         ----------
         thresh : float, optional
             Overlap threshold to consider a match (default is 0.9).
 
-        Returns:
+        Returns
         -------
         tuple
             Two DataFrames containing the matched injection and submission sources.
@@ -1912,11 +1912,11 @@ class MBHBEval:
         Checks for a saved workspace file and loads its contents into the object's attributes. 
         If no saved workspace is found, it computes matches and saves the workspace.
 
-        Parameters:
+        Parameters
         ----------
         None
 
-        Modifies:
+        Modifies
         --------
         self.match : dict
             Matches between injection and submission catalogs.

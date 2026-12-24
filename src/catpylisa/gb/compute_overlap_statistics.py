@@ -35,7 +35,7 @@ class OverlapEvaluator:
         """
         Initializes the OverlapEvaluator for a specific team.
 
-        Parameters:
+        Parameters
         ----------
         team_name : str
             Name of the team (e.g., "Gee-moo").
@@ -68,12 +68,12 @@ class OverlapEvaluator:
         """
         Convert injection data to a standardized dictionary format.
 
-        Parameters:
+        Parameters
         ----------
         Inj : dict
             Dictionary containing injection parameters.
 
-        Returns:
+        Returns
         -------
         dict
             Standardized dictionary with relevant parameters.
@@ -93,12 +93,12 @@ class OverlapEvaluator:
         """
         Convert submission data to a standardized dictionary format.
 
-        Parameters:
+        Parameters
         ----------
         Sub : dict
             Dictionary containing submission parameters.
 
-        Returns:
+        Returns
         -------
         dict
             Standardized dictionary with relevant parameters.
@@ -117,12 +117,12 @@ class OverlapEvaluator:
         """
         Convert submission data for USA team with computed SNR.
 
-        Parameters:
+        Parameters
         ----------
         Sub : dict
             Dictionary containing submission parameters.
 
-        Returns:
+        Returns
         -------
         dict
             Standardized dictionary with computed SNR.
@@ -142,14 +142,14 @@ class OverlapEvaluator:
         """
         Convert posterior data to a standardized dictionary format.
 
-        Parameters:
+        Parameters
         ----------
         Post : np.ndarray
             Array containing posterior samples.
         index : int
             Index of the sample to extract.
 
-        Returns:
+        Returns
         -------
         dict
             Standardized dictionary with relevant parameters.
@@ -168,12 +168,12 @@ class OverlapEvaluator:
         """
         Compute the effective sample size (ESS) for each parameter in the PDF.
 
-        Parameters:
+        Parameters
         ----------
         pdf : np.ndarray
             PDF of the posterior samples.
 
-        Returns:
+        Returns
         -------
         dict
             Effective sample size (ESS) for each parameter.
@@ -187,12 +187,12 @@ class OverlapEvaluator:
         """
         Converts data from the injection catalog to a standardized dictionary format.
 
-        Parameters:
+        Parameters
         ----------
         index : int
             Index of the source in the injection catalog.
 
-        Returns:
+        Returns
         -------
         dict
             Dictionary containing the source parameters in a standardized format.
@@ -212,14 +212,14 @@ class OverlapEvaluator:
         """
         Converts data from the submission catalog to a standardized dictionary format.
 
-        Parameters:
+        Parameters
         ----------
         Cat : pd.DataFrame
             DataFrame containing the catalog of submission sources.
         index : int
             Index of the source in the catalog.
 
-        Returns:
+        Returns
         -------
         dict
             Dictionary containing the source parameters in a standardized format.
@@ -241,7 +241,7 @@ class OverlapEvaluator:
         """
         Compute overlaps, scalar errors, and statistics for a single source.
 
-        Parameters:
+        Parameters
         ----------
         sub : np.ndarray
             Submission catalog.
@@ -251,7 +251,7 @@ class OverlapEvaluator:
         source_idx : int, optional
             Index of the specific source to analyze.
 
-        Returns:
+        Returns
         -------
         dict
             Dictionary containing computed overlap and scalar error statistics.
@@ -329,7 +329,7 @@ class OverlapEvaluator:
         """
         Generate corner plots for posterior distributions of specific parameters.
 
-        Parameters:
+        Parameters
         ----------
         inj : np.ndarray
             Injection catalog.
@@ -342,7 +342,7 @@ class OverlapEvaluator:
         output_dir : str
             Directory to save the plots.
 
-        Returns:
+        Returns
         -------
         None
         """
@@ -400,12 +400,12 @@ class OverlapEvaluator:
         """
         Converts source parameters into a standardized dictionary format.
 
-        Parameters:
+        Parameters
         ----------
         source : dict
             Source parameters.
 
-        Returns:
+        Returns
         -------
         dict
             A dictionary with standardized keys for use with GBEval.
@@ -426,12 +426,12 @@ class OverlapEvaluator:
         """
         Get the predefined color for a specific team.
 
-        Parameters:
+        Parameters
         ----------
         team_name : str
             Name of the team (e.g., "APC", "USA", "ETH", "AEI", "GEE").
 
-        Returns:
+        Returns
         -------
         str
             Hexadecimal color code associated with the team.
@@ -450,12 +450,12 @@ class OverlapEvaluator:
         """
         Get the predefined color for a specific injection type.
 
-        Parameters:
+        Parameters
         ----------
         team_name : str
             Name of the injection type (e.g., "VGB", "IGB", "DGB").
 
-        Returns:
+        Returns
         -------
         str
             Hexadecimal color code associated with the injection type.
@@ -471,7 +471,7 @@ class OverlapEvaluator:
         """
         Processes a single PDF and computes overlap and scalar error statistics.
 
-        Parameters:
+        Parameters
         ----------
         inj : dict
             Injection source parameters for Galactic Binaries.
@@ -480,7 +480,7 @@ class OverlapEvaluator:
         pdf : np.ndarray
             PDF samples for the submission source.
 
-        Returns:
+        Returns
         -------
         tuple
             Two dictionaries containing overlap and scalar error statistics:
@@ -519,12 +519,12 @@ class OverlapEvaluator:
         """
         Converts source parameters into a standardized dictionary format for Galactic Binaries.
 
-        Parameters:
+        Parameters
         ----------
         source : dict
             Source parameters.
 
-        Returns:
+        Returns
         -------
         dict
             A dictionary with standardized keys for use with GBEval.
@@ -544,14 +544,14 @@ class OverlapEvaluator:
         """
         Generates and saves plots for overlap and scalar error statistics.
 
-        Parameters:
+        Parameters
         ----------
         stats : dict
             A dictionary containing overlap and scalar error statistics.
         output_dir : str
             Directory to save the plots.
 
-        Returns:
+        Returns
         -------
         None
         """
@@ -572,7 +572,7 @@ class OverlapEvaluator:
         """
         Generate detailed plots for overlaps and scalar errors for a specific source.
 
-        Parameters:
+        Parameters
         ----------
         stats : dict
             A dictionary containing overlap and scalar error statistics.
@@ -587,7 +587,7 @@ class OverlapEvaluator:
         team2 : str
             Name of the second team (e.g., "ETH").
 
-        Returns:
+        Returns
         -------
         None
         """
@@ -654,7 +654,7 @@ class OverlapEvaluator:
         """
         Generate detailed plots for overlaps and scalar errors for a specific source in a single team.
 
-        Parameters:
+        Parameters
         ----------
         stats : dict
             Dictionary containing overlap and scalar error statistics.
@@ -669,7 +669,7 @@ class OverlapEvaluator:
         output_dir : str
             Directory to save the plots.
 
-        Returns:
+        Returns
         -------
         None
         """
@@ -740,7 +740,7 @@ class OverlapEvaluator:
         """
         Generate detailed plots for overlaps and scalar errors for a specific source, comparing two teams.
 
-        Parameters:
+        Parameters
         ----------
         stats : dict
             Dictionary containing overlap and scalar error statistics.
@@ -755,7 +755,7 @@ class OverlapEvaluator:
         team2 : str
             Name of the second team (e.g., "ETH").
 
-        Returns:
+        Returns
         -------
         None
         """

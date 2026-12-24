@@ -37,12 +37,12 @@ def get_full_name(abbreviation):
     """
     Retrieve the full submission name given its 3-letter abbreviation.
 
-    Parameters:
+    Parameters
     ----------
     abbreviation : str
         Abbreviation of the team (e.g., "APC", "USA").
 
-    Returns:
+    Returns
     -------
     str
         Full submission name (e.g., "apc-l2it") if the abbreviation exists;
@@ -55,7 +55,7 @@ class SkyMap:
         """
         Initializes the SkyMap for a specific team.
 
-        Parameters:
+        Parameters
         ----------
         team_name : str
             Name of the team.
@@ -77,7 +77,7 @@ class SkyMap:
         """
         Computes the current galactocentric position of the Sun.
 
-        Returns:
+        Returns
         -------
         dict
             Dictionary containing X, Y, Z coordinates in kpc.
@@ -94,7 +94,7 @@ class SkyMap:
         """
         Retrieve the colors associated with each submission using predefined mapping.
 
-        Returns:
+        Returns
         -------
         dict
             Dictionary where keys are full submission names and values are their associated colors.
@@ -106,7 +106,7 @@ class SkyMap:
         """
         Retrieve the colors associated with each injection using predefined mapping.
 
-        Returns:
+        Returns
         -------
         dict
             Dictionary where keys are full injection type names and values are their associated colors.
@@ -127,7 +127,7 @@ class SkyMap:
         - The full injection data for the IGB team.
         - The data from the DGB catalog in a specific HDF5 file.
 
-        Returns:
+        Returns
         -------
         tuple
             A tuple containing:
@@ -185,12 +185,12 @@ class SkyMap:
         """
         Processes the data for a specific submission and includes both submissions and injections.
 
-        Parameters:
+        Parameters
         ----------
         submission_name : str
             Name of the submission.
 
-        Returns:
+        Returns
         -------
         dict
             Contains:
@@ -228,7 +228,7 @@ class SkyMap:
         """
         Converts ecliptic coordinates to galactic cartesian coordinates.
 
-        Parameters:
+        Parameters
         ----------
         ecl_lon_rad : numpy.ndarray
             Longitude in radians (in ecliptic coordinates).
@@ -237,7 +237,7 @@ class SkyMap:
         distance_m : numpy.ndarray
             Distance in meters.
 
-        Returns:
+        Returns
         -------
         tuple
             Galactic X, Y, Z coordinates in kiloparsecs (kpc).
@@ -258,14 +258,14 @@ class SkyMap:
         """
         Calculates the chirp mass.
 
-        Parameters:
+        Parameters
         ----------
         f : numpy.ndarray
             Frequency.
         fdot : numpy.ndarray
             Derivative of the frequency.
 
-        Returns:
+        Returns
         -------
         numpy.ndarray
             Chirp mass in kg.
@@ -277,7 +277,7 @@ class SkyMap:
         """
         Calculates the luminosity distance.
 
-        Parameters:
+        Parameters
         ----------
         Mc : numpy.ndarray
             Chirp mass.
@@ -286,7 +286,7 @@ class SkyMap:
         A : numpy.ndarray
             Amplitude.
 
-        Returns:
+        Returns
         -------
         numpy.ndarray
             Luminosity distance in meters.
@@ -297,7 +297,7 @@ class SkyMap:
         """
         Generates XY scatter plots with the predefined colors for each team.
 
-        Parameters:
+        Parameters
         ----------
         datasets : dict
             Dictionary containing datasets to plot, with team names as keys.
@@ -327,7 +327,7 @@ class SkyMap:
         """
         Generates XZ scatter plots with the predefined colors for each team.
 
-        Parameters:
+        Parameters
         ----------
         datasets : dict
             Dictionary containing datasets to plot, with team names as keys.
@@ -357,7 +357,7 @@ class SkyMap:
         """
         Generates YZ scatter plots with the predefined colors for each team.
 
-        Parameters:
+        Parameters
         ----------
         datasets : dict
             Dictionary containing datasets to plot, with team names as keys.
@@ -387,14 +387,14 @@ class SkyMap:
         """
         Generates histogram plots for XY coordinates.
 
-        Parameters:
+        Parameters
         ----------
         datasets : dict
             Dictionary containing datasets with X, Y, Z coordinates. Keys are team names.
         output_file_prefix : str
             Prefix for saving the histogram figures.
 
-        Returns:
+        Returns
         -------
         None
             Saves the generated histograms to files with the given prefix.
@@ -444,14 +444,14 @@ class SkyMap:
         """
         Generates histogram plots for XZ coordinates.
 
-        Parameters:
+        Parameters
         ----------
         datasets : dict
             Dictionary containing datasets with X, Y, Z coordinates. Keys are team names.
         output_file_prefix : str
             Prefix for saving the histogram figures.
 
-        Returns:
+        Returns
         -------
         None
             Saves the generated histograms to files with the given prefix.
@@ -502,14 +502,14 @@ class SkyMap:
         """
         Generates histogram plots for YZ coordinates.
 
-        Parameters:
+        Parameters
         ----------
         datasets : dict
             Dictionary containing datasets with X, Y, Z coordinates. Keys are team names.
         output_file_prefix : str
             Prefix for saving the histogram figures.
 
-        Returns:
+        Returns
         -------
         None
             Saves the generated histograms to files with the given prefix.
@@ -559,7 +559,7 @@ class SkyMap:
         """
         Generates scatter plots for XY coordinates of submissions, adjusting subplot size based on the number of submissions.
 
-        Parameters:
+        Parameters
         ----------
         datasets_sub : dict
             Dictionary containing datasets for submissions with X, Y, Z coordinates.
@@ -593,7 +593,7 @@ class SkyMap:
         """
         Generates scatter plots for XZ coordinates of submissions, adjusting subplot size based on the number of submissions.
 
-        Parameters:
+        Parameters
         ----------
         datasets_sub : dict
             Dictionary containing datasets for submissions with X, Y, Z coordinates.
@@ -627,7 +627,7 @@ class SkyMap:
         """
         Generates scatter plots for YZ coordinates of submissions, adjusting subplot size based on the number of submissions.
 
-        Parameters:
+        Parameters
         ----------
         datasets_sub : dict
             Dictionary containing datasets for submissions with X, Y, Z coordinates.
@@ -661,7 +661,7 @@ class SkyMap:
         """
         Generates a scatter plot for XY coordinates of injection data.
 
-        Parameters:
+        Parameters
         ----------
         datasets_inj : dict
             Dictionary containing datasets to plot, with injection names as keys.
@@ -692,7 +692,7 @@ class SkyMap:
         """
         Generates a scatter plot for XZ coordinates of injection data.
 
-        Parameters:
+        Parameters
         ----------
         datasets_inj : dict
             Dictionary containing datasets to plot, with injection names as keys.
@@ -723,7 +723,7 @@ class SkyMap:
         """
         Generates a scatter plot for YZ coordinates of injection data.
 
-        Parameters:
+        Parameters
         ----------
         datasets_inj : dict
             Dictionary containing datasets to plot, with injection names as keys.
@@ -754,14 +754,14 @@ class SkyMap:
         """
         Generates histogram plots for XY coordinates for injections.
 
-        Parameters:
+        Parameters
         ----------
         datasets_inj : dict
             Dictionary containing datasets to plot, with injection names as keys.
         output_file_prefix : str
             Prefix for saving the histogram figures.
 
-        Returns:
+        Returns
         -------
         None
             Saves the generated histograms to files with the given prefix.
@@ -802,14 +802,14 @@ class SkyMap:
         """
         Generates histogram plots for XZ coordinates for injections.
 
-        Parameters:
+        Parameters
         ----------
         datasets_inj : dict
             Dictionary containing datasets to plot, with injection names as keys.
         output_file_prefix : str
             Prefix for saving the histogram figures.
 
-        Returns:
+        Returns
         -------
         None
             Saves the generated histograms to files with the given prefix.
@@ -850,14 +850,14 @@ class SkyMap:
         """
         Generates histogram plots for YZ coordinates for injections.
 
-        Parameters:
+        Parameters
         ----------
         datasets_inj : dict
             Dictionary containing datasets to plot, with injection names as keys.
         output_file_prefix : str
             Prefix for saving the histogram figures.
 
-        Returns:
+        Returns
         -------
         None
             Saves the generated histograms to files with the given prefix.
