@@ -6,8 +6,8 @@ Date: 2026-12-24. Assessed revision: local `main` after the CAT-18 merge
 ## Verdict: not ready to publish
 
 The engineering work is complete and verified: CAT-05 to CAT-18 are done with
-evidence. **Five blockers remain, all of them decisions or actions for the
-owner.** Until they are closed, the repository stays private and CAT-20
+evidence. **Four blockers remain (B1, B2, B3, B5), all of them decisions or actions
+for the owner; B4 was closed by the first green CI run on GitHub.** Until they are closed, the repository stays private and CAT-20
 (visibility) must not start.
 
 | # | Blocker | Item | Who | How to close |
@@ -15,7 +15,7 @@ owner.** Until they are closed, the repository stays private and CAT-20
 | B1 | A probable GitLab personal access token, in a commented line of the old `install_catpylisa.sh`, is in 11 commits already on the private GitHub remote | CAT-02 | Owner | Revoke it on gitlab.in2p3.fr, or confirm it has expired, and record the date here |
 | B2 | The secret-scan findings have not been reviewed by the owner. Personal paths, e-mail addresses and a TREX user name remain in the **history** | CAT-02 | Owner | Review `audit-cat-01-04.md`. Publishing a fresh repository (B5) leaves the history behind; confirm that choice |
 | B3 | Redistribution rights are unknown for: `docs/LISAOCAtpy_description.pdf`; `GalacticBinaries/results/**` (48 `.npy`, 68 `.png`); `Toymodel_prior/**`; `MassiveBinariesBlackHoles/df_sources_index_4_APC_AEI.npy` (an index shared between two institutes); the notebook *sources*, which name team submissions | CAT-03 | Owner | For each item: confirm the rights, or exclude it from the public repository. The CAT-12 synthetic data replace nothing here; these are results, not inputs |
-| B4 | CI has never run on GitHub. "Green tests" is accepted on GitHub runners only; every job was replayed locally | CAT-15 | Owner (push) | Push `main`, or create the public repository (B5), and attach the first green run to this report |
+| B4 | ~~CI has never run on GitHub~~ **Closed 2026-12-24**: first all-green run on `8fd8d0b`, https://github.com/guillaumeboileaupro/CATpyLISA/actions/runs/51566135507: lint, tests 3.10 and 3.11, build and installed distribution, strict docs, dependency audit, secret scan. A first run failed only at the artifact upload (account storage quota full); the installed checks now run in the build job | CAT-15 | — | Done. Re-run on the fresh public repository (B5) |
 | B5 | The public repository does not exist yet. Decision recorded on 2026-12-23: publish a **fresh, clean repository** | CAT-20 input | Owner | Follow the procedure below, then CAT-20 |
 
 ## Status of every item
@@ -36,7 +36,7 @@ owner.** Until they are closed, the repository stays private and CAT-20
 | CAT-12 | Synthetic catalogues | **Done** | `catpylisa.synthetic` and `catpylisa synthetic`; units and seeds; 7 tests |
 | CAT-13 | Notebooks | **Done, partly** | 248 MB of outputs removed, sources unchanged, cleaner in CI. Running the notebooks end to end needs the real data (B3) |
 | CAT-14 | Methods documentation | **Done** | `methods.rst`: formulas from code, units, assumptions, 9 references |
-| CAT-15 | CI and security checks | **Open: B4** | Workflow: lint, tests 3.10/3.11, build, installed distribution, strict docs, pip-audit, gitleaks. SHA-pinned actions, read-only token. Replayed locally green |
+| CAT-15 | CI and security checks | **Done** (green on GitHub, B4) | Workflow: lint, tests 3.10/3.11, build, installed distribution, strict docs, pip-audit, gitleaks. SHA-pinned actions, read-only token. Replayed locally green |
 | CAT-16 | Branding | **Done, partly** | Approved logo in README and docs; badges tested against `pyproject.toml`. Banner and icon are proposals awaiting approval (not blocking) |
 | CAT-17 | Sphinx | **Done** | `-W` build: 0 warnings on Sphinx 8.1.3 and 9.0.4, down from 155 |
 | CAT-18 | Distribution | **Done** | Wheel (3.11) and sdist (3.10) in fresh venvs; full suite against the installed package: 71 passed |
