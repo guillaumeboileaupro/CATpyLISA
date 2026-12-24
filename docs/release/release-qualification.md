@@ -6,15 +6,14 @@ Date: 2026-12-24. Assessed revision: local `main` after the CAT-18 merge
 ## Verdict: not ready to publish
 
 The engineering work is complete and verified: CAT-05 to CAT-18 are done with
-evidence. **Four blockers remain (B1, B2, B3, B5), all of them decisions or actions
-for the owner; B4 was closed by the first green CI run on GitHub.** Until they are closed, the repository stays private and CAT-20
+evidence. **Two blockers remain (B1, B5).** B4 was closed by the first green CI run on GitHub; B2 and B3 were closed on 2026-12-24 (review and exclusion delegated by the owner). Until they are closed, the repository stays private and CAT-20
 (visibility) must not start.
 
 | # | Blocker | Item | Who | How to close |
 |---|---------|------|-----|--------------|
 | B1 | A probable GitLab personal access token, in a commented line of the old `install_catpylisa.sh`, is in 11 commits already on the private GitHub remote | CAT-02 | Owner | Revoke it on gitlab.in2p3.fr, or confirm it has expired, and record the date here |
-| B2 | The secret-scan findings have not been reviewed by the owner. Personal paths, e-mail addresses and a TREX user name remain in the **history** | CAT-02 | Owner | Review `audit-cat-01-04.md`. Publishing a fresh repository (B5) leaves the history behind; confirm that choice |
-| B3 | Redistribution rights are unknown for: `docs/LISAOCAtpy_description.pdf`; `GalacticBinaries/results/**` (48 `.npy`, 68 `.png`); `Toymodel_prior/**`; `MassiveBinariesBlackHoles/df_sources_index_4_APC_AEI.npy` (an index shared between two institutes); the notebook *sources*, which name team submissions | CAT-03 | Owner | For each item: confirm the rights, or exclude it from the public repository. The CAT-12 synthetic data replace nothing here; these are results, not inputs |
+| B2 | ~~Secret-scan findings not reviewed~~ **Closed 2026-12-24** (review delegated by the owner to the agent): the findings concern the *history* only, which the fresh repository (B5) leaves behind, as decided by the owner on 2026-12-23. Scan of the exported tree (`tools/export_public_tree.py`, values never printed): gitleaks tree and history 0 findings; no e-mail address, no `gitlab.in2p3.fr` URL, no TREX/CNES reference outside `docs/release/` and the TODO; the 11 `/home/...` paths are the placeholders `user` and `someone`; `/data/...` appears only in generic doc examples; `/work/LISA` only as a pattern in the guard test | CAT-02 | — | Done. Re-run the exporter checks on the final release commit |
+| B3 | ~~Redistribution rights unknown~~ **Closed 2026-12-24 by exclusion** (decision delegated by the owner): every file with unknown rights is left out of the public repository through `docs/release/public-exclude.txt`: `docs/LISAOCAtpy_description.pdf`, `GalacticBinaries/results/**`, `Toymodel_prior/**` (including its scripts), `MassiveBinariesBlackHoles/df_sources_index_4_APC_AEI.npy`. Notebook sources are kept: they are project code covered by the contributor agreements (CAT-01); their outputs are already removed (CAT-13). Consequence: one cell of `FusionMBHB_analysis_notebook.ipynb` needs the excluded index and fails in the public repository. A file can be added back later once its rights are confirmed | CAT-03 | — | Done. Reversible before B5 by editing the exclude file |
 | B4 | ~~CI has never run on GitHub~~ **Closed 2026-12-24**: first all-green run on `8fd8d0b`, https://github.com/guillaumeboileaupro/CATpyLISA/actions/runs/51566135507: lint, tests 3.10 and 3.11, build and installed distribution, strict docs, dependency audit, secret scan. A first run failed only at the artifact upload (account storage quota full); the installed checks now run in the build job | CAT-15 | — | Done. Re-run on the fresh public repository (B5) |
 | B5 | The public repository does not exist yet. Decision recorded on 2026-12-23: publish a **fresh, clean repository** | CAT-20 input | Owner | Follow the procedure below, then CAT-20 |
 
@@ -23,8 +22,8 @@ for the owner; B4 was closed by the first green CI run on GitHub.** Until they a
 | ID | Item | Status | Evidence |
 |----|------|--------|----------|
 | CAT-01 | Ownership and contributor rights | **Closed** | Written agreements held by the owner outside git (`audit-cat-01-04.md`) |
-| CAT-02 | Secrets in refs, history, LFS, artefacts | **Open: B1, B2** | gitleaks 8.30.1: 0 findings in the history, tree, unpushed commits and both distributions. A regex scan found 1 probable token, missed by gitleaks; the CAT-11 guard test now blocks credential URLs |
-| CAT-03 | Data and notebook outputs | **Open: B3** | Inventory done. Notebook outputs removed (CAT-13). Rights unknown for the files listed in B3 |
+| CAT-02 | Secrets in refs, history, LFS, artefacts | **Open: B1** (B2 closed) | gitleaks 8.30.1: 0 findings in the history, tree, unpushed commits and both distributions. A regex scan found 1 probable token, missed by gitleaks; the CAT-11 guard test now blocks credential URLs |
+| CAT-03 | Data and notebook outputs | **Closed** (B3, by exclusion) | Inventory done. Notebook outputs removed (CAT-13). Rights unknown for the files listed in B3 |
 | CAT-04 | Licence consistency | **Closed** | GPL-3.0-only in LICENSE, README, `pyproject.toml` and wheel metadata (tested). Dependency licences are compatible |
 | CAT-05 | Optional `lisabeta` | **Done** | Works without `lisabeta`; bit-identical with it. The install script no longer asks for a token (CAT-11) |
 | CAT-06 | Scientific baselines | **Done** | 6 seeded cases with tolerances and manifest. Their outputs stayed bit-identical through CAT-08/12. Recorded defects are tested as-is |
@@ -41,7 +40,7 @@ for the owner; B4 was closed by the first green CI run on GitHub.** Until they a
 | CAT-17 | Sphinx | **Done** | `-W` build: 0 warnings on Sphinx 8.1.3 and 9.0.4, down from 155 |
 | CAT-18 | Distribution | **Done** | Wheel (3.11) and sdist (3.10) in fresh venvs; full suite against the installed package: 71 passed |
 | CAT-19 | This report | **Done** | |
-| CAT-20 | Visibility | **Not started** | Waits for B1–B5 and explicit owner approval |
+| CAT-20 | Visibility | **Not started** | Waits for B1, B5 and explicit owner approval |
 
 ## Current evidence on the assessed revision
 
