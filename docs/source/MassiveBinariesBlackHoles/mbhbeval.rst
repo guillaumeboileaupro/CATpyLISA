@@ -5,6 +5,7 @@ Overview
 --------
 The `mbhbeval` module provides tools for evaluating Massive Black Hole Binary (MBHB) catalogs. 
 It is designed to:
+
 - Compute overlaps between sources from injection and submission catalogs.
 - Analyze detection quality (e.g., spurious detections, true detections).
 - Manage and process catalogs with a standardized format.
@@ -23,13 +24,16 @@ Downloads a file from a predefined URL and extracts it if necessary.
 The function uses a mapping of filenames to URLs and handles compressed files (`.gz`, `.tar.gz`).
 
 **Parameters**:
+
 - **`fn`** *(str)*:  
   The filename or directory where the file will be downloaded.
 
 **Returns**:
+
 - None
 
 **Details**:  
+
 - Supports downloading predefined datasets like Sangria training files and noise models.
 - Automatically determines if the file needs to be extracted based on its extension.
 
@@ -40,7 +44,7 @@ The function uses a mapping of filenames to URLs and handles compressed files (`
     download("output/file/path")
     print("File downloaded and extracted successfully!")
 
----
+
 
 mbhb_data
 ~~~~~~~~~
@@ -48,6 +52,7 @@ mbhb_data
 Loads TDI (Time Delay Interferometry) data and computes MBHB (Massive Black Hole Binary) signals for a specific team.
 
 **Parameters**:
+
 - **`sangria_fn`** *(str)*:  
   Path to the Sangria dataset file.
 - **`team`** *(str)*:  
@@ -56,10 +61,12 @@ Loads TDI (Time Delay Interferometry) data and computes MBHB (Massive Black Hole
   Working directory for storing results.
 
 **Returns**:
+
 - **`tuple`**:  
   Arrays containing TDI observables \( A \), \( E \), and \( T \) as frequency-domain data.
 
 **Details**:  
+
 - Processes the team's specific dataset and applies the IMRPhenomD waveform model.
 - Handles noise subtraction and resampling of TDI observables.
 - Computes signals using FastBHB for frequency-domain representation.
@@ -71,7 +78,7 @@ Loads TDI (Time Delay Interferometry) data and computes MBHB (Massive Black Hole
     A_data, E_data, T_data = mbhb_data("path/to/sangria.h5", "apc-l2it", "workdir")
     print("TDI data loaded for team APC-L2IT.")
 
----
+
 
 mbhb_free_data
 ~~~~~~~~~~~~~~
@@ -79,14 +86,17 @@ mbhb_free_data
 Removes MBHB signals from TDI data, leaving only the instrumental noise for analysis.
 
 **Parameters**:
+
 - **`sangria_fn`** *(str)*:  
   Path to the Sangria dataset file.
 
 **Returns**:
+
 - **`TDI`**:  
   A modified TDI object with MBHB signals subtracted.
 
 **Details**:  
+
 - Subtracts MBHB signals from TDI observables by processing source parameters from the Sangria catalog.
 - Applies windowing to suppress edge effects and optimizes for low-frequency analysis.
 
@@ -96,7 +106,7 @@ Removes MBHB signals from TDI data, leaving only the instrumental noise for anal
 
     tdi_data = mbhb_free_data("path/to/sangria.h5")
     print("Noise-only TDI data prepared.")
----
+
 
 
 Classes and Methods
@@ -105,7 +115,7 @@ Classes and Methods
 MBHBEval
 ~~~~~~~~
 
-.. autoclass:: MBHBEval
+.. autoclass:: catpylisa.mbhb.mbhbeval.MBHBEval
    :members:
    :special-members: __init__
 
@@ -135,6 +145,7 @@ Initializes the evaluator for a specific team and dataset. Loads the injection c
     )
 
 **Parameters**:
+
 - **`team`** *(str)*:  
   Team name (e.g., "apc-l2it", "Gee-moo", "erebor").
 - **`workdir`** *(str)*:  
@@ -145,6 +156,7 @@ Initializes the evaluator for a specific team and dataset. Loads the injection c
   Whether to use the noise model provided by the team (default: `False`).
 
 **Attributes**:
+
 - **`inj_cat`** *(DataFrame)*:  
   Injection catalog with true source parameters from the Sangria dataset.
 - **`sub_cat`** *(DataFrame)*:  
@@ -166,7 +178,7 @@ Initializes the evaluator for a specific team and dataset. Loads the injection c
     )
     print("Initialized MBHBEval for team:", eval.team)
 
----
+
 
 Dname
 ~~~~~
@@ -174,10 +186,12 @@ Dname
 Returns the column mappings (dname) for the team-specific data format. This mapping standardizes column names for consistent processing.
 
 **Returns**:
+
 - **`dict`**:  
   A dictionary mapping original column names to standardized names.
 
 **Details**:  
+
 - Each team uses a slightly different naming convention for source parameters.  
   For example:
   - Team "Gee-moo" uses `mass_1`, `mass_2`.
@@ -190,7 +204,7 @@ Returns the column mappings (dname) for the team-specific data format. This mapp
     column_mapping = eval.Dname()
     print("Column mappings for team data:", column_mapping)
 
----
+
 
 get_pdf
 ~~~~~~~
@@ -198,16 +212,19 @@ get_pdf
 Returns the probability density function (PDF) for a source.
 
 **Parameters**:
+
 - **`i_sub`** *(int)*:  
   Index of the source in the submission catalog.
 - **`full_chain`** *(bool)*:  
   Whether to return the full PDF chain (default: `False`).
 
 **Returns**:
+
 - **`DataFrame`**:  
   PDF of the selected source.
 
 **Details**:  
+
 - Retrieves either a subset or the entire chain of parameter samples based on the `full_chain` flag.
 - Requires submission catalogs to be loaded.
 
@@ -218,7 +235,7 @@ Returns the probability density function (PDF) for a source.
     pdf = eval.get_pdf(i_sub=0, full_chain=True)
     print("PDF for source 0 retrieved.")
 
----
+
 
 load_submission
 ~~~~~~~~~~~~~~~
@@ -226,14 +243,17 @@ load_submission
 Loads a submission catalog or other associated data, such as noise models or metadata.
 
 **Parameters**:
+
 - **`what`** *(str)*:  
   Type of data to load (e.g., "catalog").
 
 **Returns**:
+
 - **`DataFrame`**:  
   Submission catalog or associated data.
 
 **Details**:  
+
 - If `what="catalog"`, the function reads and processes the team's submission catalog.
 - Supports additional data types, such as noise or metadata, if available.
 
@@ -244,7 +264,7 @@ Loads a submission catalog or other associated data, such as noise models or met
     submission_catalog = eval.load_submission("catalog")
     print("Submission catalog loaded:", submission_catalog)
 
----
+
 
 load_noise
 ~~~~~~~~~~
@@ -252,16 +272,19 @@ load_noise
 Loads the noise model from the submitted data or default settings.
 
 **Parameters**:
+
 - **`submitted_noise`** *(bool)*:  
   Whether to use the submitted noise data (default: `False`).
 
 **Returns**:
+
 - **`callable`**:  
   Noise model function.
 - **`str`**:  
   Noise model name.
 
 **Details**:  
+
 - When `submitted_noise=True`, the function reads noise parameters provided by the team.
 - Otherwise, a default noise model is computed.
 
@@ -292,6 +315,7 @@ An example script for initializing `MBHBEval` and running basic operations.
         eval.load_from_workspace()
         eval.add_submission_snr()
         print("Max overlaps:", eval.get_max_overlap())
+
 Workspace and Injection Management
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
@@ -301,14 +325,17 @@ load_injection
 Loads the injection catalog from the Sangria dataset. The injection catalog contains the "true" source parameters used to generate the dataset.
 
 **Parameters**:
+
 - **`sangria_fn`** *(str)*:  
   Path to the Sangria dataset file.
 
 **Returns**:
+
 - **`DataFrame`**:  
   The injection catalog, where each row corresponds to a true source in the dataset.
 
 **Details**:  
+
 - Reads the MBHB catalog from the dataset using the `h5py` library or equivalent.
 - Handles large datasets efficiently, ensuring all required attributes (e.g., time of merger, masses, spins) are included.
 
@@ -320,7 +347,7 @@ Loads the injection catalog from the Sangria dataset. The injection catalog cont
     print("Injection catalog loaded successfully:")
     print(injection_catalog)
 
----
+
 
 save_workspace
 ~~~~~~~~~~~~~~
@@ -328,13 +355,16 @@ save_workspace
 Saves all relevant data and matched quantities into a pickle file for future use. This includes the noise model, injection catalog, submission catalog, and any computed matches.
 
 **Details**:  
+
 - The workspace is saved as a dictionary with the following keys:
+
   - **`noise`**: The noise model function.
   - **`inj_cat`**: Injection catalog in structured array format.
   - **`sub_cat`**: Submission catalog in structured array format.
   - **`match`**: Matches between injection and submission catalogs (if available).
 
 **Saves**:
+
 - A pickle file containing the workspace, saved to the working directory.
 
 **Example**
@@ -344,7 +374,7 @@ Saves all relevant data and matched quantities into a pickle file for future use
     eval.save_workspace()
     print("Workspace saved for future use.")
 
----
+
 
 load_from_workspace
 ~~~~~~~~~~~~~~~~~~~
@@ -352,10 +382,12 @@ load_from_workspace
 Loads previously saved workspace data, including matches, catalogs, and noise models. If no saved workspace is found, it computes matches and saves the workspace.
 
 **Modifies**:
+
 - **`self.match`** *(dict)*: Matches between injection and submission catalogs.
 - **`self.sub_cat_df`, `self.inj_cat_df`** *(DataFrame)*: Submission and injection catalogs.
 
 **Details**:  
+
 - The workspace is loaded from a pickle file.
 - If no file exists, `make_match` is called to compute matches, and the workspace is saved.
 
@@ -366,7 +398,7 @@ Loads previously saved workspace data, including matches, catalogs, and noise mo
     eval.load_from_workspace()
     print("Workspace loaded successfully.")
 
----
+
 
 Matching and Analysis
 ~~~~~~~~~~~~~~~~~~~~~
@@ -377,16 +409,19 @@ make_match
 Matches the submission catalog with the injection catalog based on overlap thresholds. For each source in the injection catalog, it identifies one or more matches in the submission catalog above a specified overlap threshold.
 
 **Parameters**:
+
 - **`thresh`** *(float)*:  
   Minimum overlap value to consider a match (default: 0.1).
 - **`oversample`** *(int)*:  
   Oversampling factor for frequency-domain calculations (default: 2).
 
 **Returns**:
+
 - **`dict`**:  
   A dictionary where each key corresponds to an injection source index, and the values are lists of tuples `(submission index, overlap value)`.
 
 **Details**:  
+
 - Supports multiple matches for a single injection source.
 - Matches are stored in the `self.match` attribute for future analysis.
 
@@ -398,7 +433,7 @@ Matches the submission catalog with the injection catalog based on overlap thres
     print("Matches between injection and submission catalogs:")
     print(matches)
 
----
+
 
 compute_overlap
 ~~~~~~~~~~~~~~~
@@ -406,6 +441,7 @@ compute_overlap
 Computes the overlap between two sources, weighted by the noise model. The overlap measures the similarity of two signals based on their frequency-domain representation.
 
 **Parameters**:
+
 - **`s1`, `s2`** *(dict)*:  
   Source parameters for the two sources to compare.
 - **`oversample`** *(int)*:  
@@ -416,13 +452,16 @@ Computes the overlap between two sources, weighted by the noise model. The overl
   Whether to return TDI A and E data (default: False).
 
 **Returns**:
+
 - **`float`**:  
   Overlap value between the two sources.
 
 **Optional**:
+
 - If `returnAE=True`, also returns the TDI A and E data for both sources.
 
 **Details**:  
+
 - The overlap is computed as:  
 
   .. math::  
@@ -437,7 +476,7 @@ Computes the overlap between two sources, weighted by the noise model. The overl
     overlap = eval.compute_overlap(source1_params, source2_params, oversample=2)
     print("Overlap between the two sources:", overlap)
 
----
+
 
 Detection Analysis
 ~~~~~~~~~~~~~~~~~~
@@ -448,10 +487,12 @@ get_spurious_detection
 Identifies spurious detections in the submission catalog. Spurious detections are sources in the submission catalog that do not match any source in the injection catalog.
 
 **Returns**:
+
 - **`DataFrame`**:  
   Subset of the submission catalog containing spurious detections.
 
 **Details**:  
+
 - A source is classified as spurious if it has no valid matches in the injection catalog above a specified overlap threshold.
 
 **Example**
@@ -462,7 +503,7 @@ Identifies spurious detections in the submission catalog. Spurious detections ar
     print("Spurious detections identified:")
     print(spurious_detections)
 
----
+
 
 get_true_detection
 ~~~~~~~~~~~~~~~~~~
@@ -470,16 +511,19 @@ get_true_detection
 Identifies true detections based on overlap thresholds. A true detection is a source in the submission catalog that matches an injection source above a specified overlap threshold.
 
 **Parameters**:
+
 - **`thresh`** *(float)*:  
   Overlap threshold to classify true detections (default: 0.9).
 - **`injection`** *(bool)*:  
   If `True`, identifies true detections from the injection catalog; otherwise, from the submission catalog.
 
 **Returns**:
+
 - **`DataFrame`**:  
   Subset of the catalog containing true detections.
 
 **Details**:  
+
 - True detections must satisfy the overlap threshold.
 - Supports analysis from either the injection or submission perspective.
 
@@ -491,7 +535,7 @@ Identifies true detections based on overlap thresholds. A true detection is a so
     print("True detections identified:")
     print(true_detections)
     
- ---
+
    
 get_partial_detection
 ~~~~~~~~~~~~~~~~~~~~~
@@ -500,16 +544,19 @@ get_partial_detection
 Identifies partially detected sources with overlaps below a specified threshold. A partial detection is a source that has matches but does not meet the overlap threshold for a true detection.
 
 **Parameters**:
+
 - **`thresh`** *(float)*:  
   Overlap threshold to classify partial detections (default: 0.9).
 - **`injection`** *(bool)*:  
   If `True`, identifies partial detections from the injection catalog; otherwise, from the submission catalog.
 
 **Returns**:
+
 - **`DataFrame`**:  
   Subset of the catalog containing partial detections.
 
 **Details**:  
+
 - Partial detections have matches with overlaps below the threshold but are not spurious.
 - Useful for evaluating marginally detected sources or catalog inconsistencies.
 
@@ -521,7 +568,7 @@ Identifies partially detected sources with overlaps below a specified threshold.
     print("Partial detections identified:")
     print(partial_detections)
 
----
+
 
 get_max_overlap
 ~~~~~~~~~~~~~~~~~~~
@@ -529,10 +576,12 @@ get_max_overlap
 Retrieves the maximum overlap value for each source in the injection catalog.
 
 **Returns**:
+
 - **`list`**:  
   A list of maximum overlap values for all sources in the injection catalog.
 
 **Details**:  
+
 - Uses the matches stored in `self.match` to determine the maximum overlap for each source.
 - If a source has no matches, its overlap is recorded as 0.
 
@@ -544,7 +593,7 @@ Retrieves the maximum overlap value for each source in the injection catalog.
     print("Maximum overlap values for each injection source:")
     print(max_overlaps)
 
----
+
 
 get_lowmatch
 ~~~~~~~~~~~~~~~~~~~
@@ -552,14 +601,17 @@ get_lowmatch
 Identifies sources in the submission catalog with multiple matches below a specified overlap threshold. Low matches indicate ambiguity or insufficient detection quality.
 
 **Parameters**:
+
 - **`thresh`** *(float)*:  
   Overlap threshold to identify low matches (default: 0.9).
 
 **Returns**:
+
 - **`dict`**:  
   A dictionary where each key is a submission source index, and the value is a list of corresponding injection matches.
 
 **Details**:  
+
 - Low matches occur when multiple matches exist for a source, but none exceed the overlap threshold.
 - Helps diagnose ambiguous matches and evaluate catalog quality.
 
@@ -571,18 +623,20 @@ Identifies sources in the submission catalog with multiple matches below a speci
     print("Low matches identified:")
     print(low_matches)
 
----
+
 
 get_spurious_detection
-~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~
 **Description**:  
 Identifies spurious detections in the submission catalog. Spurious detections are sources that do not match any injection source.
 
 **Returns**:
+
 - **`DataFrame`**:  
   Subset of the submission catalog containing spurious detections.
 
 **Details**:  
+
 - A spurious detection is defined as a source with no valid matches in the injection catalog.
 - Useful for identifying false positives or artifacts in the submission catalog.
 
@@ -594,24 +648,27 @@ Identifies spurious detections in the submission catalog. Spurious detections ar
     print("Spurious detections identified:")
     print(spurious_detections)
 
----
+
 
 get_single_detection
-~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~
 **Description**:  
 Identifies unique matches for each source in the injection catalog. Ensures that only one submission source is matched to each injection source.
 
 **Parameters**:
+
 - **`thresh`** *(float)*:  
   Overlap threshold to classify a match (default: 0.9).
 
 **Returns**:
+
 - **`tuple`**:  
   Two `DataFrames`:  
   - The first contains the injection sources with unique matches.  
   - The second contains the corresponding submission sources.
 
 **Details**:  
+
 - Filters out multiple matches to enforce a one-to-one correspondence.
 - Helps in scenarios requiring strict mapping between injection and submission catalogs.
 
@@ -623,7 +680,7 @@ Identifies unique matches for each source in the injection catalog. Ensures that
     print("Single detections identified:")
     print(single_injections, single_submissions)
 
----
+
 
 _get_best_match
 ~~~~~~~~~~~~~~~~~~~
@@ -631,12 +688,14 @@ _get_best_match
 Retrieves the best match for each source in the injection catalog. The best match is the one with the highest overlap value above the specified threshold.
 
 **Parameters**:
+
 - **`thresh`** *(float)*:  
   Overlap threshold to consider a match valid (default: 0.9).
 - **`return_index`** *(bool)*:  
   If `True`, also returns the indices of the matched injection sources (default: `False`).
 
 **Returns**:
+
 - **`tuple`**:  
   Two `DataFrames`:  
   - The first contains the matched submission sources.  
@@ -644,6 +703,7 @@ Retrieves the best match for each source in the injection catalog. The best matc
   - Optionally, a list of indices if `return_index=True`.
 
 **Details**:  
+
 - Uses `self.match` to identify the best match for each injection source.
 - Filters out matches with overlap values below the threshold.
 
@@ -655,7 +715,7 @@ Retrieves the best match for each source in the injection catalog. The best matc
     print("Best matches identified:")
     print(sub_matches, inj_matches, indices)
 
----
+
 
 add_submission_snr
 ~~~~~~~~~~~~~~~~~~~
@@ -663,9 +723,11 @@ add_submission_snr
 Calculates and adds the signal-to-noise ratio (SNR) for each source in the submission catalog.
 
 **Modifies**:
+
 - Adds an `snr` column to `self.sub_cat`, containing the computed SNR values.
 
 **Details**:  
+
 - Computes the SNR using the `compute_snr` method for each source.
 - Requires a noise model to be loaded for accurate calculations.
 
@@ -677,14 +739,15 @@ Calculates and adds the signal-to-noise ratio (SNR) for each source in the submi
     print("SNR column added to submission catalog:")
     print(eval.sub_cat[["snr"]])
 
----
+
 
 compute_scaled_error
-~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~
 **Description**:  
 Calculates the scaled error between two sources, weighted by the noise model. This metric assesses the dissimilarity between two signals.
 
 **Parameters**:
+
 - **`s1`, `s2`** *(dict)*:  
   Source parameters for the two sources to compare.
 - **`oversample`** *(int)*:  
@@ -695,10 +758,12 @@ Calculates the scaled error between two sources, weighted by the noise model. Th
   Whether to return TDI A and E data (default: `False`).
 
 **Returns**:
+
 - **`float`**:  
   Scaled error value between the two sources.
 
 **Details**:  
+
 - The scaled error is calculated using:  
 
   .. math::  
@@ -712,9 +777,7 @@ Calculates the scaled error between two sources, weighted by the noise model. Th
 
     scaled_error = eval.compute_scaled_error(source1_params, source2_params, oversample=2)
     print("Scaled error between the two sources:", scaled_error)
-```
 
----
 
 compute_scaled_error
 ~~~~~~~~~~~~~~~~~~~~
@@ -722,6 +785,7 @@ compute_scaled_error
 Calculates the scaled error between two sources, weighted by the noise model. This metric assesses the dissimilarity between two signals.
 
 **Parameters**:
+
 - **`s1`, `s2`** *(dict)*:  
   Source parameters for the two sources to compare.
 - **`oversample`** *(int)*:  
@@ -732,10 +796,12 @@ Calculates the scaled error between two sources, weighted by the noise model. Th
   Whether to return TDI A and E data (default: `False`).
 
 **Returns**:
+
 - **`float`**:  
   Scaled error value between the two sources.
 
 **Details**:  
+
 - The scaled error is calculated as:  
 
   .. math::  
@@ -757,16 +823,19 @@ make_match
 Matches the submission catalog with the injection catalog based on overlap thresholds.
 
 **Parameters**:
+
 - **`thresh`** *(float)*:  
   Minimum overlap value to consider a match (default: `0.1`).
 - **`oversample`** *(int)*:  
   Oversampling factor for frequency-domain calculations (default: `2`).
 
 **Returns**:
+
 - **`dict`**:  
   A dictionary where each key corresponds to an injection source index, and the values are lists of tuples `(submission index, overlap value)`.
 
 **Details**:  
+
 - Matches are stored in `self.match`.
 - Handles multiple matches for a single injection source if they exceed the threshold.
 
@@ -783,16 +852,19 @@ ake_match
 Matches the submission catalog with the injection catalog based on overlap thresholds.
 
 **Parameters**:
+
 - **`thresh`** *(float)*:  
   Minimum overlap value to consider a match (default: `0.1`).
 - **`oversample`** *(int)*:  
   Oversampling factor for frequency-domain calculations (default: `2`).
 
 **Returns**:
+
 - **`dict`**:  
   A dictionary where each key corresponds to an injection source index, and the values are lists of tuples `(submission index, overlap value)`.
 
 **Details**:  
+
 - Matches are stored in `self.match`.
 - Handles multiple matches for a single injection source if they exceed the threshold.
 
@@ -810,16 +882,19 @@ ake_match
 Matches the submission catalog with the injection catalog based on overlap thresholds.
 
 **Parameters**:
+
 - **`thresh`** *(float)*:  
   Minimum overlap value to consider a match (default: `0.1`).
 - **`oversample`** *(int)*:  
   Oversampling factor for frequency-domain calculations (default: `2`).
 
 **Returns**:
+
 - **`dict`**:  
   A dictionary where each key corresponds to an injection source index, and the values are lists of tuples `(submission index, overlap value)`.
 
 **Details**:  
+
 - Matches are stored in `self.match`.
 - Handles multiple matches for a single injection source if they exceed the threshold.
 
@@ -837,16 +912,19 @@ get_AE
 Retrieves the TDI A and E data for a given source. These observables are used in overlap and error calculations.
 
 **Parameters**:
+
 - **`i_s`** *(int)*:  
   Index of the source in the catalog.
 - **`oversample`** *(int)*:  
   Oversampling factor for frequency-domain calculations (default: `2`).
 
 **Returns**:
+
 - **`tuple`**:  
   Two arrays representing the TDI A and E data for the source.
 
 **Details**:  
+
 - Computes TDI A and E data from source parameters using frequency-domain transformations.
 - Utilizes the FastBHB library for waveform generation.
 
@@ -864,9 +942,11 @@ add_submission_snr
 Calculates and adds the signal-to-noise ratio (SNR) for each source in the submission catalog.
 
 **Modifies**:
+
 - Adds an `snr` column to `self.sub_cat`, containing the computed SNR values.
 
 **Details**:  
+
 - Computes the SNR for each source using the `compute_snr` method.
 - Requires a noise model to be loaded for accurate calculations.
 
@@ -885,14 +965,17 @@ get_lowmatch
 Identifies sources in the submission catalog with multiple matches below a specified overlap threshold.
 
 **Parameters**:
+
 - **`thresh`** *(float)*:  
   Overlap threshold to identify low matches (default: `0.9`).
 
 **Returns**:
+
 - **`dict`**:  
   A dictionary where each key is a submission source index, and the value is a list of corresponding injection matches.
 
 **Details**:  
+
 - Low matches occur when multiple matches exist for a source, but none exceed the overlap threshold.
 - Useful for identifying ambiguous detections.
 
@@ -912,10 +995,12 @@ get_spurious_detection
 Identifies spurious detections in the submission catalog. Spurious detections are sources that do not match any injection source.
 
 **Returns**:
+
 - **`DataFrame`**:  
   Subset of the submission catalog containing spurious detections.
 
 **Details**:  
+
 - A spurious detection is defined as a source with no valid matches in the injection catalog.
 - Useful for identifying false positives or artifacts in the submission catalog.
 
@@ -934,16 +1019,19 @@ get_partial_detection
 Identifies partially detected sources with overlaps below a specified threshold.
 
 **Parameters**:
+
 - **`thresh`** *(float)*:  
   Overlap threshold to classify partial detections (default: `0.9`).
 - **`injection`** *(bool)*:  
   If `True`, identifies partial detections from the injection catalog; otherwise, from the submission catalog.
 
 **Returns**:
+
 - **`DataFrame`**:  
   Subset of the catalog containing partial detections.
 
 **Details**:  
+
 - Partial detections are defined as sources with valid matches below the threshold.
 - Useful for evaluating borderline cases and catalog inconsistencies.
 
@@ -961,10 +1049,12 @@ get_max_overlap
 Retrieves the maximum overlap value for each source in the injection catalog.
 
 **Returns**:
+
 - **`list`**:  
   A list of maximum overlap values for all sources in the injection catalog.
 
 **Details**:  
+
 - Uses the matches stored in `self.match` to determine the maximum overlap for each source.
 - If a source has no matches, its overlap is recorded as `0`.
 
@@ -982,16 +1072,19 @@ get_true_detection
 Identifies true detections based on overlap thresholds. A true detection is a source in the submission catalog that matches an injection source above a specified overlap threshold.
 
 **Parameters**:
+
 - **`thresh`** *(float)*:  
   Overlap threshold to classify true detections (default: 0.9).
 - **`injection`** *(bool)*:  
   If `True`, identifies true detections from the injection catalog; otherwise, from the submission catalog.
 
 **Returns**:
+
 - **`DataFrame`**:  
   Subset of the catalog containing true detections.
 
 **Details**:  
+
 - True detections must satisfy the overlap threshold.
 - Supports analysis from either the injection or submission perspective.
 
@@ -1010,12 +1103,14 @@ _get_best_match
 Retrieves the best match for each source in the injection catalog. The best match is the one with the highest overlap value above the specified threshold.
 
 **Parameters**:
+
 - **`thresh`** *(float)*:  
   Overlap threshold to consider a match valid (default: 0.9).
 - **`return_index`** *(bool)*:  
   If `True`, also returns the indices of the matched injection sources (default: `False`).
 
 **Returns**:
+
 - **`tuple`**:  
   Two `DataFrames`:  
   - The first contains the matched submission sources.  
@@ -1023,6 +1118,7 @@ Retrieves the best match for each source in the injection catalog. The best matc
   - Optionally, a list of indices if `return_index=True`.
 
 **Details**:  
+
 - Uses `self.match` to identify the best match for each injection source.
 - Filters out matches with overlap values below the threshold.
 

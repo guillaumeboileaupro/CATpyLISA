@@ -31,6 +31,7 @@ Dependencies
 ------------
 
 This script depends on:
+
 - `numpy`
 - `pandas`
 - `matplotlib`
@@ -46,11 +47,12 @@ Run the script from the command line:
     python Main_Sangria_Analysis.py
 
 **Expected Outputs**:
+
 - CSV files for VGB, IGB, and DGB catalogs.
 - Plots for frequency, amplitude, SNR, and sky positions.
 - Power-law fit results and summary files.
 
----
+
 
 Script Breakdown
 ----------------
@@ -69,6 +71,7 @@ The script begins by initializing the `SangriaAnalysis` class with the working d
     )
 
 **Description**:
+
 - `submissions`: List of team submission names.
 - `workdir`: Path to the directory containing input data and results.
 - `src_folder`: Path for saving plots and outputs.
@@ -83,9 +86,10 @@ Loads the team submissions and initializes the `teams` attribute.
     print("Teams loaded:", [team['name'] for team in analysis.teams])
 
 **Outputs**:
+
 - `teams`: A list containing data for each team submission.
 
----
+
 
 Catalog Generation
 ------------------
@@ -99,6 +103,7 @@ Creates a catalog for Verification Galactic Binaries (VGB).
     vgb_catalog = analysis.generate_vgb_catalog(hdf5_file="vgb_data.h5", output_csv="VGB_catalog.csv")
 
 **Outputs**:
+
 - CSV file: `VGB_catalog.csv` containing frequencies, amplitudes, SNR, and more.
 
 **generate_igb_catalog**
@@ -118,9 +123,10 @@ Creates a catalog for Detached Galactic Binaries (DGB) with a minimum SNR thresh
     dgb_catalog = analysis.generate_dgb_catalog(hdf5_file="dgb_data.h5", output_csv="DGB_catalog.csv", snr_threshold=7)
 
 **Outputs**:
+
 - CSV file: `DGB_catalog.csv` with filtered sources based on the SNR threshold.
 
----
+
 
 Visualization
 -------------
@@ -135,6 +141,7 @@ Generates a plot of team submissions for frequency vs amplitude.
     analysis.plot_team_submissions(output_file=team_plot_file)
 
 **Outputs**:
+
 - PNG file: `team_submissions.png` comparing team submissions.
 
 **plot_frequencies_amplitudes**
@@ -151,6 +158,7 @@ Plots combined frequency vs amplitude data for all sources.
     )
 
 **Outputs**:
+
 - PNG file: `frequencies_amplitudes.png`.
 
 **plot_characteristic_strain**
@@ -171,6 +179,7 @@ Generates a characteristic strain plot for VGB sources.
     )
 
 **Outputs**:
+
 - PNG file: `Strain_VGB.png`.
 
 **plot_sky_positions**
@@ -191,9 +200,10 @@ Plots the sky positions for all sources.
     )
 
 **Outputs**:
+
 - PNG file: `sky_positions.png`.
 
----
+
 
 Model Fitting
 -------------
@@ -214,6 +224,7 @@ Fits a power-law model to VGB data and visualizes the results.
     )
 
 **Outputs**:
+
 - PNG file: `f_fdot_fit_vgb.png`.
 
 **fit_and_plot_all_sources**
@@ -236,9 +247,10 @@ Fits power-law models for all sources (VGB, IGB, DGB) and generates a combined p
     )
 
 **Outputs**:
+
 - PNG file: `FIT_symlog_f_fdot.png`.
 
----
+
 
 Combined Analysis
 -----------------
@@ -256,6 +268,7 @@ Combines the VGB, IGB, and DGB catalogs into a single catalog.
     )
 
 **Outputs**:
+
 - `pd.DataFrame`: Combined catalog for all sources.
 
 **generate_combined_snr_plot**
@@ -275,9 +288,10 @@ Creates a combined plot of SNR vs Frequency for VGB, IGB, and DGB sources.
     )
 
 **Outputs**:
+
 - PNG file: `combined_snr_plot.png`.
 
----
+
 
 Execution
 ---------
@@ -292,6 +306,7 @@ Run the script to process Galactic Binary data and generate all outputs.
 5. Generate combined plots and export data.
 
 **Expected Output Files**:
+
 - CSV: `VGB_catalog.csv`, `IGB_catalog.csv`, `DGB_catalog.csv`.
 - PNG: Multiple plots for visualizations.
 - JSON: Combined results (if applicable).

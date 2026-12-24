@@ -63,6 +63,7 @@ useful for small to medium-sized datasets and is one of the most powerful normal
 - **Alternative Hypothesis** (*H_1*): The dataset does not follow a normal distribution.
 
 The test computes a statistic *W*, which measures how well the data matches a normal distribution. The closer *W* is to 1, the more likely the data is normally distributed. A *p* value is also calculated:
+
 - If *p < 0.05*, reject *H_0*: the data is not normally distributed.
 - If *p >= 0.05*, fail to reject *H_0*: the data may be normally distributed.
 
@@ -79,6 +80,7 @@ to a reference distribution (e.g., a normal distribution). It is versatile and w
 
 The test calculates a statistic *D*, which represents the maximum difference between the ECDF of the data 
 and the CDF of the reference distribution. A *p* value is also calculated:
+
 - If *p < 0.05*, reject *H_0*: the dataset significantly differs from the reference distribution.
 - If *p >= 0.05*, fail to reject *H_0*: the dataset may follow the reference distribution.
 
@@ -95,6 +97,7 @@ and kurtosis (tailedness of the distribution) into a single test statistic. It i
 
 The test computes the skewness (*g_1*) and kurtosis (*g_2*) of the dataset. These are used to calculate 
 a statistic *K^2*, which combines both metrics. The *p* value associated with *K^2* determines the result:
+
 - If *p < 0.05*, reject *H_0*: the data is not normally distributed.
 - If *p >= 0.05*, fail to reject *H_0*: the data may be normally distributed.
 
@@ -239,18 +242,18 @@ __init__
 --------
 Initializes the `NormalTestProcessor` class with required paths and constants.
 
- **Parameters**:
+**Parameters**:
 
   - `workdir` (*str*): Working directory containing data files.
   - `src_folder` (*str*): Directory to save plots and results.
   - `load_data_folder` (*str*): Directory containing loaded posterior data.
 
- **Purpose**:
+**Purpose**:
   Sets up the processing environment for normality tests, including Shapiro-Wilk, Kolmogorov-Smirnov, and Agostino-Pearson tests. It also initializes visualization settings and stores team-specific configurations.
 
- **Returns**: None.
+**Returns**: None.
 
- **Example**:
+**Example**:
 
 .. code-block:: python
 
@@ -261,16 +264,16 @@ colorsub
 --------
 Returns a color based on the team name.
 
- **Parameters**: `namesub` (*str*): Name of the team.
+**Parameters**: `namesub` (*str*): Name of the team.
 
- **Returns**:  (*str*): Color associated with the team.
+**Returns**:  (*str*): Color associated with the team.
 
- **Purpose**:
+**Purpose**:
   Assigns a specific color to each team for consistent visualization in plots.
 
- **Example**:
+**Example**:
 
- .. code-block:: python
+.. code-block:: python
 
       color = processor.colorsub("apc-l2it")
       print(f"Color for APC: {color}")
@@ -280,31 +283,31 @@ nametogb
 --------
 Retrieves the `GBEval` object or "injection" corresponding to the given name.
 
- **Parameters**: `name` (*str*): Name of the dataset (e.g., `"APC"`, `"USA"`, `"ETH"`, `"AEI"`, `"INJ"`).
+**Parameters**: `name` (*str*): Name of the dataset (e.g., `"APC"`, `"USA"`, `"ETH"`, `"AEI"`, `"INJ"`).
 
- **Returns**:  Corresponding `GBEval` object or `"injection"`.
+**Returns**:  Corresponding `GBEval` object or `"injection"`.
 
- **Purpose**:
+**Purpose**:
   Maps dataset names to their respective objects or identifiers for further processing.
 
- **Example**:
+**Example**:
   
   .. code-block:: python
 
       gb_object = processor.nametogb("APC")
       print(f"GBEval Object: {gb_object}")
 
----
+
 
 nametocat
 ---------
 Retrieves the DataFrame corresponding to the given dataset name.
 
- **Parameters**: `name` (*str*): Name of the dataset (e.g., `"APC"`, `"USA"`, `"ETH"`, `"AEI"`, `"INJ"`).
+**Parameters**: `name` (*str*): Name of the dataset (e.g., `"APC"`, `"USA"`, `"ETH"`, `"AEI"`, `"INJ"`).
 
- **Returns**:  (*DataFrame*): Corresponding dataset.
+**Returns**:  (*DataFrame*): Corresponding dataset.
 
- **Example**:
+**Example**:
   
   .. code-block:: python
 
@@ -315,16 +318,16 @@ load_submission_data
 --------------------
 Loads data for a specific team from a CSV file.
 
- **Parameters**:  `team_name` (*str*): Name of the team (e.g., `"apc-l2it"`).
+**Parameters**:  `team_name` (*str*): Name of the team (e.g., `"apc-l2it"`).
 
- **Returns**: (*DataFrame*): Loaded data.
+**Returns**: (*DataFrame*): Loaded data.
 
- **Raises**: `FileNotFoundError`: If the data file for the specified team is not found.
+**Raises**: `FileNotFoundError`: If the data file for the specified team is not found.
 
- **Purpose**:
+**Purpose**:
   Fetches the precomputed catalog for the given team to facilitate further analysis.
 
- **Example**:
+**Example**:
   
   .. code-block:: python
 
@@ -335,19 +338,19 @@ process_injection_data
 -----------------------
 Processes the injection data for the specified team.
 
- **Parameters**:
+**Parameters**:
 
   `gb_apc` (*GBEval*): The evaluation object for APC.
   
- **Returns**:
+**Returns**:
 
   (*DataFrame*): Processed DataFrame containing injection data.
 
- **Purpose**:
+**Purpose**:
 
   Generates and saves the injection dataset with all necessary parameters and their errors, including SNR.
 
- **Example**:
+**Example**:
   
   .. code-block:: python
 
@@ -358,19 +361,19 @@ _create_aei_catalog
 --------------------
 Creates a catalog for the AEI submission.
 
- **Parameters**:
+**Parameters**:
 
   - `gb` (*GBEval*): Team-specific evaluation object.
 
- **Returns**:
+**Returns**:
 
   - (*DataFrame*): Constructed AEI catalog.
 
- **Purpose**:
+**Purpose**:
 
   Generates the catalog for AEI submissions, computes parameter errors, and saves the results as a CSV file.
 
- **Example**:
+**Example**:
 
   .. code-block:: python
 
@@ -381,19 +384,19 @@ _create_submission_catalog
 --------------------------
 Creates a catalog for a submission from the `GBEval` object.
 
- **Parameters**:
+**Parameters**:
 
   - `gb` (*GBEval*): Team-specific evaluation object.
 
- **Returns**:
+**Returns**:
 
   - (*DataFrame*): Constructed catalog.
 
- **Purpose**:
+**Purpose**:
 
   Extracts parameter data and associated errors from the submission and saves the catalog.
 
- **Example**:
+**Example**:
 
   .. code-block:: python
 
@@ -404,22 +407,22 @@ shapiro_wilk
 ------------
 Performs the Shapiro-Wilk test for a set of parameters on a specific injection.
 
- **Parameters**:
+**Parameters**:
 
   - `gb` (*GBEval*): Team-specific evaluator object.
   - `params` (*list*): List of parameter names to evaluate.
   - `index` (*int*): Index of the injection.
 
- **Returns**:  (*tuple*): A tuple containing two lists:
+**Returns**:  (*tuple*): A tuple containing two lists:
 
   - Shapiro-Wilk test statistics for each parameter.
   - Corresponding p-values.
 
- **Purpose**:
+**Purpose**:
 
   Evaluates the normality of parameter distributions for a specific injection.
 
- **Example**:
+**Example**:
 
   .. code-block:: python
 
@@ -430,20 +433,20 @@ shapiro_wilk_aei
 ----------------
 Performs the Shapiro-Wilk test for AEI-specific data.
 
- **Parameters**:
+**Parameters**:
 
   - `posteriors` (*dict*): Posterior data for AEI.
 
- **Returns**: (*tuple*): A tuple containing two lists:
+**Returns**: (*tuple*): A tuple containing two lists:
   
   - Shapiro-Wilk test statistics for each parameter.
   - Corresponding p-values.
 
- **Purpose**:
+**Purpose**:
 
   Evaluates the normality of posterior data distributions specific to AEI.
 
- **Example**:
+**Example**:
   
   .. code-block:: python
 
@@ -454,21 +457,21 @@ agostino_pearson
 -----------------
 Performs the Agostino-Pearson test for a set of parameters on a specific injection.
 
- **Parameters**:  
+**Parameters**:  
   - `gb` (*GBEval*): Team-specific evaluator object.
   - `params` (*list*): List of parameter names to evaluate.
   - `index` (*int*): Index of the injection.
 
 
- **Returns**: (*tuple*): A tuple containing two lists:
+**Returns**: (*tuple*): A tuple containing two lists:
   - Agostino-Pearson test statistics for each parameter.
   - Corresponding p-values.
 
- **Purpose**:
+**Purpose**:
   
   Test the normality of parameter distributions for a specific injection.
 
- **Example**:
+**Example**:
   
   .. code-block:: python
 
@@ -479,20 +482,20 @@ agostino_pearson_aei
 ---------------------
 Performs the Agostino-Pearson test for AEI-specific data.
 
- **Parameters**:
+**Parameters**:
   
   - `posteriors` (*dict*): Posterior data for AEI.
 
- **Returns**: (*tuple*): A tuple containing two lists:
+**Returns**: (*tuple*): A tuple containing two lists:
 
   - Agostino-Pearson test statistics for each parameter.
   - Corresponding p-values.
 
- **Purpose**:
+**Purpose**:
 
   Evaluate the normality of posterior data distributions specific to AEI.
 
- **Example**:
+**Example**:
 
 .. code-block:: python
 
@@ -503,22 +506,22 @@ kolmogorov_smirnov
 -------------------
 Performs the Kolmogorov-Smirnov test for a set of parameters on a specific injection.
 
- **Parameters**:
+**Parameters**:
   
   - `gb` (*GBEval*): Team-specific evaluator object.
   - `params` (*list*): List of parameter names to evaluate.
   - `index` (*int*): Index of the injection.
 
- **Returns**: (*tuple*): A tuple containing two lists:
+**Returns**: (*tuple*): A tuple containing two lists:
   
     - Kolmogorov-Smirnov test statistics for each parameter.
     - Corresponding p-values.
 
- **Purpose**:
+**Purpose**:
 
   Tests the similarity of parameter distributions to a normal distribution for a specific injection.
 
- **Example**:
+**Example**:
 
 .. code-block:: python
 
@@ -529,19 +532,19 @@ kolmogorov_smirnov_aei
 -----------------------
 Performs the Kolmogorov-Smirnov test for AEI-specific data.
 
- **Parameters**:
+**Parameters**:
   - `posteriors` (*dict*): Posterior data for AEI.
 
- **Returns**: (*tuple*): A tuple containing two lists:
+**Returns**: (*tuple*): A tuple containing two lists:
 
   - Kolmogorov-Smirnov test statistics for each parameter.
   - Corresponding p-values.
 
- **Purpose**:
+**Purpose**:
 
   Tests the similarity of AEI posterior data distributions to a normal distribution.
 
- **Example**:
+**Example**:
 
 .. code-block:: python
 
@@ -552,21 +555,21 @@ process_submission
 ------------------
 Processes a single submission: loads data, computes statistics, and saves results.
 
- **Parameters**:
+**Parameters**:
   
   - `gb` (*GBEval*): Team-specific evaluation object.
   - `team_name` (*str*): Name of the team.
 
- **Returns**:
+**Returns**:
   - (*DataFrame*): Processed results with computed statistics.
 
- **Purpose**: Handles the complete processing workflow for a submission, including:
+**Purpose**: Handles the complete processing workflow for a submission, including:
 
   - Loading the team’s data.
   - Computing Shapiro-Wilk, Kolmogorov-Smirnov, and Agostino-Pearson statistics.
   - Saving processed results to a CSV file.
 
- **Example**:
+**Example**:
 
   .. code-block:: python
 
@@ -577,19 +580,19 @@ data_set_stat
 --------------
 Extracts and organizes statistical test results into a structured DataFrame.
 
- **Parameters**:
+**Parameters**:
 
   - `cat` (*DataFrame*): Dataset containing statistical test results.
   - `index_cat` (*int*): Index of the dataset to extract statistics for.
   - `name` (*str*): Name of the dataset or team.
 
- **Returns**:
+**Returns**:
   - (*DataFrame*): Structured DataFrame with statistical test results.
 
- **Purpose**:
+**Purpose**:
   Aggregates statistics and p-values for Shapiro-Wilk, Kolmogorov-Smirnov, and Agostino-Pearson tests into a tabular format for easy analysis.
 
- **Example**:
+**Example**:
   .. code-block:: python
 
       stats_df = processor.data_set_stat(cat, 0, "apc-l2it")
@@ -599,7 +602,7 @@ posteriors
 ----------
 Generates and saves plots comparing posterior distributions for two datasets.
 
- **Parameters**:
+**Parameters**:
   - `latex_params` (*str*): Parameter set in LaTeX format for the title.
   - `index1` (*int*): Index of the first dataset.
   - `gb1` (*GBEval*): Evaluator for the first dataset.
@@ -611,13 +614,13 @@ Generates and saves plots comparing posterior distributions for two datasets.
   - `name2` (*str*): Name of the second dataset or team.
   - `savefolders` (*str*, optional): Path to save the plot.
 
- **Returns**:
+**Returns**:
   - None.
 
- **Purpose**:
+**Purpose**:
   Compares posterior distributions between two datasets, including injection data, by generating histograms, scatter plots, and summaries.
 
- **Example**:
+**Example**:
   .. code-block:: python
 
       processor.posteriors("Frequency", 0, gb1, cat1, "apc-l2it", 1, gb2, cat2, "Injection")
@@ -626,7 +629,7 @@ traces
 -------
 Generates and saves line plots comparing posterior traces for two datasets.
 
- **Parameters**:
+**Parameters**:
   - `latex_params` (*str*): Parameter set in LaTeX format for the title.
   - `index1` (*int*): Index of the first dataset.
   - `gb1` (*GBEval*): Evaluator for the first dataset.
@@ -638,13 +641,13 @@ Generates and saves line plots comparing posterior traces for two datasets.
   - `name2` (*str*): Name of the second dataset or team.
   - `savefolders` (*str*, optional): Folder to save the plot.
 
- **Returns**:
+**Returns**:
   - None.
 
- **Purpose**:
+**Purpose**:
   Visualizes posterior traces between two datasets, allowing detailed comparison of parameter evolution.
 
- **Example**:
+**Example**:
   .. code-block:: python
 
       processor.traces("Frequency", 0, gb1, cat1, "apc-l2it", 1, gb2, cat2, "Injection")
@@ -653,18 +656,18 @@ plot_posteriors
 ---------------
 Plots posterior distributions for multiple teams, including AEI.
 
- **Parameters**:
+**Parameters**:
   - `gb_objects` (*dict*): Mapping of team names to their `GBEval` objects.
   - `i_inj` (*int*): Index of the injection to plot.
   - `save_path` (*str*, optional): Path to save the plot.
 
- **Returns**:
+**Returns**:
   - None.
 
- **Purpose**:
+**Purpose**:
   Generates scatter plots comparing pairs of posterior parameters across multiple teams, handling specific cases like AEI data.
 
- **Example**:
+**Example**:
   .. code-block:: python
 
       processor.plot_posteriors(gb_objects, 0, save_path="/path/to/output.png")
@@ -673,20 +676,20 @@ paramsposterior
 ---------------
 Generates posterior parameters and saves the corresponding plots.
 
- **Parameters**:
+**Parameters**:
   - `nstd` (*int*): Standard deviation level (e.g., 1, 2, 3, or 5).
   - `name1` (*str*): Name of the first submission (e.g., `"APC"`, `"USA"`, `"ETH"`, or `"INJ"`).
   - `name2` (*str*): Name of the second submission.
   - `params_set_index` (*int*): Index of the parameter set.
   - `index_cat_1_2` (*int*): Index of the catalog to process.
 
- **Returns**:
+**Returns**:
   - None.
 
- **Purpose**:
+**Purpose**:
   Compares posterior parameters between two submissions and saves the results as visual plots.
 
- **Example**:
+**Example**:
   .. code-block:: python
 
       processor.paramsposterior(1, "APC", "USA", 0, 1220)
@@ -695,19 +698,19 @@ paramsposterior_withhtmlplot
 ----------------------------
 Generates posterior parameters and saves plots in an HTML-compatible format.
 
- **Parameters**:
+**Parameters**:
   - `name1` (*str*): Name of the first submission.
   - `index1` (*int*): Index of the first submission.
   - `name2` (*str*): Name of the second submission.
   - `index2` (*int*): Index of the second submission.
 
- **Returns**:
+**Returns**:
   - None.
 
- **Purpose**:
+**Purpose**:
   Creates detailed visual comparisons between two datasets and saves them in an accessible format for web-based analysis.
 
- **Example**:
+**Example**:
   .. code-block:: python
 
       processor.paramsposterior_withhtmlplot("APC", 5279, "USA", 5564)
@@ -716,20 +719,20 @@ params_trace
 ------------
 Generates trace parameters and saves the corresponding plots.
 
- **Parameters**:
+**Parameters**:
   - `nstd` (*int*): Standard deviation level (e.g., 1, 2, 3, or 5).
   - `name1` (*str*): Name of the first submission.
   - `name2` (*str*): Name of the second submission.
   - `params_set_index` (*int*): Index of the parameter set.
   - `index_cat_1_2` (*int*): Index of the catalog to process.
 
- **Returns**:
+**Returns**:
   - None.
 
- **Purpose**:
+**Purpose**:
   Compares parameter traces between two submissions and saves the results as visual plots.
 
- **Example**:
+**Example**:
   .. code-block:: python
 
       processor.params_trace(1, "APC", "USA", 0, 1220)
@@ -738,19 +741,19 @@ params_trace_withhtmlplot
 -------------------------
 Generates trace parameters and saves plots in an HTML-compatible format.
 
- **Parameters**:
+**Parameters**:
   - `name1` (*str*): Name of the first submission.
   - `index1` (*int*): Index of the first submission.
   - `name2` (*str*): Name of the second submission.
   - `index2` (*int*): Index of the second submission.
 
- **Returns**:
+**Returns**:
   - None.
 
- **Purpose**:
+**Purpose**:
   Create detailed visual comparisons of traces between two datasets and saves them in an accessible format for web-based analysis.
 
- **Example**:
+**Example**:
 
   .. code-block:: python
 
@@ -760,19 +763,19 @@ plot_mean_over_std
 ------------------
 Generates scatter plots for parameters and their mean over standard deviation for a single submission.
 
- **Parameters**:
+**Parameters**:
 
    - `gb` (*GBEval*): The evaluator object for the submission.
    - `dataframe` (*DataFrame*): Data corresponding to the submission.
    - `save_folder` (*str*): Folder to save the plot.
 
- **Returns**: None
+**Returns**: None
 
- **Purpose**:
+**Purpose**:
 
   Visualize the ratio of the mean over the standard deviation for parameters in a submission.
 
- **Example**:
+**Example**:
 
 .. code-block:: python
 
@@ -783,23 +786,23 @@ plot_shapiro_test
 
 Generates Shapiro-Wilk test plots for a single submission.
 
- **Parameters**:
+**Parameters**:
 
   - `gb` (*GBEval*): The evaluator object for the submission.
   - `stats` (*list*): Shapiro-Wilk statistics for the submission.
   - `pvalues` (*list*): P-values for the submission.
   - `save_folder` (*str*): Folder to save the plot.
 
- **Returns**:
+**Returns**:
   - None.
 
- **Purpose**:
+**Purpose**:
 
   Visualizes Shapiro-Wilk test results for parameters, including test statistics and p-values.
 
- **Example**:
+**Example**:
 
- .. code-block:: python
+.. code-block:: python
 
       processor.plot_shapiro_test(gb, stats, pvalues, save_folder="/path/to/save")
 
@@ -807,20 +810,20 @@ plot_shapiro_with_snr
 ---------------------
 Generates Shapiro-Wilk test plots with SNR color coding for a single submission.
 
- **Parameters**:
+**Parameters**:
   - `gb` (*GBEval*): The evaluator object for the submission.
   - `stats` (*list*): Shapiro-Wilk statistics for the submission.
   - `pvalues` (*list*): P-values for the submission.
   - `snr` (*list*): Signal-to-Noise Ratio (SNR) for the submission.
   - `save_folder` (*str*): Folder to save the plot.
 
- **Returns**:
+**Returns**:
   - None.
 
- **Purpose**:
+**Purpose**:
   Visualizes Shapiro-Wilk test results for parameters, with color-coded SNR values.
 
- **Example**:
+**Example**:
   .. code-block:: python
 
       processor.plot_shapiro_with_snr(gb, stats, pvalues, snr, save_folder="/path/to/save")
@@ -829,18 +832,18 @@ plot_shapiro_above_threshold
 ----------------------------
 Generates Shapiro-Wilk test plots for values above a p-value threshold.
 
- **Parameters**:
+**Parameters**:
   - `gb` (*GBEval*): The evaluator object for the submission.
   - `dataframe` (*DataFrame*): Data corresponding to the submission.
   - `save_folder` (*str*): Folder to save the plot.
 
- **Returns**:
+**Returns**:
   - (*np.ndarray*): The count of candidates with p-values above the threshold for each parameter.
 
- **Purpose**:
+**Purpose**:
   Highlights parameter distributions where Shapiro-Wilk test p-values exceed a defined threshold, providing insights into candidate reliability.
 
- **Example**:
+**Example**:
   .. code-block:: python
 
       nb_candidates = processor.plot_shapiro_above_threshold(gb, dataframe, save_folder="/path/to/save")
@@ -850,18 +853,18 @@ plot_shapiro_above_threshold_with_snr
 -------------------------------------
 Generates Shapiro-Wilk test plots with SNR color coding for values above a p-value threshold.
 
- **Parameters**:
+**Parameters**:
   - `gb` (*GBEval*): The evaluator object for the submission.
   - `dataframe` (*DataFrame*): Data corresponding to the submission.
   - `save_folder` (*str*): Folder to save the plot.
 
- **Returns**:
+**Returns**:
   - None.
 
- **Purpose**:
+**Purpose**:
   Visualizes Shapiro-Wilk test results for candidates above the threshold with SNR color coding, enhancing the interpretation of data quality.
 
- **Example**:
+**Example**:
   .. code-block:: python
 
       processor.plot_shapiro_above_threshold_with_snr(gb, dataframe, save_folder="/path/to/save")
@@ -870,18 +873,18 @@ plot_shapiro_params_above_threshold
 -----------------------------------
 Generates Shapiro-Wilk test plots for parameters above a p-value threshold.
 
- **Parameters**:
+**Parameters**:
   - `gb` (*GBEval*): The evaluator object for the submission.
   - `dataframe` (*DataFrame*): Data corresponding to the submission.
   - `save_folder` (*str*): Folder to save the plot.
 
- **Returns**:
+**Returns**:
   - None.
 
- **Purpose**:
+**Purpose**:
   Highlights parameter distributions where Shapiro-Wilk test p-values exceed a threshold, broken down by parameter for detailed insights.
 
- **Example**:
+**Example**:
  
   .. code-block:: python
 
@@ -891,19 +894,19 @@ plot_mean_over_std [see previous with same name ?]
 --------------------------------------------------
 Generates scatter plots of mean over standard deviation for parameters in a single submission.
 
- **Parameters**:
+**Parameters**:
   
   - `gb` (*GBEval*): The evaluator object for the submission.
   - `dataframe` (*DataFrame*): Data corresponding to the submission.
   - `save_folder` (*str*): Folder to save the plot.
 
- **Returns**:  None.
+**Returns**:  None.
 
- **Purpose**:
+**Purpose**:
   
   Visualize the ratio of the mean to the standard deviation for parameters to analyze relative variability.
 
- **Example**:
+**Example**:
   
   .. code-block:: python
 
@@ -913,18 +916,18 @@ plot_kolmogorov_smirnov
 -----------------------
 Generates Kolmogorov-Smirnov test plots for a single submission.
 
- **Parameters**:
+**Parameters**:
   
   - `gb` (*GBEval*): The evaluator object for the submission.
   - `dataframe` (*DataFrame*): Data corresponding to the submission.
   - `save_folder` (*str*): Folder to save the plot.
 
- **Returns**: None.
+**Returns**: None.
 
- **Purpose**:
+**Purpose**:
   Visualize the Kolmogorov-Smirnov test results for parameters, highlighting discrepancies from a normal distribution.
 
- **Example**:
+**Example**:
   .. code-block:: python
 
       processor.plot_kolmogorov_smirnov(gb, dataframe, save_folder="/path/to/save")
@@ -933,18 +936,18 @@ plot_agostino_pearson
 ---------------------
 Generates Agostino-Pearson test plots for a single submission.
 
- **Parameters**:
+**Parameters**:
   - `gb` (*GBEval*): The evaluator object for the submission.
   - `dataframe` (*DataFrame*): Data corresponding to the submission.
   - `save_folder` (*str*): Folder to save the plot.
 
- **Returns**:
+**Returns**:
   - None.
 
- **Purpose**:
+**Purpose**:
   Visualizes Agostino-Pearson test results for parameters, showcasing deviations from normality.
 
- **Example**:
+**Example**:
   .. code-block:: python
 
       processor.plot_agostino_pearson(gb, dataframe, save_folder="/path/to/save")
@@ -953,18 +956,18 @@ plot_kolmogorov_with_snr
 ------------------------
 Generates Kolmogorov-Smirnov test plots with SNR color coding for a single submission.
 
- **Parameters**:
+**Parameters**:
   - `gb` (*GBEval*): The evaluator object for the submission.
   - `dataframe` (*DataFrame*): Data corresponding to the submission.
   - `save_folder` (*str*): Folder to save the plot.
 
- **Returns**:
+**Returns**:
   - None.
 
- **Purpose**:
+**Purpose**:
   Visualizes the Kolmogorov-Smirnov test results for parameters, with SNR values represented using a color-coded scale.
 
- **Example**:
+**Example**:
   .. code-block:: python
 
       processor.plot_kolmogorov_with_snr(gb, dataframe, save_folder="/path/to/save")
@@ -973,18 +976,18 @@ plot_kolmogorov_above_threshold
 -------------------------------
 Generates Kolmogorov-Smirnov test plots for values above a p-value threshold.
 
- **Parameters**:
+**Parameters**:
   - `gb` (*GBEval*): The evaluator object for the submission.
   - `dataframe` (*DataFrame*): Data corresponding to the submission.
   - `save_folder` (*str*): Folder to save the plot.
 
- **Returns**:
+**Returns**:
   - (*np.ndarray*): The count of candidates with p-values above the threshold for each parameter.
 
- **Purpose**:
+**Purpose**:
   Highlights parameter distributions where Kolmogorov-Smirnov test p-values exceed a defined threshold, providing insights into candidate reliability.
 
- **Example**:
+**Example**:
   .. code-block:: python
 
       nb_candidates = processor.plot_kolmogorov_above_threshold(gb, dataframe, save_folder="/path/to/save")
@@ -994,18 +997,18 @@ plot_kolmogorov_params_above_threshold
 --------------------------------------
 Generates Kolmogorov-Smirnov test plots for parameters above a p-value threshold.
 
- **Parameters**:
+**Parameters**:
   - `gb` (*GBEval*): The evaluator object for the submission.
   - `dataframe` (*DataFrame*): Data corresponding to the submission.
   - `save_folder` (*str*): Folder to save the plot.
 
- **Returns**:
+**Returns**:
   - None.
 
- **Purpose**:
+**Purpose**:
   Highlights parameter distributions where Kolmogorov-Smirnov test p-values exceed a threshold, broken down by parameter for detailed insights.
 
- **Example**:
+**Example**:
   .. code-block:: python
 
       processor.plot_kolmogorov_params_above_threshold(gb, dataframe, save_folder="/path/to/save")
@@ -1014,18 +1017,18 @@ plot_agostino_with_snr
 ----------------------
 Generates Agostino-Pearson test plots with SNR color coding for a single submission.
 
- **Parameters**:
+**Parameters**:
   - `gb` (*GBEval*): The evaluator object for the submission.
   - `dataframe` (*DataFrame*): Data corresponding to the submission.
   - `save_folder` (*str*): Folder to save the plot.
 
- **Returns**:
+**Returns**:
   - None.
 
- **Purpose**:
+**Purpose**:
   Visualizes the Agostino-Pearson test results for parameters, with SNR values represented using a color-coded scale.
 
- **Example**:
+**Example**:
   .. code-block:: python
 
       processor.plot_agostino_with_snr(gb, dataframe, save_folder="/path/to/save")
@@ -1034,18 +1037,18 @@ plot_agostino_pvalues
 ---------------------
 Generates visualizations of Agostino-Pearson test p-values for a single submission.
 
- **Parameters**:
+**Parameters**:
   - `gb` (*GBEval*): The evaluator object for the submission.
   - `dataframe` (*DataFrame*): Data corresponding to the submission.
   - `save_folder` (*str*): Folder to save the plot.
 
- **Returns**:
+**Returns**:
   - None.
 
- **Purpose**:
+**Purpose**:
   Visualizes the p-values from Agostino-Pearson tests, aiding in identifying candidates with high statistical significance.
 
- **Example**:
+**Example**:
   .. code-block:: python
 
       processor.plot_agostino_pvalues(gb, dataframe, save_folder="/path/to/save")
@@ -1054,18 +1057,18 @@ plot_agostino_with_params
 -------------------------
 Generates Agostino-Pearson test plots for specific parameters.
 
- **Parameters**:
+**Parameters**:
   - `gb` (*GBEval*): The evaluator object for the submission.
   - `dataframe` (*DataFrame*): Data corresponding to the submission.
   - `save_folder` (*str*): Folder to save the plot.
 
- **Returns**:
+**Returns**:
   - None.
 
- **Purpose**:
+**Purpose**:
   Visualizes Agostino-Pearson test results for specific parameters to evaluate their deviations from normality.
 
- **Example**:
+**Example**:
   .. code-block:: python
 
       processor.plot_agostino_with_params(gb, dataframe, save_folder="/path/to/save")
@@ -1074,18 +1077,18 @@ plot_agostino_snr
 -----------------
 Generates Agostino-Pearson test plots with SNR values.
 
- **Parameters**:
+**Parameters**:
   - `gb` (*GBEval*): The evaluator object for the submission.
   - `dataframe` (*DataFrame*): Data corresponding to the submission.
   - `save_folder` (*str*): Folder to save the plot.
 
- **Returns**:
+**Returns**:
   - None.
 
- **Purpose**:
+**Purpose**:
   Creates visualizations that include both Agostino-Pearson test results and SNR information, offering a multi-dimensional perspective on data quality.
 
- **Example**:
+**Example**:
   .. code-block:: python
 
       processor.plot_agostino_snr(gb, dataframe, save_folder="/path/to/save")
@@ -1094,18 +1097,18 @@ plot_agostino_with_snr
 ----------------------
 Generates Agostino-Pearson test plots with SNR color coding for a single submission.
 
- **Parameters**:
+**Parameters**:
   - `gb` (*GBEval*): The evaluator object for the submission.
   - `dataframe` (*DataFrame*): Data corresponding to the submission.
   - `save_folder` (*str*): Folder to save the plot.
 
- **Returns**:
+**Returns**:
   - None.
 
- **Purpose**:
+**Purpose**:
   Visualizes Agostino-Pearson test results for parameters with SNR values as a color-coded scale to enhance data interpretation.
 
- **Example**:
+**Example**:
   .. code-block:: python
 
       processor.plot_agostino_with_snr(gb, dataframe, save_folder="/path/to/save")
@@ -1114,18 +1117,18 @@ data_set_stat
 --------------
 Extracts and organizes statistical test results into a structured DataFrame.
 
- **Parameters**:
+**Parameters**:
   - `cat` (*DataFrame*): Dataset containing statistical test results.
   - `index_cat` (*int*): Index of the dataset to extract statistics for.
   - `name` (*str*): Name of the dataset or team.
 
- **Returns**:
+**Returns**:
   - (*DataFrame*): Structured DataFrame with statistical test results.
 
- **Purpose**:
+**Purpose**:
   Aggregates statistics and p-values for Shapiro-Wilk, Kolmogorov-Smirnov, and Agostino-Pearson tests into a tabular format for easy analysis.
 
- **Example**:
+**Example**:
   .. code-block:: python
 
       stats_df = processor.data_set_stat(cat, 0, "apc-l2it")
@@ -1135,20 +1138,20 @@ paramsposterior
 ---------------
 Generates posterior parameters and saves the corresponding plots.
 
- **Parameters**:
+**Parameters**:
   - `nstd` (*int*): Standard deviation level (e.g., 1, 2, 3, or 5).
   - `name1` (*str*): Name of the first submission (e.g., `"APC"`, `"USA"`, `"ETH"`, or `"INJ"`).
   - `name2` (*str*): Name of the second submission.
   - `params_set_index` (*int*): Index of the parameter set.
   - `index_cat_1_2` (*int*): Index of the catalog to process.
 
- **Returns**:
+**Returns**:
   - None.
 
- **Purpose**:
+**Purpose**:
   Compares posterior parameters between two submissions and saves the results as visual plots.
 
- **Example**:
+**Example**:
   .. code-block:: python
 
       processor.paramsposterior(1, "APC", "USA", 0, 1220)
@@ -1157,19 +1160,19 @@ paramsposterior_withhtmlplot
 ----------------------------
 Generates posterior parameters and saves plots in an HTML-compatible format.
 
- **Parameters**:
+**Parameters**:
   - `name1` (*str*): Name of the first submission.
   - `index1` (*int*): Index of the first submission.
   - `name2` (*str*): Name of the second submission.
   - `index2` (*int*): Index of the second submission.
 
- **Returns**:
+**Returns**:
   - None.
 
- **Purpose**:
+**Purpose**:
   Creates detailed visual comparisons between two datasets and saves them in an accessible format for web-based analysis.
 
- **Example**:
+**Example**:
   .. code-block:: python
 
       processor.paramsposterior_withhtmlplot("APC", 5279, "USA", 5564)
@@ -1178,20 +1181,20 @@ params_trace
 ------------
 Generates trace parameters and saves the corresponding plots.
 
- **Parameters**:
+**Parameters**:
   - `nstd` (*int*): Standard deviation level (e.g., 1, 2, 3, or 5).
   - `name1` (*str*): Name of the first submission.
   - `name2` (*str*): Name of the second submission.
   - `params_set_index` (*int*): Index of the parameter set.
   - `index_cat_1_2` (*int*): Index of the catalog to process.
 
- **Returns**:
+**Returns**:
   - None.
 
- **Purpose**:
+**Purpose**:
   Compares parameter traces between two submissions and saves the results as visual plots.
 
- **Example**:
+**Example**:
   .. code-block:: python
 
       processor.params_trace(1, "APC", "USA", 0, 1220)
@@ -1200,19 +1203,19 @@ params_trace_withhtmlplot
 -------------------------
 Generates trace parameters and saves plots in an HTML-compatible format.
 
- **Parameters**:
+**Parameters**:
   - `name1` (*str*): Name of the first submission.
   - `index1` (*int*): Index of the first submission.
   - `name2` (*str*): Name of the second submission.
   - `index2` (*int*): Index of the second submission.
 
- **Returns**:
+**Returns**:
   - None.
 
- **Purpose**:
+**Purpose**:
   Creates detailed visual comparisons of traces between two datasets and saves them in an accessible format for web-based analysis.
 
- **Example**:
+**Example**:
   .. code-block:: python
 
       processor.params_trace_withhtmlplot("APC", 5279, "USA", 5564)
@@ -1221,7 +1224,7 @@ plot_traces
 -----------
 Generates and saves line plots comparing posterior traces for two datasets.
 
- **Parameters**:
+**Parameters**:
   - `latex_params` (*str*): Parameter set in LaTeX format for the title.
   - `index1` (*int*): Index of the first dataset.
   - `gb1` (*GBEval*): Evaluator for the first dataset.
@@ -1233,13 +1236,13 @@ Generates and saves line plots comparing posterior traces for two datasets.
   - `name2` (*str*): Name of the second dataset or team.
   - `savefolders` (*str*, optional): Folder to save the plot.
 
- **Returns**:
+**Returns**:
   - None.
 
- **Purpose**:
+**Purpose**:
   Visualizes posterior traces between two datasets, allowing detailed comparison of parameter evolution.
 
- **Example**:
+**Example**:
   .. code-block:: python
 
       processor.plot_traces("Frequency", 0, gb1, cat1, "apc-l2it", 1, gb2, cat2, "Injection")
@@ -1287,6 +1290,7 @@ Injection data is processed separately to provide a baseline for comparison. Usi
 Generating Visualizations
 -------------------------
 Several visualizations are generated for both the team submissions and the injection data. These visualizations are created using methods like:
+
 - `plot_posteriors`: Generates scatter plots comparing posterior parameter distributions across teams.
 - `params_trace`: Compares parameter traces between submissions.
 - `paramsposterior`: Provides a detailed comparison of posterior parameter distributions.
@@ -1303,6 +1307,7 @@ Visualizations are saved in the specified directories for future interpretation.
 Analyzing Statistical Tests
 ---------------------------
 For each team, statistical tests such as Shapiro-Wilk, Kolmogorov-Smirnov, and Agostino-Pearson are performed on the catalog data. Results are visualized and saved, including:
+
 - Candidates that pass defined p-value thresholds.
 - Trends and comparisons of test statistics (e.g., Shapiro-Wilk statistics plotted against SNR).
 
@@ -1344,6 +1349,7 @@ The `GBEval` class provides data required by `NormalTestProcessor`, such as team
 
 Dependencies Between Functions
 ------------------------------
+
 - Data loading functions (`load_submission_data`, `_create_submission_catalog`) depend on `GBEval` to fetch or generate team catalogs.
 - Normality test functions (`shapiro_wilk`, `kolmogorov_smirnov`, `agostino_pearson`) require catalogs or posteriors extracted using `GBEval`.
 - Visualization functions (`plot_posteriors`, `params_trace`) combine data from `GBEval` with results from statistical tests.

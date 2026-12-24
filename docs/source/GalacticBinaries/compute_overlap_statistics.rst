@@ -12,6 +12,7 @@ Classes
 OverlapEvaluator
 ~~~~~~~~~~~~~~~~
 The `OverlapEvaluator` class evaluates overlaps and scalar errors for Galactic Binaries. It supports:
+
 - Calculations for individual sources.
 - Plotting overlaps, scalar errors, and posterior distributions.
 - Comparisons between teams.
@@ -23,6 +24,7 @@ The `OverlapEvaluator` class evaluates overlaps and scalar errors for Galactic B
     evaluator = OverlapEvaluator(team_name="APC", workdir="/path/to/workdir", submitted_noise=True)
 
 **Parameters**:
+
 - `team_name` *(str)*: Name of the team (e.g., "Gee-moo", "APC", "ETH").
 - `workdir` *(str)*: Path to the working directory containing all required data.
 - `submitted_noise` *(bool, optional)*: If True, uses the submitted noise model. Defaults to True.
@@ -41,12 +43,14 @@ Calculates overlaps, scalar errors, and their statistics for selected sources.
     stats, indices = evaluator.compute_statistics(sub=sub_catalog, mode="worst", num_sources=20)
 
 **Parameters**:
+
 - `sub` *(np.ndarray)*: Submission catalog containing detected sources.
 - `mode` *(str, optional)*: Specifies whether to analyze "worst" (lowest SNR) or "best" (highest SNR) sources.
   Defaults to "worst".
 - `num_sources` *(int, optional)*: Number of sources to analyze. Defaults to 20.
 
 **Returns**:
+
 - `dict`: Dictionary containing overlap and scalar error statistics for the selected sources.
 - `np.ndarray`: Indices of the selected sources in the submission catalog.
 
@@ -68,6 +72,7 @@ Generates detailed plots for overlaps and scalar errors for a specific source.
     )
 
 **Parameters**:
+
 - `stats` *(dict)*: Dictionary containing overlap and scalar error statistics.
 - `index` *(int)*: Index of the source being analyzed.
 - `sub` *(np.ndarray)*: Submission catalog.
@@ -92,6 +97,7 @@ Generates corner plots for posterior distributions for a specific source.
     )
 
 **Parameters**:
+
 - `inj` *(np.ndarray)*: Injection catalog.
 - `sub` *(np.ndarray)*: Submission catalog.
 - `i_sub` *(int)*: Index of the source in the submission catalog.
@@ -116,6 +122,7 @@ Generates comparison plots for overlaps and scalar errors between two teams.
     )
 
 **Parameters**:
+
 - `stats` *(dict)*: Dictionary containing overlap and scalar error statistics.
 - `index` *(int)*: Index of the source being analyzed.
 - `output_dir` *(str)*: Directory to save the comparison plots.
@@ -135,12 +142,15 @@ Converts source parameters into a standardized dictionary format for Galactic Bi
     standardized_dict = evaluator._convert_to_dict(source)
 
 **Parameters**:
+
 - `source` *(dict)*: Dictionary containing the source parameters.
 
 **Returns**:
+
 - `dict`: Standardized dictionary format required for Galactic Binary evaluations.
 
 **Example**:
+
 .. code-block:: python
 
     source_dict = {
@@ -163,12 +173,15 @@ Calculates the effective sample size (ESS) for each parameter in the posterior d
     ess = evaluator.get_ess(pdf)
 
 **Parameters**:
+
 - `pdf` *(np.ndarray)*: Posterior distribution of the source.
 
 **Returns**:
+
 - `dict`: Dictionary containing the ESS for each parameter.
 
 **Example**:
+
 .. code-block:: python
 
     pdf = evaluator.gb_eval.get_pdf(i_sub=0, full_chain=True)
@@ -187,10 +200,12 @@ Loads the data for injection and submission catalogs for the specified team.
     inj, sub = evaluator.load_data()
 
 **Returns**:
+
 - `np.ndarray`: Injection catalog.
 - `np.ndarray`: Submission catalog.
 
 **Example**:
+
 .. code-block:: python
 
     inj_catalog, sub_catalog = evaluator.load_data()
@@ -207,15 +222,18 @@ Sorts source indices based on their SNR values for "best" or "worst" sources.
     indices = evaluator.get_sorted_indices(sub=sub_catalog, mode="worst", num_sources=10)
 
 **Parameters**:
+
 - `sub` *(np.ndarray)*: Submission catalog containing detected sources.
 - `mode` *(str, optional)*: Specifies whether to analyze "worst" (lowest SNR) or "best" (highest SNR) sources.
   Defaults to "worst".
 - `num_sources` *(int, optional)*: Number of sources to analyze. Defaults to 20.
 
 **Returns**:
+
 - `np.ndarray`: Sorted indices of the selected sources.
 
 **Example**:
+
 .. code-block:: python
 
     indices = evaluator.get_sorted_indices(sub=sub_catalog, mode="best", num_sources=5)
@@ -265,15 +283,19 @@ The script `main` processes multiple teams to calculate overlaps, scalar errors,
 for both "best" and "worst" sources. It also generates team-wise comparison plots.
 
 **Workflow**:
+
 1. Load data for injection and submission catalogs for each team.
 2. Calculate overlaps and scalar errors for best and worst sources.
 3. Generate:
+
    - Detailed overlap and scalar error plots.
    - Corner plots for posterior distributions.
    - Comparison plots for overlaps between all team configurations.
+
 4. Save results in organized directories under `../Figures`.
 
 **Example Script**:
+
 .. code-block:: python
 
     import os
@@ -347,6 +369,7 @@ for both "best" and "worst" sources. It also generates team-wise comparison plot
 
 **Execution**:
 To run the script, execute:
+
 .. code-block:: bash
 
     python main.py

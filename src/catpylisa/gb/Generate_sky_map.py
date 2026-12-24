@@ -11,14 +11,14 @@ def load_and_process_datasets(workdir, teams):
     """
     Loads and processes datasets for all specified teams.
 
-    Parameters:
+    Parameters
     ----------
     workdir : str
         Path to the working directory.
     teams : list
         List of team names to process.
 
-    Returns:
+    Returns
     -------
     dict
         Processed datasets grouped by team.
@@ -35,13 +35,13 @@ def split_datasets(datasets):
     """
     Splits the datasets into three categories: submissions, injections, and full injections.
 
-    Parameters:
+    Parameters
     ----------
     datasets : dict
         Dictionary where keys represent team names, and values contain another dictionary
         with keys 'submissions', 'injections', and 'injections_full'.
 
-    Returns:
+    Returns
     -------
     tuple
         - submissions : dict
@@ -62,7 +62,7 @@ def generate_plots(workdir, datasets_sub, datasets_inj, datasets_injfull, sky_ma
     """
     Generates and saves all required plots for submissions, injections, and full injections.
 
-    Parameters:
+    Parameters
     ----------
     workdir : str
         Path to the working directory where the figures will be saved.

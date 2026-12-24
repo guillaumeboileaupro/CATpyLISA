@@ -50,7 +50,7 @@ Retrieves colors associated with each team's submission using `OverlapEvaluator`
 
     colors = sky_map.get_submission_colors()
 
- **Returns**:  
+**Returns**:  
   A dictionary where keys are team names and values are their respective colors.
 
 **process_submission(submission_name)**
@@ -63,6 +63,7 @@ Processes the data for a specific submission and computes galactic coordinates.
     coords = sky_map.process_submission("APC")
 
 - **Parameters**:  
+
   - `submission_name` (str): Name of the submission.  
 
 - **Returns**:  
@@ -95,8 +96,10 @@ Calculates the chirp mass from the frequency and its derivative.
     chirp_mass = sky_map.Mc(f, fdot)
 
 - **Parameters**:  
+
   - `f` (numpy.ndarray): Frequency.
   - `fdot` (numpy.ndarray): Frequency derivative.
+
 - **Returns**:  
   Chirp mass in kilograms.
 
@@ -138,6 +141,7 @@ Generates a scatter plot for XY coordinates of injection data.
     sky_map.plot_injection_xy(datasets_inj, "output.png", "Injections")
 
 - **Parameters**:  
+
   - `datasets_inj` (dict): Dictionary containing datasets to plot, with injection names as keys.
   - `output_file` (str): Path to save the generated plot.
   - `title_suffix` (str): Suffix for the plot title.
@@ -159,6 +163,7 @@ Generates histogram plots for XY coordinates for injections.
     sky_map.plot_injection_xy_histograms(datasets_inj, "histogram_prefix")
 
 - **Parameters**:  
+
   - `datasets_inj` (dict): Dictionary containing injection datasets to plot, with injection names as keys.
   - `output_file_prefix` (str): Prefix for saving the histogram figures.
 
@@ -179,6 +184,7 @@ Generates scatter plots for XY coordinates of submissions, adjusting subplot siz
     sky_map.plot_submissions_xy(datasets_sub, "output.png", "Submissions")
 
 - **Parameters**:  
+
   - `datasets_sub` (dict): Dictionary containing datasets for submissions with X, Y, Z coordinates.
   - `output_file` (str): Path to save the generated figure.
   - `title_suffix` (str): Suffix for the plot title.
@@ -200,6 +206,7 @@ Generates scatter plots for XY galactic coordinates.
     sky_map.plot_xy_scatter(datasets, "output.png", "Submissions")
 
 - **Parameters**:  
+
   - `datasets` (dict): Dictionary containing datasets with `x`, `y`, `z` coordinates.
   - `output_file` (str): Path to save the scatter plot.
   - `title_suffix` (str): Suffix for the plot title.
@@ -213,6 +220,7 @@ Generates 2D histograms for XY galactic coordinates.
     sky_map.plot_xy_histograms(datasets, "histogram_prefix")
 
 - **Parameters**:  
+
   - `datasets` (dict): Dictionary containing datasets with `x`, `y`, `z` coordinates.
   - `output_file_prefix` (str): Prefix for saving the histogram plots.
 
@@ -225,6 +233,7 @@ Generates scatter plots for XZ galactic coordinates.
     sky_map.plot_xz_scatter(datasets, "output_xz.png", "Submissions")
 
 - **Parameters**:  
+
   - `datasets` (dict): Dictionary containing datasets with `x`, `z`, and `y` coordinates.  
   - `output_file` (str): Path to save the generated plot.  
   - `title_suffix` (str): Suffix for the plot title.
@@ -238,6 +247,7 @@ Generates scatter plots for YZ galactic coordinates.
     sky_map.plot_yz_scatter(datasets, "output_yz.png", "Submissions")
 
 - **Parameters**:  
+
   - `datasets` (dict): Dictionary containing datasets with `y`, `z`, and `x` coordinates.  
   - `output_file` (str): Path to save the generated plot.  
   - `title_suffix` (str): Suffix for the plot title.
@@ -251,6 +261,7 @@ Generates a scatter plot for XY coordinates of injection data.
     sky_map.plot_injection_xy(datasets_inj, "output_injection_xy.png", "Injections")
 
 - **Parameters**:  
+
   - `datasets_inj` (dict): Dictionary containing injection datasets to plot, with injection names as keys.
   - `output_file` (str): Path to save the generated plot.
   - `title_suffix` (str): Suffix for the plot title.
@@ -264,6 +275,7 @@ Generates a scatter plot for XZ coordinates of injection data.
     sky_map.plot_injection_xz(datasets_inj, "output_injection_xz.png", "Injections")
 
 - **Parameters**:  
+
   - `datasets_inj` (dict): Dictionary containing injection datasets to plot, with injection names as keys.
   - `output_file` (str): Path to save the generated plot.
   - `title_suffix` (str): Suffix for the plot title.
@@ -277,6 +289,7 @@ Generates a scatter plot for YZ coordinates of injection data.
     sky_map.plot_injection_yz(datasets_inj, "output_injection_yz.png", "Injections")
 
 - **Parameters**:  
+
   - `datasets_inj` (dict): Dictionary containing injection datasets to plot, with injection names as keys.
   - `output_file` (str): Path to save the generated plot.
   - `title_suffix` (str): Suffix for the plot title.
@@ -290,6 +303,7 @@ Generates histogram plots for XY coordinates for injections.
     sky_map.plot_injection_xy_histograms(datasets_inj, "injection_histogram_prefix")
 
 - **Parameters**:  
+
   - `datasets_inj` (dict): Dictionary containing injection datasets to plot, with injection names as keys.
   - `output_file_prefix` (str): Prefix for saving the histogram figures.
 
@@ -302,6 +316,7 @@ Generates histogram plots for XZ coordinates for injections.
     sky_map.plot_injection_xz_histograms(datasets_inj, "injection_xz_histogram_prefix")
 
 - **Parameters**:  
+
   - `datasets_inj` (dict): Dictionary containing injection datasets to plot, with injection names as keys.
   - `output_file_prefix` (str): Prefix for saving the histogram figures.
 
@@ -314,6 +329,7 @@ Generates histogram plots for YZ coordinates for injections.
     sky_map.plot_injection_yz_histograms(datasets_inj, "injection_yz_histogram_prefix")
 
 - **Parameters**:  
+
   - `datasets_inj` (dict): Dictionary containing injection datasets to plot, with injection names as keys.
   - `output_file_prefix` (str): Prefix for saving the histogram figures.
 
@@ -326,6 +342,7 @@ Generates scatter plots for XY coordinates of submissions, adjusting subplot siz
     sky_map.plot_submissions_xy(datasets_sub, "output_submissions_xy.png", "Submissions")
 
 - **Parameters**:  
+
   - `datasets_sub` (dict): Dictionary containing datasets for submissions with `x`, `y`, and `z` coordinates.
   - `output_file` (str): Path to save the generated figure.
   - `title_suffix` (str): Suffix for the plot title.
@@ -339,6 +356,7 @@ Generates scatter plots for XZ coordinates of submissions, adjusting subplot siz
     sky_map.plot_submissions_xz(datasets_sub, "output_submissions_xz.png", "Submissions")
 
 - **Parameters**:  
+
   - `datasets_sub` (dict): Dictionary containing datasets for submissions with `x`, `z`, and `y` coordinates.
   - `output_file` (str): Path to save the generated figure.
   - `title_suffix` (str): Suffix for the plot title.
@@ -352,6 +370,7 @@ Generates scatter plots for YZ coordinates of submissions, adjusting subplot siz
     sky_map.plot_submissions_yz(datasets_sub, "output_submissions_yz.png", "Submissions")
 
 - **Parameters**:  
+
   - `datasets_sub` (dict): Dictionary containing datasets for submissions with `y`, `z`, and `x` coordinates.
   - `output_file` (str): Path to save the generated figure.
   - `title_suffix` (str): Suffix for the plot title.

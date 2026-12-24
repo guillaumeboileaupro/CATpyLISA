@@ -27,21 +27,19 @@ VisualizationMBHB
         
 **Methods:**
 
-.. contents::
+- ``__init__``
+- ``_load_datasets``
+- ``_load_sangria_data``
+- ``get_data``
+- ``plot_chirp_mass``
+- ``plot_spin_projection``
+- ``plot_mass_ratio_vs_spin``
+- ``plot_mass_distributions``
+- ``plot_sky_position``
+- ``generate_ellipses``
+- ``plot_cross_submissions``
 
-    __init__
-    _load_datasets
-    _load_sangria_data
-    get_data
-    plot_chirp_mass
-    plot_spin_projection
-    plot_mass_ratio_vs_spin
-    plot_mass_distributions
-    plot_sky_position
-    generate_ellipses
-    plot_cross_submissions
 
----
 
 Method Details
 --------------
@@ -65,7 +63,7 @@ __init__
             Path to the Sangria data file.
         """
         
----
+
 
 _load_datasets
 ~~~~~~~~~~~~~~
@@ -80,7 +78,7 @@ _load_datasets
         to respective attributes for further processing.
         """
         
----
+
 
 _load_sangria_data
 ~~~~~~~~~~~~~~~~~~
@@ -94,7 +92,7 @@ _load_sangria_data
         Reads TDI (Time-Delay Interferometry) data and MBHB injection catalogs.
         """
         
----
+
 
 get_data
 ~~~~~~~~
@@ -116,7 +114,7 @@ get_data
             Processed data including sorted catalogs, conversions, indices, and derived values.
         """
         
----
+
 
 plot_chirp_mass
 ~~~~~~~~~~~~~~~
@@ -135,7 +133,7 @@ plot_chirp_mass
             Team identifier.
         """
         
----
+
 
 plot_spin_projection
 ~~~~~~~~~~~~~~~~~~~~
@@ -154,7 +152,7 @@ plot_spin_projection
             Team identifier.
         """
         
----
+
 
 plot_mass_ratio_vs_spin
 ~~~~~~~~~~~~~~~~~~~~~~~
@@ -173,7 +171,7 @@ plot_mass_ratio_vs_spin
             Team identifier.
         """
         
----
+
 
 plot_mass_distributions
 ~~~~~~~~~~~~~~~~~~~~~~~
@@ -194,7 +192,7 @@ plot_mass_distributions
             Team identifier.
         """
         
----
+
 
 plot_sky_position
 ~~~~~~~~~~~~~~~~~
@@ -215,7 +213,7 @@ plot_sky_position
             Team identifier.
         """
         
----
+
 
 generate_ellipses
 ~~~~~~~~~~~~~~~~~
@@ -238,7 +236,7 @@ generate_ellipses
             Team identifier.
         """
         
----
+
 
 plot_cross_submissions
 ~~~~~~~~~~~~~~~~~~~~~~
@@ -263,7 +261,7 @@ plot_cross_submissions
         >>> viz.plot_cross_submissions(data_dict, "Mass1", ["APC", "USA"])
         """
         
----
+
 
 __main__
 ~~~~~~~~

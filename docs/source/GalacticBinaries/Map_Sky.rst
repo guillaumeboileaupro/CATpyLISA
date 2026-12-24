@@ -1,5 +1,5 @@
 ======================
- MapSky Documentation
+MapSky Documentation
 ======================
 
 Introduction and Context
@@ -10,12 +10,14 @@ The **MapSky** class is a utility designed to process and visualize sky maps of 
 Purpose and Scope
 -----------------
 The **MapSky** class is used to:
+
 - Filter and process astrophysical data based on ecliptic coordinates and amplitude errors.
 - Generate visualizations of sky maps, including ellipses representing sources and amplitude-based coloring.
 - Convert ecliptic coordinates to galactic coordinates, supporting optional error propagation.
 
 Key Concepts
 ------------
+
 - **Ecliptic Coordinates**: The positions of celestial objects defined in the plane of Earth's orbit around the Sun.
 - **Galactic Coordinates**: A celestial coordinate system based on the plane of the Milky Way galaxy.
 - **Amplitude Maps**: Visual representations of astrophysical data where amplitude values determine color intensity.
@@ -48,6 +50,7 @@ The input data includes numerical arrays for amplitudes, ecliptic coordinates, a
 
 Structure
 ---------
+
 - **Amplitudes**: Numerical values representing signal strengths.
 - **Coordinates**: Ecliptic latitude and longitude values in radians.
 - **Errors**: Associated latitude and longitude error values.
@@ -67,11 +70,13 @@ The class generates visualizations and processed data for astrophysical analysis
 
 Structure
 ---------
+
 - **Visualizations**: PNG files representing amplitude distributions in ecliptic coordinates.
 - **Processed Data**: Filtered arrays of amplitudes, coordinates, and errors.
 
 Example Directory Structure
 ---------------------------
+
 .. code-block:: text
 
     MapSky_Results/
@@ -99,6 +104,7 @@ __init__
 Initializes the `MapSky` class with configuration parameters.
 
 - **Parameters**:
+
   - `workdir` (str): Path to the working directory.
   - `src_folder` (str): Path to the output folder for saving figures.
   - `cmap` (str): Colormap for visualizing amplitude data.
@@ -116,6 +122,7 @@ set_cmap
 Updates the colormap used for visualizing amplitude data.
 
 - **Parameters**:
+
   - `cmap` (str): Name of the new colormap to use for visualizations.
 
 - **Purpose**:
@@ -136,6 +143,7 @@ filter_data
 Filters and sorts data arrays based on ecliptic latitude errors.
 
 - **Parameters**:
+
   - `amp` (np.ndarray): Amplitude values.
   - `ecl_lat` (np.ndarray): Ecliptic latitude values.
   - `ecl_lat_err` (np.ndarray): Ecliptic latitude errors.
@@ -143,6 +151,7 @@ Filters and sorts data arrays based on ecliptic latitude errors.
   - `ecl_lon_err` (np.ndarray): Ecliptic longitude errors.
 
 - **Returns**:
+
   - `dict`: Filtered and sorted data arrays.
 
 - **Example**:
@@ -156,12 +165,14 @@ calculate_amplitude
 Calculates adjusted amplitude values for a Gaussian-like distribution.
 
 - **Parameters**:
+
   - `amp` (float): Amplitude value.
   - `x`, `y` (float): Point coordinates.
   - `x_center`, `y_center` (float): Center coordinates.
   - `a`, `b` (float): Widths of the distribution along the x and y axes.
 
 - **Returns**:
+
   - `float`: Adjusted amplitude value.
 
 - **Example**:
@@ -175,12 +186,14 @@ ellipse_amplitude
 Calculates amplitude values within an elliptical Gaussian distribution.
 
 - **Parameters**:
+
   - `amp` (float): Amplitude value.
   - `x`, `y` (float): Point coordinates.
   - `x_center`, `y_center` (float): Center coordinates.
   - `a`, `b` (float): Widths of the ellipse.
 
 - **Returns**:
+
   - `float`: Amplitude value within the ellipse.
 
 - **Example**:
@@ -203,6 +216,7 @@ Converts ecliptic coordinates (longitude and latitude) to galactic coordinates. 
 - **Returns**:
   
   - `dict`:
+
     - `gal_lon` (np.ndarray): Galactic longitudes in degrees.
     - `gal_lat` (np.ndarray): Galactic latitudes in degrees.
     - `gal_lon_err` (np.ndarray): Propagated errors on galactic longitudes in degrees, or `None` if no errors are provided.
@@ -230,6 +244,7 @@ Generates amplitude maps visualizing the distribution of astrophysical sources i
 
 
 - **Parameters**:
+
   - `amp` (np.ndarray): Amplitude values for the sources.
   - `ecl_lat` (np.ndarray): Ecliptic latitude values for the sources.
   - `ecl_lon` (np.ndarray): Ecliptic longitude values for the sources.
@@ -244,6 +259,7 @@ Generates amplitude maps visualizing the distribution of astrophysical sources i
   This method creates a visual representation of the amplitude data. It plots each source as an ellipse whose size corresponds to the errors on the coordinates, and whose color reflects the logarithm of the amplitude. The visualization aids in understanding the spatial distribution of astrophysical sources.
 
 - **Details**:
+
   - The colormap is dynamically set using the class attribute `self.cmap`.
   - The method normalizes the amplitude values to a logarithmic scale for consistent visualization.
   - The alpha transparency of the ellipses is adjusted using a scaling factor based on the total number of sources.
@@ -266,6 +282,7 @@ Main Script for MapSky
 Introduction
 ------------
 The main script is the entry point for using the **MapSky** class. It orchestrates the processing and visualization of astrophysical data. The script is responsible for:
+
 - Configuring the working environment, including input/output directories and visualization settings.
 - Loading data from both `GBEval` instances and external files (e.g., `.csv`).
 - Applying the functionalities provided by **MapSky** to process and visualize data.
@@ -276,19 +293,28 @@ Workflow Overview
 The workflow consists of the following steps:
 
 - **Define Configuration**:
+
   - Specify the working directory, output folder, and default colormap.
+
 - **Load Data**:
+
   - Load amplitude data, ecliptic coordinates, and associated errors from:
+
     - `GBEval` instances for submissions like `apc-l2it` and `Gee-moo`.
     - External `.csv` files for other sources (e.g., `ETH`, `AEI`).
+
 - **Process Data**:
+
   - Filter and sort the data based on latitude errors.
   - Generate amplitude maps using the `generate_amplitude_map` method.
+
 - **Save Results**:
+
   - Save the processed maps to the specified output folder.
 
 Directory Structure
 -------------------
+
 .. code-block:: text
 
     MapSky_Project/
@@ -317,6 +343,7 @@ The script demonstrates the use of the **MapSky** class to process and visualize
 
 Key Components
 --------------
+
 - **Configuration**:
   Sets the working directory, output folder, and colormap.
 - **Data Loading**:

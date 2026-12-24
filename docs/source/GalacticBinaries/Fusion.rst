@@ -1,5 +1,5 @@
 ==============================
- Fusion.py and main_fusion.py
+Fusion.py and main_fusion.py
 ==============================
 
 Purpose and Scope
@@ -974,6 +974,7 @@ This script demonstrates how to use the `FusionProcessor` class to perform astro
 Overview
 --------
 The `main_fusion.py` script provides a structured pipeline for:
+
 - Loading astrophysical catalogs.
 - Comparing two or three catalogs based on specific parameters.
 - Cleaning and saving the merged results.
@@ -1133,6 +1134,7 @@ Results and Outputs
 -------------------
 
 The script saves all processed data, cleaned catalogs, and generated plots into organized directories. These outputs include:
+
 - **Merged Catalogs**: Cleaned and merged catalog results saved as CSV files.
 - **Plots**: Visualizations showing parameter overlaps and recovery rates.
 - **Logs**: Optional logs documenting the workflow for reproducibility.
@@ -1151,11 +1153,13 @@ The input and output data follow a structured format.
 
 Input Data
 ----------
+
 - Catalogs: CSV files containing astrophysical data (`catalogue_APC`, `catalogue_USA`, etc.).
 - Thresholds: Standard deviation values (`Nb_std`) and comparison parameters (`Params_set`).
 
 Output Data
 -----------
+
 - Merged results: Cleaned and processed CSV files saved in organized folders.
 - Visualizations: PNG files showing overlaps and parameter distributions.
 

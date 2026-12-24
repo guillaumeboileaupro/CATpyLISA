@@ -9,6 +9,7 @@ The **GMM** framework is a tool designed to analyze Gaussian Mixture Models (GMM
 Purpose and Scope
 -----------------
 The framework provides functionalities to:
+
 - Fit Gaussian Mixture Models to posterior data samples.
 - Analyze distributions of astrophysical parameters.
 - Generate visualizations to compare parameter distributions and GMM results.
@@ -16,6 +17,7 @@ The framework provides functionalities to:
 
 Key Concepts
 ------------
+
 * **Gaussian Mixture Model (GMM)**: A probabilistic model representing data as a combination of Gaussian distributions, each characterized by mean, variance, and weight.
 * **Posterior Analysis**: A statistical examination of parameter distributions derived from Bayesian models.
 * **Parameter Processing**: Extraction and interpretation of key statistics such as means, variances, and mixing weights for astrophysical parameters.
@@ -47,6 +49,7 @@ The input includes posterior samples and metadata associated with astrophysical 
 
 Structure
 ~~~~~~~~~
+
 * **Posterior Samples**: Numerical values representing parameter distributions (e.g., frequency, amplitude, etc.).
 * **Metadata**: Information on data submissions, such as team identifiers and submission-specific configurations.
 
@@ -63,12 +66,14 @@ The framework generates output data structured in organized directories.
 
 Structure
 ~~~~~~~~~
+
 * **Processed Data**: CSV files summarizing fitted GMM parameters, such as means, variances, and weights.
 * **Visualizations**: PNG files visualizing posterior distributions and GMM results.
 * **Statistical Summaries**: Tabular data summarizing distributions and histograms.
 
 Example Directory Structure
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
 .. code-block:: text
 
     GMM_Results/
@@ -109,9 +114,11 @@ stack_hist
 Generates histograms of the number of Gaussian components for each parameter.
 
 - **Parameters**:
+
   - `N_GMM` (np.ndarray): 2D array where rows represent subsets and columns represent parameters.
 
 - **Returns**:
+
   - `np.ndarray`: Histogram data for each parameter.
 
 - **Example**:
@@ -125,9 +132,11 @@ posterior_aei
 Processes posterior data for a specific subset index.
 
 - **Parameters**:
+
   - `i_sub` (int): Subset index to filter the data.
 
 - **Returns**:
+
   - `np.ndarray`: Structured array containing the filtered and processed posterior data.
 
 - **Example**:
@@ -141,9 +150,11 @@ colorsub
 Determines the color associated with a specific team.
 
 - **Parameters**:
+
   - `namesub` (str): Team identifier.
 
 - **Returns**:
+
   - `str`: Color corresponding to the team.
 
 - **Example**:
@@ -156,11 +167,14 @@ gmm_data
 Fits a Gaussian Mixture Model to the given data and computes statistical properties.
 
 - **Parameters**:
+
   - `data` (np.ndarray): The posterior data to model.
   - `n_gauss` (int): Maximum number of Gaussian components to fit.
 
 - **Returns**:
+
   - `tuple`: Contains:
+
     - `m_best` (GaussianMixture): Best-fit GMM model.
     - `indo` (np.ndarray): Sorted indices of components.
     - `pdf` (np.ndarray): Probability density function of the GMM.
@@ -177,6 +191,7 @@ plot_gmm
 Plots the Gaussian Mixture Model results.
 
 - **Parameters**:
+
   - `m_best` (GaussianMixture): Best-fit GMM model.
   - `indo` (np.ndarray): Indices of sorted components.
   - `pdf` (np.ndarray): Probability density function.
@@ -199,10 +214,12 @@ transform_data
 Transforms posterior data based on parameter type.
 
 - **Parameters**:
+
   - `post` (np.ndarray): The posterior data.
   - `param` (str): Parameter name.
 
 - **Returns**:
+
   - `np.ndarray`: Transformed data.
 
 - **Example**:
@@ -215,6 +232,7 @@ save_results
 Saves the results of the GMM analysis to files.
 
 - **Parameters**:
+
   - `m_best` (GaussianMixture): Best-fit GMM model.
   - `indo` (np.ndarray): Sorted indices of GMM components.
   - `pdf` (np.ndarray): Probability density function of the GMM.
@@ -235,10 +253,12 @@ index_m
 Finds indices in a list where the value matches a specified number.
 
 - **Parameters**:
+
   - `lst` (list or np.ndarray): The list to search.
   - `m` (int): The value to find.
 
 - **Returns**:
+
   - `list`: Indices where the value matches `m`.
 
 - **Example**:
@@ -253,11 +273,13 @@ get_posterior
 Retrieves posterior data for a specific team and subset.
 
 - **Parameters**:
+
   - `team` (str): Team name.
   - `gb_eval` (GBEval): GBEval object for the team's data.
   - `i` (int): Subset index.
 
 - **Returns**:
+
   - `dict`: Posterior data for the specified subset.
 
 - **Example**:
@@ -271,6 +293,7 @@ process_selected_parameters
 Processes selected parameters based on user-defined configurations.
 
 - **Parameters**:
+
   - `N_GMM` (np.ndarray): Matrix containing the number of GMM components for each subset and parameter.
   - `data_folder` (str): Directory to save results.
   - `team_name` (str): Name of the team.
@@ -289,6 +312,7 @@ process_all_submissions
 Processes GMM data for all team submissions.
 
 - **Parameters**:
+
   - `data` (dict): Dictionary containing team names as keys and tuples of (`GBEval`, `DataFrame`) as values.
   - `strGMM_base` (str): Base directory for saving GMM results.
   - `max_n_gmm` (int): Maximum number of Gaussian components to compute.
@@ -304,10 +328,12 @@ compute_n_gmm_and_hist
 Computes `N_GMM` matrices and histograms for each team based on saved GMM results.
 
 - **Parameters**:
+
   - `data` (dict): Dictionary with team names and their respective `GBEval` objects.
   - `strGMM_base` (str): Base directory for saving GMM results.
 
 - **Returns**:
+
   - `dict`: Matrices (`N_GMM`) indicating the number of Gaussian components for each subset and parameter.
   - `dict`: Histograms of Gaussian components for each team.
 
@@ -322,10 +348,12 @@ compute_tabular_distribution
 Computes the tabular distribution of Gaussian components for each parameter.
 
 - **Parameters**:
+
   - `N_GMM` (np.ndarray): Matrix representing the number of Gaussian components per subset and parameter.
   - `max_n_gmm` (int): Maximum number of Gaussian components to consider.
 
 - **Returns**:
+
   - `np.ndarray`: Tabular distribution of Gaussian components.
 
 - **Example**:
@@ -339,6 +367,7 @@ plot_gmm_histogram
 Generates histograms for Gaussian Mixture Models for each parameter.
 
 - **Parameters**:
+
   - `Hist_N_GMM` (dict): Dictionary of histograms for each team.
   - `ShortStringParams` (list): List of short parameter names.
   - `teams` (dict): Dictionary of team names and their associated colors.
@@ -359,6 +388,7 @@ plot_density_histogram
 Plots density histograms for Gaussian Mixture Models for each parameter.
 
 - **Parameters**:
+
   - `Hist_N_GMM` (dict): Dictionary of histograms for each team.
   - `N_GMM` (dict): Matrices of GMM counts for each team.
   - `ShortStringParams` (list): List of short parameter names.
@@ -380,6 +410,7 @@ plot_single_team_histogram
 Generates histograms for Gaussian Mixture Models for a single team.
 
 - **Parameters**:
+
   - `Hist_N_GMM` (np.ndarray): Histogram data for the team.
   - `ShortStringParams` (list): List of short parameter names.
   - `team` (str): Name of the team.
@@ -400,6 +431,7 @@ plot_density_single_team_histogram
 Plots density histograms for Gaussian Mixture Models for a single team.
 
 - **Parameters**:
+
   - `Hist_N_GMM` (np.ndarray): Histogram data for the team.
   - `N_GMM` (np.ndarray): Matrix of GMM counts for the team.
   - `ShortStringParams` (list): List of short parameter names.
@@ -421,6 +453,7 @@ plot_team_histogram
 Generates histograms for a team with customized plotting styles.
 
 - **Parameters**:
+
   - `Hist_N_GMM` (np.ndarray): Histogram data for the team.
   - `ShortStringParams` (list): List of short parameter names.
   - `team` (str): Name of the team.
@@ -441,6 +474,7 @@ plot_team_histogram_density
 Plots density histograms for Gaussian Mixture Models for a team with customized plotting styles.
 
 - **Parameters**:
+
   - `Hist_N_GMM` (np.ndarray): Histogram data for the team.
   - `ShortStringParams` (list): List of short parameter names.
   - `team` (str): Name of the team.
@@ -460,6 +494,7 @@ generate_final_statistics
 Generates final statistics for Gaussian Mixture Model analysis.
 
 - **Parameters**:
+
   - `N_GMM` (dict): Matrices of GMM counts for each team.
   - `Hist_N_GMM` (dict): Histograms of GMM counts for each team.
   - `ShortStringParams` (list): List of short parameter names.
@@ -478,6 +513,7 @@ cleanup_directories
 Cleans up temporary directories used during the GMM analysis process.
 
 - **Parameters**:
+
   - `paths` (list): List of paths to directories that need to be cleaned.
 
 - **Example**:
@@ -500,11 +536,13 @@ Workflow and Functionality
 The framework's workflow is split into two main levels of analysis:
 
 - **Team-Wide Analysis** (`process_all_submissions`):
+
   - This method is used to process all data submissions from multiple teams, providing a global overview of their contributions.
   - Its purpose is to process all parameters across all datasets submitted by various teams and to generate results uniformly, including fitted GMM parameters, histograms, and visualizations.
   - It iterates through all team datasets, loads posterior samples for each team, fits GMMs to posterior data, and saves fitted parameters, distributions, and visualizations in a structured directory for each team.
 
 - **Parameter-Specific Analysis** (`process_selected_parameters`):
+
   - This method focuses on specific parameters selected by the user for targeted analysis.
   - Its purpose is to provide detailed analysis of selected parameters, based on user-defined configurations (e.g., parameter subsets or activation flags).
   - It reads the `N_GMM` matrix, which indicates the number of Gaussian components for each parameter and subset, activates specific parameters based on the `Name_OnOFF` list, fits GMMs to the selected parameters, and saves results for the selected parameters in a specified directory.
@@ -535,6 +573,7 @@ The **main_gmm.py** script orchestrates the analysis of Gaussian Mixture Models 
 Overview
 --------
 The script performs the following tasks:
+
 - Initializes working directories, data paths, and team-specific configurations.
 - Loads posterior data submissions from multiple teams.
 - Processes all submissions using the `GMManalyse` class.
@@ -545,23 +584,28 @@ Workflow
 The workflow is structured as follows:
 
 - **Initialization**:
+
   - Sets up working directories and paths for data input and output.
   - Creates instances of `GBEval` for each team to handle their data submissions.
   - Loads additional metadata, such as team-specific parameters and configurations.
 
 - **Data Loading**:
+
   - Reads posterior samples from CSV files for each team.
   - Extracts additional posterior samples from HDF5 files where applicable.
 
 - **Submission Processing**:
+
   - Uses the `GMManalyse` class to fit GMMs to all team submissions.
   - Computes tabular distributions and histograms of GMM components for each team.
 
 - **Visualization**:
+
   - Generates combined visualizations, including histograms and density plots for all teams.
   - Creates team-specific visualizations, highlighting individual parameter distributions.
 
 - **Parameter Processing**:
+
   - Processes selected parameters for each team, based on user-defined configurations.
   - Applies GMM fitting and analysis to these parameters, saving detailed results.
 
@@ -573,6 +617,7 @@ The input data consists of posterior samples and metadata for each team, formatt
 - **Metadata**: Information on team-specific submissions, including configurations and parameter lists.
 
 Example of input files:
+
 - `APC_full.csv`
 - `team_erebor_LDC_submission_Sangria.h5`
 
@@ -588,6 +633,7 @@ Structure
 - **Tabular Summaries**: Detailed tabular distributions for each team and parameter.
 
 Example directory structure:
+
 .. code-block:: text
 
     GMM_Results/
@@ -616,31 +662,41 @@ Description of Files
 ~~~~~~~~~~~~~~~~~~~~
 
 - **Data**:
+
   - Contains GMM parameters and distributions for each team.
   - Example:
+
     - `APC_GMM_Parameters.csv`: Includes the mean, variance, and weight of each Gaussian component for the APC team.
 
 - **Figures**:
+
   - Visualizations summarizing the GMM analysis for all teams and specific parameters.
   - Examples:
+
     - `Combined_Histograms.png`: Shows a combined histogram for all teams.
     - `APC_Density_Plots.png`: Visualizes the density plots for parameters of the APC team.
 
 - **Summaries**:
+
   - Tabular representations of GMM results, including the number of Gaussian components and distributions for each parameter.
   - Example:
+
     - `Tabular_Distribution_USA.csv`: Contains a summary of GMM distributions for the USA team.
 
 Purpose of the Directory Structure
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
 - **Organized Results**:
+
   - Each team's data and results are clearly separated to avoid confusion.
   - Combined visualizations provide an overview of all teams' contributions.
 
 - **Ease of Access**:
+
   - The structure ensures that users can quickly locate and analyze results for specific teams or parameters.
 
 - **Flexibility**:
+
   - The modular design allows for easy addition of new teams, parameters, or visualizations without disrupting the existing organization.
     
 main_gmm Workflow
@@ -651,16 +707,19 @@ Initialization
 The script begins by setting up the working environment:
 
 - **Working Directories**:
+
   - `workdir`: Path to the main working directory containing all data and results.
   - `load_data_folder`: Directory containing posterior samples in CSV format.
   - `strGMM_base`: Base directory for saving GMM analysis results.
 
 - **Team Data Configuration**:
+
   - Instances of `GBEval` are created for each team to manage their specific submissions.
   - CSV files for posterior samples are loaded into Pandas DataFrames (`dfAPC`, `dfUSA`, etc.).
   - Metadata and additional posterior samples are extracted from HDF5 files for teams like `AEI`.
 
 Example code:
+
 .. code-block:: python
 
     workdir = "/path/to/Data"
@@ -674,10 +733,12 @@ Data Loading
 The script loads data for all teams, combining posterior samples from CSV files and additional metadata from HDF5 files. The loaded data is organized into dictionaries:
 
 - **Data Dictionary**:
+
   - Keys: Team names (`"APC"`, `"USA"`, etc.).
   - Values: Tuples containing the `GBEval` instance and the corresponding DataFrame.
 
 Example code:
+
 .. code-block:: python
 
     data = {
@@ -693,16 +754,19 @@ Submission Processing
 The `process_all_submissions` method of the `GMManalyse` class is invoked to process all team submissions:
 
 - **Steps**:
+
   - Iterates through all teams and their respective data.
   - Fits Gaussian Mixture Models (GMMs) to the posterior samples.
   - Saves fitted parameters, histograms, and density plots in team-specific directories.
 
 - **Parameters**:
+
   - `data`: Dictionary of team data.
   - `strGMM_base`: Base directory for saving GMM results.
   - `max_n_gmm`: Maximum number of Gaussian components to fit.
 
 Example code:
+
 .. code-block:: python
 
     gmm_analyser.process_all_submissions(data, strGMM_base, max_n_gmm)
@@ -712,16 +776,20 @@ Visualization
 The script generates visualizations to summarize GMM analysis results:
 
 - **Combined Visualizations**:
+
   - Histograms and density plots for all teams, saved as PNG files.
   - Examples:
+
     - `GMM_stats_combined.png`: Combined histogram.
     - `GMM_density_combined.png`: Combined density plot.
 
 - **Team-Specific Visualizations**:
+
   - Individual histograms and density plots for each team.
   - Saved as `GMM_stats_<team>.png` and `GMM_density_<team>.png`.
 
 Example code:
+
 .. code-block:: python
 
     gmm_analyser.plot_gmm_histogram(
@@ -734,11 +802,13 @@ Parameter Processing
 The script uses the `process_selected_parameters` method to analyze specific parameters for each team:
 
 - **Steps**:
+
   - Activates specific parameters based on the `Name_keys` and `Name_OnOFF` configuration.
   - Fits GMMs to the selected parameters.
   - Saves results, including fitted GMM parameters and visualizations.
 
 - **Parameters**:
+
   - `N_GMM`: Matrix indicating the number of GMM components for each subset and parameter.
   - `data_folder`: Directory for saving results.
   - `team_name`: Name of the team being processed.
@@ -747,6 +817,7 @@ The script uses the `process_selected_parameters` method to analyze specific par
   - `N_bin`: Number of Gaussian components to fit.
 
 Example code:
+
 .. code-block:: python
 
     gmm_analyser.process_selected_parameters(
@@ -757,10 +828,12 @@ Example code:
 Usage
 -----
 To execute the **main_gmm.py** script:
+
 - Verify that all input data files (e.g., posterior samples) are correctly placed in the directories specified in the script.
 - Adjust the `workdir` and other paths in the script to match your system setup.
 
 Run the script in a terminal:
+
 .. code-block:: bash
 
     python main_gmm.py
@@ -768,6 +841,7 @@ Run the script in a terminal:
 Expected Outputs
 ----------------
 The script generates:
+
 - Fitted GMM parameters as CSV files for each team.
 - Visualizations such as histograms and density plots.
 - Summaries of tabular distributions for posterior analysis.
@@ -775,6 +849,7 @@ The script generates:
 Dependencies
 ------------
 Ensure the following Python packages are installed before running the script:
+
 - `numpy`
 - `pandas`
 - `matplotlib`

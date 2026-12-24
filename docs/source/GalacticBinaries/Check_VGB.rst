@@ -25,6 +25,7 @@ Generates and saves posterior distribution plots for specified parameters.
     )
 
 **Parameters**:
+
 - `nstd` *(int)*: Number of standard deviations for thresholding.
 - `name1` *(str)*: First submission name.
 - `name2` *(str)*: Second submission name.
@@ -35,9 +36,10 @@ Generates and saves posterior distribution plots for specified parameters.
 None
 
 **Side Effects**:
+
 - Saves plots to the specified folder.
 
----
+
 
 get_Name_Cat
 ~~~~~~~~~~~~
@@ -50,14 +52,16 @@ Matches categories from the provided dataset with corresponding VB names.
     name_cat = fusion_checker.get_Name_Cat(cat, Fre_vgb, Name_vgb)
 
 **Parameters**:
+
 - `cat` *(pd.DataFrame)*: Category data containing frequencies.
 - `Fre_vgb` *(np.ndarray)*: Array of VB frequencies.
 - `Name_vgb` *(np.ndarray)*: Array of VB names.
 
 **Returns**:
+
 - `np.ndarray`: VB names for each category frequency.
 
----
+
 
 get_Criteria_Cat
 ~~~~~~~~~~~~~~~~
@@ -70,13 +74,15 @@ Determines indices of the nearest VB frequencies for each category.
     criteria_cat = fusion_checker.get_Criteria_Cat(cat, Fre_vgb)
 
 **Parameters**:
+
 - `cat` *(pd.DataFrame)*: Category data.
 - `Fre_vgb` *(np.ndarray)*: VB frequencies.
 
 **Returns**:
+
 - `np.ndarray`: Indices of nearest VB frequencies.
 
----
+
 
 add_error_ellipse
 ~~~~~~~~~~~~~~~~~
@@ -89,6 +95,7 @@ Adds error ellipses to a plot for visualizing uncertainties.
     fusion_checker.add_error_ellipse(ax, x, y, xerr, yerr, color)
 
 **Parameters**:
+
 - `ax` *(matplotlib.axes.Axes)*: Plot axes.
 - `x` *(np.ndarray)*: X-coordinates of ellipse centers.
 - `y` *(np.ndarray)*: Y-coordinates of ellipse centers.
@@ -99,7 +106,7 @@ Adds error ellipses to a plot for visualizing uncertainties.
 **Returns**:
 None
 
----
+
 
 load_team_data
 ~~~~~~~~~~~~~~
@@ -117,7 +124,7 @@ None
 **Returns**:
 None
 
----
+
 
 plot_vgb_for_submission
 ~~~~~~~~~~~~~~~~~~~~~~~
@@ -130,6 +137,7 @@ Plots VB amplitude versus frequency for a given submission.
     fusion_checker.plot_vgb_for_submission(team_name, dfVGB, output_file)
 
 **Parameters**:
+
 - `team_name` *(str)*: Name of the team.
 - `dfVGB` *(pd.DataFrame)*: DataFrame containing VB data.
 - `output_file` *(str)*: File path to save the plot.
@@ -137,7 +145,7 @@ Plots VB amplitude versus frequency for a given submission.
 **Returns**:
 None
 
----
+
 
 plot_sky_positions
 ~~~~~~~~~~~~~~~~~~
@@ -150,6 +158,7 @@ Plots sky positions of VBs for a given team.
     fusion_checker.plot_sky_positions(team_name, dfVGB, output_file)
 
 **Parameters**:
+
 - `team_name` *(str)*: Team name.
 - `dfVGB` *(pd.DataFrame)*: VB data.
 - `output_file` *(str)*: File path to save the plot.
@@ -174,16 +183,18 @@ Processes data for a given submission and a specific analysis case.
     )
 
 **Parameters**:
+
 - `submission` *(str)*: Name of the submission (e.g., 'APC', 'USA').
 - `case` *(str)*: The specific analysis case (e.g., 'f_A', 'SNR').
 - `file_mapping` *(dict)*: Dictionary mapping cases to file paths.
 - `custom_error_data` *(list, optional)*: Custom error data to modify the 'Error_Amplitude' column.
 
 **Returns**:
+
 - `dict`: Contains processed data (`cat` and `name`).
 - `None`: If file path is not found.
 
----
+
 
 plot_posteriors_VGB
 ~~~~~~~~~~~~~~~~~~~
@@ -207,6 +218,7 @@ Generates posterior plots for Verification Binaries (VB) comparison.
     )
 
 **Parameters**:
+
 - `index_cat_1` *(int)*: Index in the first category.
 - `gb1` *(pd.DataFrame)*: First team's VB data.
 - `cat1` *(pd.DataFrame)*: First team's category data.
@@ -221,7 +233,7 @@ Generates posterior plots for Verification Binaries (VB) comparison.
 **Returns**:
 None
 
----
+
 
 plot_chains_VGB
 ~~~~~~~~~~~~~~~~
@@ -245,6 +257,7 @@ Visualizes MCMC chains for VB analysis.
     )
 
 **Parameters**:
+
 - `index_cat_1` *(int)*: Index in the first category.
 - `gb1` *(pd.DataFrame)*: First team's VB data.
 - `cat1` *(pd.DataFrame)*: First team's category data.
@@ -259,7 +272,7 @@ Visualizes MCMC chains for VB analysis.
 **Returns**:
 None
 
----
+
 
 load_or_generate_vgb
 ~~~~~~~~~~~~~~~~~~~~
@@ -275,9 +288,10 @@ Loads VB data or generates it if not available.
 None
 
 **Returns**:
+
 - `pd.DataFrame`: VB data.
 
----
+
 
 nametogb
 ~~~~~~~~
@@ -290,12 +304,14 @@ Fetches VB data for a given team name.
     gb_data = fusion_checker.nametogb("APC")
 
 **Parameters**:
+
 - `name` *(str)*: Team name.
 
 **Returns**:
+
 - `pd.DataFrame`: VB data for the specified team.
 
----
+
 
 nametocat
 ~~~~~~~~~
@@ -308,12 +324,14 @@ Fetches category data for a given team name.
     cat_data = fusion_checker.nametocat("USA")
 
 **Parameters**:
+
 - `name` *(str)*: Team name.
 
 **Returns**:
+
 - `pd.DataFrame`: Category data for the specified team.
 
----
+
 
 nametoTeamname
 ~~~~~~~~~~~~~~
@@ -326,9 +344,11 @@ Converts a short team identifier to its full name.
     full_team_name = fusion_checker.nametoTeamname("AEI")
 
 **Parameters**:
+
 - `name` *(str)*: Short team identifier.
 
 **Returns**:
+
 - `str`: Full team name.
 
 
@@ -351,6 +371,7 @@ Adds error ellipses to a plot for visualizing uncertainties in VB data.
     )
 
 **Parameters**:
+
 - `ax` *(matplotlib.axes.Axes)*: The axes object where ellipses will be added.
 - `x` *(np.ndarray)*: X-coordinates of the ellipse centers.
 - `y` *(np.ndarray)*: Y-coordinates of the ellipse centers.
@@ -361,7 +382,7 @@ Adds error ellipses to a plot for visualizing uncertainties in VB data.
 **Returns**:
 None
 
----
+
 
 plot_vgb_for_submission
 ~~~~~~~~~~~~~~~~~~~~~~~~
@@ -378,6 +399,7 @@ Plots the comparison of VB amplitudes and frequencies for a given submission.
     )
 
 **Parameters**:
+
 - `submission` *(str)*: Name of the submission (e.g., 'APC', 'USA').
 - `dfVGB` *(pd.DataFrame)*: VB data for comparison.
 - `output_file` *(str)*: Path to save the output plot.
@@ -385,7 +407,7 @@ Plots the comparison of VB amplitudes and frequencies for a given submission.
 **Returns**:
 None
 
----
+
 
 plot_sky_positions
 ~~~~~~~~~~~~~~~~~~~
@@ -402,6 +424,7 @@ Plots the sky positions of VB data for a given submission.
     )
 
 **Parameters**:
+
 - `submission` *(str)*: Name of the submission.
 - `dfVGB` *(pd.DataFrame)*: VB data containing sky position information.
 - `output_file` *(str)*: Path to save the output sky position plot.
@@ -409,7 +432,7 @@ Plots the sky positions of VB data for a given submission.
 **Returns**:
 None
 
----
+
 
 data_set_stat
 ~~~~~~~~~~~~~~
@@ -425,13 +448,15 @@ Extracts statistical summaries for a given submission's dataset.
     )
 
 **Parameters**:
+
 - `submission` *(str)*: Name of the submission.
 - `data_set_name` *(str)*: Name of the dataset for statistical analysis.
 
 **Returns**:
+
 - `pd.DataFrame`: A DataFrame containing statistical summaries.
 
----
+
 
 save_submission_results
 ~~~~~~~~~~~~~~~~~~~~~~~~
@@ -448,6 +473,7 @@ Saves processed results for a given submission to the specified folder.
     )
 
 **Parameters**:
+
 - `submission` *(str)*: Name of the submission.
 - `data` *(dict)*: Processed data containing categories and VB names.
 - `save_folder` *(str)*: Folder path to save the results.
@@ -455,7 +481,7 @@ Saves processed results for a given submission to the specified folder.
 **Returns**:
 None
 
----
+
 
 handle_aei_specific_cases
 ~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -470,12 +496,14 @@ Handles specific error amplitudes for AEI submissions.
     )
 
 **Parameters**:
+
 - `data` *(dict)*: Data containing categories and VB names for AEI.
 
 **Returns**:
+
 - `dict`: Updated data with custom error amplitudes applied to the 'Error_Amplitude' column.
 
----
+
 
 validate_file_paths
 ~~~~~~~~~~~~~~~~~~~~
@@ -494,13 +522,15 @@ Validates file paths for a submission's data.
     )
 
 **Parameters**:
+
 - `submission` *(str)*: Name of the submission.
 - `file_mapping` *(dict)*: Dictionary mapping cases to file paths.
 
 **Returns**:
+
 - `bool`: True if all file paths exist, False otherwise.
 
----
+
 
 **Additional Notes**:
 Ensure that all function calls adhere to the defined parameter types and expected data formats. For any exceptions or custom cases, refer to the class documentation and adapt accordingly.
@@ -528,6 +558,7 @@ Plots posterior distributions for VB data comparisons between two submissions.
     )
 
 **Parameters**:
+
 - `index_cat_1` *(int)*: Index of the first category.
 - `gb1` *(object)*: GB object for the first submission.
 - `cat1` *(pd.DataFrame)*: Category data for the first submission.
@@ -542,7 +573,7 @@ Plots posterior distributions for VB data comparisons between two submissions.
 **Returns**:
 None
 
----
+
 
 plot_chains_VGB
 ~~~~~~~~~~~~~~~~
@@ -566,6 +597,7 @@ Plots MCMC chains for VB data comparisons between two submissions.
     )
 
 **Parameters**:
+
 - `index_cat_1` *(int)*: Index of the first category.
 - `gb1` *(object)*: GB object for the first submission.
 - `cat1` *(pd.DataFrame)*: Category data for the first submission.
@@ -580,7 +612,7 @@ Plots MCMC chains for VB data comparisons between two submissions.
 **Returns**:
 None
 
----
+
 
 ParamsposteriorVGB
 ~~~~~~~~~~~~~~~~~~~
@@ -599,6 +631,7 @@ Visualizes the posterior distributions for a specific set of parameters in a VB 
     )
 
 **Parameters**:
+
 - `nstd` *(int)*: Number of standard deviations for the analysis.
 - `name1` *(str)*: Name of the first submission (e.g., 'APC').
 - `name2` *(str)*: Name of the second submission (e.g., 'VGB').
@@ -611,7 +644,7 @@ None
 **Notes**:
 The method saves the posterior plots in a predefined folder structure.
 
----
+
 
 load_or_generate_vgb
 ~~~~~~~~~~~~~~~~~~~~~
@@ -627,9 +660,10 @@ Loads or generates the VB dataset for comparisons.
 None
 
 **Returns**:
+
 - `pd.DataFrame`: The VB dataset for comparisons.
 
----
+
 
 load_team_data
 ~~~~~~~~~~~~~~~

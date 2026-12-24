@@ -17,10 +17,12 @@ The script includes several key functions, detailed below:
 This function loads and processes datasets for all specified teams.
 
 - **Parameters**:
+
   - `workdir` (str): Path to the working directory containing the data files.
   - `teams` (list): List of team names to process.
 
 - **Returns**:
+
   - `dict`: A dictionary of processed datasets, grouped by team.
 
 - **Usage example**:
@@ -29,7 +31,7 @@ This function loads and processes datasets for all specified teams.
 
       datasets = load_and_process_datasets('/path/to/workdir', ['team1', 'team2'])
 
----
+
 
 **split_datasets**  
 
@@ -40,10 +42,13 @@ This function loads and processes datasets for all specified teams.
 Splits the datasets into three categories: submissions, standard injections, and full injections.
 
 - **Parameters**:
+
   - `datasets` (dict): Dictionary containing datasets for each team, with keys `submissions`, `injections`, and `injections_full`.
 
 - **Returns**:
+
   - `tuple`: Contains three dictionaries:
+
     - `submissions`: Datasets for team submissions.
     - `injections`: Datasets for standard injections.
     - `full_injections`: Datasets for full injections.
@@ -54,7 +59,7 @@ Splits the datasets into three categories: submissions, standard injections, and
 
       submissions, injections, full_injections = split_datasets(datasets)
 
----
+
 
 **generate_plots**  
 
@@ -65,6 +70,7 @@ Splits the datasets into three categories: submissions, standard injections, and
 Generates and saves all required plots for submissions, injections, and full injections.
 
 - **Parameters**:
+
   - `workdir` (str): Path to the working directory where plots will be saved.
   - `datasets_sub` (dict): Datasets for team submissions.
   - `datasets_inj` (dict): Datasets for standard injections.
@@ -77,7 +83,7 @@ Generates and saves all required plots for submissions, injections, and full inj
 
       generate_plots('/path/to/workdir', submissions, injections, full_injections, sky_map)
 
----
+
 
 Workflow Example
 -----------------
@@ -114,7 +120,7 @@ Here is an example of a complete workflow using the `Generate_sky_map` script:
 
       generate_plots('/path/to/workdir', submissions, injections, full_injections, sky_map)
 
----
+
 
 Results
 -------
@@ -131,7 +137,7 @@ After running the script, the following outputs will be available:
    - `XZ_sub_histogram.png`, `XZ_inj_histogram.png`, `XZ_injfull_histogram.png`
    - `YZ_sub_histogram.png`, `YZ_inj_histogram.png`, `YZ_injfull_histogram.png`
 
----
+
 
 Script Execution
 -----------------
