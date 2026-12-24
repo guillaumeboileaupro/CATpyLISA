@@ -49,4 +49,5 @@ exclude_patterns = []            # List of patterns to exclude from the build
 #html_theme = 'alabaster'  # Theme for the HTML documentation
 html_theme = "sphinx_rtd_theme"        
 html_static_path = ['_static']    # Directory for static assets like CSS and images
+html_logo = "../../assets/logo.svg"  # approved logo (CAT-16)
 html_css_files = ['custom.css']

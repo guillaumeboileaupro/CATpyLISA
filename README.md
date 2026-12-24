@@ -1,4 +1,11 @@
+<p align="center">
+  <img src="assets/logo.svg" alt="CATpyLISA logo" width="240">
+</p>
+
 # CATpyLISA
+
+[![License: GPL-3.0-only](https://img.shields.io/badge/license-GPL--3.0--only-blue)](LICENSE)
+[![Python 3.10 | 3.11](https://img.shields.io/badge/python-3.10%20%7C%203.11-blue)](pyproject.toml)
 
 ## Overview
 
