@@ -27,7 +27,7 @@ All items remain open until evidence is recorded. Keep repository private until 
 | CAT-17 | Build Sphinx documentation | Clean build | Done: strict build (-W) 0 warnings on Sphinx 8.1.3 and 9.0.4 (was 155 problems); API pages render via autodoc mocks; CI docs job strict; no rendered word lost (docs/release/cat-17-sphinx.md) |
 | CAT-18 | Qualify distribution | Install and run outside source tree | Done: wheel (3.11) and sdist (3.10) installed in fresh venvs; CLI + synthetic from empty dir; 34/34 modules import from site-packages; full suite from unpacked sdist against installed package 71 passed; CI job `installed` added (docs/release/cat-18-distribution.md) |
 | CAT-19 | Produce release qualification report | All blockers closed with evidence | Report written 2026-12-24 (docs/release/release-qualification.md): NOT READY. B4 closed (green CI run 51566135507). B2 (scan review of the export) and B3 (exclusion of every unknown-rights file) closed 2026-12-24 on owner delegation. Remaining: B1 token revocation, B5 fresh public repository. Export for B5 scripted and dry-run green: tools/export_public_tree.py, docs/release/public-exclude.txt |
-| CAT-20 | Change visibility and update portfolio | Owner approval after release gate | Open |
+| CAT-20 | Change visibility and update portfolio | Owner approval after release gate | Done 2026-12-24: repository made public by the owner; portfolio updated (guillaumeboileaupro/guillaumeboileaupro, commit 68921c3, English and French); repository description set |
 
 ## Execution order
 - [ ] CAT-01 through CAT-04: audit before exposure.
