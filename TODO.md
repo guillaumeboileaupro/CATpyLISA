@@ -26,7 +26,7 @@ All items remain open until evidence is recorded. Keep repository private until 
 | CAT-16 | Create branding | Approved logo, banner, accurate badges | Logo (owner-approved) in README and Sphinx; license/Python badges tested against pyproject; banner A and icon B proposals await owner approval (docs/branding/) |
 | CAT-17 | Build Sphinx documentation | Clean build | Done: strict build (-W) 0 warnings on Sphinx 8.1.3 and 9.0.4 (was 155 problems); API pages render via autodoc mocks; CI docs job strict; no rendered word lost (docs/release/cat-17-sphinx.md) |
 | CAT-18 | Qualify distribution | Install and run outside source tree | Done: wheel (3.11) and sdist (3.10) installed in fresh venvs; CLI + synthetic from empty dir; 34/34 modules import from site-packages; full suite from unpacked sdist against installed package 71 passed; CI job `installed` added (docs/release/cat-18-distribution.md) |
-| CAT-19 | Produce release qualification report | All blockers closed with evidence | Report written 2026-12-24 (docs/release/release-qualification.md): NOT READY. Blockers B1 token revocation, B2 scan review, B3 data rights, B4 first CI run on GitHub, B5 fresh public repository; all owner actions |
+| CAT-19 | Produce release qualification report | All blockers closed with evidence | Report written 2026-12-24 (docs/release/release-qualification.md): NOT READY. B4 closed (green CI run 51566135507). Remaining: B1 token revocation, B2 scan review, B3 data rights, B5 fresh public repository; all owner actions. Export for B5 scripted and dry-run green: tools/export_public_tree.py, docs/release/public-exclude.txt |
 | CAT-20 | Change visibility and update portfolio | Owner approval after release gate | Open |
 
 ## Execution order

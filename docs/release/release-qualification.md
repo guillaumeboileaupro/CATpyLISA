@@ -95,6 +95,26 @@ Recommendation: list these in the README or the first release notes.
    - run gitleaks on the tree and the new history;
    - run the CAT-11 guard test;
    - run `tools/clean_notebooks.py --check`.
+
+   Steps 3 and 4 are scripted by `tools/export_public_tree.py` (tests in
+   `tests/test_export_public_tree.py`). The excluded paths are listed in
+   `docs/release/public-exclude.txt`; by default it excludes every B3 file and
+   keeps the notebook sources. The tool adds no remote and never pushes:
+
+   ```bash
+   python tools/export_public_tree.py /path/to/new-dir --gitleaks /path/to/gitleaks
+   ```
+
+   Dry run on 2026-12-24 (commit of the exporter, 3.11 lock environment):
+   228 files exported, 167 excluded, one commit, no remote; notebook cleaner,
+   guard and notebook tests, gitleaks tree and gitleaks history all passed.
+   Warnings for the owner:
+   - `FusionMBHB_analysis_notebook.ipynb` loads the excluded
+     `df_sources_index_4_APC_AEI.npy`; that cell fails in the public repository
+     unless the file is kept or the cell changed;
+   - `Toymodel_prior/` holds Python scripts (`main_submission.py`,
+     `submission_merger.py`, `archiv/*.py`) as well as results; excluding the
+     whole directory also drops them.
 5. Push. Wait for a green CI run on GitHub, which closes B4, and record its URL here.
 6. Add the CI badge pointing to the new repository (CAT-16).
 7. Only then, with explicit owner approval: change the visibility to public (CAT-20).

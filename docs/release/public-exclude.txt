@@ -1,0 +1,14 @@
+# Paths left out of the fresh public repository (B3, B5).
+# Used by tools/export_public_tree.py. Default: exclude every file whose
+# redistribution rights are unknown. The owner removes a line once the rights
+# are confirmed, or adds one to exclude more.
+
+docs/LISAOCAtpy_description.pdf
+GalacticBinaries/results/
+Toymodel_prior/
+MassiveBinariesBlackHoles/df_sources_index_4_APC_AEI.npy
+
+# Notebook sources name team submissions (B3). Undecided: kept by default.
+# Uncomment to exclude them all (tests/test_notebooks.py then has nothing to
+# check):
+# *.ipynb
