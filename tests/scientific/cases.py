@@ -47,27 +47,34 @@ GB_PARAMS = ["Frequency", "Amplitude", "fdot", "lon", "lat", "iota", "phi", "Pol
 
 @contextlib.contextmanager
 def analysis_environment() -> Iterator[None]:
-    """Make ``catpylisa`` importable from the source tree.
+    """Make ``catpylisa`` importable and give the legacy modules a configuration.
 
-    The legacy modules read ``<repo>/config.yaml`` at import time. When it is
-    absent, a temporary one pointing ``workdir`` to an empty temporary folder is
-    written for the duration of the run and removed afterwards. An existing
-    ``config.yaml`` is never modified.
+    The source tree (``src/``) is put on ``sys.path`` unless
+    ``CATPYLISA_TEST_INSTALLED=1``, in which case the installed distribution is
+    tested (CAT-18). The legacy modules read their configuration at import time;
+    when ``CATPYLISA_CONFIG`` is not set, it points for the duration of the run
+    to a temporary ``config.yaml`` whose ``workdir`` is an empty temporary
+    folder. Nothing is written in the repository.
     """
     os.environ.setdefault("MPLBACKEND", "Agg")
-    if str(SRC_DIR) not in sys.path:
+    if not installed_mode() and str(SRC_DIR) not in sys.path:
         sys.path.insert(0, str(SRC_DIR))
-    config = REPO_ROOT / "config.yaml"
-    created = False
+    previous = os.environ.get("CATPYLISA_CONFIG")
     with tempfile.TemporaryDirectory(prefix="catpylisa-baseline-") as workdir:
-        if not config.exists():
-            config.write_text(f"project_root: {REPO_ROOT}\nworkdir: {workdir}\n", encoding="utf-8")
-            created = True
+        if previous is None:
+            config = Path(workdir) / "config.yaml"
+            config.write_text(f"project_root: {workdir}\nworkdir: {workdir}\n", encoding="utf-8")
+            os.environ["CATPYLISA_CONFIG"] = str(config)
         try:
             yield
         finally:
-            if created:
-                config.unlink(missing_ok=True)
+            if previous is None:
+                os.environ.pop("CATPYLISA_CONFIG", None)
+
+
+def installed_mode() -> bool:
+    """True when the tests must exercise the installed package, not ``src/``."""
+    return os.environ.get("CATPYLISA_TEST_INSTALLED") == "1"
 
 
 # --------------------------------------------------------------------------

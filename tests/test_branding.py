@@ -47,4 +47,5 @@ def test_python_badge_matches_classifiers():
 def test_proposals_are_not_used_in_production():
     """Unapproved branding proposals must not be referenced by the README or the docs."""
     for path in [REPO_ROOT / "README.md", REPO_ROOT / "docs" / "source" / "conf.py"]:
-        assert "proposals/" not in path.read_text(encoding="utf-8"), path
+        if path.exists():  # docs/ is not shipped in the sdist
+            assert "proposals/" not in path.read_text(encoding="utf-8"), path
