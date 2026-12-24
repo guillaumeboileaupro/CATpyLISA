@@ -32,6 +32,8 @@ def source_repo(tmp_path: Path) -> Path:
     (repo / "data" / "results" / "r.npy").write_bytes(b"\x93NUMPY")
     (repo / "data" / "index_shared.npy").write_bytes(b"\x00")
     (repo / "notes.md").write_text("see data/index_shared.npy\n")
+    (repo / "data" / "results" / "mod.py").write_text("")
+    (repo / "pkg" / "uses.py").write_text("# mod.py\n")
     _git(repo, "init", "-q", "-b", "main")
     _git(repo, "config", "user.name", "Owner Name")
     _git(repo, "config", "user.email", "owner@example.org")
@@ -59,7 +61,7 @@ def test_export_has_one_commit_owner_identity_and_no_excluded_files(source_repo,
     code = export.main([str(out), "--repo", str(source_repo), "--exclude-file", str(exclude), "--no-checks"])
     assert code == 0
     files = sorted(_git(out, "ls-files").split())
-    assert files == ["notes.md", "pkg/mod.py", "run.sh"]
+    assert files == ["notes.md", "pkg/mod.py", "pkg/uses.py", "run.sh"]
     assert (out / "pkg" / "mod.py").read_text() == "X = 2\n"
     assert _git(out, "rev-list", "--count", "HEAD").strip() == "1"
     assert _git(out, "log", "-1", "--format=%an <%ae>|%cn <%ce>").strip() == (
@@ -68,7 +70,8 @@ def test_export_has_one_commit_owner_identity_and_no_excluded_files(source_repo,
     assert _git(out, "remote").strip() == ""
     assert _git(out, "ls-files", "-s", "run.sh").startswith("100755")
     printed = capsys.readouterr().out
-    assert "excluded 2" in printed
+    assert "excluded 3" in printed
+    assert "uses.py" not in printed  # mod.py is also a kept file name
     assert "pattern matches nothing: missing/" in printed
     assert "notes.md: names" in printed
 

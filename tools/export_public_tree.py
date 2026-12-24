@@ -101,8 +101,10 @@ def export_tree(repo: Path, commit: str, out: Path, patterns: list[str]) -> tupl
 
 def dangling_references(out: Path, kept: list[str], excluded: list[str]) -> list[str]:
     """Kept text files that still name an excluded file (warnings only)."""
-    names = {PurePosixPath(p).name for p in excluded}
-    names |= {p for p in excluded}
+    # A base name also carried by a kept file is ambiguous: match full paths only.
+    kept_names = {PurePosixPath(p).name for p in kept}
+    names = {PurePosixPath(p).name for p in excluded} - kept_names
+    names |= set(excluded)
     found = []
     for rel in kept:
         try:
