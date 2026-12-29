@@ -15,3 +15,9 @@ Read the applicable skills before implementation; architecture, testing and scie
 - [documentation](.agents/skills/documentation/SKILL.md)
 - [scientific-validation](.agents/skills/scientific-validation/SKILL.md)
 - [public-release](.agents/skills/public-release/SKILL.md)
+
+## Native and shared-constant migration gate
+
+Keep the released Python CLI/API, catalogue aliases and scientific reference implementations compatible. New production hot paths for matching, fusion, residuals and overlap use independent Rust libraries with PyO3; use C++20/pybind11 and CUDA/ROCm only where scientifically justified. Keep Python for catalog IO, visualization, notebooks and adapters. Linux, parallel CPU and GW-Compute scheduler contracts are the target. No change of visibility or release without its separate gate.
+
+Do not duplicate GW-Constants values in new production code. Audit existing local, Astropy and lisaconstants reference sets separately. Do not silently change legacy solar-mass or rounded parsec values, observation time, noise parameters or nominal arms. Pin the shared catalog, compare baseline numerical outputs, and maintain independent installability before changing production imports.
