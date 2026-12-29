@@ -37,3 +37,9 @@ All items remain open until evidence is recorded. Keep repository private until 
 - [ ] CAT-19 and CAT-20: final review and publication.
 
 No forced pushes, worktrees, fabricated test results or AI attribution. One agent per PR. Preserve scientific behavior and existing history unless an explicitly approved remediation requires otherwise.
+
+## Native and constants follow-up
+
+- [ ] **CAT-21**: Audit physical constants in active `src/catpylisa` and legacy aliases. Found local c, G, 1.98847e30 kg solar-mass reference and 3.086e16 m rounded parsec in GB Prior; nominal LISA arm in GB/MBHB analysis and noise defaults; Astropy/lisaconstants also supply physical values. The rounded/historical values must not silently become modern IAU/CODATA conversions. Keep Tobs and noise parameters configurable.
+- [ ] **CAT-22**: Establish a compatible GW-Constants package release and explicit historical reference set, migrate imports with scientific fixture parity and test wheel/Conda/standalone install before changing the released package. Preserve existing published version and API.
+- [ ] **CAT-23**: Profile catalogue matching/fusion/overlap/residual kernels, implement Rust-first native hot paths and independent PyO3 adapters. Use C++/GPU where measurements and validated algorithms justify it. Require independent synthetic and available authorized real-data baselines, Linux packaging, measured CPU scaling and optional GW-Compute distributed jobs.

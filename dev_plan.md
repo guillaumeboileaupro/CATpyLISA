@@ -31,3 +31,12 @@ flowchart TD
 ```
 
 Preserve catalogue fusion, VGB, MBHB, GMM, priors, posteriors, convergence, overlap, residuals, sky maps and Sangria analysis. Compare generated copies before removal. Keep optional waveform backend isolated. Use TODO.md for detailed acceptance criteria. Stop if rights, data, secrets or scientific regressions remain unresolved.
+
+## Native production phase (post-release development)
+
+Keep the released Python CLI/API, catalogue aliases and scientific reference implementations compatible. New production hot paths for matching, fusion, residuals and overlap use independent Rust libraries with PyO3; use C++20/pybind11 and CUDA/ROCm only where scientifically justified. Keep Python for catalog IO, visualization, notebooks and adapters. Linux, parallel CPU and GW-Compute scheduler contracts are the target. No change of visibility or release without its separate gate.
+
+1. Inventory own constants, physical reference inputs and pinned upstream versions; explicitly preserve historic normalization and numerical reproducibility. Use GW-Constants after a compatible package version is available.
+2. Profile the current baseline before moving algorithms; implement separate Rust library and PyO3 binding with the exact existing catalogue contract.
+3. Compare fusion/matching/residual/overlap outputs and behavior on deterministic fixtures, then verify wheel and independent install. Do not make private dependencies required or alter the existing release.
+4. Measure parallel scaling and test the optional C++/GPU and Slurm/HTCondor adapters only for supported workloads.
