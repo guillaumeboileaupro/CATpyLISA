@@ -10,6 +10,7 @@ from numpy import cos, sin, sqrt, pi, exp, tanh, log10 as l10
 import os
 import yaml
 
+from ._sangria_hdf5 import read_source_vector
 from ..config import legacy_config_file
 CONFIG_FILE = str(legacy_config_file())  # same file as before the src/ move: <project root>/config.yaml
 with open(CONFIG_FILE, "r", encoding="utf-8") as file:
@@ -233,25 +234,25 @@ class SangriaAnalysis:
         
         with h5py.File(hdf5_file, 'r') as f:
             cat_vgb = f['sky/vgb/cat/']
-            name = [item.decode('utf-8') for item in cat_vgb['Name'].transpose()[0]]
-            amplitude = cat_vgb['Amplitude'].transpose()[0]
-            frequency = cat_vgb['Frequency'].transpose()[0]
-            fdot = cat_vgb['FrequencyDerivative'].transpose()[0]
-            latitude = cat_vgb['EclipticLatitude'].transpose()[0]
-            longitude = cat_vgb['EclipticLongitude'].transpose()[0]
-            inclination = cat_vgb['Inclination'].transpose()[0]
-            initial_phase = cat_vgb['InitialPhase'].transpose()[0]
-            polarization = cat_vgb['Polarization'].transpose()[0]
-            distance = cat_vgb['Distance'].transpose()[0] * self.pc
-            error_distance = cat_vgb['ErrorDistance'].transpose()[0] * self.pc
-            drift = cat_vgb['Drift'].transpose()[0]
-            mass1 = cat_vgb['Mass1'].transpose()[0] * self.Msun
-            mass2 = cat_vgb['Mass2'].transpose()[0] * self.Msun
-            error_mass1 = cat_vgb['ErrorMass1'].transpose()[0] * self.Msun
-            error_mass2 = cat_vgb['ErrorMass2'].transpose()[0] * self.Msun
-            galactic_latitude = cat_vgb['GalacticLatitude'].transpose()[0]
-            galactic_longitude = cat_vgb['GalacticLongitude'].transpose()[0]
-            period = cat_vgb['Period'].transpose()[0]
+            name = [item.decode('utf-8') for item in read_source_vector(cat_vgb['Name'])]
+            amplitude = read_source_vector(cat_vgb['Amplitude'])
+            frequency = read_source_vector(cat_vgb['Frequency'])
+            fdot = read_source_vector(cat_vgb['FrequencyDerivative'])
+            latitude = read_source_vector(cat_vgb['EclipticLatitude'])
+            longitude = read_source_vector(cat_vgb['EclipticLongitude'])
+            inclination = read_source_vector(cat_vgb['Inclination'])
+            initial_phase = read_source_vector(cat_vgb['InitialPhase'])
+            polarization = read_source_vector(cat_vgb['Polarization'])
+            distance = read_source_vector(cat_vgb['Distance']) * self.pc
+            error_distance = read_source_vector(cat_vgb['ErrorDistance']) * self.pc
+            drift = read_source_vector(cat_vgb['Drift'])
+            mass1 = read_source_vector(cat_vgb['Mass1']) * self.Msun
+            mass2 = read_source_vector(cat_vgb['Mass2']) * self.Msun
+            error_mass1 = read_source_vector(cat_vgb['ErrorMass1']) * self.Msun
+            error_mass2 = read_source_vector(cat_vgb['ErrorMass2']) * self.Msun
+            galactic_latitude = read_source_vector(cat_vgb['GalacticLatitude'])
+            galactic_longitude = read_source_vector(cat_vgb['GalacticLongitude'])
+            period = read_source_vector(cat_vgb['Period'])
 
         chirp_mass = ((mass1 * mass2) ** (3 / 5)) / (mass1 + mass2) ** (1 / 5)
         dMc_dM1 = mass2 * (2 * mass1 + 3 * mass2) / (5 * (mass1 * mass2) ** 0.4 * (mass1 + mass2) ** 1.2)
@@ -587,15 +588,15 @@ class SangriaAnalysis:
 
         with h5py.File(hdf5_file, 'r') as f:
             cat_igb = f['sky/igb/cat/']
-            Name_igb = np.array([item.decode('utf-8') for item in cat_igb['Name'].transpose()[0]])
-            Amp_igb = cat_igb['Amplitude'].transpose()[0]
-            Fre_igb = cat_igb['Frequency'].transpose()[0]
-            Fdo_igb = cat_igb['FrequencyDerivative'].transpose()[0]
-            Lat_igb = cat_igb['EclipticLatitude'].transpose()[0]
-            Lon_igb = cat_igb['EclipticLongitude'].transpose()[0]
-            Inc_igb = cat_igb['Inclination'].transpose()[0]
-            phi_igb = cat_igb['InitialPhase'].transpose()[0]
-            Pol_igb = cat_igb['Polarization'].transpose()[0]
+            Name_igb = np.array([item.decode('utf-8') for item in read_source_vector(cat_igb['Name'])])
+            Amp_igb = read_source_vector(cat_igb['Amplitude'])
+            Fre_igb = read_source_vector(cat_igb['Frequency'])
+            Fdo_igb = read_source_vector(cat_igb['FrequencyDerivative'])
+            Lat_igb = read_source_vector(cat_igb['EclipticLatitude'])
+            Lon_igb = read_source_vector(cat_igb['EclipticLongitude'])
+            Inc_igb = read_source_vector(cat_igb['Inclination'])
+            phi_igb = read_source_vector(cat_igb['InitialPhase'])
+            Pol_igb = read_source_vector(cat_igb['Polarization'])
 
         hc_igb = self.hc_approx(Amp_igb, Lon_igb, Inc_igb, Fre_igb)
         #SNR_igb = Amp_igb / np.sqrt(self.SX(Fre_igb) / self.Tobs)
@@ -651,19 +652,20 @@ class SangriaAnalysis:
         
         with h5py.File(hdf5_file, 'r') as f:
             cat_dgb = f['sky/dgb/cat/']
-            if cat_dgb['Name'].dtype.kind in {'S', 'U'}: 
-                Name_dgb = np.array([str(item) for item in cat_dgb['Name'].transpose()[0]])
-            else:  
-                Name_dgb = cat_dgb['Name'].astype(str).transpose()[0]  
-            
-            amplitude = cat_dgb['Amplitude'].transpose()[0] 
-            frequency = cat_dgb['Frequency'].transpose()[0]
-            fdot = cat_dgb['FrequencyDerivative'].transpose()[0]
-            latitude = cat_dgb['EclipticLatitude'].transpose()[0]
-            longitude = cat_dgb['EclipticLongitude'].transpose()[0]
-            inclination = cat_dgb['Inclination'].transpose()[0]
-            initial_phase = cat_dgb['InitialPhase'].transpose()[0]
-            polarization = cat_dgb['Polarization'].transpose()[0]
+            names = read_source_vector(cat_dgb['Name'])
+            if names.dtype.kind in {'S', 'U'}:
+                Name_dgb = np.array([str(item) for item in names])
+            else:
+                Name_dgb = names.astype(str)
+
+            amplitude = read_source_vector(cat_dgb['Amplitude'])
+            frequency = read_source_vector(cat_dgb['Frequency'])
+            fdot = read_source_vector(cat_dgb['FrequencyDerivative'])
+            latitude = read_source_vector(cat_dgb['EclipticLatitude'])
+            longitude = read_source_vector(cat_dgb['EclipticLongitude'])
+            inclination = read_source_vector(cat_dgb['Inclination'])
+            initial_phase = read_source_vector(cat_dgb['InitialPhase'])
+            polarization = read_source_vector(cat_dgb['Polarization'])
 
 
         hc = self.hc_approx(amplitude, longitude, inclination, frequency)

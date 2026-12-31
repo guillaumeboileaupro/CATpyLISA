@@ -11,6 +11,7 @@ import yaml
 from tqdm import tqdm
 from astropy.constants import G, c
 
+from ._sangria_hdf5 import read_source_vector
 from ..config import legacy_config_file
 CONFIG_FILE = str(legacy_config_file())  # same file as before the src/ move: <project root>/config.yaml
 with open(CONFIG_FILE, "r", encoding="utf-8") as file:
@@ -375,28 +376,28 @@ class CheckVBFusion:
             sangria_fn = self.workdir + '/LDC2_sangria_training_v2.h5'
             print(f"Loading VGB catalog from {sangria_fn}")
 
-            sangria_f5 = h5py.File(sangria_fn, 'r')
-            group_hdf5 = sangria_f5['sky/vgb/cat/']
+            with h5py.File(sangria_fn, 'r') as sangria_f5:
+                group_hdf5 = sangria_f5['sky/vgb/cat/']
 
-            Name_vgb = np.array([item.decode('utf-8') for item in group_hdf5['Name'].transpose()[0]])
-            Amp_vgb = group_hdf5['Amplitude'].transpose()[0]
-            Fre_vgb = group_hdf5['Frequency'].transpose()[0]
-            Fdo_vgb = group_hdf5['FrequencyDerivative'].transpose()[0]
-            Lat_vgb = group_hdf5['EclipticLatitude'].transpose()[0]
-            Lon_vgb = group_hdf5['EclipticLongitude'].transpose()[0]
-            Inc_vgb = group_hdf5['Inclination'].transpose()[0]
-            phi_vgb = group_hdf5['InitialPhase'].transpose()[0]
-            Pol_vgb = group_hdf5['Polarization'].transpose()[0]
-            Dis_vgb = group_hdf5['Distance'].transpose()[0]
-            Err_Dis_vgb = group_hdf5['ErrorDistance'].transpose()[0]
-            Dri_vgb = group_hdf5['Drift'].transpose()[0]
-            M1_vgb = group_hdf5['Mass1'].transpose()[0]
-            M2_vgb = group_hdf5['Mass2'].transpose()[0]
-            Err_M1_vgb = group_hdf5['ErrorMass1'].transpose()[0]
-            Err_M2_vgb = group_hdf5['ErrorMass2'].transpose()[0]
-            Glat_vgb = group_hdf5['GalacticLatitude'].transpose()[0]
-            Glon_vgb = group_hdf5['GalacticLongitude'].transpose()[0]
-            Per_vgb = group_hdf5['Period'].transpose()[0]
+                Name_vgb = np.array([item.decode('utf-8') for item in read_source_vector(group_hdf5['Name'])])
+                Amp_vgb = read_source_vector(group_hdf5['Amplitude'])
+                Fre_vgb = read_source_vector(group_hdf5['Frequency'])
+                Fdo_vgb = read_source_vector(group_hdf5['FrequencyDerivative'])
+                Lat_vgb = read_source_vector(group_hdf5['EclipticLatitude'])
+                Lon_vgb = read_source_vector(group_hdf5['EclipticLongitude'])
+                Inc_vgb = read_source_vector(group_hdf5['Inclination'])
+                phi_vgb = read_source_vector(group_hdf5['InitialPhase'])
+                Pol_vgb = read_source_vector(group_hdf5['Polarization'])
+                Dis_vgb = read_source_vector(group_hdf5['Distance'])
+                Err_Dis_vgb = read_source_vector(group_hdf5['ErrorDistance'])
+                Dri_vgb = read_source_vector(group_hdf5['Drift'])
+                M1_vgb = read_source_vector(group_hdf5['Mass1'])
+                M2_vgb = read_source_vector(group_hdf5['Mass2'])
+                Err_M1_vgb = read_source_vector(group_hdf5['ErrorMass1'])
+                Err_M2_vgb = read_source_vector(group_hdf5['ErrorMass2'])
+                Glat_vgb = read_source_vector(group_hdf5['GalacticLatitude'])
+                Glon_vgb = read_source_vector(group_hdf5['GalacticLongitude'])
+                Per_vgb = read_source_vector(group_hdf5['Period'])
 
             Per_err_vgb = np.zeros(len(Per_vgb))
             erreurs_period = {'HPLib': 50, 'ZTFJ2320': 40, 'SDSSJ0923': 43, 'AMCVn': 30,

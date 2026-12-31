@@ -12,6 +12,7 @@ from astropy.constants import G, c, M_sun
 import os 
 import yaml 
 
+from ._sangria_hdf5 import read_source_vector
 from ..config import legacy_config_file
 CONFIG_FILE = str(legacy_config_file())  # same file as before the src/ move: <project root>/config.yaml
 with open(CONFIG_FILE, "r", encoding="utf-8") as file:
@@ -160,14 +161,14 @@ class SkyMap:
         xIGBfull, yIGBfull, zIGBfull = self.ecliptic_to_galactic(dfIGBfull.lon.values, dfIGBfull.lat.values, DlIGBfull.values)
 
         sangria_fn = self.workdir + '/LDC2_sangria_training_v2.h5'
-        sangria_f5 = h5py.File(sangria_fn, 'r')
-        cat_dgb = sangria_f5['sky/dgb/cat/']
+        with h5py.File(sangria_fn, 'r') as sangria_f5:
+            cat_dgb = sangria_f5['sky/dgb/cat/']
 
-        Amp_dgb = cat_dgb['Amplitude'].transpose()[0]
-        Fre_dgb = cat_dgb['Frequency'].transpose()[0]
-        Fdo_dgb = cat_dgb['FrequencyDerivative'].transpose()[0]
-        Lat_dgb = cat_dgb['EclipticLatitude'].transpose()[0]
-        Lon_dgb = cat_dgb['EclipticLongitude'].transpose()[0]
+            Amp_dgb = read_source_vector(cat_dgb['Amplitude'])
+            Fre_dgb = read_source_vector(cat_dgb['Frequency'])
+            Fdo_dgb = read_source_vector(cat_dgb['FrequencyDerivative'])
+            Lat_dgb = read_source_vector(cat_dgb['EclipticLatitude'])
+            Lon_dgb = read_source_vector(cat_dgb['EclipticLongitude'])
 
         McDGBfull = self.Mc(Fre_dgb, abs(Fdo_dgb))
         DlDGBfull = self.Dl(McDGBfull, Fre_dgb, Amp_dgb)
