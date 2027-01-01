@@ -387,4 +387,10 @@ KNOWN_DEFECTS = {
         "Fusion.lowerlimit returns max(mean+std) (upper edge of the union); MBHB upper_limit/lower_limit return the "
         "union edges max(mean+std)/min(mean-std). Names and semantics differ between GB and MBHB."
     ),
+    "gb_visualization_chirp_mass": (
+        "gb/Visualization.py writes pi**-8/3 and freq**-11/3, which Python reads as (pi**-8)/3 and "
+        "(freq**-11)/3, in MChirp and in two plot sources. The displayed chirp mass is wrong by a "
+        "frequency-dependent factor, about 9e8 at 3 mHz (found in CAT-21; matching, fusion and "
+        "overlap are not affected)."
+    ),
 }
