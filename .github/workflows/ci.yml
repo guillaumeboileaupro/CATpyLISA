@@ -73,6 +73,8 @@ jobs:
       # (pyproject: pythonpath). Installation is tested by the build job.
       - name: Tests (unit, compatibility, synthetic, scientific baselines)
         run: python -m pytest -q -rs
+      - name: Synthetic recovery evidence for notebooks
+        run: PYTHONPATH=src python tools/notebook_evidence.py "$RUNNER_TEMP/evidence"
 
   build:
     name: Build and install distributions

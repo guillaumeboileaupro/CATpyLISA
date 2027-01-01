@@ -307,6 +307,16 @@ The repository also includes:
 - `wiki.md`
 - `docs/wiki.md`
 
+### Notebook interface
+
+[docs/NOTEBOOK_INTERFACE.md](docs/NOTEBOOK_INTERFACE.md) describes the supported
+interfaces and a small synthetic GB and MBHB recovery run with machine-readable
+results:
+
+```bash
+python tools/notebook_evidence.py results/catpylisa
+```
+
 ### Validation commands
 
 The same checks run in GitHub Actions (`.github/workflows/ci.yml`) on every push
