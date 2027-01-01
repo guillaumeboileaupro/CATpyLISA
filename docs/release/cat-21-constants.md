@@ -32,6 +32,6 @@ Both differences are far below catalogue uncertainties, but they matter in exact
 
 ## Defect found during the audit
 
-`gb_visualization_chirp_mass`: three lines of `gb/Visualization.py` (`MChirp`, `construct_individual_sources` and `create_injection_source`) write `pi**-8/3` and `freq**-11/3`. Python reads these as `(pi**-8)/3` and `(freq**-11)/3`. The displayed chirp mass is wrong by a factor of about 9e8 for a 0.3 solar-mass binary at 3 mHz, and the factor depends on frequency. `Prior` and `Sky_map` use the correct exponents. The distance formula beside it is correct.
+`gb_visualization_chirp_mass`: three lines of `gb/Visualization.py` (`MChirp`, `construct_individual_sources` and `create_injection_source`) write `pi**-8/3` and `freq**-11/3`. Python reads these as `(pi**-8)/3` and `(freq**-11)/3`. The displayed chirp mass was wrong by a factor of about 9e8 for a 0.3 solar-mass binary at 3 mHz, and the factor depends on frequency. `Prior` and `Sky_map` use the correct exponents. The distance formula beside it is correct.
 
-The defect affects the chirp mass shown in the interactive plots, not matching, fusion or overlap. It is recorded with a test and not fixed: a fix changes results and needs owner approval.
+The defect affected the chirp mass shown in the plots, not matching, fusion or overlap. It was fixed in CAT-25 with owner approval. Chirp masses read from earlier interactive plots or histograms are wrong and must be recomputed.
