@@ -909,7 +909,7 @@ class Visualizer:
         """
         freq = gb.sub_cat['Frequency']
         fdot = abs(gb.sub_cat['FrequencyDerivative'])
-        return (c**3 / G)*((5/96)*(pi**-8/3)*(freq**-11/3)*fdot)**(3/5)/Msun                
+        return (c**3 / G)*((5/96)*(pi**(-8/3))*(freq**(-11/3))*fdot)**(3/5)/Msun                
 
     def Dl(self, gb):
         """
@@ -1073,7 +1073,7 @@ class Visualizer:
             Index = sub_cat['index']
             SNR = sub_cat['snr']
             
-            MChirp = (c**3 / G) * ((5/96) * (pi**-8/3) * (freq**-11/3) * abs(Freqderive))**(3/5) / Msun
+            MChirp = (c**3 / G) * ((5/96) * (pi**(-8/3)) * (freq**(-11/3)) * abs(Freqderive))**(3/5) / Msun
             DL = 5 * abs(Freqderive) * c / (48 * Amp * pi**2 * freq**3)
             
             if 'IntrinsicSNR' in sub_cat.dtype.names:
@@ -1143,7 +1143,7 @@ class Visualizer:
         DL_INJ = 5 * abs(Freqderive_INJ)*c / (48 * Amp_INJ * np.pi**2 * freq_INJ**3)
         hc_INJ = self.analysis.hc_approx(Amp_INJ, EclLon_INJ, Inc_INJ, freq_INJ)
         SNR_INJ = hc_INJ / self.analysis.Sn(freq_INJ)
-        MChirp_INJ = (c**3 /G) * ((5/96) * (np.pi**-8/3) * (freq_INJ**-11/3) * abs(Freqderive_INJ))**(3/5)/Msun
+        MChirp_INJ = (c**3 /G) * ((5/96) * (np.pi**(-8/3)) * (freq_INJ**(-11/3)) * abs(Freqderive_INJ))**(3/5)/Msun
 
         source_INJ = ColumnDataSource(data=dict(
             x=freq_INJ,

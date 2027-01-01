@@ -115,17 +115,46 @@ def _chirp_mass_case():
     return frequency, derivative
 
 
-def test_visualization_chirp_mass_known_defect(package_config):
-    """Records current behaviour (gb_visualization_chirp_mass); update only with an approved fix."""
+def _visualizer(visualization):
+    return next(c for c in vars(visualization).values() if isinstance(c, type) and "MChirp" in vars(c))
+
+
+def _sweep():
+    """Chirp masses from 0.1 to 1 solar mass over the LISA band, rising and falling frequency."""
+    frequency = np.array([1e-4, 1e-3, 3e-3, 1e-2, 1e-1])
+    mass = np.array([1.0, 0.1, 0.3, 0.5, 0.25])
+    sign = np.array([1, -1, 1, -1, 1])
+    derivative = sign * 96 / 5 * np.pi ** (8 / 3) * frequency ** (11 / 3) * (mass * 4.925490947e-6) ** (5 / 3)
+    return mass, frequency, derivative
+
+
+def test_visualization_chirp_mass(package_config):
     visualization = pytest.importorskip("catpylisa.gb.Visualization")
-    owner = next(c for c in vars(visualization).values() if isinstance(c, type) and "MChirp" in vars(c))
-    frequency, derivative = _chirp_mass_case()
+    mass, frequency, derivative = _sweep()
     table = {"Frequency": frequency, "FrequencyDerivative": derivative}
-    value = owner.MChirp(None, SimpleNamespace(sub_cat=table))[0]
-    # pi**-8/3 is (pi**-8)/3, not pi**(-8/3); the same holds for the frequency.
-    ratio = (np.pi ** (-16 / 3) * frequency[0] ** (-22 / 3) / 9) ** 0.6
-    assert value / 0.3 == pytest.approx(ratio, rel=1e-4)
-    assert value > 1e8
+    value = _visualizer(visualization).MChirp(None, SimpleNamespace(sub_cat=table))
+    np.testing.assert_allclose(value, mass, rtol=1e-4)
+
+
+def test_plot_sources_show_the_chirp_mass(package_config):
+    visualization = pytest.importorskip("catpylisa.gb.Visualization")
+    mass, frequency, derivative = _sweep()
+    owner = _visualizer(visualization)
+    names = [
+        "Amplitude", "Frequency", "FrequencyDerivative", "InitialPhase", "EclipticLongitude",
+        "EclipticLatitude", "Polarization", "Inclination", "index", "snr",
+    ]
+    table = np.ones(len(mass), dtype=[(name, float) for name in names])
+    table["Frequency"], table["FrequencyDerivative"] = frequency, derivative
+    sources = owner.construct_individual_sources(None, [SimpleNamespace(team="test", sub_cat=table)])
+    np.testing.assert_allclose(sources["test"].data["M_Chirp"], mass, rtol=1e-4)
+
+    pandas = pytest.importorskip("pandas")
+    injected = pandas.DataFrame({name: np.ones(len(mass)) for name in ("Amplitude", "phi", "lon", "lat", "iota", "Pol")})
+    injected["Frequency"], injected["fdot"] = frequency, derivative
+    analysis = SimpleNamespace(hc_approx=lambda a, b, i, f: a, Sn=lambda f: np.ones(len(f)))
+    source = owner.create_injection_source(SimpleNamespace(injected_reduce_data=injected, analysis=analysis))
+    np.testing.assert_allclose(source.data["M_Chirp"], mass, rtol=1e-4)
 
 
 def test_prior_and_sky_map_chirp_mass_are_correct(package_config):
