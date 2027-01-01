@@ -326,6 +326,7 @@ each is covered by a test of the current behaviour or by a baseline:
 * ``gb_dedup_skips_large_index``: GB de-duplication misses duplicated large catalogue-2 indices.
 * ``gb_limits_naming``: GB limit names swapped; GB and MBHB limits differ.
 * ``gb_compare_catalogs_keyerror``: unused ``Fusion.compare_catalogs`` fails on any match.
+* ``gb_visualization_chirp_mass``: the chirp mass shown by ``gb/Visualization.py`` uses wrong exponents.
 * ``gb_make_match_stefan_inverted``: unused ``make_match_stefan`` keeps the poor matches.
 
 Noted on this page, without a test:

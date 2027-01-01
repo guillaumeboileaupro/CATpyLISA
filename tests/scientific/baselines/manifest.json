@@ -30,7 +30,8 @@
     "gb_compare_catalogs_keyerror": "FusionProcessor.compare_catalogs (not called anywhere) raises KeyError 'Error_Error_<param>' in _average_rows as soon as two rows match.",
     "vfastgb_overlap_typeerror": "GBEval.compute_overlap with the VFastGB generator (teams eth, Gee-moo, apc-l2it new) raises TypeError: patch_fd_tdixyz_for_fastgb wraps get_fd_tdixyz with a positional '_src' argument while compute_overlap passes 'template=' as keyword.",
     "gb_dedup_skips_large_index": "Fusion.delatedmultiple loops over row positions i and looks up i as a catalogue-2 index value, so a catalogue-2 index that is duplicated but >= the number of fused rows is never de-duplicated (found in CAT-14; affects compare_catalogs_overlap outputs whenever catalogue 2 has more entries than the fused table).",
-    "gb_limits_naming": "Fusion.upperlimit returns max(mean-std) (lower edge of the intersection) and Fusion.lowerlimit returns max(mean+std) (upper edge of the union); MBHB upper_limit/lower_limit return the union edges max(mean+std)/min(mean-std). Names and semantics differ between GB and MBHB."
+    "gb_limits_naming": "Fusion.upperlimit returns max(mean-std) (lower edge of the intersection) and Fusion.lowerlimit returns max(mean+std) (upper edge of the union); MBHB upper_limit/lower_limit return the union edges max(mean+std)/min(mean-std). Names and semantics differ between GB and MBHB.",
+    "gb_visualization_chirp_mass": "gb/Visualization.py writes pi**-8/3 and freq**-11/3, which Python reads as (pi**-8)/3 and (freq**-11)/3, in MChirp and in two plot sources. The displayed chirp mass is wrong by a frequency-dependent factor, about 9e8 at 3 mHz (found in CAT-21; matching, fusion and overlap are not affected)."
   },
   "cases": {
     "gb_fusion": {
