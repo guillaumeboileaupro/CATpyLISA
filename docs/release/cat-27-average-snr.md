@@ -32,14 +32,24 @@ Plots made with v0.2.0 from real submissions must be drawn again before their li
 
 `Prior.Sa`, `SX`, `SXY`, `NA` and `SA` raised `NameError`, because `pi` was not imported. They now give the same values as the methods of the same name in `SangriaAnalysis`.
 
+## `SangriaAnalysis.SNR_Amp`
+
+Corrected in a second change, also approved by the owner. No code of the package calls this method.
+
+| | Formula |
+| --- | --- |
+| Before | ρ = (A/2) √(T sin x / SA) |
+| Now | ρ = A √(6.4 T) / SA |
+
+`SA` is an amplitude density that already contains the average response. The earlier formula took its square root and applied sin x again. Its results were too small by many orders of magnitude: 7e-10 for an amplitude of 1e-22 at 3 mHz, instead of 60. The noise is instrumental only, without the galactic foreground.
+
 ## Checks
 
 - `tests/test_average_snr.py` compares the formula with the root mean square of 600 FastGB waveforms at 0.5, 3, 10 and 23 mHz. The limit is 8 %; the largest difference measured up to 30 mHz is 6 %.
+- The same test file checks `SangriaAnalysis.SNR_Amp` against waveforms at the same frequencies and with the same limit, and against `Prior.SNR_Amp` within 2 %.
 - The [prior notebook](../../notebooks/synthetic/gb_prior.ipynb) shows the comparison source by source.
 - The scientific baselines pass without being regenerated.
 
 ## Limits
 
 The formula is an average. A single source differs from it, mainly through its inclination: by a factor of about 0.56 edge-on and 1.58 face-on.
-
-`SangriaAnalysis.SNR_Amp` has its own formula, which uses sin x instead of sin² x. No code of the package calls it, and it was not changed.

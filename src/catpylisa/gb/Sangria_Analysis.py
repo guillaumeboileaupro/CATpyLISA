@@ -1294,12 +1294,12 @@ class SangriaAnalysis:
 
     def SNR_Amp(self, Amp, f0):
         """
-        Compute the signal-to-noise ratio (SNR) for a given amplitude and frequency.
+        Compute the average signal-to-noise ratio (SNR) for a given amplitude and frequency.
 
         Parameters
         ----------
         Amp : float
-            Signal amplitude.
+            Strain amplitude.
         f0 : float
             Central frequency in Hz.
 
@@ -1310,10 +1310,14 @@ class SangriaAnalysis:
 
         Details
         -------
-        Combines amplitude, observation time, and noise spectral density
-        to compute the SNR.
+        Root mean square over sky position, polarization and inclination, for
+        the channels A and E together, with the instrumental noise of ``NA``
+        (no galactic foreground). ``SA`` is an amplitude density that already
+        contains the average response. The factor 6.4 is two channels times
+        16/5, the average over the inclination. See "Average signal-to-noise
+        ratio" in docs/source/methods.rst.
         """
-        return Amp / 2 * sqrt(self.Tobs * sin(f0 / self.fstar) / self.SA(f0))
+        return Amp * sqrt(6.4 * self.Tobs) / self.SA(f0)
 
     def Square_SNR_t_phi(self, A, b, iota, Sn):
         """
