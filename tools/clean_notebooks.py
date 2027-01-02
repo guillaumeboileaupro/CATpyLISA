@@ -5,7 +5,9 @@ Usage::
 
     python tools/clean_notebooks.py [--check] [NOTEBOOK ...]
 
-Without paths, every ``*.ipynb`` tracked by git is processed. ``--check``
+Without paths, every ``*.ipynb`` tracked by git is processed, except those of
+``notebooks/synthetic``, which keep their outputs (see
+``tools/synthetic_notebooks.py``). ``--check``
 modifies nothing and exits 1 if a notebook is not clean (for CI).
 
 A clean notebook has, for every code cell, no outputs and no execution count;
@@ -24,6 +26,7 @@ from pathlib import Path
 
 KERNELSPEC = {"display_name": "Python 3", "language": "python", "name": "python3"}
 KEPT_CELL_METADATA = ("tags",)
+WITH_OUTPUTS = "notebooks/synthetic/"
 
 
 def clean(nb: dict) -> dict:
@@ -46,7 +49,7 @@ def tracked_notebooks(root: Path) -> list[Path]:
     out = subprocess.run(
         ["git", "ls-files", "*.ipynb"], cwd=root, capture_output=True, text=True, check=True
     ).stdout
-    return [root / name for name in out.splitlines()]
+    return [root / name for name in out.splitlines() if not name.startswith(WITH_OUTPUTS)]
 
 
 def main(argv: list[str] | None = None) -> int:

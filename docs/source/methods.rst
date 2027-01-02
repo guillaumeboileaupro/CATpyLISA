@@ -334,7 +334,9 @@ Noted on this page, without a test:
 * the absolute value in the overlap counts an anti-correlated pair as a perfect overlap;
 * the Kolmogorov–Smirnov test is run against :math:`\mathcal{N}(0,1)` on unstandardised samples;
 * angles are compared without wrap-around;
-* the sky-map error ellipses use a heuristic scaling, and ``healpy`` is imported but unused.
+* the sky-map error ellipses use a heuristic scaling, and ``healpy`` is imported but unused;
+* ``Amp_SNR`` and ``SNR_Amp`` of ``Prior`` and ``Visualizer`` lack a factor :math:`f/f_*` when they receive ``GBEval.noise``, as the package does, and their overall scale differs from that of the waveforms. Amplitude limits drawn from them are too low near 1 mHz and too high near 10 mHz. The notebook ``notebooks/synthetic/gb_prior.ipynb`` shows it. ``GBEval.compute_snr`` is not affected;
+* ``Prior.SA``, ``NA``, ``Sa``, ``SX`` and ``SXY`` raise ``NameError``, because ``pi`` is not defined in the module.
 
 
 References

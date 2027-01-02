@@ -41,6 +41,8 @@ jobs:
         run: ruff check .
       - name: Notebooks committed without outputs
         run: python tools/clean_notebooks.py --check
+      - name: Synthetic notebooks committed with current outputs
+        run: python tools/synthetic_notebooks.py check
 
   test:
     name: Tests (Python ${{ matrix.python }})
@@ -75,6 +77,13 @@ jobs:
         run: python -m pytest -q -rs
       - name: Synthetic recovery evidence for notebooks
         run: PYTHONPATH=src python tools/notebook_evidence.py "$RUNNER_TEMP/evidence"
+      # Executed copies go to a temporary directory. Their outputs are not
+      # compared with the stored ones: the last digits depend on the machine.
+      - name: Synthetic notebooks in new kernels
+        if: matrix.lock == 'py311'
+        run: |
+          python -m pip install --require-hashes -r requirements/notebooks.txt
+          python tools/synthetic_notebooks.py run --output "$RUNNER_TEMP/notebooks"
 
   build:
     name: Build and install distributions
@@ -163,6 +172,8 @@ jobs:
           -r requirements/lock-py311.txt
           --ignore-vuln PYSEC-2026-1199 --ignore-vuln PYSEC-2026-1223
           --ignore-vuln CVE-2026-137940 --ignore-vuln CVE-2026-134019
+      - name: pip-audit (Jupyter tools of the synthetic notebooks)
+        run: pip-audit --disable-pip --require-hashes --progress-spinner off -r requirements/notebooks.txt
       - name: pip-audit (Python 3.10 lock, report only - fixes need Python 3.11)
         continue-on-error: true
         run: pip-audit --disable-pip --require-hashes --progress-spinner off -r requirements/lock-py310.txt

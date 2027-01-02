@@ -309,6 +309,12 @@ The repository also includes:
 - `wiki.md`
 - `docs/wiki.md`
 
+### Notebooks with figures
+
+[notebooks/synthetic](notebooks/synthetic) holds eight notebooks that GitHub shows with their figures. They run the analysis functions on synthetic catalogues and compare the results with known answers. They need no LDC dataset and no team submission.
+
+The notebooks in `GalacticBinaries/` and `MassiveBinariesBlackHoles/` analyse real submissions. They are published without outputs.
+
 ### Notebook interface
 
 [docs/NOTEBOOK_INTERFACE.md](docs/NOTEBOOK_INTERFACE.md) describes the supported
@@ -330,7 +336,8 @@ Locally:
 python -m pytest -q                        # unit, synthetic and scientific baseline tests
 pip install --require-hashes -r requirements/ci-tools.txt
 ruff check .                               # error-level lint (pyproject.toml)
-python tools/clean_notebooks.py --check    # notebooks are committed without outputs
+python tools/clean_notebooks.py --check    # analysis notebooks are committed without outputs
+python tools/synthetic_notebooks.py check  # synthetic notebooks are committed with current outputs
 pip install pre-commit && pre-commit install   # same checks before each commit (gitleaks on PATH)
 ```
 
