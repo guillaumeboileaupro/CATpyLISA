@@ -1,0 +1,15 @@
+[package]
+name = "catpylisa-kernels"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.83"
+license = "GPL-3.0-only"
+description = "Overlap kernel of CATpyLISA, without any Python dependency"
+publish = false
+
+[workspace]
+members = ["python"]
+
+[profile.release]
+lto = true
+codegen-units = 1

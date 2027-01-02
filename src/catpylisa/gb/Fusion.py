@@ -4,7 +4,7 @@ import numpy as np
 import warnings
 import matplotlib.pyplot as plt
 from .gbeval import GBEval
-from .kernels import WaveformCache, bounds, candidates, has_raw_waveforms, raw_waveform
+from .kernels import bounds, candidate_overlaps, candidates, has_raw_waveforms
 from numpy import array as ar
 from numpy import sqrt 
 from tqdm import tqdm
@@ -896,19 +896,12 @@ class FusionProcessor:
         Returns:
             list: Overlaps, in the same layout as ``found``.
         """
+        if has_raw_waveforms(gb1.GB):
+            return candidate_overlaps(gb1, source_1, source_2, found, frequency, label)
         overlaps = [[] for _ in found]
-        raw = has_raw_waveforms(gb1.GB)
-        second = WaveformCache(lambda k: raw_waveform(gb1.GB, gb1.filter_template_keys(source_2(k)), 2))
-        # In order of frequency, neighbours share their candidates, so a
-        # waveform of the second catalogue is computed once.
-        for i in tqdm(np.argsort(frequency, kind="stable").tolist(), desc=label):
-            if not len(found[i]):
-                continue
-            pGB1 = source_1(i)
-            if raw:
-                signal, noise = gb1.reference_signal(gb1.filter_template_keys(pGB1))
-                overlaps[i] = [gb1.overlap_signals(signal, second[k], noise) for k in found[i].tolist()]
-            else:
+        for i in tqdm(range(len(found)), desc=label):
+            if len(found[i]):
+                pGB1 = source_1(i)
                 A, E, T = XYZ2AET(*gb1.GB.get_fd_tdixyz(template=pGB1, oversample=2))
                 overlaps[i] = [gb1.compute_overlap(pGB1, source_2(k), A1=A, E1=E, oversample=2)
                                for k in found[i].tolist()]

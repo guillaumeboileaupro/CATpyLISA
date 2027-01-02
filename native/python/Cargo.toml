@@ -1,0 +1,15 @@
+[package]
+name = "catpylisa-native"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.83"
+license = "GPL-3.0-only"
+publish = false
+
+[lib]
+name = "catpylisa_native"
+crate-type = ["cdylib"]
+
+[dependencies]
+catpylisa-kernels = { path = ".." }
+pyo3 = { version = "=0.30.1", features = ["extension-module"] }

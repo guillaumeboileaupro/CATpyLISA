@@ -1,6 +1,6 @@
 # CAT-23: matching kernels
 
-Status: first step done, in Python. The native kernel is the next step.
+Status: the matching kernels are done in Python, with an optional Rust kernel for the overlaps. See [what remains](#what-remains).
 
 ## What took the time
 
@@ -41,9 +41,34 @@ In the four cases that were run with both versions, the files written are byte-i
 PYTHONPATH=src python tools/benchmark_matching.py --sparse 1000 --crowded 200
 ```
 
+## Native kernel
+
+[native/](../../native/README.md) contains a Rust version of the overlaps, off by default. `CATPYLISA_KERNELS=rust` selects it. The search of candidates stays in Python: it takes 0.4 s for 2 × 10 000 sources.
+
+Overlaps alone, 3 million pairs of 256 bins, on the same processor (6 cores, 12 threads):
+
+| Kernel | Time per pair |
+| --- | --- |
+| Python | 37 µs |
+| Rust, 1 thread | 0.89 µs |
+| Rust, 2 threads | 0.53 µs |
+| Rust, 4 threads | 0.29 µs |
+| Rust, 8 threads | 0.18 µs |
+
+Complete matching, waveforms included:
+
+| Catalogues | Python | Rust |
+| --- | --- | --- |
+| crowded, 2 × 5000 (602 000 pairs) | 33 s | 20 s |
+| sparse, 2 × 2000 | 7.3 s | 7.5 s |
+
+These times were measured in another session than those above, and vary by about 40 % with the load of the machine. In the complete matching, the Rust time does not change with the number of threads (19 to 21 s from 1 to 12 threads), because FastGB takes almost all of it.
+
 ## Checks
 
 `tests/test_matching_kernels.py` compares the candidates with a loop over all pairs, including touching intervals, NaN and infinite errors. It also compares the files of the four fusion methods and the result of `make_match` with the calculation pair by pair: they are identical. The scientific baselines pass without being regenerated.
+
+With the Rust kernel, the same fusion files are equal to a relative 1e-12, and the overlaps do not depend on the number of threads. The scientific baselines pass with it too.
 
 ## Differences to know
 
@@ -57,3 +82,10 @@ PYTHONPATH=src python tools/benchmark_matching.py --sparse 1000 --crowded 200
 - `Fusion_VGB` and the black hole catalogues keep their loops: they compare tens of sources.
 - Residuals: almost all the time is in the waveforms, and the sum itself is already done by NumPy.
 - No real catalogue was used. The LDC and team files are not available here.
+
+## What remains
+
+- **Waveforms:** they are now the limit. Running FastGB in several processes, or a validated native waveform, would be the next gain. Neither is done.
+- **C++ or GPU:** not justified, since the overlaps are no longer the limit.
+- **Real-data baselines:** they need the LDC and team files.
+- **Distributed jobs with GW-Compute:** not done.

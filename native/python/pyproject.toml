@@ -1,0 +1,13 @@
+[build-system]
+requires = ["maturin==1.17.3"]
+build-backend = "maturin"
+
+[project]
+name = "catpylisa-native"
+version = "0.1.0"
+description = "Optional native kernel of CATpyLISA"
+requires-python = ">=3.10,<3.12"
+license = { text = "GPL-3.0-only" }
+
+[tool.maturin]
+module-name = "catpylisa_native"

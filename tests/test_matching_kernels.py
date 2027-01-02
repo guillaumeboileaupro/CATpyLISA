@@ -22,6 +22,12 @@ def environment():
         yield
 
 
+@pytest.fixture
+def python_kernel(monkeypatch):
+    """Identical bits are promised for the Python kernel only."""
+    monkeypatch.setenv("CATPYLISA_KERNELS", "python")
+
+
 class OnlyXarray:
     """FastGB without plain arrays: matching then computes each pair separately, as before."""
 
@@ -109,14 +115,14 @@ def _fusion_files(generator, folder):
     return {str(p.relative_to(folder)): p.read_bytes() for p in sorted(folder.rglob("*.csv"))}
 
 
-def test_fusion_files_are_byte_identical(tmp_path):
+def test_fusion_files_are_byte_identical(tmp_path, python_kernel):
     fast = cases._fastgb_evaluator().GB
     new = _fusion_files(fast, tmp_path / "new")
     assert new == _fusion_files(OnlyXarray(fast), tmp_path / "old")
     assert len(new) == 5 and all(text.count(b"\n") > 10 for text in new.values())
 
 
-def test_make_match_is_identical():
+def test_make_match_is_identical(python_kernel):
     first, second = crowded(6, 40)
     names = {"Frequency": "Frequency", "Amplitude": "Amplitude", "fdot": "FrequencyDerivative",
              "lon": "EclipticLongitude", "lat": "EclipticLatitude", "iota": "Inclination",
@@ -131,3 +137,79 @@ def test_make_match_is_identical():
     old = gb.make_match(thresh=0.01)
     assert new == old and list(new) == list(old)
     assert sum(map(len, new.values())) > 40
+
+
+# Optional native kernel -----------------------------------------------------
+
+def test_native_kernel_must_be_installed_or_not_asked_for(monkeypatch):
+    from catpylisa.gb import kernels
+
+    monkeypatch.setenv("CATPYLISA_KERNELS", "fortran")
+    with pytest.raises(ValueError, match="python.*rust"):
+        kernels.native_module()
+    monkeypatch.setenv("CATPYLISA_KERNELS", "rust")
+    monkeypatch.setitem(sys.modules, "catpylisa_native", None)  # as if it were not installed
+    with pytest.raises(ImportError, match="native/README.md"):
+        kernels.native_module()
+    monkeypatch.delenv("CATPYLISA_KERNELS")
+    assert kernels.native_module() is None
+
+
+def _random_signals(rng, n):
+    return [(rng.normal(size=(size, 2)) @ [1, 1j], rng.normal(size=(size, 2)) @ [1, 1j], int(rng.integers(0, 150)))
+            for size in rng.choice([16, 33, 128], n)]
+
+
+def test_native_overlaps_match_numpy():
+    native = pytest.importorskip("catpylisa_native")
+    from catpylisa.gb import kernels
+
+    rng = np.random.default_rng(8)
+    one, two = _random_signals(rng, 30), _random_signals(rng, 50)
+    first, second = (x.ravel().astype(np.int64) for x in np.meshgrid(np.arange(30), np.arange(50)))
+    expected = [kernels.overlap(one[i], two[j], 1e-40) for i, j in zip(first, second)]
+    packed = kernels._pack(one), kernels._pack(two)
+    found = native.overlaps(*packed, first, second, 1)
+    np.testing.assert_allclose(found, expected, rtol=0, atol=1e-14)
+    assert 0 < np.count_nonzero(expected) < len(expected)  # some pairs have no common bin
+    assert native.overlaps(*packed, first, second, 4) == found
+    with pytest.raises(ValueError, match="does not exist"):
+        native.overlaps(*packed, first + 1, second, 1)
+    with pytest.raises(ValueError, match="negative"):
+        native.overlaps(*packed, first - 1, second, 1)
+    with pytest.raises(ValueError, match="threads"):
+        native.overlaps(*packed, first, second, 0)
+
+
+@pytest.mark.parametrize("batch_bytes", [64 * 1024**2, 1])
+def test_native_fusion_matches_python(tmp_path, monkeypatch, python_kernel, batch_bytes):
+    pytest.importorskip("catpylisa_native")
+    import io
+
+    import pandas as pd
+    from catpylisa.gb import kernels
+
+    fast = cases._fastgb_evaluator().GB
+    reference = _fusion_files(fast, tmp_path / "python")
+    monkeypatch.setenv("CATPYLISA_KERNELS", "rust")
+    monkeypatch.setenv("CATPYLISA_THREADS", "3")
+    monkeypatch.setattr(kernels, "NATIVE_BATCH_BYTES", batch_bytes)
+    monkeypatch.setattr(kernels, "overlap", None)  # the Python kernel must not be used
+    native = _fusion_files(fast, tmp_path / "rust")
+    assert list(native) == list(reference)
+    for name, text in native.items():
+        pd.testing.assert_frame_equal(pd.read_csv(io.BytesIO(text)), pd.read_csv(io.BytesIO(reference[name])),
+                                      check_exact=False, rtol=1e-12, atol=0)
+
+
+@pytest.mark.parametrize("noise", [0.0, np.nan, np.inf])
+def test_native_batch_keeps_an_unusable_noise_visible(noise):
+    native = pytest.importorskip("catpylisa_native")
+    from catpylisa.gb import kernels
+
+    signal = _random_signals(np.random.default_rng(1), 1)[0]
+    overlaps = [[]]
+    batch = kernels._NativeBatch(native, overlaps)
+    batch.add(0, 0, signal, signal, noise)
+    batch.flush()
+    assert np.isnan(overlaps[0][0])

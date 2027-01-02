@@ -39,6 +39,7 @@ def test_wrong_overlap_and_wrong_matching_are_reported(tmp_path, monkeypatch):
     with notebook_evidence._configuration():
         from catpylisa.gb.gbeval import GBEval
         from catpylisa.mbhb.mbhbCatalogFusion import MBHBCatalogProcessor
+    monkeypatch.setenv("CATPYLISA_KERNELS", "python")  # the fault below is in the Python kernel
     real = GBEval.overlap_signals
     monkeypatch.setattr(GBEval, "overlap_signals", lambda *a, **k: real(*a, **k) ** 2)
     monkeypatch.setattr(MBHBCatalogProcessor, "check_overlap", staticmethod(lambda a, b: a[0] == b[0]))
