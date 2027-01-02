@@ -1,0 +1,7 @@
+# Jupyter kernel and runner of notebooks/synthetic (tools/synthetic_notebooks.py).
+# matplotlib-inline 0.1.8 and later need a newer Matplotlib than the lock.
+ipykernel
+ipython<8.24
+matplotlib-inline<0.1.8
+nbclient
+nbformat

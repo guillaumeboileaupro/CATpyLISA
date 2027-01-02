@@ -4,6 +4,8 @@ Date: 2026-12-23. Branch: `chore/cat-13-clean-notebooks`.
 
 Acceptance: no restricted outputs; reproducible execution.
 
+Update 2027-01-02: [eight synthetic notebooks](../../notebooks/synthetic/README.md) were added with their outputs. They use no LDC or team data. The rule below still applies to the 20 analysis notebooks.
+
 ## Outputs removed
 
 All 20 tracked notebooks (629 cells) were stripped with the new

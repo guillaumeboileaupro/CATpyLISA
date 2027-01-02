@@ -43,6 +43,10 @@ The command creates a new directory, prints the evidence and exits with status 1
 
 Repeated runs in the same environment give identical files. Other library or CPU versions can change the last digits, so compare values with tolerances and digests only within one environment.
 
+## Notebooks with figures
+
+The [synthetic notebooks](../notebooks/synthetic/README.md) use these interfaces and are stored with their figures.
+
 ## Supported interfaces
 
 | Interface | Input | Output |
