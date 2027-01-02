@@ -52,7 +52,7 @@ autodoc_mock_imports = [
     "numpy", "scipy", "pandas", "matplotlib", "astropy", "healpy", "h5py",
     "ldc", "lisacattools", "lisaconstants", "lisaorbits", "fastgb", "lisabeta",
     "sklearn", "seaborn", "corner", "bokeh", "tqdm", "sympy", "xarray", "acor",
-    "tables", "ligo",
+    "tables", "ligo", "catpylisa.constants",
 ]
 
 # The legacy scientific modules read a config.yaml at import time (CAT-11):

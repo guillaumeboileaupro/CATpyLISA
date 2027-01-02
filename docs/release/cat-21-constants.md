@@ -1,5 +1,7 @@
 # CAT-21: physical constants in the package
 
+**Superseded by [CAT-22](cat-22-shared-constants.md)**, which applied decisions 1 to 4 with owner approval. This page describes the package before that change.
+
 Audit of `src/catpylisa` at commit 987719b. The modules in `GalacticBinaries/` and `MassiveBinariesBlackHoles/` are aliases of the same code and hold no values of their own. `tests/test_constants_audit.py` contains the full inventory and fails if it changes. **No value was changed.**
 
 ## Values in use

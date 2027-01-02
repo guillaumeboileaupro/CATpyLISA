@@ -7,15 +7,12 @@ from matplotlib.patches import Ellipse
 import pandas as pd
 import h5py
 import warnings
-from astropy.constants import G, c, M_sun
 from numpy import pi
-import lisaconstants as constants
 import ldc.io.hdf5 as hdfio
 from scipy.signal import get_window
 from .mbhbeval import MBHBEval
 from ldc.common.series import TimeSeries, FrequencySeries, TDI
 from ldc.common.tools import compute_tdi_snr, window
-from astropy.constants import G, c, M_sun
 from tqdm import tqdm
 from scipy.stats import gaussian_kde
 from matplotlib.lines import Line2D
@@ -29,6 +26,7 @@ mpl.rcParams["axes.grid"] = True
 mpl.rcParams["figure.figsize"] = (12, 7)
 
 
+from ..constants import C, G, MSUN, PC
 from ..config import legacy_config_file
 CONFIG_FILE = str(legacy_config_file())  # same file as before the src/ move: <project root>/config.yaml
 with open(CONFIG_FILE, "r", encoding="utf-8") as file:
@@ -111,14 +109,13 @@ class VisualizationMBHB:
         """
         self.version = version
         self.close = close
-        self.c = c.value
-        self.G = G.value
-        self.Msun = M_sun.value
-        self.pc = 3.086e16
+        self.c = C
+        self.G = G
+        self.Msun = MSUN
+        self.pc = PC
         self.Gpc = 1e9 * self.pc
         self.figures_dir = figures_src
         os.makedirs(self.figures_dir, exist_ok=True)
-        self.pc = 3.086e16
         self.L = 2.5e9
         self.Tobs = 365.25 * 24 * 3600
         self.workdir = workdir
@@ -239,7 +236,7 @@ class VisualizationMBHB:
         """
         Mbhb = {"APC": [1, 1, 1, 1, 1, 1e-3, 1, 1, 1, 1, 1, 1],
                 "USA": [1, 1, 1, 1, 1/self.Tobs, 1e-3, 1, 1, 1, 1, 1, 1],
-                "AEI": [1, 1, 1, 1, 1/self.Tobs, 1 / (3.086e16 * 1e9), 1, 1, 1, 1, 1, 1],
+                "AEI": [1, 1, 1, 1, 1/self.Tobs, 1 / self.Gpc, 1, 1, 1, 1, 1, 1],
                 "GEE": [1, 1, 1, 1, 1/self.Tobs, 1, 1, 1, 1, 1, 1, 1,],
                 "INJ": [1, 1, 1, 1, 1/self.Tobs, 1e-3, 1, 1, 1, 1, 1]}
 
@@ -266,7 +263,7 @@ class VisualizationMBHB:
         """
         Mbhb = {"APC": [1, 1, 1, 1, 1/self.Tobs, 1e-3, 1, 1, 1, 1, 1, 1],
                 "USA": [1, 1, 1, 1, 1/self.Tobs, 1, 1, 1, 1, 1, 1, 1],
-                "AEI": [1, 1, 1, 1, 1/self.Tobs, 1 / (3.086e16 * 1e9), 1, 1, 1, 1, 1, 1],
+                "AEI": [1, 1, 1, 1, 1/self.Tobs, 1 / self.Gpc, 1, 1, 1, 1, 1, 1],
                 "GEE": [1, 1, 1, 1, 1/self.Tobs, 1, 1, 1, 1, 1, 1, 1,]}
 
         if team in Mbhb:
@@ -409,7 +406,7 @@ class VisualizationMBHB:
             keys = {"inj": ['Mass1', 'Mass2', 'Spin1', 'Spin2', 'CoalescenceTime', 'Distance', 'InitialAzimuthalAngleL', 'EclipticLatitude', 'EclipticLongitude', 'InitialPolarAngleL', 'PhaseAtCoalescence'],
                     "post": ['m1', 'm2', 'a1', 'a2', 't_ref', 'dL', 'inclination', 'beta', 'lambda', 'psi', 'phi_ref'],
                     "data_cat": ['Deltat', 'dist', 'beta', 'lambda', 'inc', 'm1', 'm2', 'phi', 'psi', 'chi1', 'chi2', 'SNR']}
-            conversions = [1, 1, 1, 1, 1, 1 / (3.086e16 * 1e9), 1, 1, 1, 1, 1, 1]
+            conversions = [1, 1, 1, 1, 1, 1 / self.Gpc, 1, 1, 1, 1, 1, 1]
             conversions_data_cat = {'Deltat': 1/self.Tobs,
                         'dist': 1,#e-3, 
                         'beta': 1, 

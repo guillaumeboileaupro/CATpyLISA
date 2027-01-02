@@ -8,10 +8,10 @@ from matplotlib.colors import LogNorm
 import astropy.units as u
 from .gbeval import GBEval
 from .compute_overlap_statistics import OverlapEvaluator
-from astropy.constants import G, c, M_sun
 import os 
 import yaml 
 
+from ..constants import C as c, G, MSUN as Msun
 from ..config import legacy_config_file
 CONFIG_FILE = str(legacy_config_file())  # same file as before the src/ move: <project root>/config.yaml
 with open(CONFIG_FILE, "r", encoding="utf-8") as file:
@@ -20,10 +20,6 @@ WORKDIR = config.get("workdir")
 PROJECT_ROOT = config.get("project_root")
 if not WORKDIR:
     raise ValueError("WORKDIR is not defined in config.yaml")
-
-c = c.value
-G = G.value
-Msun = M_sun.value
 
 team_mapping = {
     "APC": "apc-l2it",

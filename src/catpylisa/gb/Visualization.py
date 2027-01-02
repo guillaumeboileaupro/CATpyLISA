@@ -7,7 +7,6 @@ from bokeh.models import ColumnDataSource
 from bokeh.plotting import figure, output_file, show
 from bokeh.models import HoverTool, Legend, LegendItem
 from bokeh.layouts import column
-from astropy.constants import G, c, M_sun
 from numpy import sqrt, sin, pi, cos
 from .Sangria_Analysis import SangriaAnalysis
 import os
@@ -24,6 +23,7 @@ from matplotlib.lines import Line2D
 from tqdm import tqdm
 import matplotlib.ticker as ticker
 	    
+from ..constants import C as c, G, MSUN as Msun, PC as pc
 from ..config import legacy_config_file
 CONFIG_FILE = str(legacy_config_file())  # same file as before the src/ move: <project root>/config.yaml
 with open(CONFIG_FILE, "r", encoding="utf-8") as file:
@@ -43,10 +43,6 @@ plt.rcParams['tk.window_focus'] = False
 warnings.filterwarnings("ignore", category=UserWarning, module="matplotlib.mathtext")
 plt.rc('mathtext', fontset='cm')
 
-c = c.value
-G = G.value
-Msun = M_sun.value
-pc = 3.086e16
 Tobs = 365.25 * 24 * 3600
 f_bin_1year = 1 / Tobs
 fstar = c / (2 * pi * 2.5e9)

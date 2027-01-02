@@ -5,3 +5,5 @@
 # lisa-data-challenge (import name ldc): PyPI sdists declare version 0.0.0, so it is pinned by URL and hash.
 lisa-data-challenge @ https://files.pythonhosted.org/packages/81/37/87c480288635cc95088deeaa2cf5dd4d1cd45602b1b318ee5a663865e36a/lisa_data_challenge-1.2.5.tar.gz#sha256=8bc5d6d258cdd54481cf83b482e53d663caf352bacf926310e130c01bcb7d8b0
 acor==1.1.1 --hash=sha256:4c647d30326004cfcfbcf630e97586ce574954e36bebf75b657d33d5d79e94e3
+# gw-constants: physical constants of catpylisa.gb and catpylisa.mbhb (CAT-22). Not on PyPI, pinned by commit and hash.
+gw-constants @ https://github.com/guillaumeboileaupro/GW-Constants/archive/a06feff4fa89bda5999acaf6c3e7278c2f813098.tar.gz#sha256=c9ee24e2aae62c79595f17bbb8c10e231443099d2880edc0092ed977ec0757b1

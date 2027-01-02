@@ -50,7 +50,7 @@ if [ -f "$SETUP_ENV_PATH" ]; then
 fi
 
 echo "[INFO] Verifying installed modules"
-REQUIRED_MODULES=("healpy" "astropy" "scipy" "lisacattools" "lisaconstants" "sympy" "bokeh" "pandas" "h5py" "seaborn" "matplotlib" "corner" "setuptools" "tqdm" "numpy" "acor" "notebook" "ipykernel" "ipython" "jupyterlab" "scikit-learn")
+REQUIRED_MODULES=("healpy" "astropy" "scipy" "lisacattools" "lisaconstants" "gw_constants" "sympy" "bokeh" "pandas" "h5py" "seaborn" "matplotlib" "corner" "setuptools" "tqdm" "numpy" "acor" "notebook" "ipykernel" "ipython" "jupyterlab" "scikit-learn")
 
 for module in "${REQUIRED_MODULES[@]}"; do
     python -c "import $module" 2>/dev/null

@@ -33,9 +33,10 @@ dependencies = [
 # Needed by catpylisa.gb and catpylisa.mbhb. Bounds are those of the tested
 # environment (tests/scientific/requirements-baseline.txt); widen them only
 # with passing scientific baselines (CAT-10).
-# Two dependencies cannot be declared here and are installed separately, see
+# Three dependencies cannot be declared here and are installed separately, see
 # README "Installation": lisa-data-challenge (ldc), whose PyPI sdists carry
-# version 0.0.0 in their metadata, and acor, which needs numpy at build time.
+# version 0.0.0 in their metadata, acor, which needs numpy at build time, and
+# gw-constants, which is not on PyPI.
 science = [
   "numpy>=1.24,<2",
   "scipy>=1.10,<1.12",  # 1.12 changes the Shapiro-Wilk statistic (rel. 8e-7, CAT-06 baseline); 1.14 drops trapz used by healpy 1.16

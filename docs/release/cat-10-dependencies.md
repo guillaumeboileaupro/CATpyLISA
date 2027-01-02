@@ -8,7 +8,7 @@ Date: 2026-12-23. Branch: `build/cat-10-dependency-lock`.
 |------|---------|
 | `requirements/lock-py310.txt` | Hashed lock of `.[science,dev]` for Python 3.10, Linux x86_64 (uv 0.11) |
 | `requirements/lock-py311.txt` | Same for Python 3.11 |
-| `requirements/build-from-source.txt` | `lisa-data-challenge` 1.2.5 pinned by URL + sha256, `acor==1.1.1` with hash |
+| `requirements/build-from-source.txt` | `lisa-data-challenge` 1.2.5 pinned by URL + sha256, `acor==1.1.1` with hash, `gw-constants` 0.1.1 pinned by commit and sha256 (CAT-22) |
 | `pyproject.toml` | `requires-python = ">=3.10,<3.12"`, Python 3.11 classifier |
 
 Installation from a lock:
