@@ -16,6 +16,7 @@ from numpy import array as ar
 from bokeh.io import curdoc
 from .Check_VGB import CheckVBFusion
 from .gbeval import GBEval
+from .Prior import average_snr
 import sympy as sp
 from scipy.stats import gaussian_kde
 from matplotlib.patches import Patch
@@ -199,13 +200,13 @@ class Visualizer:
         Parameters:
         - SNR (float): Desired signal-to-noise ratio.
         - f0 (float): Signal frequency in Hz.
-        - S_A (float): Noise spectral density in Hz^-1.
+        - S_A (float): Noise density of the channel A in fractional frequency (1/Hz), as given by GBEval.noise.
         - Tobs (float): Observation time in seconds. Defaults to one year.
 
         Returns:
         - float: Amplitude corresponding to the given SNR.
         """
-        return 2 * SNR * sqrt(S_A / Tobs / sin(f0 / fstar) ** 2)
+        return SNR / average_snr(1, f0, S_A, Tobs, fstar)
 
     def calculate_fdot_bounds(self, team_name, frequencies, Cst_fdot):
         """
@@ -429,7 +430,7 @@ class Visualizer:
         - close (bool): If True, closes the plot after saving. If False, displays the plot.
         """
         fig = plt.figure(figsize=(15, 8))
-        plt.title(r'$\cal{A}$ vs $f$, ${\cal A}(\rho) = 2\rho\sqrt{\frac{S_A(f_0)}{T_{obs}(=1{\rm yr})\sin^2\left(\frac{f_0}{f_*}\right)}}$')
+        plt.title(r'$\cal{A}$ vs $f$, ${\cal A}(\rho) = \frac{\rho}{4.8\,x\sin x}\sqrt{\frac{S_A(f_0)(1+0.6x^2)}{T_{obs}(=1{\rm yr})}}$, $x=f_0/f_*$')
 
         plt.scatter(self.injected_data['Frequency'], self.injected_data['Amplitude'], marker='+', color='black', label=r'${\rm Injection \ LDC} 2a$')
 
@@ -471,7 +472,7 @@ class Visualizer:
         - close (bool): If True, closes the plot after saving. If False, displays the plot.
         """
         fig = plt.figure(figsize=(15, 8))
-        plt.title(r'$\cal{A}$ vs $f$, ${\cal A}(\rho) = 2\rho\sqrt{\frac{S_A(f_0)}{T_{obs}(=1{\rm yr})\sin^2\left(\frac{f_0}{f_*}\right)}}$')
+        plt.title(r'$\cal{A}$ vs $f$, ${\cal A}(\rho) = \frac{\rho}{4.8\,x\sin x}\sqrt{\frac{S_A(f_0)(1+0.6x^2)}{T_{obs}(=1{\rm yr})}}$, $x=f_0/f_*$')
 
         plt.scatter(self.injected_data['Frequency'], self.injected_data['Amplitude'], marker='+', color='black', label=r'${\rm Injection \ LDC} 2a$')
         plt.scatter(self.vgb_catalog['Frequency'], self.vgb_catalog['Amplitude'], marker='+', color='Tab:orange', label=r'${\rm Verification \ Binaries}$')

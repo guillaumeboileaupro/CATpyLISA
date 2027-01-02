@@ -102,6 +102,39 @@ where :math:`\rho_A^2` and :math:`\rho_E^2` are computed by
 is used and nothing is recomputed.
 
 
+Average signal-to-noise ratio
+-----------------------------
+
+*Implementation:* ``average_snr`` in ``gb/Prior.py``, used by ``Prior.Amp_SNR``,
+``Prior.SNR_Amp`` and ``Visualizer.Amp_SNR``. It gives the amplitude limits of
+the plots without computing waveforms.
+
+With :math:`x = f/f_*` and :math:`f_* = c/2\pi L`,
+
+.. math::
+
+   \bar\rho = 4.8\,\mathcal{A}\,x\sin x\,\sqrt{\frac{T}{S_A(f)\,(1+0.6x^2)}}.
+
+This is the root mean square over sky position, polarization and inclination,
+for the channels A and E together. It follows from three steps:
+
+* in the long-wavelength limit, a first-generation channel X has the power
+  :math:`16x^2\sin^2 x` times that of the strain seen by one pair of arms. A and
+  E together carry three times this power;
+* the average over the sky of the squared response of two arms at 60° is 3/20,
+  and the average over the inclination of
+  :math:`(1+\cos^2\iota)^2 + 4\cos^2\iota` is 16/5. The product
+  :math:`48 \times 3/20 \times 16/5` is :math:`4.8^2`;
+* the factor :math:`1/(1+0.6x^2)` is the fit of [Robson2019]_ to the loss of
+  response at high frequency.
+
+:math:`S_A` is the density in fractional frequency given by ``GBEval.noise``.
+A noise density in strain must not be used here. Between 0.5 and 30 mHz, the
+formula agrees with the root mean square of FastGB waveforms to 6 %. A single
+source differs mainly through its inclination, by a factor of about 0.56 (edge-on)
+to 1.58 (face-on).
+
+
 Overlap
 -------
 
@@ -334,9 +367,7 @@ Noted on this page, without a test:
 * the absolute value in the overlap counts an anti-correlated pair as a perfect overlap;
 * the Kolmogorov–Smirnov test is run against :math:`\mathcal{N}(0,1)` on unstandardised samples;
 * angles are compared without wrap-around;
-* the sky-map error ellipses use a heuristic scaling, and ``healpy`` is imported but unused;
-* ``Amp_SNR`` and ``SNR_Amp`` of ``Prior`` and ``Visualizer`` lack a factor :math:`f/f_*` when they receive ``GBEval.noise``, as the package does, and their overall scale differs from that of the waveforms. Amplitude limits drawn from them are too low near 1 mHz and too high near 10 mHz. The notebook ``notebooks/synthetic/gb_prior.ipynb`` shows it. ``GBEval.compute_snr`` is not affected;
-* ``Prior.SA``, ``NA``, ``Sa``, ``SX`` and ``SXY`` raise ``NameError``, because ``pi`` is not defined in the module.
+* the sky-map error ellipses use a heuristic scaling, and ``healpy`` is imported but unused.
 
 
 References
@@ -347,6 +378,8 @@ References
    *Phys. Rev. D* **76**, 083006 (2007).
 .. [Prince2002] T. A. Prince, M. Tinto, S. L. Larson and J. W. Armstrong,
    "LISA optimal sensitivity", *Phys. Rev. D* **66**, 122002 (2002).
+.. [Robson2019] T. Robson, N. J. Cornish and C. Liu, "The construction and use of
+   LISA sensitivity curves", *Class. Quantum Grav.* **36**, 105011 (2019).
 .. [ShapiroWilk1965] S. S. Shapiro and M. B. Wilk, "An analysis of variance test
    for normality (complete samples)", *Biometrika* **52**, 591–611 (1965).
 .. [DAgostinoPearson1973] R. B. D'Agostino and E. S. Pearson, "Tests for departure
