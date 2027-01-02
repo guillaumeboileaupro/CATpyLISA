@@ -39,8 +39,8 @@ def test_wrong_overlap_and_wrong_matching_are_reported(tmp_path, monkeypatch):
     with notebook_evidence._configuration():
         from catpylisa.gb.gbeval import GBEval
         from catpylisa.mbhb.mbhbCatalogFusion import MBHBCatalogProcessor
-    real = GBEval.compute_overlap
-    monkeypatch.setattr(GBEval, "compute_overlap", lambda *a, **k: real(*a, **k) ** 2)
+    real = GBEval.overlap_signals
+    monkeypatch.setattr(GBEval, "overlap_signals", lambda *a, **k: real(*a, **k) ** 2)
     monkeypatch.setattr(MBHBCatalogProcessor, "check_overlap", staticmethod(lambda a, b: a[0] == b[0]))
     evidence = notebook_evidence.write(tmp_path / "wrong")
     assert not evidence["passed"]

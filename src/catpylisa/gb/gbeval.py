@@ -29,6 +29,7 @@ logging.getLogger("matplotlib.mathtext").setLevel(logging.ERROR)
 warnings.filterwarnings("ignore", category=RuntimeWarning)
 logging.basicConfig(level=logging.INFO, format="%(levelname)s: %(message)s")
 
+from .kernels import WaveformCache, has_raw_waveforms, overlap, raw_waveform
 from ..config import legacy_config_file
 CONFIG_FILE = str(legacy_config_file())  # same file as before the src/ move: <project root>/config.yaml
 with open(CONFIG_FILE, "r", encoding="utf-8") as file:
@@ -1230,6 +1231,30 @@ class GBEval:
                 out[k] = 0.0
         return out
         
+    def overlap_signals(self, signal_1, signal_2, noise):
+        """Overlap of two ``(A, E, kmin)`` signals. Matching and fusion go through this method."""
+        return overlap(signal_1, signal_2, noise)
+
+    def reference_signal(self, source, oversample=2):
+        """
+        First signal of an overlap, and the noise that normalises it.
+
+        Parameters
+        ----------
+        source : dict
+            Signal parameters.
+        oversample : int, optional
+            Oversampling factor (default is 2).
+
+        Returns
+        -------
+        tuple
+            ``(A, E, kmin)`` as plain arrays, and the mean noise over its bins.
+        """
+        A, E, kmin = raw_waveform(self.GB, source, oversample)
+        f = FrequencySeries(A, df=1 / self.GB.T, kmin=kmin).f
+        return (A, E, kmin), float(np.mean(self.noise(f)))
+
     def compute_overlap(self, s1, s2, oversample=2, A1=None, E1=None, returnAE=False):
         """
         Computes the overlap between two signals.
@@ -1254,6 +1279,12 @@ class GBEval:
         """
         s1 = self.filter_template_keys(s1)
         s2 = self.filter_template_keys(s2)
+        if not returnAE and has_raw_waveforms(self.GB):
+            if A1 is None:
+                signal1, SA = self.reference_signal(s1, oversample)
+            else:
+                signal1, SA = (A1.values, E1.values, A1.attrs["kmin"]), np.mean(self.noise(A1.f))
+            return self.overlap_signals(signal1, raw_waveform(self.GB, s2, oversample), float(SA))
         if A1 is None:
             A1,E1,T1 = XYZ2AET(*self.GB.get_fd_tdixyz(template=s1, oversample=oversample))
         A2,E2,T2 = XYZ2AET(*self.GB.get_fd_tdixyz(template=s2, oversample=oversample))
@@ -1345,6 +1376,8 @@ class GBEval:
         add_field = ["snr"]
         match = {}
         deltaf = 1e-5
+        if has_raw_waveforms(self.GB):
+            return self._make_match_raw(thresh, oversample, deltaf)
         for i_s in tqdm(range(len(self.inj_cat))):
             s = self.inj_cat[i_s]
             pGB1 = self.filter_template_keys(dict(zip(s.dtype.names, s)))
@@ -1363,6 +1396,26 @@ class GBEval:
                 olap = self.compute_overlap(pGB1, pGB2, A1=A1, E1=E1, oversample=oversample)
                 if olap>thresh:
                     match[i_s].append((s1["index"], olap))
+        return match
+
+    def _make_match_raw(self, thresh, oversample, deltaf):
+        """``make_match`` with plain arrays; each submitted waveform is computed once."""
+        names = self.sub_cat.dtype.names
+        submitted = WaveformCache(lambda k: raw_waveform(
+            self.GB, self.filter_template_keys(dict(zip(names, self.sub_cat[k]))), oversample))
+        f_inj, f_sub = np.asarray(self.inj_cat["Frequency"]), np.asarray(self.sub_cat["Frequency"])
+        match = {i_s: [] for i_s in range(len(self.inj_cat))}
+        # In order of frequency, neighbours share their candidates.
+        for i_s in tqdm(np.argsort(f_inj, kind="stable").tolist()):
+            selec = np.flatnonzero((f_sub > f_inj[i_s] - deltaf) & (f_sub < f_inj[i_s] + deltaf))
+            if not len(selec):
+                continue
+            s = self.inj_cat[i_s]
+            signal, SA = self.reference_signal(self.filter_template_keys(dict(zip(s.dtype.names, s))), oversample)
+            for k in selec.tolist():
+                olap = self.overlap_signals(signal, submitted[k], SA)
+                if olap > thresh:
+                    match[i_s].append((self.sub_cat[k]["index"], olap))
         return match
 
     def make_match_stefan(self, thresh=0.1, oversample=2):
