@@ -3,7 +3,7 @@ import numpy as np
 import pandas as pd
 import yaml 
 import sympy as sp
-from numpy import cos, sin, sqrt
+from numpy import cos, pi, sin, sqrt
 import matplotlib.patches as patches
 import matplotlib.pyplot as plt
 
@@ -16,6 +16,32 @@ WORKDIR = config.get("workdir")
 PROJECT_ROOT = config.get("project_root")
 if not WORKDIR:
     raise ValueError("WORKDIR is not defined in config.yaml")
+
+def average_snr(amplitude, frequency, noise, observation_time, fstar):
+    """
+    Signal-to-noise ratio of a galactic binary, averaged over its geometry.
+
+    Root mean square over sky position, polarization and inclination, for the
+    channels A and E together (first-generation TDI):
+
+        rho = 4.8 A x sin(x) sqrt(T / (S_A (1 + 0.6 x^2))),  x = f / fstar
+
+    See "Average signal-to-noise ratio" in docs/source/methods.rst.
+
+    Parameters:
+        amplitude (float or array): Strain amplitude.
+        frequency (float or array): Frequency in Hz.
+        noise (float or array): One-sided noise density of the channel A, in
+            fractional frequency (1/Hz), as given by ``GBEval.noise``.
+        observation_time (float): Observation time in seconds.
+        fstar (float): Transfer frequency c / (2 pi L) in Hz.
+
+    Returns:
+        float or array: Signal-to-noise ratio.
+    """
+    x = frequency / fstar
+    return 4.8 * amplitude * x * sin(x) * sqrt(observation_time / (noise * (1 + 0.6 * x**2)))
+
 
 class Prior:
     """
@@ -58,7 +84,6 @@ class Prior:
         Nacc = 1.44e-48
         Npos = 3.6e-41
         L = 2.5e9 
-        pi = np.pi
         fstar = c / (2 * pi * L)
         f_bin_1year = 1/Tobs
         return {"c": c,
@@ -121,14 +146,15 @@ class Prior:
         Parameters:
             SNR (float): Signal-to-noise ratio.
             f0 (float): Central frequency.
-            S_A (float): Spectral density.
+            S_A (float): Noise density of the channel A in fractional
+                frequency (1/Hz), as given by ``GBEval.noise``.
 
         Returns:
             float: Amplitude.
         """
         Tobs = self.constants["Tobs"]
         fstar = self.constants["fstar"]
-        return 2 * SNR * sqrt(S_A / Tobs / sin(f0 / fstar) ** 2)
+        return SNR / average_snr(1, f0, S_A, Tobs, fstar)
 
     def SNR_Amp(self, Amp, f0, S_A):
         """
@@ -137,15 +163,15 @@ class Prior:
         Parameters:
             Amp (array): Amplitude of the signal.
             f0 (array): Frequency of the signal.
-            S_A (array): Spectral noise density.
-            Tobs (float): Observation time in seconds.
+            S_A (array): Noise density of the channel A in fractional
+                frequency (1/Hz), as given by ``GBEval.noise``.
 
         Returns:
             array: Computed SNR values.
         """
         fstar = self.constants["fstar"]
         Tobs = self.constants["Tobs"]
-        return Amp / 2 * np.sqrt(Tobs * np.sin(f0 / fstar) ** 2 / S_A)
+        return average_snr(Amp, f0, S_A, Tobs, fstar)
 
     def amplitude_prior(self, rho, rho_star):
         """
@@ -749,7 +775,7 @@ class Prior:
         A_Upperbound = results["prior_bounds_amplitude"]["Amplitude_Bounds"]["A_Upperbound"]
 
         fig = plt.figure(figsize=(15, 8))
-        plt.title(r'$\cal{A}$ vs $f$, ${\cal A}(\rho) = 2\rho\sqrt{\frac{S_A(f_0)}{T_{obs}(=1{\rm yr})\sin^2\left(\frac{f_0}{f_*}\right)}}$')
+        plt.title(r'$\cal{A}$ vs $f$, ${\cal A}(\rho) = \frac{\rho}{4.8\,x\sin x}\sqrt{\frac{S_A(f_0)(1+0.6x^2)}{T_{obs}(=1{\rm yr})}}$, $x=f_0/f_*$')
         plt.scatter(frequencies, amplitudes, marker='+', color='k', label=r'Injection')
         plt.scatter(frequencies[observable_criteria], amplitudes[observable_criteria], marker='+', alpha =0.5, color = 'c', label=r'Observable Criteria')
         plt.scatter(frequencies_sub, amplitudes_sub, marker='.', color=gb.colorsub(team_name), label=team_name)
@@ -955,7 +981,7 @@ class Prior:
         C_A_Upper = results.get("C_A_Upper", 1.1)
 
         fig = plt.figure(figsize=(15, 8))
-        plt.title(r'$\cal{A}$ vs $f$, ${\cal A}(\rho) = 2\rho\sqrt{\frac{S_A(f_0)}{T_{obs}(=1{\rm yr})\sin^2\left(\frac{f_0}{f_*}\right)}}$')
+        plt.title(r'$\cal{A}$ vs $f$, ${\cal A}(\rho) = \frac{\rho}{4.8\,x\sin x}\sqrt{\frac{S_A(f_0)(1+0.6x^2)}{T_{obs}(=1{\rm yr})}}$, $x=f_0/f_*$')
         plt.scatter(frequencies, amplitudes, marker='+', color='k', label=r'Injection')
         plt.scatter(frequencies[observable_criteria], amplitudes[observable_criteria], marker='+', alpha =0.5, color = 'Tab:cyan', label=r'Observable Criteria')
         plt.scatter(frequencies_sub, amplitudes_sub, marker = '.', color=gb.colorsub(team_name), label=gb.team)
@@ -1011,7 +1037,7 @@ class Prior:
         A_Upperbound = results["prior_bounds_amplitude"]["Amplitude_Bounds"]["A_Upperbound"]
 
         fig = plt.figure(figsize=(15, 8))
-        plt.title(r'$\cal{A}$ vs $f$, ${\cal A}(\rho) = 2\rho\sqrt{\frac{S_A(f_0)}{T_{obs}(=1{\rm yr})\sin^2\left(\frac{f_0}{f_*}\right)}}$')
+        plt.title(r'$\cal{A}$ vs $f$, ${\cal A}(\rho) = \frac{\rho}{4.8\,x\sin x}\sqrt{\frac{S_A(f_0)(1+0.6x^2)}{T_{obs}(=1{\rm yr})}}$, $x=f_0/f_*$')
         plt.scatter(frequencies, amplitudes, marker='+', color='k', label=r'Injection')
         plt.scatter(frequencies[observable_criteria], amplitudes[observable_criteria], marker='+', alpha =0.5, color = 'Tab:cyan', label=r'Observable Criteria')
         plt.scatter(frequencies_sub, amplitudes_sub, marker = '.', color=gb.colorsub(team_name), label=gb.team)
@@ -1281,7 +1307,7 @@ class Prior:
             ax.hist(SNR, bins=100, density=True, color='k', alpha=0.5, label=r'SNR from injection')
             ax.hist(SNR[observable_criteria], color='c', bins=100, density=True, alpha=0.5, label=r'SNR from Observable Criteria')
             ax.hist(SNR_sub, bins=100, density=True, color=gbs[team_name].colorsub(team_name), alpha=0.5, label=r'SNR from submission')
-            ax.hist(self.SNR_Amp(Amp_sub[mask_prior], freq_sub[mask_prior], gbs[team_name].noise(freq_sub[mask_prior])), bins=100, density=True, color='plum', alpha=0.5, label=r'$\rho = \frac{{\cal A}}{2}\sqrt{\frac{T_{obs}(=1{\rm yr})\sin^2\left(\frac{f_0}{f_*}\right)}{S_A(f_0)}}$')
+            ax.hist(self.SNR_Amp(Amp_sub[mask_prior], freq_sub[mask_prior], gbs[team_name].noise(freq_sub[mask_prior])), bins=100, density=True, color='plum', alpha=0.5, label=r'$\rho = 4.8\,{\cal A}\,x\sin x\sqrt{\frac{T_{obs}(=1{\rm yr})}{S_A(f_0)(1+0.6x^2)}}$, $x=f_0/f_*$')
             ax.scatter(SNR_sub[mask_prior], self.amplitude_prior(SNR_sub[mask_prior], 10), marker='.', color=gbs[team_name].colorsub(team_name), label=team_name)
             ax.plot(snr, self.amplitude_prior(snr, 10), color='black', ls='--', label=r'$p(\rho)$')
             ax.grid(True, which="both", ls="-")
@@ -1336,7 +1362,7 @@ class Prior:
             fig = plt.figure(figsize=(15, 8))
             plt.title(r"$p(\rho)$ prior on Amplitude, $\rho_*=10$")
             plt.hist(SNR_sub, bins=100, density=True, color=gb.colorsub(team_name), alpha=0.5, label=r'SNR from submission')
-            plt.hist(hist_data, bins=100, density=True, color='plum', alpha=0.5, label=r'$\rho = \frac{{\cal A}}{2}\sqrt{\frac{T_{obs}(=1{\rm yr})\sin^2\left(\frac{f_0}{f_*}\right)}{S_A(f_0)}}$')
+            plt.hist(hist_data, bins=100, density=True, color='plum', alpha=0.5, label=r'$\rho = 4.8\,{\cal A}\,x\sin x\sqrt{\frac{T_{obs}(=1{\rm yr})}{S_A(f_0)(1+0.6x^2)}}$, $x=f_0/f_*$')
             plt.scatter(SNR_sub[mask_prior], amplitude_prior_values, marker='.', color=gb.colorsub(team_name), label=team_name)
             plt.plot(snr, self.amplitude_prior(snr, 10), color='black', ls='--', label=r"$p(\rho)$")
             plt.grid(True, which="both", ls="-")

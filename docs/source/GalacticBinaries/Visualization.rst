@@ -222,7 +222,7 @@ Computes the amplitude required to achieve a given signal-to-noise ratio (SNR).
 **Parameters**:
   - `SNR` (*float*): Desired signal-to-noise ratio.
   - `f0` (*float*): Signal frequency in Hz.
-  - `S_A` (*float*): Noise spectral density in Hz\ :sup:`-1`.
+  - `S_A` (*float*): Noise density of the channel A in fractional frequency, in Hz\ :sup:`-1`, as given by ``GBEval.noise``.
   - `Tobs` (*float*, default=1 year): Observation time in seconds.
 
 **Returns**:
@@ -234,7 +234,7 @@ Computes the amplitude required to achieve a given signal-to-noise ratio (SNR).
 **Example**:
   .. code-block:: python
 
-      amplitude = visualizer.Amp_SNR(10, 1e-3, 1e-22)
+      amplitude = visualizer.Amp_SNR(10, 1e-3, gb.noise(1e-3))
       print(amplitude)
       
 plot_fdot_vs_frequency
@@ -1158,7 +1158,7 @@ The script calculates **amplitude limits** for different **signal-to-noise ratio
                         'Upperbound': visualizer.Amp_SNR(1000, frequencies, gb_gee.noise(frequencies))}}
 
 **`visualizer.Amp_SNR(SNR, frequencies, noise)`** :  
-  - Computes the **minimum detectable amplitude** for a given SNR.
+  - Computes the amplitude that gives this SNR on average over position and orientation.
 **Thresholds** :
    **7** (lower bound).
    **1000** (upper bound).
