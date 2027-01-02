@@ -1,16 +1,21 @@
 """Catalogue matching kernels: candidate search, waveform reuse and overlap (CAT-23).
 
-They give the same bits as the loops they replace. See
+They give the same bits as the loops they replace. The environment variable
+``CATPYLISA_KERNELS=rust`` selects the optional package ``catpylisa_native``
+(``native/``) for the overlaps; its values can differ in the last digits. See
 docs/release/cat-23-kernels.md for the measurements.
 """
 
 from __future__ import annotations
 
+import os
 from collections import OrderedDict
 
 import numpy as np
+from tqdm import tqdm
 
 WAVEFORM_CACHE_BYTES = 512 * 1024**2
+NATIVE_BATCH_BYTES = 64 * 1024**2
 
 
 def bounds(catalogue, params, half_width):
@@ -110,3 +115,90 @@ class WaveformCache:
             _, old = self._stored.popitem(last=False)
             self._bytes -= old[0].nbytes + old[1].nbytes
         return signal
+
+
+def native_module():
+    """``catpylisa_native`` if ``CATPYLISA_KERNELS`` is ``rust``, None if it is ``python`` or not set."""
+    name = os.environ.get("CATPYLISA_KERNELS", "python")
+    if name == "python":
+        return None
+    if name != "rust":
+        raise ValueError(f"CATPYLISA_KERNELS must be 'python' or 'rust', not {name!r}")
+    try:
+        import catpylisa_native
+    except ImportError as error:
+        raise ImportError("CATPYLISA_KERNELS=rust needs the package catpylisa_native: see native/README.md") from error
+    return catpylisa_native
+
+
+def native_threads():
+    """``CATPYLISA_THREADS``, or the number of processors this process may use."""
+    return int(os.environ.get("CATPYLISA_THREADS") or len(os.sched_getaffinity(0)))
+
+
+class _NativeBatch:
+    """Pairs waiting for one call of the native kernel, and where their overlaps go."""
+
+    def __init__(self, module, overlaps):
+        self.module, self.overlaps, self.threads = module, overlaps, native_threads()
+        self._clear()
+
+    def _clear(self):
+        self.signals, self.position, self.pairs, self.target, self.bytes = ([], []), ({}, {}), ([], []), [], 0
+
+    def _place(self, side, key, signal):
+        if key not in self.position[side]:
+            self.position[side][key] = len(self.signals[side])
+            self.signals[side].append(signal)
+            self.bytes += signal[0].nbytes + signal[1].nbytes
+        return self.position[side][key]
+
+    def add(self, i, k, signal_1, signal_2, noise):
+        self.pairs[0].append(self._place(0, i, signal_1))
+        self.pairs[1].append(self._place(1, k, signal_2))
+        self.target.append((i, noise))
+        if self.bytes > NATIVE_BATCH_BYTES:
+            self.flush()
+
+    def flush(self):
+        if self.target:
+            first, second = (np.array(p, dtype=np.int64) for p in self.pairs)
+            values = self.module.overlaps(*map(_pack, self.signals), first, second, self.threads)
+            for (i, noise), value in zip(self.target, values):
+                # One noise value cancels in the overlap, unless it is not usable.
+                self.overlaps[i].append(value * (noise / noise) if noise else np.nan)
+        self._clear()
+
+
+def _pack(signals):
+    a, e = (np.concatenate([s[c] for s in signals]).astype(np.complex128).view(np.float64) for c in (0, 1))
+    offsets = np.concatenate([[0], np.cumsum([len(s[0]) for s in signals])]).astype(np.int64)
+    return a, e, offsets, np.array([s[2] for s in signals], dtype=np.int64)
+
+
+def candidate_overlaps(gb, source_1, source_2, found, frequency, label=None, oversample=2):
+    """Overlap of each source of a first catalogue with its candidates in a second one.
+
+    ``gb`` is a ``GBEval`` whose generator gives plain arrays. ``source_1`` and
+    ``source_2`` return the waveform parameters of a source from its index.
+    ``found`` lists the candidates of each source of the first catalogue and
+    ``frequency`` its frequencies. The result has the layout of ``found``.
+    """
+    native = native_module()
+    overlaps = [[] for _ in found]
+    batch = native and _NativeBatch(native, overlaps)
+    second = WaveformCache(lambda k: raw_waveform(gb.GB, gb.filter_template_keys(source_2(k)), oversample))
+    # In order of frequency, neighbours share their candidates, so a waveform
+    # of the second catalogue is computed once.
+    for i in tqdm(np.argsort(frequency, kind="stable").tolist(), desc=label):
+        if not len(found[i]):
+            continue
+        signal, noise = gb.reference_signal(gb.filter_template_keys(source_1(i)), oversample)
+        for k in found[i].tolist():
+            if batch:
+                batch.add(i, k, signal, second[k], noise)
+            else:
+                overlaps[i].append(gb.overlap_signals(signal, second[k], noise))
+    if batch:
+        batch.flush()
+    return overlaps

@@ -1,0 +1,2 @@
+# Builds the optional native kernel (native/).
+maturin==1.17.3

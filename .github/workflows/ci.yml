@@ -75,6 +75,16 @@ jobs:
       # (pyproject: pythonpath). Installation is tested by the build job.
       - name: Tests (unit, compatibility, synthetic, scientific baselines)
         run: python -m pytest -q -rs
+      # Without the native package, the tests above skip it. Here they must run.
+      - name: Optional native kernel (wheel, tests, both kernels)
+        if: matrix.lock == 'py311'
+        run: |
+          python -m pip install --require-hashes -r requirements/native.txt
+          maturin build --release --locked -m native/python/Cargo.toml -i python --out "$RUNNER_TEMP/native"
+          python -m pip install --no-deps "$RUNNER_TEMP"/native/*.whl
+          python -c "import catpylisa_native"
+          CATPYLISA_KERNELS=rust python -m pytest -q -rs tests/test_matching_kernels.py tests/test_notebook_evidence.py tests/scientific
+          PYTHONPATH=src python tools/benchmark_matching.py --sparse 200 --crowded 200 --kernel 200000
       - name: Synthetic recovery evidence for notebooks
         run: PYTHONPATH=src python tools/notebook_evidence.py "$RUNNER_TEMP/evidence"
       # Executed copies go to a temporary directory. Their outputs are not
@@ -84,6 +94,21 @@ jobs:
         run: |
           python -m pip install --require-hashes -r requirements/notebooks.txt
           python tools/synthetic_notebooks.py run --output "$RUNNER_TEMP/notebooks"
+
+  native:
+    name: Native kernel
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Format, lint and test
+        working-directory: native
+        run: |
+          cargo fmt --all --check
+          cargo clippy --locked --all --all-targets -- -D warnings
+          cargo test --locked
 
   build:
     name: Build and install distributions
