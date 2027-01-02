@@ -4,6 +4,7 @@ import numpy as np
 import warnings
 import matplotlib.pyplot as plt
 from .gbeval import GBEval
+from .kernels import WaveformCache, bounds, candidates, has_raw_waveforms, raw_waveform
 from numpy import array as ar
 from numpy import sqrt 
 from tqdm import tqdm
@@ -881,6 +882,38 @@ class FusionProcessor:
         if close: plt.close()
 
 
+    def _candidate_overlaps(self, gb1, source_1, source_2, found, frequency, label):
+        """
+        Overlap of each source of a first catalogue with its candidates in a second one.
+
+        Parameters:
+            gb1 (GBEval): Gives the waveforms and the noise.
+            source_1, source_2 (callable): Waveform parameters of a source from its index.
+            found (list): Candidate indices of each source of the first catalogue.
+            frequency (array): Frequencies of the first catalogue.
+            label (str): Text of the progress bar.
+
+        Returns:
+            list: Overlaps, in the same layout as ``found``.
+        """
+        overlaps = [[] for _ in found]
+        raw = has_raw_waveforms(gb1.GB)
+        second = WaveformCache(lambda k: raw_waveform(gb1.GB, gb1.filter_template_keys(source_2(k)), 2))
+        # In order of frequency, neighbours share their candidates, so a
+        # waveform of the second catalogue is computed once.
+        for i in tqdm(np.argsort(frequency, kind="stable").tolist(), desc=label):
+            if not len(found[i]):
+                continue
+            pGB1 = source_1(i)
+            if raw:
+                signal, noise = gb1.reference_signal(gb1.filter_template_keys(pGB1))
+                overlaps[i] = [gb1.overlap_signals(signal, second[k], noise) for k in found[i].tolist()]
+            else:
+                A, E, T = XYZ2AET(*gb1.GB.get_fd_tdixyz(template=pGB1, oversample=2))
+                overlaps[i] = [gb1.compute_overlap(pGB1, source_2(k), A1=A, E1=E, oversample=2)
+                               for k in found[i].tolist()]
+        return overlaps
+
     def compare_catalogs_overlap(self, catalogue_1, name_1, gb1, catalogue_2, name_2, gb2, Params_set, Nb_std, save_name, segment_cat_1=None, thresh=0.1):
         """
         Compare two catalogs based on specified parameters and thresholds, and save the resulting data.
@@ -915,46 +948,29 @@ class FusionProcessor:
         Index_cat_1, Index_cat_2 = [], []
         save_string = '_'.join([params[:3] for params in Params_set]) + '_' + name_1 + '_' + name_2
         catalogue_1_2 = []
-        i1 = 0
 
-        for input_cat1 in tqdm(catalogue_1, desc='Comparing ' + name_1 + ' with ' + name_2):
-            pGB1 = self.S2forCat(dfCat1, i1)
-            A, E, T = XYZ2AET(*gb1.GB.get_fd_tdixyz(template=pGB1, oversample=2))
-            list_2, Overlap2, Cat_1_2_k = [], [], []
-            i2 = 0
+        found = candidates(bounds(dfCat1, Params_set, lambda p: Nb_std * dfCat1[f'Error_{p}']),
+                           bounds(dfCat2, Params_set, lambda p: Nb_std * dfCat2[f'Error_{p}']))
+        if injection:
+            source_2 = lambda k: self.S2forINJ(k, dfCat2)
+        elif Verification:
+            source_2 = lambda k: self.S2forVGB(k)
+        else:
+            source_2 = lambda k: self.S2forCat(dfCat2, k)
+        frequency = dfCat1['Frequency'].to_numpy() if len(dfCat1) else []
+        overlaps = self._candidate_overlaps(gb1, lambda i: self.S2forCat(dfCat1, i), source_2, found, frequency,
+                                            'Comparing ' + name_1 + ' with ' + name_2)
 
-            for input_cat2 in catalogue_2:
-                conditions_met = all(
-                    self.check_overlap(
-                        [input_cat1[params], Nb_std * input_cat1[f'Error_{params}']],
-                        [input_cat2[params], Nb_std * input_cat2[f'Error_{params}']]
-                    ) for params in Params_set
-                )
-                if conditions_met:
-                    list_2.append(i2)
-                    Cat_1_2_k.append(self.Mean_STD_Cat(input_cat1, input_cat2))
-                i2 += 1
-
-            for k in list_2:
-                if injection:
-                    pGB2 = self.S2forINJ(k, dfCat2)
-                elif Verification:
-                    pGB2 = self.S2forVGB(k)
-                else:
-                    pGB2 = self.S2forCat(dfCat2, k)
-
-                olap = gb1.compute_overlap(pGB1, pGB2, A1=A, E1=E, oversample=2)
-                Overlap2.append(olap)
-
+        for i1, (list_2, Overlap2) in enumerate(zip(found, overlaps)):
             if len(list_2) != 0:
                 max_overlap_index = Overlap2.index(max(Overlap2))
                 max_overlap_value = max(Overlap2)
                 if max_overlap_value >= thresh:
+                    i2 = int(list_2[max_overlap_index])
                     Overlap_1_2.append(max_overlap_value)
                     Index_cat_1.append(i1)
-                    Index_cat_2.append(list_2[max_overlap_index])
-                    catalogue_1_2.append(Cat_1_2_k[max_overlap_index])
-            i1 += 1
+                    Index_cat_2.append(i2)
+                    catalogue_1_2.append(self.Mean_STD_Cat(catalogue_1[i1], catalogue_2[i2]))
 
         srcsave = self.fusion_folder + '/' + str(Nb_std) + 'STD/' + save_name
         df = pd.DataFrame(catalogue_1_2)
@@ -990,47 +1006,30 @@ class FusionProcessor:
         Index_cat_1, Index_cat_2 = [], []
         save_string = Info_save + '_'.join([params[:3] for params in Params_set]) + '_' + name_1 + '_' + name_2
         catalogue_1_2 = []
-        i1 = 0
 
-        for input_cat1 in tqdm(catalogue_1, desc='Comparing ' + name_1 + ' with ' + name_2):
-            pGB1 = self.S2forCat(dfCat1, i1)
-            A, E, T = XYZ2AET(*gb1.GB.get_fd_tdixyz(template=pGB1, oversample=2))
-            list_2, Overlap2, Cat_1_2_k = [], [], []
-            i2 = 0
+        found = candidates(bounds(dfCat1, Params_set, lambda p: delta_f), bounds(dfCat2, Params_set, lambda p: delta_f),
+                           dfCat1['SNR'] >= snrthresh if len(dfCat1) else None,
+                           dfCat2['SNR'] >= snrthresh if len(dfCat2) else None)
+        if injection:
+            source_2 = lambda k: self.S2forINJ(k, dfCat2)
+        elif Verification:
+            source_2 = lambda k: self.S2forVGB(k)
+        else:
+            source_2 = lambda k: self.S2forCat(dfCat2, k)
+        frequency = dfCat1['Frequency'].to_numpy() if len(dfCat1) else []
+        overlaps = self._candidate_overlaps(gb1, lambda i: self.S2forCat(dfCat1, i), source_2, found, frequency,
+                                            'Comparing ' + name_1 + ' with ' + name_2)
 
-            for input_cat2 in catalogue_2:
-                conditions_met = (input_cat1['SNR'] >= snrthresh) and (input_cat2['SNR'] >= snrthresh)
-                for params in Params_set:
-                    condition = self.check_overlap(
-                        [input_cat1[params], delta_f],
-                        [input_cat2[params], delta_f]
-                    )
-                    conditions_met = conditions_met and condition
-                if conditions_met:
-                    list_2.append(i2)
-                    Cat_1_2_k.append(self.Mean_STD_Cat(input_cat1, input_cat2))
-                i2 += 1
-
-            for k in list_2:
-                if injection:
-                    pGB2 = self.S2forINJ(k, dfCat2)
-                elif Verification:
-                    pGB2 = self.S2forVGB(k)
-                else:
-                    pGB2 = self.S2forCat(dfCat2, k)
-                
-                olap = gb1.compute_overlap(pGB1, pGB2, A1=A, E1=E, oversample=2)
-                Overlap2.append(olap)
-
+        for i1, (list_2, Overlap2) in enumerate(zip(found, overlaps)):
             if len(list_2) != 0:
                 max_overlap_index = Overlap2.index(max(Overlap2))
                 max_overlap_value = max(Overlap2)
                 if max_overlap_value >= thresh:
+                    i2 = int(list_2[max_overlap_index])
                     Overlap_1_2.append(max_overlap_value)
                     Index_cat_1.append(i1)
-                    Index_cat_2.append(list_2[max_overlap_index])
-                    catalogue_1_2.append(Cat_1_2_k[max_overlap_index])
-            i1 += 1
+                    Index_cat_2.append(i2)
+                    catalogue_1_2.append(self.Mean_STD_Cat(catalogue_1[i1], catalogue_2[i2]))
 
         srcsave = self.fusion_folder + '/Only/' + save_name
         df = pd.DataFrame(catalogue_1_2)
@@ -1078,46 +1077,27 @@ class FusionProcessor:
         Overlap_12_3 = []
         Index_cat_12, Index_cat_3 = [], []
         catalogue_12_3 = []
-        i12 = 0
 
-        for input_cat12 in tqdm(catalogue_12, desc='Comparing ' + name_12 + ' with ' + name_3):
-            pGB12 = self.S2forCat(npz_file_12, i12)
-            A, E, T = XYZ2AET(*gb1.GB.get_fd_tdixyz(template=pGB12, oversample=2))
-            list_3, Overlap3, Cat_12_3_k = [], [], []
-            i3 = 0
+        found = candidates(bounds(npz_file_12, Params_set, lambda p: delta_f), bounds(dfCat3, Params_set, lambda p: delta_f),
+                           npz_file_12['SNR'] >= snrthresh if len(npz_file_12) else None,
+                           dfCat3['SNR'] >= snrthresh if len(dfCat3) else None)
+        if injection:
+            source_3 = lambda k: dict(zip(gb1.inj_cat[k].dtype.names, gb1.inj_cat[k]))
+        else:
+            source_3 = lambda k: self.S2forCat(dfCat3, k)
+        overlaps = self._candidate_overlaps(gb1, lambda i: self.S2forCat(npz_file_12, i), source_3, found,
+                                            npz_file_12['Frequency'].to_numpy(), 'Comparing ' + name_12 + ' with ' + name_3)
 
-            for input_cat3 in catalogue_3:
-                conditions_met = (input_cat12['SNR'] >= snrthresh) and (input_cat3['SNR'] >= snrthresh)
-                for params in Params_set:
-                    condition = self.check_overlap(
-                        [input_cat12[params], delta_f],
-                        [input_cat3[params], delta_f]
-                    )
-                    conditions_met = conditions_met and condition
-                if conditions_met:
-                    list_3.append(i3)
-                    Cat_12_3_k.append(self.Mean_STD_Cat(input_cat12, input_cat3))
-                i3 += 1
-
-            for k in list_3:
-                if injection:
-                    s3 = gb1.inj_cat[k]
-                    pGB3 = dict(zip(s3.dtype.names, s3))
-                else:
-                    pGB3 = self.S2forCat(dfCat3, k)
-
-                olap = gb1.compute_overlap(pGB12, pGB3, A1=A, E1=E, oversample=2)
-                Overlap3.append(olap)
-
+        for i12, (list_3, Overlap3) in enumerate(zip(found, overlaps)):
             if len(list_3) != 0:
                 max_overlap_index = Overlap3.index(max(Overlap3))
                 max_overlap_value = max(Overlap3)
                 if max_overlap_value >= thresh:
+                    i3 = int(list_3[max_overlap_index])
                     Overlap_12_3.append(max_overlap_value)
                     Index_cat_12.append(i12)
-                    Index_cat_3.append(list_3[max_overlap_index])
-                    catalogue_12_3.append(Cat_12_3_k[max_overlap_index])
-            i12 += 1
+                    Index_cat_3.append(i3)
+                    catalogue_12_3.append(self.Mean_STD_Cat(catalogue_12[i12], catalogue_3[i3]))
 
         df = pd.DataFrame(catalogue_12_3)
         df['Overlap_1_2'] = np.array(Overlap_1_2)[Index_cat_12]
@@ -1164,53 +1144,29 @@ class FusionProcessor:
         Overlap_12_3 = []
         Index_cat_12, Index_cat_3 = [], []
         catalogue_12_3 = []
-        i12 = 0
 
-        for input_cat12 in tqdm(catalogue_12, desc='Comparing ' + name_12 + ' with ' + name_3):
-            pGB12 = self.S2forCat(npz_file_12, i12)
-            A, E, T = XYZ2AET(*gb1.GB.get_fd_tdixyz(template=pGB12, oversample=2))
-            list_3, Overlap3, Cat_12_3_k = [], [], []
-            i3 = 0
+        found = candidates(bounds(npz_file_12, Params_set, lambda p: Nb_std * npz_file_12[f'Error_{p}']),
+                           bounds(dfCat3, Params_set, lambda p: Nb_std * dfCat3[f'Error_{p}']))
+        if injection:
+            source_3 = lambda k: dict(zip(gb1.inj_cat[k].dtype.names, gb1.inj_cat[k]))
+        else:
+            source_3 = lambda k: self.S2forCat(dfCat3, k)
+        overlaps = self._candidate_overlaps(gb1, lambda i: self.S2forCat(npz_file_12, i), source_3, found,
+                                            npz_file_12['Frequency'].to_numpy(), 'Comparing ' + name_12 + ' with ' + name_3)
 
-            for input_cat3 in catalogue_3:
-                conditions_met = all(
-                    self.check_overlap(
-                        [input_cat12[params], Nb_std * input_cat12[f'Error_{params}']],
-                        [input_cat3[params], Nb_std * input_cat3[f'Error_{params}']]
-                    ) for params in Params_set
-                )
-                if conditions_met:
-                    list_3.append(i3)
-                    Cat_12_3_k.append(self.Mean_STD_Cat(input_cat12, input_cat3))
-                i3 += 1
-
-            for k in list_3:
-                if injection:
-                    s3 = gb1.inj_cat[k]
-                    pGB3 = dict(zip(s3.dtype.names, s3))
-                else:
-                    pGB3 = self.S2forCat(dfCat3, k)
-
-                olap = gb1.compute_overlap(pGB12, pGB3, A1=A, E1=E, oversample=2)
-                Overlap3.append(olap)
-
+        for i12, (list_3, Overlap3) in enumerate(zip(found, overlaps)):
             if len(list_3) != 0:
-                if len(list_3) == 1:
-                    if Overlap3[0] >= thresh:
-                        Overlap_12_3.append(Overlap3[0])
-                        Index_cat_12.append(i12)
-                        Index_cat_3.append(list_3[0])
+                max_overlap_index = Overlap3.index(max(Overlap3))
+                max_overlap_value = max(Overlap3)
+                if max_overlap_value >= thresh:
+                    i3 = int(list_3[max_overlap_index])
+                    Overlap_12_3.append(max_overlap_value)
+                    Index_cat_12.append(i12)
+                    Index_cat_3.append(i3)
+                    if len(list_3) == 1:  # a single candidate keeps the fused entry of catalogues 1 and 2
                         catalogue_12_3.append(catalogue_12[i12])
-                else:
-                    max_overlap_index = Overlap3.index(max(Overlap3))
-                    max_overlap_value = max(Overlap3)
-                    if max_overlap_value >= thresh:
-                        Overlap_12_3.append(max_overlap_value)
-                        Index_cat_12.append(i12)
-                        Index_cat_3.append(list_3[max_overlap_index])
-                        catalogue_12_3.append(Cat_12_3_k[max_overlap_index])
-
-            i12 += 1
+                    else:
+                        catalogue_12_3.append(self.Mean_STD_Cat(catalogue_12[i12], catalogue_3[i3]))
 
         df = pd.DataFrame(catalogue_12_3)
         df['Overlap_1_2'] = np.array(Overlap_1_2)[Index_cat_12]
