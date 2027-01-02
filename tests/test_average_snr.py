@@ -1,4 +1,4 @@
-"""Average signal-to-noise ratio and analytic noise of ``Prior`` (CAT-27)."""
+"""Average signal-to-noise ratio of ``Prior`` and ``SangriaAnalysis``, and their analytic noise (CAT-27)."""
 
 from __future__ import annotations
 
@@ -28,12 +28,21 @@ def prior(environment):
     return Prior("unused", "unused")
 
 
-@pytest.mark.parametrize("frequency", [5e-4, 3e-3, 1e-2, 2.3e-2])
-def test_average_matches_waveforms(prior, frequency):
+@pytest.fixture(scope="module")
+def sangria(prior):
+    """Only the attributes that the noise methods need; ``__init__`` reads LDC files."""
+    from catpylisa.gb.Sangria_Analysis import SangriaAnalysis
+
+    analysis = object.__new__(SangriaAnalysis)
+    analysis.fstar, analysis.Tobs = prior.constants["fstar"], YEAR
+    return analysis
+
+
+def _waveform_average(amplitude, frequency, noise):
     """Root mean square over random geometry, channels A and E summed by hand."""
     gb = cases._fastgb_evaluator()
     rng = np.random.default_rng(20270102)
-    n, amplitude = 600, 1e-21
+    n = 600
     cosines = (np.arange(n) + 0.5) / n * 2 - 1  # regular in cos(iota): less scatter than random values
     squares = []
     for cosine in cosines:
@@ -44,8 +53,14 @@ def test_average_matches_waveforms(prior, frequency):
             "Polarization": rng.uniform(0, np.pi)}, oversample=2)
         f = x.f.values
         a, e = (z - x).values / np.sqrt(2), (x - 2 * y + z).values / np.sqrt(6)
-        squares.append(4 * (f[1] - f[0]) * np.sum((np.abs(a) ** 2 + np.abs(e) ** 2) / gb.noise(f)))
-    waveform = np.sqrt(np.mean(squares))
+        squares.append(4 * (f[1] - f[0]) * np.sum((np.abs(a) ** 2 + np.abs(e) ** 2) / noise(f)))
+    return np.sqrt(np.mean(squares))
+
+
+@pytest.mark.parametrize("frequency", [5e-4, 3e-3, 1e-2, 2.3e-2])
+def test_average_matches_waveforms(prior, frequency):
+    gb, amplitude = cases._fastgb_evaluator(), 1e-21
+    waveform = _waveform_average(amplitude, frequency, gb.noise)
     assert prior.SNR_Amp(amplitude, frequency, gb.noise(frequency)) == pytest.approx(waveform, rel=0.08)
 
 
@@ -68,12 +83,25 @@ def test_change_from_the_earlier_formula(prior):
     assert change[1] == pytest.approx(0.215, abs=0.001)
 
 
-def test_analytic_noise_agrees_with_sangria_analysis(prior):
+def test_analytic_noise_agrees_with_sangria_analysis(prior, sangria):
     """These methods raised ``NameError``; ``SangriaAnalysis`` has the same model."""
-    from catpylisa.gb.Sangria_Analysis import SangriaAnalysis
-
-    other = object.__new__(SangriaAnalysis)
-    other.fstar = prior.constants["fstar"]
     f = np.geomspace(1e-4, 3e-2, 30)
     for name in ("Sa", "SX", "SXY", "NA", "SA"):
-        np.testing.assert_allclose(getattr(prior, name)(f), getattr(other, name)(f), rtol=1e-12, err_msg=name)
+        np.testing.assert_allclose(getattr(prior, name)(f), getattr(sangria, name)(f), rtol=1e-12, err_msg=name)
+
+
+def _fractional_frequency_noise(sangria):
+    """``NA`` is a strain density; the factor (f/f*)^2 converts it."""
+    return lambda f: sangria.NA(f) * (f / sangria.fstar) ** 2
+
+
+@pytest.mark.parametrize("frequency", [5e-4, 3e-3, 1e-2, 2.3e-2])
+def test_sangria_average_matches_waveforms(sangria, frequency):
+    waveform = _waveform_average(1e-21, frequency, _fractional_frequency_noise(sangria))
+    assert sangria.SNR_Amp(1e-21, frequency) == pytest.approx(waveform, rel=0.08)
+
+
+def test_sangria_average_agrees_with_prior(prior, sangria):
+    f = np.geomspace(1e-4, 3e-2, 30)
+    expected = prior.SNR_Amp(1e-22, f, _fractional_frequency_noise(sangria)(f))
+    np.testing.assert_allclose(sangria.SNR_Amp(1e-22, f), expected, rtol=0.02)

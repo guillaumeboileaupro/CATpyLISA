@@ -384,17 +384,16 @@ Combines all parameters for the most comprehensive squared SNR calculation.
 
 **SNR_Amp**
 
-Calculates the SNR for a given amplitude and noise curve.
+Calculates the average SNR for a given amplitude, with the analytic instrumental noise ``SA``.
 
 .. code-block:: python
 
-    snr = analysis.SNR_Amp(amplitude, frequency, noise_curve)
+    snr = analysis.SNR_Amp(amplitude, frequency)
 
 **Parameters**:
 
 - `amplitude` *(float)*: Amplitude of the source signal.
 - `frequency` *(float)*: Frequency of the source in Hz.
-- `noise_curve` *(callable)*: Function for noise spectral density.
 
 **Returns**:
 

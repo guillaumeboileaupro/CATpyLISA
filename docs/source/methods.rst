@@ -129,7 +129,11 @@ for the channels A and E together. It follows from three steps:
   response at high frequency.
 
 :math:`S_A` is the density in fractional frequency given by ``GBEval.noise``.
-A noise density in strain must not be used here. Between 0.5 and 30 mHz, the
+A noise density in strain must not be used here.
+``SangriaAnalysis.SNR_Amp`` gives the same average from its strain amplitude
+density ``SA``, as :math:`\bar\rho = \mathcal{A}\sqrt{6.4\,T}/` ``SA``, where 6.4 is
+:math:`2 \times 16/5`. It contains the instrumental noise only, without the
+galactic foreground. Between 0.5 and 30 mHz, the
 formula agrees with the root mean square of FastGB waveforms to 6 %. A single
 source differs mainly through its inclination, by a factor of about 0.56 (edge-on)
 to 1.58 (face-on).
