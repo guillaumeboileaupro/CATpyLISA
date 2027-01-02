@@ -28,6 +28,7 @@ logging.getLogger("lisacattools").setLevel(logging.ERROR)
 warnings.filterwarnings("ignore", category=RuntimeWarning)
 logging.basicConfig(level=logging.INFO, format="%(levelname)s: %(message)s")
 
+from ..constants import C as CONST_C, PC as pc
 from ..config import legacy_config_file
 CONFIG_FILE = str(legacy_config_file())  # same file as before the src/ move: <project root>/config.yaml
 with open(CONFIG_FILE, "r", encoding="utf-8") as file:
@@ -36,8 +37,6 @@ WORKDIR = config.get("workdir")
 PROJECT_ROOT = config.get("project_root")
 if not WORKDIR:
     raise ValueError("WORKDIR is not defined in config.yaml")
-
-pc = 3.086e16
 
 waveform_params_smbh = {
     "minf": 1e-5,
@@ -1126,7 +1125,6 @@ class MBHBEval:
         array
             Noise PSD evaluated at input frequencies.
         """
-        from scipy.constants import c as CONST_C
         if log_amp:
             pars = np.copy(pars)
             pars[0:2] = 10**pars[0:2]

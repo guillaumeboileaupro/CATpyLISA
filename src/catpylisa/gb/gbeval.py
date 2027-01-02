@@ -21,7 +21,7 @@ from ldc.common.tools import compute_tdi_snr
 from ldc.common.tools import window
 from ldc.waveform.fastGB import get_default_orbits
 from lisacattools.catalog import GWCatalogs, GWCatalogType
-from scipy.constants import c as CONST_C
+from ..constants import C as CONST_C
 import logging
 import warnings
 logging.getLogger("lisacattools").setLevel(logging.ERROR)

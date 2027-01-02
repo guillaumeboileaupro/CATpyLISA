@@ -3,13 +3,13 @@ import pandas as pd
 import h5py
 from scipy.optimize import curve_fit
 import matplotlib.pyplot as plt
-from astropy.constants import G, c, M_sun
 from .gbeval import GBEval
 from .compute_overlap_statistics import OverlapEvaluator
 from numpy import cos, sin, sqrt, pi, exp, tanh, log10 as l10
 import os
 import yaml
 
+from ..constants import C, G, MSUN, PC
 from ..config import legacy_config_file
 CONFIG_FILE = str(legacy_config_file())  # same file as before the src/ move: <project root>/config.yaml
 with open(CONFIG_FILE, "r", encoding="utf-8") as file:
@@ -51,10 +51,10 @@ class SangriaAnalysis:
         os.makedirs(self.src_folder, exist_ok=True)
         self.Tobs = 365.25 * 24 * 3600
         self.L = 2.5e9
-        self.pc = 3.086e16
-        self.Msun = M_sun.value
-        self.c = c.value
-        self.G = G.value
+        self.pc = PC
+        self.Msun = MSUN
+        self.c = C
+        self.G = G
         self.fstar = self.c / (2 * pi * self.L)
         self.submissions = submissions
         self.overlap_evaluator = OverlapEvaluator(team_name=team_swapping[submissions[0]], workdir=workdir)

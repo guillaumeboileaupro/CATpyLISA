@@ -7,6 +7,7 @@ from numpy import cos, sin, sqrt
 import matplotlib.patches as patches
 import matplotlib.pyplot as plt
 
+from ..constants import C, G as G_SI, MSUN, PC
 from ..config import legacy_config_file
 CONFIG_FILE = str(legacy_config_file())  # same file as before the src/ move: <project root>/config.yaml
 with open(CONFIG_FILE, "r", encoding="utf-8") as file:
@@ -48,10 +49,10 @@ class Prior:
                 - Tobs (float): Observation time in seconds.
                 - A (float): Scaling constant for noise models.
         """
-        c = 299792458
-        G = 6.67430e-11
-        Msun = 1.98847e30
-        pc = 3.086e16
+        c = C
+        G = G_SI
+        Msun = MSUN
+        pc = PC
         Tobs = 365.25 * 24 * 3600
         A = 9e-45
         Nacc = 1.44e-48

@@ -33,13 +33,15 @@ pip install .
 
 # Scientific modules (catpylisa.gb, catpylisa.mbhb)
 pip install ".[science]"
-# Two dependencies cannot be resolved by pip and are installed explicitly:
+# Three dependencies cannot be resolved by pip and are installed explicitly:
 # - lisa-data-challenge (ldc): its PyPI source archives declare version 0.0.0;
-# - acor: needs numpy at build time.
+# - acor: needs numpy at build time;
+# - gw-constants: the shared physical constants, not on PyPI.
 pip install cython "setuptools<70" wheel
 pip install --no-deps --no-build-isolation \
     https://files.pythonhosted.org/packages/source/l/lisa-data-challenge/lisa_data_challenge-1.2.5.tar.gz \
-    acor==1.1.1
+    acor==1.1.1 \
+    https://github.com/guillaumeboileaupro/GW-Constants/archive/a06feff4fa89bda5999acaf6c3e7278c2f813098.tar.gz
 ```
 
 For a reproducible environment, install from the hashed locks instead

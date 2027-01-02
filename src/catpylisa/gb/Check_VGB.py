@@ -9,8 +9,8 @@ import h5py
 import numpy as np
 import yaml
 from tqdm import tqdm
-from astropy.constants import G, c
 
+from ..constants import C as c, G
 from ..config import legacy_config_file
 CONFIG_FILE = str(legacy_config_file())  # same file as before the src/ move: <project root>/config.yaml
 with open(CONFIG_FILE, "r", encoding="utf-8") as file:
@@ -43,8 +43,6 @@ custom_error_data = [5.245322425425597e-23, 3.160691124108175e-23, 1.84226729283
                      3.481902306018069e-23, 1.2170669993834549e-24, 2.926628972745739e-23,
                      8.614067266759775e-23, 2.1566980537769454e-23]
 
-c = c.value
-G = G.value
 pi = np.pi
 
 def get_full_name(abbreviation):

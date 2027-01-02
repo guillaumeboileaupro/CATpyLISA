@@ -1,12 +1,16 @@
-"""Inventory of physical constants in the package (CAT-21).
+"""Inventory of physical constants in the package (CAT-21, CAT-22).
 
 The inventory fails when a constant is added, removed or changed, so that
-docs/release/cat-21-constants.md stays correct. It does not change any value.
+docs/release/cat-22-shared-constants.md stays correct. Physical constants come
+from GW-Constants through catpylisa.constants; only its HISTORICAL set and the
+analysis parameters (arm length, year) are written as numbers.
 """
 
 from __future__ import annotations
 
 import ast
+import importlib
+import sys
 from collections import Counter
 from pathlib import Path
 from types import SimpleNamespace
@@ -31,37 +35,34 @@ QUANTITIES = {
 }
 
 LITERALS = {
+    ("constants.py", "gravitational constant", 6.6743e-11): 1,
+    ("constants.py", "parsec", 3.086e16): 1,
+    ("constants.py", "solar mass", 1.98847e30): 1,
+    ("constants.py", "speed of light", 299792458): 1,
     ("gb/Posterior.py", "year in days", 365.25): 2,
-    ("gb/Prior.py", "gravitational constant", 6.6743e-11): 1,
     ("gb/Prior.py", "nominal arm", 2.5e9): 1,
-    ("gb/Prior.py", "parsec", 3.086e16): 1,
-    ("gb/Prior.py", "solar mass", 1.98847e30): 1,
-    ("gb/Prior.py", "speed of light", 299792458): 1,
     ("gb/Prior.py", "year in days", 365.25): 1,
     ("gb/Sangria_Analysis.py", "nominal arm", 2.5e9): 1,
-    ("gb/Sangria_Analysis.py", "parsec", 3.086e16): 1,
     ("gb/Sangria_Analysis.py", "year in days", 365.25): 1,
     ("gb/Visualization.py", "nominal arm", 2.5e9): 1,
-    ("gb/Visualization.py", "parsec", 3.086e16): 1,
     ("gb/Visualization.py", "year in days", 365.25): 2,
     ("gb/gbeval.py", "nominal arm", 2.5e9): 3,
     ("mbhb/mbhbeval.py", "nominal arm", 2.5e9): 1,
-    ("mbhb/mbhbeval.py", "parsec", 3.086e16): 1,
     ("mbhb/visualization_mbhb.py", "nominal arm", 2.5e9): 1,
-    ("mbhb/visualization_mbhb.py", "parsec", 3.086e16): 5,
     ("mbhb/visualization_mbhb.py", "year in days", 365.25): 1,
     ("synthetic.py", "year in days", 365.25): 1,
 }
 
 IMPORTS = {
-    ("gb/Check_VGB.py", "astropy.constants", "G, c"),
-    ("gb/Sangria_Analysis.py", "astropy.constants", "G, M_sun, c"),
-    ("gb/Sky_map.py", "astropy.constants", "G, M_sun, c"),
-    ("gb/Visualization.py", "astropy.constants", "G, M_sun, c"),
-    ("gb/gbeval.py", "scipy.constants", "c"),
-    ("mbhb/mbhbeval.py", "scipy.constants", "c"),
-    ("mbhb/visualization_mbhb.py", "astropy.constants", "G, M_sun, c"),
-    ("mbhb/visualization_mbhb.py", "lisaconstants", ""),
+    ("constants.py", "gw_constants", "C_M_S, G_M3_KG_S2, PC_M, SOLAR_NOMINAL_GM_M3_S2"),
+    ("gb/Check_VGB.py", "constants", "C, G"),
+    ("gb/Prior.py", "constants", "C, G, MSUN, PC"),
+    ("gb/Sangria_Analysis.py", "constants", "C, G, MSUN, PC"),
+    ("gb/Sky_map.py", "constants", "C, G, MSUN"),
+    ("gb/Visualization.py", "constants", "C, G, MSUN, PC"),
+    ("gb/gbeval.py", "constants", "C"),
+    ("mbhb/mbhbeval.py", "constants", "C, PC"),
+    ("mbhb/visualization_mbhb.py", "constants", "C, G, MSUN, PC"),
 }
 
 
@@ -90,6 +91,22 @@ def test_import_inventory():
             elif isinstance(node, ast.Import):
                 found |= {(name, a.name, "") for a in node.names if a.name.endswith("constants")}
     assert found == IMPORTS
+
+
+def test_shared_constants_match_astropy():
+    """Astropy is an independent implementation of the same IAU and CODATA values."""
+    constants = pytest.importorskip("catpylisa.constants")
+    reference = pytest.importorskip("astropy.constants")
+    for value, quantity in ((constants.C, reference.c), (constants.G, reference.G), (constants.MSUN, reference.M_sun)):
+        assert value == quantity.value
+    assert constants.PC == pytest.approx(reference.pc.value, rel=1e-15)
+
+
+def test_missing_gw_constants_is_an_explicit_error(monkeypatch):
+    monkeypatch.setitem(sys.modules, "gw_constants", None)
+    monkeypatch.delitem(sys.modules, "catpylisa.constants", raising=False)
+    with pytest.raises(ImportError, match="requirements/build-from-source.txt"):
+        importlib.import_module("catpylisa.constants")
 
 
 def test_effect_of_the_rounded_values():
@@ -164,6 +181,22 @@ def test_prior_and_sky_map_chirp_mass_are_correct(package_config):
     assert owner.Mc(None, frequency, derivative)[0] / sky_map.Msun == pytest.approx(0.3, rel=1e-4)
     prior = pytest.importorskip("catpylisa.gb.Prior")
     owner = next(c for c in vars(prior).values() if isinstance(c, type) and "calculate_physical_properties" in vars(c))
-    values = SimpleNamespace(constants={"c": 299792458, "G": 6.6743e-11, "Msun": 1.98847e30, "pc": 3.086e16})
-    result = owner.calculate_physical_properties(values, frequency, derivative, np.array([1e-22]))
-    assert any(np.allclose(v, 0.3, rtol=1e-4) for v in (result.values() if isinstance(result, dict) else result))
+    values = object.__new__(owner)  # The constructor only stores paths and these constants.
+    values.constants = values._initialize_constants()
+    amplitude = np.array([1e-22])
+    result = values.calculate_physical_properties(frequency, derivative, amplitude)
+    assert result["chirp_mass"][0] == pytest.approx(0.3, rel=1e-9)
+    assert result["chirp_mass"][0] == pytest.approx(owner_mass(sky_map, frequency, derivative), rel=1e-12)
+
+    # The historical set gives the numbers of release 0.2.0.
+    from catpylisa.constants import HISTORICAL, MSUN
+
+    values.update_constants(HISTORICAL)
+    old = values.calculate_physical_properties(frequency, derivative, amplitude)
+    assert old["chirp_mass"][0] / result["chirp_mass"][0] == pytest.approx(MSUN / 1.98847e30, rel=1e-12)
+    assert old["luminosity_distance"][0] == result["luminosity_distance"][0]
+
+
+def owner_mass(sky_map, frequency, derivative):
+    owner = next(c for c in vars(sky_map).values() if isinstance(c, type) and "Mc" in vars(c))
+    return owner.Mc(None, frequency, derivative)[0] / sky_map.Msun
